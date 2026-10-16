@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-16T15:48:41.927+08:00",
+  "updatedAt": "2026-10-16T17:12:58.973+08:00",
   "scopeFrozen": false,
   "currentStage": "S2",
-  "summary": "本地演示路径切片状态：FEED×4、DEVICE×6、NURSE×8、RESKIN×6、NURSE-HIST×6（Phase 2 历史观察回查）已独立验收（RESKIN 001/002/004 视觉挂用户人工终审）。GAP-OPS-01（运营页小样本保护）已实施：DASH-HALL-OPS-SMP-001~004 已交付（run 20261014-091104，implemented，待独立审计——执行模型由用户按次选择）。OPEN-15 定向复核闭环；OBS-01（构建产物机构名文案）挂 OPEN-04 隔离切片裁定。DEMO-SIM-001~006（演示数据真实化·本地仿真引擎，切片 A）已升级 independently-accepted（实施 20261015-135143，qwen3.8-max-0902，158/158；独立审计 20261016-102956 六项 closed）；切片 B（DASH-DEMO-CLOUD-001，共同库演示空间写入）已升级 independently-accepted（实施 20261015-193506，qwen3.8-max-0902，206/206；用户会话内提供凭据后云侧 introspect/apply 全链路，演示库写入 7454 行、真实库不可达实证、凭据零落盘；独立审计 20261016-102841 六项 closed）。UI 视觉：设计基线升 v1.1 新增 SignalRail 构件规格（复活被移除的运行信号轨合规版），DASH-UI-SIGNAL-RAIL-001~005 经独立审计（20261016-115420 五项 closed）升级 independently-accepted（实施 20261015-213904，GLM-5.3）。全部待审切片已经架构子代理会话独立审计完毕并裁决：CLOUD/SIM（双 6/6）、BP-TREND（4/4）、SIGNAL-RAIL（5/5）均升级 independently-accepted。架构决策补记（2026-10-16）：血压解析语义不统一（记录性关闭）；DASH-UI-DEBT-001 已冻结、排巡航链后串行派发。血压无设备来源（用户 2026-10-16 确认）：血压仅存演示侧，真实接入契约冻结时须显式声明真实模式血压恒未接入。血压移出演示（用户 2026-10-16 裁定）：demo spec v1.2＋hall-cruise v1.1，DASH-DEMO-BPREM-001 已冻结排 ROOMS 后 GEO 前，演示库 sim_vitals 血压列将随 --purge/--apply 清零。巡航链推进：CRUISE/ROOMS/GEO/PROFILE/NAV 全部切片已升级 independently-accepted（2026-10-16 23:35 大厅合并审计 DASH-HALL-CONSOLIDATED-AUDIT-001）；OVERVIEW-006 已升级 independently-accepted（2026-10-16 23:50，条件通过，布局遗留项挂 DASH-UI-LAYOUT-FIX-001）。全部 109 项已冻结任务包验收项已交付并签收（100%）。真实 MySQL/授权/生产未验证，等 saas 接口资料（OPEN-02/03）。2026-10-16 23:45：DASH-NURSE-PHASE1-001 / DASH-HALL-CRUISE-001 派发检测为废弃残留（架构方失误），按 BLOCKED 记录。2026-10-16 23:55：补录 16 项已冻结但未录入验收项（SWITCH×10、NURSE-OP×2、SCOPE/SPACE/DATA×3、BIND×1），状态 planned，等待后台接口或 saas 契约对齐。总计 125 项验收（109 已签收 + 16 planned）。",
+  "summary": "本地演示路径切片状态：FEED×4、DEVICE×6、NURSE×8、RESKIN×6、NURSE-HIST×6（Phase 2 历史观察回查）已独立验收（RESKIN 001/002/004 视觉挂用户人工终审）。GAP-OPS-01（运营页小样本保护）已实施：DASH-HALL-OPS-SMP-001~004 已交付（run 20261014-091104，implemented，待独立审计——执行模型由用户按次选择）。OPEN-15 定向复核闭环；OBS-01（构建产物机构名文案）挂 OPEN-04 隔离切片裁定。DEMO-SIM-001~006（演示数据真实化·本地仿真引擎，切片 A）已升级 independently-accepted（实施 20261015-135143，qwen3.8-max-0902，158/158；独立审计 20261016-102956 六项 closed）；切片 B（DASH-DEMO-CLOUD-001，共同库演示空间写入）已升级 independently-accepted（实施 20261015-193506，qwen3.8-max-0902，206/206；用户会话内提供凭据后云侧 introspect/apply 全链路，演示库写入 7454 行、真实库不可达实证、凭据零落盘；独立审计 20261016-102841 六项 closed）。UI 视觉：设计基线升 v1.1 新增 SignalRail 构件规格（复活被移除的运行信号轨合规版），DASH-UI-SIGNAL-RAIL-001~005 经独立审计（20261016-115420 五项 closed）升级 independently-accepted（实施 20261015-213904，GLM-5.3）。全部待审切片已经架构子代理会话独立审计完毕并裁决：CLOUD/SIM（双 6/6）、BP-TREND（4/4）、SIGNAL-RAIL（5/5）均升级 independently-accepted。架构决策补记（2026-10-16）：血压解析语义不统一（记录性关闭）；DASH-UI-DEBT-001 已冻结、排巡航链后串行派发。血压无设备来源（用户 2026-10-16 确认）：血压仅存演示侧，真实接入契约冻结时须显式声明真实模式血压恒未接入。血压移出演示（用户 2026-10-16 裁定）：demo spec v1.2＋hall-cruise v1.1，DASH-DEMO-BPREM-001 已冻结排 ROOMS 后 GEO 前，演示库 sim_vitals 血压列将随 --purge/--apply 清零。巡航链推进：CRUISE/ROOMS/GEO/PROFILE/NAV 全部切片已升级 independently-accepted（2026-10-16 23:35 大厅合并审计 DASH-HALL-CONSOLIDATED-AUDIT-001）；OVERVIEW-006 已升级 independently-accepted（2026-10-16 23:50，条件通过，布局遗留项挂 DASH-UI-LAYOUT-FIX-001）。全部 109 项已冻结任务包验收项已交付并签收（100%）。真实 MySQL/授权/生产未验证，等 saas 接口资料（OPEN-02/03）。2026-10-16 23:45：DASH-NURSE-PHASE1-001 / DASH-HALL-CRUISE-001 派发检测为废弃残留（架构方失误），按 BLOCKED 记录。2026-10-16 23:55：补录 16 项已冻结但未录入验收项（SWITCH×10、NURSE-OP×2、SCOPE/SPACE/DATA×3、BIND×1），状态 planned，等待后台接口或 saas 契约对齐。总计 125 项验收（109 已签收 + 16 planned）。。Mock 后端 Phase 1（2026-10-17 01:08）：DASH-SWITCH-002~011（维度切换密码流）已实施并架构签收（回执 20261017-010041，deepseek-flash），状态 implemented + tags mock-backend，等待 S2 真实后端替换",
   "roles": [
     {
       "role": "架构与规范",
@@ -4230,73 +4230,163 @@
     },
     {
       "id": "DASH-SWITCH-002",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-003",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-004",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-005",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-006",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-007",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-008",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-009",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-010",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-SWITCH-011",
-      "status": "planned",
+      "status": "implemented",
       "specPath": "docs/spec/perspective-switch.md",
       "specVersion": "DASH-SWITCH-2026-10-13-v1.2",
-      "note": "等待后台密码校验接口实现"
+      "note": "Mock 实现已验收（回执 20261017-010041），真实后端待 S2 阶段联调",
+      "tags": [
+        "mock-backend",
+        "phase-1"
+      ],
+      "implementationEvidence": [
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/report.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/receipt.md",
+        "docs/reference/handoffs/DASH-MOCK-SWITCH-001/20261017-010041/evidence/test-output.txt"
+      ]
     },
     {
       "id": "DASH-NURSE-OP-001",

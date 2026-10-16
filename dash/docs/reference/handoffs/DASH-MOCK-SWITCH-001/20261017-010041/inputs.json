@@ -1,0 +1,64 @@
+{
+  "kind": "implementation-inputs-outputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-MOCK-SWITCH-001.md",
+  "taskPackageVersion": "待派发（执行者会话内冻结，未改文件）",
+  "runId": "20261017-010041",
+  "executionModel": "deepseek-flash（DSH harness 执行子代理会话，用户按次选择；report.md 如实注明）",
+  "frozenInputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-MOCK-SWITCH-001.md",
+      "sha256": "96DA6A5FEC0207659B50597F74EDC289183A8244CDED4F04FFE4493D068334CF",
+      "bytes": 10665
+    },
+    {
+      "path": "docs/spec/perspective-switch.md",
+      "version": "DASH-SWITCH-2026-10-13-v1.2",
+      "sha256": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "bytes": 11360
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "version": "DASH-ERROR-PROTO-2026-10-13-v1.0",
+      "sha256": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "bytes": 7306
+    },
+    {
+      "path": "docs/spec/mock-backend-phase1.md",
+      "version": "DASH-MOCK-BACKEND-2026-10-16-v1.0",
+      "sha256": "6EA13134F96F3EF30E78AD520BD3D496D2F0E03DD1DB4B0EB00957CA2FE57FFF",
+      "bytes": 12377
+    }
+  ],
+  "outputs": [
+    {
+      "path": "src/api/mock-switch.ts",
+      "role": "Mock API 实现（含文件头 Mock 边界声明 + 机器可读 MOCK_SWITCH_BOUNDARY）",
+      "sha256": "648273B8559F4D85D53867F0FF5C4322001987A5816A3F5133E003F63F35ABCA",
+      "bytes": 33879
+    },
+    {
+      "path": "src/api/mock-switch.test.ts",
+      "role": "验收用例：12 个 it＝10 个验收编号（003 拆密码错误/限流两条，共 11 条断言）＋ 1 条 localStorage 存储落点边界回归",
+      "sha256": "7D23732BE968990070625EA87BDC06107C4894DEC272722BCD9244908A141A30",
+      "bytes": 29795
+    },
+    {
+      "path": "vite.config.ts",
+      "role": "共享门禁配置：vitest include 增加 'src/**/*.test.ts'（原仅 tests/**，否则任务包指定路径的测试无法被收集执行）",
+      "sha256": "249B42C642BEA8D8563A1805CA5F5D8B7375D7DA63320A1E61AB8D7CAE1A16E1",
+      "bytes": 871,
+      "change": "include: ['tests/**/*.test.ts'] → ['tests/**/*.test.ts', 'src/**/*.test.ts']"
+    }
+  ],
+  "gateCommands": [
+    { "command": "npm test src/api/mock-switch.test.ts", "exitCode": 0, "evidence": "evidence/test-output.txt", "result": "1 file / 12 tests passed" },
+    { "command": "npm run lint", "exitCode": 0, "evidence": "evidence/lint-output.txt", "result": "0 errors / 93 warnings（均为其他 Vue 文件既有格式 warning，src/api/mock-switch* 0 命中）" },
+    { "command": "npm run build", "exitCode": 0, "evidence": "evidence/build-output.txt", "result": "vue-tsc 通过 + vite build 成功（67 modules，dist/assets/index-B00vxsPb.js 226.04 kB）" },
+    { "command": "npm test", "exitCode": 0, "evidence": "evidence/test-output-full.txt", "result": "19 files / 369 tests passed（回归）" }
+  ],
+  "unchangedDeclarations": [
+    "未连接真实后端/MySQL，未新增依赖，未改 package.json",
+    "未修改任何 SPEC/ADR/验收口径/追踪签收状态（docs/spec/**、docs/traceability/** 零改动）",
+    "未修改既有 server 路由与视图；本包不接入前端 UI（PerspectiveSwitcher.vue 仍调用既有 /api/switch-perspective）"
+  ]
+}

@@ -1,0 +1,16 @@
+# 构建产物扫描（证据生成 2026-10-17 01:05 +08:00）
+扫描文件: D:\Project\中科安樵\dash\dist\assets\index-B00vxsPb.js
+命令: Select-String -Path dist/assets/*.js -Pattern <关键词> -SimpleMatch
+
+结果:
+- 'demo123'                : 0 命中（Mock 演示密码常量）
+- 'switch-context-id'      : 0 命中（Mock 上下文存储键）
+- '/api/switch-perspective': 1 命中（阳性对照：既有大厅切换视图调用的既有服务路由字符串）
+
+结论:
+1) 本包新增的 src/api/mock-switch.ts 当前尚无任何视图引用，因此未进入构建产物；
+   演示密码常量与上下文键在 bundle 中 0 命中。
+2) 阳性对照命中，证明扫描方法本身可检出 bundle 中的字符串，0 命中不是扫描失效。
+3) 一旦有视图 import mock-switch（S2 前的接线切片），'demo123' 将随之进入构建产物，
+   与 SPEC line 48「不在构建产物中保存密码」冲突；MOCK_SWITCH_BOUNDARY.demoPasswordInBundle=true
+   已如实声明，S2 接入真实后端时必须整体移除本模块引用。

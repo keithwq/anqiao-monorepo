@@ -1,0 +1,14 @@
+
+> test
+> vitest run src/api/mock-switch.test.ts
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ src/api/mock-switch.test.ts (12 tests) 14ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  01:05:35
+   Duration  212ms (import 30%, transform 30%, tests 25%, worker 15%)
+

@@ -1,0 +1,114 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (33 tests) 70ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-001 结构核验 > introspect 对 7 张真实形表逐一 SHOW CREATE TABLE：全存在、列名/类型与附录一致，快照无数据行
+{
+  "mode": "introspect",
+  "probe": "ok",
+  "tables": [
+    "beds",
+    "users",
+    "devices",
+    "health_monitor_device_map",
+    "health_monitor_data",
+    "health_data",
+    "alarm_logs"
+  ]
+}
+
+ ✓ tests/hall-device.test.ts (19 tests) 436ms
+ ✓ tests/hall-cruise.test.ts (30 tests) 28ms
+ ✓ tests/hall-rooms.test.ts (19 tests) 470ms
+ ✓ tests/hall-plan.test.ts (19 tests) 481ms
+ ✓ tests/nurse-station.test.ts (11 tests) 211ms
+ ✓ tests/nurse-trend.test.ts (13 tests) 360ms
+ ✓ tests/nurse-bp-trend.test.ts (17 tests) 386ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-003 隔离不变量 > apply 模式产物：事务包裹、delete 反序先行、insert 正序在后
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+ ✓ tests/nurse-history.test.ts (14 tests) 585ms
+ ✓ tests/demo-bprem.test.ts (19 tests) 580ms
+ ✓ src/api/mock-switch.test.ts (12 tests) 14ms
+ ✓ tests/hall-nav.test.ts (29 tests) 24ms
+ ✓ tests/hall-admission-projection.test.ts (7 tests) 8ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-004 幂等与清理 > --purge 产物仅清演示行并 DROP 两张 sim_ 表（不 DROP 预建结构、不建库不删库）
+{
+  "mode": "purge",
+  "purgeFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-3llBSI\\purge.sql"
+}
+
+ ✓ tests/hall-api-feed.test.ts (22 tests) 1164ms
+   ✓ Hall Overview HTTP Feed Public Contract (DASH-HALL-FEED-2026-10-13-v1.0) (22)
+     ✓ DASH-HALL-FEED-004: Local Port Configuration & Conflict Handling (2)
+       ✓ validates DASH_LOCAL_API_PORT, defaults to 3100, and keeps Vite dev/preview proxy targets synchronized 351ms
+       ✓ reports explicit error and non-zero exit code when port is already in use 361ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > 无凭据 --dry-run 正常生成 SQL 文件（不连库）
+{
+  "mode": "dry-run",
+  "seed": "AQ-DEMO-2026",
+  "days": 3,
+  "rows": {
+    "users": 27,
+    "devices": 23,
+    "beds": 24,
+    "map": 23,
+    "monitorData": 2448,
+    "healthData": 2448,
+    "alarmLogs": 11,
+    "simVitals": 2448,
+    "institution": 1
+  },
+  "sqlFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-RyYQ68\\dry-run.sql"
+}
+
+ ✓ tests/hall-signal-rail.test.ts (24 tests) 13ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > mock 连接捕获 SQL 文本：apply 发送 delete+insert 且 schema 限定（不真实连库）
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+ ✓ tests/demo-cloud-writer.test.ts (24 tests) 1170ms
+ ✓ tests/hall-profile.test.ts (17 tests) 1384ms
+   ✓ DASH-HALL-PROFILE-001: 授权候选投影契约（hall-profile/1） (5)
+     ✓ 7 名特征夹具住户（P002/P003/P004/P005/P018/P019/P020）任何时刻不出现（subject.bedNumber 不得落其床号） 1130ms
+ ✓ tests/nurse-demo-sim.test.ts (22 tests) 1142ms
+   ✓ DASH-DEMO-SIM-004 采样与一致性 (3)
+     ✓ 引擎住户 6h/24h/72h 历史点数恰为 12/48/144，时间倒序且全部 ≤ generatedAt 313ms
+ ✓ tests/ui-debt.test.ts (18 tests) 4644ms
+   ✓ DASH-UI-DEBT-004: lint 清零与门禁回归 (2)
+     ✓ eslint 对全部工程文件 0 errors，且本包触及文件 0 warnings 4625ms
+
+ Test Files  19 passed (19)
+      Tests  369 passed (369)
+   Start at  01:05:36
+   Duration  5.32s (tests 69%, transform 16%, import 13%, worker 2%)
+
