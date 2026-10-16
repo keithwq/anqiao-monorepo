@@ -1,0 +1,159 @@
+{
+  "generatedAt": "2026-10-16T03:45:23.710Z",
+  "dwellTestMs": 1200,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "results": [
+    {
+      "name": "api server (dev:api) up on 3100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "vite dev server ready (http://localhost:5173)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "operations cruise container mounted (perspective=operations, 首页=hall-ops-overview)",
+      "ok": true,
+      "detail": "{\"page\":\"hall-ops-overview\",\"index\":0,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "slot0 overview: host chrome visible + SignalRail label",
+      "ok": true,
+      "detail": "{\"chromeVisible\":true,\"railLabel\":\"CARE OS / LIVE SNAPSHOT\",\"layerPresent\":false,\"claim\":\"只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 2026-10-16 11:44:55\"}"
+    },
+    {
+      "name": "slot0 overview: 演示标识 + 只读声明 + 快照元常驻",
+      "ok": true,
+      "detail": "demo=【演示模式】"
+    },
+    {
+      "name": "slot1 placeholder hall-rooms appears",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slot1 hall-rooms: 页面建设中 + 页名/只读/演示/快照元",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-rooms\",\"title\":\"页面建设中\",\"pageName\":\"房间情况\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "slot1 hall-rooms: 无上一页/下一页/跳页控件（占位层无 button）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "slot2 placeholder hall-plan (地理位置) appears with 页面建设中",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-plan\",\"title\":\"页面建设中\",\"pageName\":\"地理位置\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "slot3 placeholder hall-profile (人体详情) appears with 页面建设中",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-profile\",\"title\":\"页面建设中\",\"pageName\":\"人体详情\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "wrap: 末页后回卷运营总览（index 0, 无占位层）",
+      "ok": true,
+      "detail": "{\"page\":\"hall-ops-overview\",\"index\":0,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "占位整体（rooms→plan→profile）期间零 /api 请求",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "巡航切页不写 localStorage/sessionStorage",
+      "ok": true,
+      "detail": "{\"localStorageKeys\":0,\"sessionStorageKeys\":0,\"href\":\"http://localhost:5173/?perspective=operations&cruiseDwell=1200\"}"
+    },
+    {
+      "name": "巡航切页不写 URL（href 保持入口地址）",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=operations&cruiseDwell=1200"
+    },
+    {
+      "name": "device cruise container mounted (perspective=device, 首页=hall-device-overview)",
+      "ok": true,
+      "detail": "{\"page\":\"hall-device-overview\",\"index\":0,\"perspective\":\"device\"}"
+    },
+    {
+      "name": "device slot0: 设备概览宿主透出 + 快照元",
+      "ok": true,
+      "detail": "{\"chromeVisible\":true,\"railLabel\":null,\"layerPresent\":false,\"claim\":\"只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 2026-10-16 11:45:00\"}"
+    },
+    {
+      "name": "device slot1 hall-rooms 共用占位（房间情况）",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-rooms\",\"title\":\"页面建设中\",\"pageName\":\"房间情况\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "device slot2 hall-device-plan（设备分布）占位",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-device-plan\",\"title\":\"页面建设中\",\"pageName\":\"设备分布\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "device slot3 hall-profile（人体详情）占位",
+      "ok": true,
+      "detail": "{\"slot\":\"hall-profile\",\"title\":\"页面建设中\",\"pageName\":\"人体详情\",\"claim\":\"只读展示 · 页面建设中占位 · 无数据请求 · 无个人字段\",\"demo\":\"【演示模式】\",\"clock\":\"快照时间 —\",\"buttons\":0}"
+    },
+    {
+      "name": "device wrap: 回卷设备概览首页",
+      "ok": true,
+      "detail": "{\"page\":\"hall-device-overview\",\"index\":0,\"perspective\":\"device\"}"
+    },
+    {
+      "name": "device 占位整体期间零 /api 请求",
+      "ok": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "default (no cruiseDwell): 巡航容器挂载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "default dwell = 30s: 3.2 秒后仍停在总览第 0 页（未提前推进）",
+      "ok": true,
+      "detail": "{\"page\":\"hall-ops-overview\",\"index\":0,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "护士台无巡航容器/无占位层/无维度切换入口",
+      "ok": true,
+      "detail": "{\"hasCruiseContainer\":false,\"hasPlaceholderLayer\":false,\"hasDimensionSwitch\":false,\"title\":\"机构运营概览 - 大厅驾驶舱\"}"
+    },
+    {
+      "name": "两个完整巡航周期后护士台仍无巡航容器（自动切换不变性）",
+      "ok": true,
+      "detail": "{\"hasCruiseContainer\":false,\"hasPlaceholderLayer\":false}"
+    },
+    {
+      "name": "切换弹层打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "错误密码：403 提示且保持原维度（弹层仍开、URL 不变）",
+      "ok": true,
+      "detail": "{\"errText\":\"切换密码错误\",\"stillOpen\":true,\"href\":\"http://localhost:5173/?perspective=operations&cruiseDwell=1200\"}"
+    },
+    {
+      "name": "取消：关闭弹层、保持运营维度巡航",
+      "ok": true,
+      "detail": "{\"page\":\"hall-ops-overview\",\"index\":0,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "demo123 成功切换至设备维度：巡航在设备序列第 1 页重新计时",
+      "ok": true,
+      "detail": "{\"page\":\"hall-device-overview\",\"index\":0,\"perspective\":\"device\"}"
+    },
+    {
+      "name": "切换后 ?perspective=device（路由语义与现状一致）",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=device&cruiseDwell=1200"
+    }
+  ]
+}

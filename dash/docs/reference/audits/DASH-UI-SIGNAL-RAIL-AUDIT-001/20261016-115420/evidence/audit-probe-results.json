@@ -1,0 +1,320 @@
+{
+  "states": [
+    {
+      "state": "ready",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://SIM-SNAPSHOT-ba4e48d1-514c-4756-be6f-91fab358c0da",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "t-ok"
+          },
+          {
+            "text": "窗口有效",
+            "dotClass": "t-ok"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "empty",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://SIM-SNAPSHOT-05c03af3-f621-4ec7-b9a4-20d84c122c02",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "t-warn"
+          },
+          {
+            "text": "无数据",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "t-mut"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "expired",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://SIM-SNAPSHOT-d4745506-c59a-420b-a082-7e5b091feefe",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "t-ok"
+          },
+          {
+            "text": "窗口已过期",
+            "dotClass": "t-warn"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "invalid-data",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://PENDING",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "t-warn"
+          },
+          {
+            "text": "数据校验失败",
+            "dotClass": "t-danger"
+          },
+          {
+            "text": "窗口无效",
+            "dotClass": "t-danger"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "error",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://PENDING",
+        "items": [
+          {
+            "text": "来源未知",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "供数故障",
+            "dotClass": "t-danger"
+          },
+          {
+            "text": "窗口失效",
+            "dotClass": "t-danger"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "not-connected",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://PENDING",
+        "items": [
+          {
+            "text": "真实未接入",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "未校验",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "窗口未接入",
+            "dotClass": "t-mut"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    },
+    {
+      "state": "loading",
+      "passed": true,
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://PENDING",
+        "items": [
+          {
+            "text": "来源确认中",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "校验中",
+            "dotClass": "t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "t-mut"
+          }
+        ],
+        "rail": {
+          "top": 94,
+          "bottom": 128,
+          "height": 34,
+          "gapToChrome": 10
+        },
+        "railBelowChromeAboveMain": true,
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "chromeBottom": 84,
+        "mainTop": 128
+      }
+    }
+  ],
+  "layout": [
+    {
+      "id": "1280x720",
+      "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+      "centerOffsetAbs": {
+        "x": 0,
+        "y": 0
+      },
+      "hOverflow": false
+    },
+    {
+      "id": "1366x768",
+      "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+      "centerOffsetAbs": {
+        "x": 0.00006103515625,
+        "y": 0
+      },
+      "hOverflow": false
+    },
+    {
+      "id": "1536x864",
+      "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+      "centerOffsetAbs": {
+        "x": 0,
+        "y": 0
+      },
+      "hOverflow": false
+    },
+    {
+      "id": "390x844",
+      "pos": "static",
+      "transform": "none",
+      "widthPlateaus": true,
+      "hOverflow": false,
+      "verticalScrollable": true
+    },
+    {
+      "id": "360x640",
+      "pos": "static",
+      "transform": "none",
+      "widthPlateaus": true,
+      "hOverflow": false,
+      "verticalScrollable": true
+    }
+  ],
+  "animation": [
+    {
+      "state": "ready@1920x1080",
+      "railAnimationName": "none",
+      "railAnimationIteration": "1",
+      "railTransition": "border-color 0.2s ease-out",
+      "railBelowChromeAboveMain": true,
+      "railHeight": 34,
+      "gapToChrome": 10,
+      "label": "CARE OS / LIVE SNAPSHOT",
+      "code": "SNAP://SIM-SNAPSHOT-2a0d206c-ff9b-462f-8349-4ccc66ae01fd"
+    }
+  ],
+  "banner": [],
+  "summary": {
+    "statesTotal": 7,
+    "statesPassed": 7,
+    "layoutFail": 0,
+    "animation": [
+      {
+        "state": "ready@1920x1080",
+        "railAnimationName": "none",
+        "railAnimationIteration": "1",
+        "railTransition": "border-color 0.2s ease-out",
+        "railBelowChromeAboveMain": true,
+        "railHeight": 34,
+        "gapToChrome": 10,
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "code": "SNAP://SIM-SNAPSHOT-2a0d206c-ff9b-462f-8349-4ccc66ae01fd"
+      }
+    ],
+    "bannerMsg": "done"
+  }
+}

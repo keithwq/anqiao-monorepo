@@ -1,0 +1,19 @@
+# command: node scripts/progress.mjs --no-open
+# started: 2026-10-16 21:29:10
+file:///D:/Project/%E4%B8%AD%E7%A7%91%E5%AE%89%E6%A8%B5/dash/scripts/progress.mjs:12
+const fail = (message) => { throw new Error(message); };
+                                  ^
+
+Error: 证据或来源路径为空
+    at fail (file:///D:/Project/%E4%B8%AD%E7%A7%91%E5%AE%89%E6%A8%B5/dash/scripts/progress.mjs:12:35)
+    at requireFile (file:///D:/Project/%E4%B8%AD%E7%A7%91%E5%AE%89%E6%A8%B5/dash/scripts/progress.mjs:14:54)
+    at file:///D:/Project/%E4%B8%AD%E7%A7%91%E5%AE%89%E6%A8%B5/dash/scripts/progress.mjs:32:30
+    at Array.forEach (<anonymous>)
+    at file:///D:/Project/%E4%B8%AD%E7%A7%91%E5%AE%89%E6%A8%B5/dash/scripts/progress.mjs:32:15
+    at ModuleJob.run (node:internal/modules/esm/module_job:430:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:661:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.1
+# exit code: 1
+# finished: 2026-10-16 21:29:11

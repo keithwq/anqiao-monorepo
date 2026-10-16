@@ -1,0 +1,28 @@
+== 1) schema-snapshot.json 列/类型核验 ==
+  [PASS] probe=ok
+  [PASS] tables=7 张真实形表
+  [PASS] beds 列清单与冻结附录全等
+  [PASS] users 列清单与冻结附录全等
+  [PASS] devices 列清单与冻结附录全等
+  [PASS] health_monitor_device_map 列清单与冻结附录全等
+  [PASS] health_monitor_data 列清单与冻结附录全等
+  [PASS] health_data 列清单与冻结附录全等
+  [PASS] alarm_logs 列清单与冻结附录全等
+  [PASS] verifySchemaSnapshot(快照 DDL) 通过
+  [PASS] 快照无 INSERT INTO
+  [PASS] 快照无 SELECT 明细
+  [PASS] 快照无姓名模式（中文 2 字+XX/3 字+XX）
+  [PASS] 快照无血氧/血压数据行值
+== 3) dry-run.sql 全部写语句 schema 限定（独立复算） ==
+  [PASS] 写语句总数=7465（声明 7465）
+  [PASS] 非 demo schema 写语句=0
+  [PASS] 真实库 api_health_track 写语句=0
+  [PASS] CREATE DATABASE 零命中
+== 4) 行内标识 ==
+  [PASS] SIM-NH-001 ≥2 :: 实扫=2
+  [PASS] SIM-STAFF-01 ≥2 :: 实扫=2
+  [PASS] SIM-DEMO- ≥ 7431 :: 实扫=7431
+  [PASS] nursing_home_id=900001 ≥54 :: 实扫=54
+
+RESULT: ok=22 fail=0
+

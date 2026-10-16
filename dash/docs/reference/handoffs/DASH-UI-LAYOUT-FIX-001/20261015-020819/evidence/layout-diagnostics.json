@@ -1,0 +1,2039 @@
+{
+  "verifiedAt": "2026-10-14T18:25:53.435Z",
+  "cases": [
+    {
+      "id": "operations-1920x1080",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "expectScale1": true
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "960px",
+          "top": "540px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "device-1920x1080",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1920x1080",
+        "width": 1920,
+        "height": 1080,
+        "expectScale1": true
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "960px",
+          "top": "540px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "operations-1280x720",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "expectScale1": false
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "640px",
+          "top": "360px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.6666666666666666,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "device-1280x720",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1280x720",
+        "width": 1280,
+        "height": 720,
+        "expectScale1": false
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "640px",
+          "top": "360px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.6666666666666666,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "operations-1536x864",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1536x864",
+        "width": 1536,
+        "height": 864,
+        "expectScale1": false
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "768px",
+          "top": "432px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.8,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "device-1536x864",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1536x864",
+        "width": 1536,
+        "height": 864,
+        "expectScale1": false
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "768px",
+          "top": "432px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.8,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "operations-1366x768",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1366x768",
+        "width": 1366,
+        "height": 768,
+        "expectScale1": false
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "683px",
+          "top": "384px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.7111111111111111,
+        "dx": 0.00006103515625,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0.00006103515625,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "device-1366x768",
+      "phase": "desktop",
+      "viewport": {
+        "id": "1366x768",
+        "width": 1366,
+        "height": 768,
+        "expectScale1": false
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "683px",
+          "top": "384px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.7111111111111111,
+        "dx": 0.00006103515625,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0.00006103515625,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "operations-800x600",
+      "phase": "desktop",
+      "viewport": {
+        "id": "800x600",
+        "width": 800,
+        "height": 600,
+        "expectScale1": false
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "400px",
+          "top": "300px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.4166666666666667,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "device-800x600",
+      "phase": "desktop",
+      "viewport": {
+        "id": "800x600",
+        "width": 800,
+        "height": 600,
+        "expectScale1": false
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "400px",
+          "top": "300px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.4166666666666667,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": false
+      }
+    },
+    {
+      "id": "operations-2560x1440",
+      "phase": "desktop",
+      "viewport": {
+        "id": "2560x1440",
+        "width": 2560,
+        "height": 1440,
+        "expectScale1": true
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 320,
+          "y": 180,
+          "left": 320,
+          "top": 180,
+          "right": 2240,
+          "bottom": 1260,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1280px",
+          "top": "720px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 2560,
+          "innerHeight": 1440,
+          "clientWidth": 2560,
+          "clientHeight": 1440,
+          "scrollWidth": 2560,
+          "scrollHeight": 1440,
+          "stageViewportClientWidth": 2560,
+          "stageViewportClientHeight": 1440,
+          "stageViewportScrollWidth": 2560,
+          "stageViewportScrollHeight": 1440
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "device-2560x1440",
+      "phase": "desktop",
+      "viewport": {
+        "id": "2560x1440",
+        "width": 2560,
+        "height": 1440,
+        "expectScale1": true
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 320,
+          "y": 180,
+          "left": 320,
+          "top": 180,
+          "right": 2240,
+          "bottom": 1260,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1280px",
+          "top": "720px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 2560,
+          "innerHeight": 1440,
+          "clientWidth": 2560,
+          "clientHeight": 1440,
+          "scrollWidth": 2560,
+          "scrollHeight": 1440,
+          "stageViewportClientWidth": 2560,
+          "stageViewportClientHeight": 1440,
+          "stageViewportScrollWidth": 2560,
+          "stageViewportScrollHeight": 1440
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "operations-3840x2160",
+      "phase": "desktop",
+      "viewport": {
+        "id": "3840x2160",
+        "width": 3840,
+        "height": 2160,
+        "expectScale1": true
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 960,
+          "y": 540,
+          "left": 960,
+          "top": 540,
+          "right": 2880,
+          "bottom": 1620,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1920px",
+          "top": "1080px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 3840,
+          "innerHeight": 2160,
+          "clientWidth": 3840,
+          "clientHeight": 2160,
+          "scrollWidth": 3840,
+          "scrollHeight": 2160,
+          "stageViewportClientWidth": 3840,
+          "stageViewportClientHeight": 2160,
+          "stageViewportScrollWidth": 3840,
+          "stageViewportScrollHeight": 2160
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "device-3840x2160",
+      "phase": "desktop",
+      "viewport": {
+        "id": "3840x2160",
+        "width": 3840,
+        "height": 2160,
+        "expectScale1": true
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 960,
+          "y": 540,
+          "left": 960,
+          "top": 540,
+          "right": 2880,
+          "bottom": 1620,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1920px",
+          "top": "1080px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "viewport": {
+          "innerWidth": 3840,
+          "innerHeight": 2160,
+          "clientWidth": 3840,
+          "clientHeight": 2160,
+          "scrollWidth": 3840,
+          "scrollHeight": 2160,
+          "stageViewportClientWidth": 3840,
+          "stageViewportClientHeight": 2160,
+          "stageViewportScrollWidth": 3840,
+          "stageViewportScrollHeight": 2160
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "dx": 0,
+        "dy": 0,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "widthOneToOne": true
+      }
+    },
+    {
+      "id": "operations-mobile-390x844",
+      "phase": "mobile",
+      "viewport": {
+        "id": "mobile-390x844",
+        "width": 390,
+        "height": 844
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3147.5625,
+          "width": 390,
+          "height": 3147.5625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "195px 1573.78px",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3147.56px",
+          "overflow": "visible"
+        },
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 3148,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3148
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": false,
+        "scrollHeight": 3148,
+        "clientHeight": 3148
+      }
+    },
+    {
+      "id": "device-mobile-390x844",
+      "phase": "mobile",
+      "viewport": {
+        "id": "mobile-390x844",
+        "width": 390,
+        "height": 844
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3012.46875,
+          "width": 390,
+          "height": 3012.46875
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "195px 1506.23px",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3012.47px",
+          "overflow": "visible"
+        },
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 3012,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3012
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": false,
+        "scrollHeight": 3012,
+        "clientHeight": 3012
+      }
+    },
+    {
+      "id": "operations-mobile-360x640",
+      "phase": "mobile",
+      "viewport": {
+        "id": "mobile-360x640",
+        "width": 360,
+        "height": 640
+      },
+      "perspective": "operations",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3226.953125,
+          "width": 360,
+          "height": 3226.953125
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "180px 1613.48px",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3226.95px",
+          "overflow": "visible"
+        },
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 3227,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3227
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": false,
+        "scrollHeight": 3227,
+        "clientHeight": 3227
+      }
+    },
+    {
+      "id": "device-mobile-360x640",
+      "phase": "mobile",
+      "viewport": {
+        "id": "mobile-360x640",
+        "width": 360,
+        "height": 640
+      },
+      "perspective": "device",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3209.265625,
+          "width": 360,
+          "height": 3209.265625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "180px 1604.63px",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3209.27px",
+          "overflow": "visible"
+        },
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 3209,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3209
+        },
+        "wideElements": [],
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": false,
+        "scrollHeight": 3209,
+        "clientHeight": 3209
+      }
+    }
+  ],
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "failures": []
+  },
+  "checks": [
+    {
+      "id": "operations-1920x1080",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@1920x1080 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "960px",
+          "top": "540px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-1920x1080",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@1920x1080 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "960px",
+          "top": "540px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-1280x720",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@1280x720 舞台中心偏差≤1px、完整可见、scale=0.6667",
+      "details": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "640px",
+          "top": "360px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.6666666666666666,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-1280x720",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@1280x720 舞台中心偏差≤1px、完整可见、scale=0.6667",
+      "details": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "640px",
+          "top": "360px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.6666666666666666,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-1536x864",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@1536x864 舞台中心偏差≤1px、完整可见、scale=0.8000",
+      "details": {
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "768px",
+          "top": "432px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.8,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-1536x864",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@1536x864 舞台中心偏差≤1px、完整可见、scale=0.8000",
+      "details": {
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "768px",
+          "top": "432px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.8,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-1366x768",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@1366x768 舞台中心偏差≤1px、完整可见、scale=0.7111",
+      "details": {
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "683px",
+          "top": "384px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.7111111111111111,
+          "dx": 0.00006103515625,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0.00006103515625,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-1366x768",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@1366x768 舞台中心偏差≤1px、完整可见、scale=0.7111",
+      "details": {
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "683px",
+          "top": "384px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.7111111111111111,
+          "dx": 0.00006103515625,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0.00006103515625,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-800x600",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@800x600 舞台中心偏差≤1px、完整可见、scale=0.4167",
+      "details": {
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "400px",
+          "top": "300px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.4166666666666667,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-800x600",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@800x600 舞台中心偏差≤1px、完整可见、scale=0.4167",
+      "details": {
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "400px",
+          "top": "300px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 0.4166666666666667,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": false
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-2560x1440",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@2560x1440 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 2560,
+          "innerHeight": 1440,
+          "clientWidth": 2560,
+          "clientHeight": 1440,
+          "scrollWidth": 2560,
+          "scrollHeight": 1440,
+          "stageViewportClientWidth": 2560,
+          "stageViewportClientHeight": 1440,
+          "stageViewportScrollWidth": 2560,
+          "stageViewportScrollHeight": 1440
+        },
+        "stageRect": {
+          "x": 320,
+          "y": 180,
+          "left": 320,
+          "top": 180,
+          "right": 2240,
+          "bottom": 1260,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1280px",
+          "top": "720px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-2560x1440",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@2560x1440 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 2560,
+          "innerHeight": 1440,
+          "clientWidth": 2560,
+          "clientHeight": 1440,
+          "scrollWidth": 2560,
+          "scrollHeight": 1440,
+          "stageViewportClientWidth": 2560,
+          "stageViewportClientHeight": 1440,
+          "stageViewportScrollWidth": 2560,
+          "stageViewportScrollHeight": 1440
+        },
+        "stageRect": {
+          "x": 320,
+          "y": 180,
+          "left": 320,
+          "top": 180,
+          "right": 2240,
+          "bottom": 1260,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1280px",
+          "top": "720px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-3840x2160",
+      "phase": "desktop",
+      "passed": true,
+      "description": "operations@3840x2160 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 3840,
+          "innerHeight": 2160,
+          "clientWidth": 3840,
+          "clientHeight": 2160,
+          "scrollWidth": 3840,
+          "scrollHeight": 2160,
+          "stageViewportClientWidth": 3840,
+          "stageViewportClientHeight": 2160,
+          "stageViewportScrollWidth": 3840,
+          "stageViewportScrollHeight": 2160
+        },
+        "stageRect": {
+          "x": 960,
+          "y": 540,
+          "left": 960,
+          "top": 540,
+          "right": 2880,
+          "bottom": 1620,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1920px",
+          "top": "1080px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "device-3840x2160",
+      "phase": "desktop",
+      "passed": true,
+      "description": "device@3840x2160 舞台中心偏差≤1px、完整可见、1:1",
+      "details": {
+        "viewport": {
+          "innerWidth": 3840,
+          "innerHeight": 2160,
+          "clientWidth": 3840,
+          "clientHeight": 2160,
+          "scrollWidth": 3840,
+          "scrollHeight": 2160,
+          "stageViewportClientWidth": 3840,
+          "stageViewportClientHeight": 2160,
+          "stageViewportScrollWidth": 3840,
+          "stageViewportScrollHeight": 2160
+        },
+        "stageRect": {
+          "x": 960,
+          "y": 540,
+          "left": 960,
+          "top": 540,
+          "right": 2880,
+          "bottom": 1620,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "transformOrigin": "960px 540px",
+          "left": "1920px",
+          "top": "1080px",
+          "width": "1920px",
+          "height": "1080px",
+          "overflow": "hidden"
+        },
+        "analysis": {
+          "scale": 1,
+          "dx": 0,
+          "dy": 0,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "widthOneToOne": true
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      }
+    },
+    {
+      "id": "operations-mobile-390x844",
+      "phase": "mobile",
+      "passed": true,
+      "description": "operations@mobile-390x844 移动自然流：无横向溢出、transform none、宽度贴合视口",
+      "details": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 3148,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3148
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3147.5625,
+          "width": 390,
+          "height": 3147.5625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "195px 1573.78px",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3147.56px",
+          "overflow": "visible"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": false,
+          "scrollHeight": 3148,
+          "clientHeight": 3148
+        }
+      }
+    },
+    {
+      "id": "device-mobile-390x844",
+      "phase": "mobile",
+      "passed": true,
+      "description": "device@mobile-390x844 移动自然流：无横向溢出、transform none、宽度贴合视口",
+      "details": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 3012,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3012
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3012.46875,
+          "width": 390,
+          "height": 3012.46875
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "195px 1506.23px",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3012.47px",
+          "overflow": "visible"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": false,
+          "scrollHeight": 3012,
+          "clientHeight": 3012
+        }
+      }
+    },
+    {
+      "id": "operations-mobile-360x640",
+      "phase": "mobile",
+      "passed": true,
+      "description": "operations@mobile-360x640 移动自然流：无横向溢出、transform none、宽度贴合视口",
+      "details": {
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 3227,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3227
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3226.953125,
+          "width": 360,
+          "height": 3226.953125
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "180px 1613.48px",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3226.95px",
+          "overflow": "visible"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": false,
+          "scrollHeight": 3227,
+          "clientHeight": 3227
+        }
+      }
+    },
+    {
+      "id": "device-mobile-360x640",
+      "phase": "mobile",
+      "passed": true,
+      "description": "device@mobile-360x640 移动自然流：无横向溢出、transform none、宽度贴合视口",
+      "details": {
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 3209,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3209
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3209.265625,
+          "width": 360,
+          "height": 3209.265625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "transformOrigin": "180px 1604.63px",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3209.27px",
+          "overflow": "visible"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": false,
+          "scrollHeight": 3209,
+          "clientHeight": 3209
+        }
+      }
+    }
+  ],
+  "processLogs": {
+    "devApi": {
+      "exitCode": 1,
+      "exitSignal": null
+    },
+    "viteDev": {
+      "exitCode": 1,
+      "exitSignal": null
+    }
+  }
+}

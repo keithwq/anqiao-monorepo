@@ -1,0 +1,85 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "ranAt": "2026-10-13T06:21:21.363Z",
+  "checks": [
+    {
+      "name": "ISO-demo-status-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "ISO-demo-no-mix",
+      "ok": true,
+      "detail": {
+        "registered": 12,
+        "bound": 10,
+        "sampling": 9,
+        "coverageRate": 0.9,
+        "coverageRateFormatted": "90.0%"
+      }
+    },
+    {
+      "name": "ISO-demo-breakdown-no-real",
+      "ok": true,
+      "detail": {
+        "planned": 1,
+        "registered": 2,
+        "bound": 1,
+        "sampling": 9,
+        "paused": 0,
+        "unbound": 0,
+        "retired": 0
+      }
+    },
+    {
+      "name": "ISO-real-registered",
+      "ok": true,
+      "detail": {
+        "registered": 3,
+        "bound": 3,
+        "sampling": 3,
+        "coverageRate": 1,
+        "coverageRateFormatted": "100.0%"
+      }
+    },
+    {
+      "name": "ISO-real-sampling",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "ISO-real-no-demo",
+      "ok": true,
+      "detail": {
+        "planned": 0,
+        "registered": 0,
+        "bound": 0,
+        "sampling": 3,
+        "paused": 0,
+        "unbound": 0,
+        "retired": 0
+      }
+    },
+    {
+      "name": "ISO-empty-coverage-dash",
+      "ok": true,
+      "detail": {
+        "registered": 0,
+        "bound": 0,
+        "sampling": 0,
+        "coverageRate": null,
+        "coverageRateFormatted": "-"
+      }
+    },
+    {
+      "name": "ISO-empty-online-dash",
+      "ok": true,
+      "detail": {
+        "online": 0,
+        "offline": 0,
+        "onlineRate": null,
+        "onlineRateFormatted": "-"
+      }
+    }
+  ]
+}

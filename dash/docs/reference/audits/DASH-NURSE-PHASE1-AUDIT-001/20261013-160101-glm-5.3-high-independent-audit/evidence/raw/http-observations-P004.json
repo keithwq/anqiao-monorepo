@@ -1,0 +1,36 @@
+{
+  "name": "observations-DEMO-P004",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/patient/DEMO-P004/observations?space=demo",
+    "startedAt": "2026-10-13T08:07:29.514Z"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "schemaVersion": "nurse/1",
+      "space": "demo",
+      "patientId": "DEMO-P004",
+      "bound": true,
+      "deviceId": "DEV-DEMO-004",
+      "deviceSIM": "SIM-DEMO-004",
+      "heartRate": 105,
+      "bloodOxygen": 97,
+      "temperature": 36.8,
+      "bloodPressure": "130/85",
+      "dataQuality": "normal",
+      "deviceStatus": "sampling",
+      "minutesAgo": 3,
+      "hasAlert": true,
+      "alertMessage": "心率偏高 (105 bpm)",
+      "isExpired": false,
+      "isDemo": true,
+      "observationTime": "2026-10-13T08:04:29.514Z"
+    },
+    "rawTextLength": 398,
+    "parseError": null
+  }
+}

@@ -1,0 +1,77 @@
+=== F-01 HTTP Space Parameter Verification Log ===
+
+Date: 2026-10-13T07:18:37.944Z
+Target: http://localhost:3100/api/device-perspective
+
+--------------------------------------------------
+Test: F-01-other
+Request: GET http://localhost:3100/api/device-perspective?space=other
+Status: 400 Bad Request
+Headers: {
+  "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "connection": "keep-alive",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 13 Oct 2026 07:18:37 GMT",
+  "keep-alive": "timeout=5",
+  "transfer-encoding": "chunked"
+}
+Body: {"kind":"error","code":"INVALID_REQUEST","message":"INVALID_REQUEST:space参数必须是demo或real","requestId":"31159493-c3a8-4039-b9f9-d400a146ee06"}
+Match Expected (400): PASS
+
+--------------------------------------------------
+Test: F-01-demo
+Request: GET http://localhost:3100/api/device-perspective?space=demo
+Status: 200 OK
+Headers: {
+  "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "connection": "keep-alive",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 13 Oct 2026 07:18:37 GMT",
+  "keep-alive": "timeout=5",
+  "transfer-encoding": "chunked"
+}
+Body: {"kind":"snapshot","schemaVersion":"hall-device/1","space":"demo","isDemo":true,"institutionLabel":"凯健（苏州）养老院（演示）","snapshotId":"SIM-SNAPSHOT-95e4dfbd-8e99-4d2e-8483-eae1956f363b","generatedAt":"2026-10-13T07:18:37.987Z","validUntil":"2026-10-13T07:23:37.987Z","coverage":{"registered":12,"bound":10,"sampling":9,"coverageRate":0.9,"coverageRateFormatted":"90.0%"},"runtime":{"online":10,"offline":2,"onlineRate":0.8333333333333334,"onlineRateFormatted":"83.3%"},"quality":{"todaySamplingCount":324,"averageSamplingIntervalMinutes":8.5,"dataMissingCount":1},"alerts":{"total":5,"resolved":3,"pending":2},"statusBreakdown":{"planned":1,"registered":2,"bound":1,"sampling":9,"paused":0,"unbound":0,"retired":0}}
+Match Expected (200): PASS
+
+--------------------------------------------------
+Test: F-01-real
+Request: GET http://localhost:3100/api/device-perspective?space=real
+Status: 503 Service Unavailable
+Headers: {
+  "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "connection": "keep-alive",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 13 Oct 2026 07:18:37 GMT",
+  "keep-alive": "timeout=5",
+  "transfer-encoding": "chunked"
+}
+Body: {"kind":"not-connected","code":"REAL_SOURCE_NOT_CONNECTED","message":"真实数据来源未接入","requestId":"cbea990e-648c-4100-922a-4abc6bfa602e"}
+Match Expected (503): PASS
+
+--------------------------------------------------
+Test: F-01-default
+Request: GET http://localhost:3100/api/device-perspective
+Status: 200 OK
+Headers: {
+  "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-origin": "*",
+  "cache-control": "no-store",
+  "connection": "keep-alive",
+  "content-type": "application/json; charset=utf-8",
+  "date": "Tue, 13 Oct 2026 07:18:37 GMT",
+  "keep-alive": "timeout=5",
+  "transfer-encoding": "chunked"
+}
+Body: {"kind":"snapshot","schemaVersion":"hall-device/1","space":"demo","isDemo":true,"institutionLabel":"凯健（苏州）养老院（演示）","snapshotId":"SIM-SNAPSHOT-4e3d5603-cc92-45e6-9176-12cfbba51aa6","generatedAt":"2026-10-13T07:18:37.990Z","validUntil":"2026-10-13T07:23:37.990Z","coverage":{"registered":12,"bound":10,"sampling":9,"coverageRate":0.9,"coverageRateFormatted":"90.0%"},"runtime":{"online":10,"offline":2,"onlineRate":0.8333333333333334,"onlineRateFormatted":"83.3%"},"quality":{"todaySamplingCount":324,"averageSamplingIntervalMinutes":8.5,"dataMissingCount":1},"alerts":{"total":5,"resolved":3,"pending":2},"statusBreakdown":{"planned":1,"registered":2,"bound":1,"sampling":9,"paused":0,"unbound":0,"retired":0}}
+Match Expected (200): PASS
+

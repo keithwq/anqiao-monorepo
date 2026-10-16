@@ -1,0 +1,25 @@
+src/main.ts(2,17): error TS2307: Cannot find module './App.vue' or its corresponding type declarations.
+tests/nurse-bp-trend.test.ts(18,8): error TS2307: Cannot find module '../src/components/nurse/HistoryPanel.vue' or its corresponding type declarations.
+tests/nurse-bp-trend.test.ts(96,24): error TS7006: Parameter 's' implicitly has an 'any' type.
+tests/nurse-bp-trend.test.ts(97,40): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/nurse-bp-trend.test.ts(98,40): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/nurse-bp-trend.test.ts(299,22): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/nurse-bp-trend.test.ts(490,23): error TS7006: Parameter 's' implicitly has an 'any' type.
+tests/nurse-bp-trend.test.ts(491,31): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/nurse-demo-sim.test.ts(3,62): error TS2307: Cannot find module '../src/components/nurse/HistoryPanel.vue' or its corresponding type declarations.
+tests/nurse-demo-sim.test.ts(27,7): error TS6133: 'SLOT_MS' is declared but its value is never read.
+tests/nurse-history.test.ts(10,8): error TS2307: Cannot find module '../src/components/nurse/HistoryPanel.vue' or its corresponding type declarations.
+tests/nurse-history.test.ts(134,24): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/nurse-history.test.ts(142,28): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/nurse-history.test.ts(148,28): error TS7006: Parameter 'r' implicitly has an 'any' type.
+tests/nurse-station.test.ts(3,44): error TS2307: Cannot find module '../src/components/nurse/BedList.vue' or its corresponding type declarations.
+tests/nurse-station.test.ts(4,44): error TS2307: Cannot find module '../src/views/NurseStation.vue' or its corresponding type declarations.
+tests/nurse-station.test.ts(8,8): error TS2307: Cannot find module '../src/components/nurse/ObservationCard.vue' or its corresponding type declarations.
+tests/nurse-trend.test.ts(15,8): error TS2307: Cannot find module '../src/components/nurse/HistoryPanel.vue' or its corresponding type declarations.
+tests/nurse-trend.test.ts(77,24): error TS7006: Parameter 's' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(78,31): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(79,31): error TS7006: Parameter 'm' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(116,37): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(190,33): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(204,33): error TS7006: Parameter 'p' implicitly has an 'any' type.
+tests/nurse-trend.test.ts(212,30): error TS7006: Parameter 'p' implicitly has an 'any' type.

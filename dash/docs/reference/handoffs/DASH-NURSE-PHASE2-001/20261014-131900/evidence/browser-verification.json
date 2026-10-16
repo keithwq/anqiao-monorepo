@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "command": "node evidence/verify-nurse-history-browser.mjs（前置：dev:api 3100 + vite 5174）",
+    "executedAt": "2026-10-14T05:44:20.536Z",
+    "viewport": "1920x1080",
+    "url": "http://localhost:5174/nurse",
+    "summary": "24/24 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=72h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=6h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P006/observation-history?space=demo&range=24h"
+  ],
+  "assertions": [
+    {
+      "id": "PH1-BEDLIST",
+      "description": "Phase 1 回归：床位列表渲染（≥20 行）",
+      "passed": true,
+      "details": {
+        "bedRows": 21
+      }
+    },
+    {
+      "id": "PH1-DEFAULT-TAB",
+      "description": "Phase 1 回归：默认页签为「当前观察」（不清空既有工作区行为）",
+      "passed": true,
+      "details": {
+        "activeTab": "当前观察"
+      }
+    },
+    {
+      "id": "PH1-OBSERVATION-CARD",
+      "description": "Phase 1 回归：当前观察卡片正常展示（心率 72）",
+      "passed": true,
+      "details": {
+        "hrValue": "72bpm"
+      }
+    },
+    {
+      "id": "PH1-TODO-DISABLED",
+      "description": "「待办任务」保持灰色占位（disabled）",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "PH1-NA008-BTN-ACTIVE",
+      "description": "工作流「历史观察回查」按钮已激活（NA-008 占位激活）",
+      "passed": true,
+      "details": {
+        "disabled": false
+      }
+    },
+    {
+      "id": "HIST001-TAB-ACTIVE",
+      "description": "历史观察页签激活且保持选中",
+      "passed": true,
+      "details": {
+        "activeTab": "历史观察NA-008"
+      }
+    },
+    {
+      "id": "HIST001-ROWS-48",
+      "description": "默认 24h 渲染 48 行采样记录",
+      "passed": true,
+      "details": {
+        "rowCount": 48
+      }
+    },
+    {
+      "id": "HIST001-DEFAULT-24H",
+      "description": "默认范围为 24h（页签计量与范围标注一致）",
+      "passed": true,
+      "details": {
+        "activeRange": [
+          "24h"
+        ],
+        "meta": "共 48 条采样记录 · 24h 范围 · 按采样时间倒序|快照时间 2026-10-14 13:44:22|有效期至 2026-10-14 13:49:22"
+      }
+    },
+    {
+      "id": "HIST001-DESC-ORDER",
+      "description": "倒序列表：首行采样时间晚于末行，时间精确到秒",
+      "passed": true,
+      "details": {
+        "firstRowTime": "2026-10-14 13:42:22",
+        "lastRowTime": "2026-10-13 14:12:22"
+      }
+    },
+    {
+      "id": "HIST001-ROW-FIELDS",
+      "description": "每行含心率/血氧/体温/血压与数据质量标识（表头六列）",
+      "passed": true,
+      "details": {
+        "headerRow": [
+          "采样时间",
+          "心率 (bpm)",
+          "血氧 (%)",
+          "体温 (°C)",
+          "血压 (mmHg)",
+          "数据质量"
+        ],
+        "firstRowCells": [
+          "68",
+          "97",
+          "36.3",
+          "116/77"
+        ],
+        "quality": [
+          "正常"
+        ]
+      }
+    },
+    {
+      "id": "HIST002-RANGE-72H",
+      "description": "切换 72h 列表为 144 行",
+      "passed": true,
+      "details": {
+        "rowCount": 144
+      }
+    },
+    {
+      "id": "HIST002-RANGE-6H",
+      "description": "切换 6h 列表为 12 行",
+      "passed": true,
+      "details": {
+        "rowCount": 12
+      }
+    },
+    {
+      "id": "HIST001-ABNORMAL-VISUAL",
+      "description": "P004 异常点视觉提示：48 行全部标注异常（心率 >100）",
+      "passed": true,
+      "details": {
+        "abnormalRows": 48,
+        "abnormalHrCells": 48
+      }
+    },
+    {
+      "id": "HIST-TAB-KEPT-ON-BED-SWITCH",
+      "description": "切换床位后历史页签保持，随工作区切换到新对象（P004）",
+      "passed": true,
+      "details": {
+        "sub": "对象：赵XX · 床位：204"
+      }
+    },
+    {
+      "id": "HIST-NETWORK-NEW-PATIENT",
+      "description": "切床后实际请求新对象历史（DEMO-P004）",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h"
+      ]
+    },
+    {
+      "id": "HIST003-UNBOUND",
+      "description": "未绑定对象空态「该对象暂未绑定健康守护仪」，无任何历史行",
+      "passed": true,
+      "details": {
+        "text": "该对象暂未绑定健康守护仪",
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "HIST003-NO-SAMPLES",
+      "description": "已绑定但范围内无采样空态「该时间范围内暂无历史观察」，不伪造历史行",
+      "passed": true,
+      "details": {
+        "text": "该时间范围内暂无历史观察",
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "HIST004-ERROR-TEXT",
+      "description": "供数故障显示「数据加载失败」",
+      "passed": true,
+      "details": {
+        "text": "数据加载失败",
+        "sub": "后台供数服务中断（SERVICE_UNAVAILABLE）。未回退演示值，未以旧缓存冒充。",
+        "rowCount": 0,
+        "retryVisible": true
+      }
+    },
+    {
+      "id": "HIST004-NO-STALE-CACHE",
+      "description": "故障态清空旧列表，不以旧缓存冒充（0 行）",
+      "passed": true,
+      "details": {
+        "rowCount": 0
+      }
+    },
+    {
+      "id": "HIST004-RETRY-OK",
+      "description": "故障态提供重试入口（不自动轮询）",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "HIST-EXPIRED-BANNER",
+      "description": "快照过期（now ≥ validUntil）显示过期标注横幅",
+      "passed": true,
+      "details": {
+        "banner": "快照已过期（2026-10-14 13:43:23），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。"
+      }
+    },
+    {
+      "id": "HIST-EXPIRED-ROWS-KEPT",
+      "description": "过期时列表保留（48 行仍在，不冒充新鲜数据、不静默清空/刷新）",
+      "passed": true,
+      "details": {
+        "rowCount": 48
+      }
+    },
+    {
+      "id": "HIST005-PAGE-SPACE-DEMO",
+      "description": "页面全部历史请求 space=demo（改 URL space=real 将由后台 503 拒绝，服务器侧由接口测试证明）",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=72h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=6h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h"
+      ]
+    },
+    {
+      "id": "HIST005-RESTORE",
+      "description": "取消拦截后真实供数恢复（P006 默认 24h 48 行）",
+      "passed": true,
+      "details": {
+        "rowCount": 48
+      }
+    }
+  ],
+  "dom": {
+    "phase1": {
+      "bedRows": 21,
+      "activeTab": "当前观察",
+      "hrValue": "72bpm",
+      "todoTabDisabled": true,
+      "workflowButtons": 5,
+      "historyWorkflowBtnDisabled": false
+    },
+    "historyDefault": {
+      "rowCount": 48,
+      "firstRowTime": "2026-10-14 13:42:22",
+      "lastRowTime": "2026-10-13 14:12:22",
+      "firstRowCells": [
+        "68",
+        "97",
+        "36.3",
+        "116/77"
+      ],
+      "qualityCells": [
+        "正常"
+      ],
+      "meta": "共 48 条采样记录 · 24h 范围 · 按采样时间倒序|快照时间 2026-10-14 13:44:22|有效期至 2026-10-14 13:49:22",
+      "activeRange": [
+        "24h"
+      ],
+      "headerRow": [
+        "采样时间",
+        "心率 (bpm)",
+        "血氧 (%)",
+        "体温 (°C)",
+        "血压 (mmHg)",
+        "数据质量"
+      ]
+    },
+    "historyAbnormal": {
+      "rowCount": 48,
+      "abnormalRows": 48,
+      "abnormalHrCells": 48,
+      "panelVisible": true,
+      "sub": "对象：赵XX · 床位：204"
+    },
+    "emptyUnbound": {
+      "text": "该对象暂未绑定健康守护仪",
+      "rowCount": 0
+    },
+    "emptyNoSamples": {
+      "text": "该时间范围内暂无历史观察",
+      "rowCount": 0
+    },
+    "errorState": {
+      "text": "数据加载失败",
+      "sub": "后台供数服务中断（SERVICE_UNAVAILABLE）。未回退演示值，未以旧缓存冒充。",
+      "rowCount": 0,
+      "retryVisible": true
+    },
+    "expiredState": {
+      "banner": "快照已过期（2026-10-14 13:43:23），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+      "rowCount": 48
+    }
+  }
+}

@@ -1,0 +1,8 @@
+COMMAND: npm run lint
+START: 2026-10-15T07:51:17.743+08:00
+
+> lint
+> vue-tsc --noEmit && eslint .
+
+EXIT: 0
+END: 2026-10-15T07:51:23.323+08:00

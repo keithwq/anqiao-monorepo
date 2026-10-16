@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计稿 · 大厅 · 维度切换密码弹层（默认态） · 1920×1080</title>
+<style>
+  :root{
+    --dk-bg:#070D1C; --dk-panel:#101B31; --dk-panel-2:#14233F; --dk-line:#223355;
+    --dk-ink:#EAF2FF; --dk-ink-2:#93A7C4; --dk-ink-3:#5F728F;
+    --dk-brand:#38E1FF; --dk-brand-deep:#2E7CF6; --dk-ok:#2EE6A8; --dk-warn:#FFB454; --dk-danger:#FF5C74;
+    --font-zh:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-num:"Bahnschrift","DIN Alternate","Inter","PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#04070F;font-family:var(--font-zh);color:var(--dk-ink)}
+  .num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  #stage{width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;background:var(--dk-bg)}
+
+  /* ===== 背景：压暗的运营维度（裁切的示意，不承载业务） ===== */
+  .bg{position:absolute;inset:0;filter:blur(2px) brightness(.42);
+    background:
+      radial-gradient(1200px 420px at 50% -8%, rgba(56,225,255,.10), transparent 60%),
+      repeating-linear-gradient(0deg, rgba(56,225,255,.03) 0 1px, transparent 1px 64px),
+      repeating-linear-gradient(90deg, rgba(56,225,255,.03) 0 1px, transparent 1px 64px),
+      var(--dk-bg)}
+  .ghost{position:absolute;border:1px solid var(--dk-line);border-radius:12px;background:var(--dk-panel)}
+  .g1{left:40px;top:110px;width:430px;height:170px}
+  .g2{left:494px;top:110px;width:430px;height:170px}
+  .g3{left:948px;top:110px;width:430px;height:170px}
+  .g4{left:1402px;top:110px;width:478px;height:170px}
+  .g5{left:40px;top:304px;width:760px;height:330px}
+  .g6{left:824px;top:304px;width:1056px;height:330px}
+  .g7{left:40px;top:658px;width:1180px;height:290px}
+  .g8{left:1244px;top:658px;width:636px;height:290px}
+  .shade{position:absolute;inset:0;background:rgba(4,7,15,.55)}
+
+  /* ===== 弹层 ===== */
+  .modal-wrap{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+  .modal{width:520px;background:linear-gradient(165deg,#13203A,#0D1628 140%);border:1px solid #2C4066;border-radius:16px;
+    box-shadow:0 24px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(56,225,255,.06), 0 0 60px rgba(56,225,255,.08);
+    padding:28px 32px 24px;position:relative}
+  .modal::before{content:"";position:absolute;top:0;left:32px;right:32px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--dk-brand),transparent);opacity:.7}
+  .m-head{display:flex;gap:14px;align-items:flex-start}
+  .lockic{width:44px;height:44px;border-radius:10px;border:1px solid rgba(56,225,255,.4);
+    background:rgba(56,225,255,.10);display:grid;place-items:center;flex:none}
+  .m-head .t1{font-size:22px;font-weight:800}
+  .m-head .t2{margin-top:4px;font-size:14px;color:var(--dk-ink-2)}
+  .m-head .t2 b{color:var(--dk-brand);font-weight:600}
+
+  /* 密码显示槽 */
+  .slots{display:flex;gap:14px;justify-content:center;margin:26px 0 6px}
+  .slot{width:48px;height:58px;border-radius:10px;border:1px solid #2C4066;background:#0B1626;
+    display:grid;place-items:center;font-size:26px;color:var(--dk-brand);font-weight:700;transition:border-color .15s}
+  .slot.filled{border-color:var(--dk-brand);box-shadow:inset 0 0 12px rgba(56,225,255,.10)}
+  .slot.active{border-color:var(--dk-brand);animation:caret 1.2s infinite}
+  @keyframes caret{0%,49%{box-shadow:inset 0 -3px 0 var(--dk-brand)}50%,100%{box-shadow:none}}
+  .hintrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dk-ink-3);margin:4px 2px 18px}
+
+  /* 虚拟键盘（触屏）+ 物理键盘兼容 */
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .key{height:64px;border-radius:10px;border:1px solid #2A3E63;
+    background:linear-gradient(180deg,#182742,#111C30);color:var(--dk-ink);font-size:24px;font-weight:600;
+    display:grid;place-items:center;cursor:pointer;font-family:var(--font-num)}
+  .key:hover{border-color:var(--dk-brand);color:var(--dk-brand)}
+  .key.fn{font-family:var(--font-zh);font-size:15px;color:var(--dk-ink-2)}
+
+  .actions{display:flex;gap:14px;margin-top:22px}
+  .btn{flex:1;height:52px;border-radius:10px;font-size:17px;font-weight:700;border:1px solid transparent;cursor:pointer}
+  .btn.cancel{background:transparent;border-color:#2A3E63;color:var(--dk-ink-2)}
+  .btn.ok{background:linear-gradient(90deg,var(--dk-brand),var(--dk-brand-deep));color:#04253A}
+
+  .m-foot{margin-top:16px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dk-ink-3);
+    border-top:1px dashed rgba(42,62,99,.8);padding-top:14px}
+  .m-foot .rule{line-height:1.5}
+  .kbd-intro{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--dk-ink-3);flex:none;white-space:nowrap}
+  .kbd-intro kbd{border:1px solid #2A3E63;border-radius:4px;padding:1px 6px;font-family:var(--font-num);font-size:11px;color:var(--dk-ink-2)}
+
+  /* 说明气泡 */
+  .note{position:absolute;right:64px;bottom:64px;width:420px;z-index:3;background:rgba(11,20,38,.92);
+    border:1px solid var(--dk-line);border-radius:12px;padding:16px 18px;font-size:13px;color:var(--dk-ink-2);line-height:1.8}
+  .note b{color:var(--dk-ink)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg"></div>
+  <div class="ghost g1"></div><div class="ghost g2"></div><div class="ghost g3"></div><div class="ghost g4"></div>
+  <div class="ghost g5"></div><div class="ghost g6"></div><div class="ghost g7"></div><div class="ghost g8"></div>
+  <div class="shade"></div>
+
+  <div class="modal-wrap">
+    <div class="modal">
+      <div class="m-head">
+        <div class="lockic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="5" y="10.5" width="14" height="9.5" rx="2.5" stroke="#38E1FF" stroke-width="1.6"/>
+            <path d="M8 10V7.5a4 4 0 0 1 8 0V10" stroke="#38E1FF" stroke-width="1.6"/>
+            <circle cx="12" cy="15.2" r="1.6" fill="#38E1FF"/>
+          </svg>
+        </div>
+        <div>
+          <div class="t1">切换数据维度</div>
+          <div class="t2">目标维度：<b>核心设备</b> · 请输入机构专用切换密码</div>
+        </div>
+      </div>
+
+      <div class="slots num">
+        <div class="slot filled">●</div><div class="slot filled">●</div><div class="slot filled">●</div><div class="slot filled">●</div>
+        <div class="slot active"></div><div class="slot"></div>
+      </div>
+      <div class="hintrow"><span>密码不回显明文 · 提交前不请求目标维度数据</span><span>剩余尝试 <b class="num" style="color:var(--dk-ink-2)">5</b> 次</span></div>
+
+      <div class="pad">
+        <button class="key">1</button><button class="key">2</button><button class="key">3</button>
+        <button class="key">4</button><button class="key">5</button><button class="key">6</button>
+        <button class="key">7</button><button class="key">8</button><button class="key">9</button>
+        <button class="key fn">清除</button><button class="key">0</button><button class="key fn">删除</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn cancel">取消</button>
+        <button class="btn ok">确认切换</button>
+      </div>
+
+      <div class="m-foot">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#5F728F" stroke-width="1.6"/><path d="M12 8v5l3 2" stroke="#5F728F" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="rule">错误 5 次锁定 5 分钟 · 切换上下文 120 分钟有效<br>密码由机构管理员配置 · 不扩大业务权限</span>
+        <span class="kbd-intro"><kbd>0-9</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>交互要点（perspective-switch.md 已冻结）：</b><br>
+    每次切换均需重新输入，不静默复用上次密码；取消/失败/超时保持原维度；成功才建立访问上下文并请求目标投影；大厅只读身份不因切换获得写权限。错误、限流、过期、未配置四种异常态见 states.html。
+  </div>
+</div>
+<script>
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');
+    st.style.transform='scale('+s+')';document.body.style.width=1920*s+'px';document.body.style.height=1080*s+'px';}
+  addEventListener('resize',fit);fit();
+  document.body.style.margin='0';document.body.style.overflow='hidden';
+</script>
+</body>
+</html>

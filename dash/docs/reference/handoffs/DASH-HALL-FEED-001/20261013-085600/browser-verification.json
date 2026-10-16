@@ -1,0 +1,725 @@
+{
+  "verifiedAt": "2026-10-13T01:08:46.130Z",
+  "apiUrl": "http://127.0.0.1:3100",
+  "viteUrl": "http://localhost:5173",
+  "totalAssertions": 15,
+  "passedAssertions": 15,
+  "assertions": [
+    {
+      "id": "HTTP-DEMO-200",
+      "description": "Direct and proxied GET ?space=demo return 200 with 40/24/12/4 snapshot",
+      "passed": true,
+      "details": {
+        "directDemo": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo",
+          "method": "GET",
+          "status": 200,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "snapshot",
+            "snapshot": {
+              "schemaVersion": "hall-ops/1",
+              "space": "demo",
+              "institutionLabel": "示例养老机构",
+              "snapshotId": "SIM-SNAPSHOT-95b01c88-c546-42af-b8bf-bd1c6267b632",
+              "generatedAt": "2026-10-13T01:08:36.844Z",
+              "validUntil": "2026-10-13T01:13:36.844Z",
+              "beds": {
+                "totalBeds": 40,
+                "occupied": 24,
+                "vacant": 12,
+                "reserved": 4
+              }
+            }
+          }
+        },
+        "proxyDemo": {
+          "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+          "method": "GET",
+          "status": 200,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "snapshot",
+            "snapshot": {
+              "schemaVersion": "hall-ops/1",
+              "space": "demo",
+              "institutionLabel": "示例养老机构",
+              "snapshotId": "SIM-SNAPSHOT-c32291ee-bafb-435f-ae7c-77a0354ceb7e",
+              "generatedAt": "2026-10-13T01:08:36.854Z",
+              "validUntil": "2026-10-13T01:13:36.854Z",
+              "beds": {
+                "totalBeds": 40,
+                "occupied": 24,
+                "vacant": 12,
+                "reserved": 4
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "HTTP-REAL-503",
+      "description": "Direct and proxied GET ?space=real return 503 REAL_SOURCE_NOT_CONNECTED without snapshot",
+      "passed": true,
+      "details": {
+        "directReal": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=real",
+          "method": "GET",
+          "status": 503,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "not-connected",
+            "code": "REAL_SOURCE_NOT_CONNECTED"
+          }
+        },
+        "proxyReal": {
+          "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+          "method": "GET",
+          "status": 503,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "not-connected",
+            "code": "REAL_SOURCE_NOT_CONNECTED"
+          }
+        }
+      }
+    },
+    {
+      "id": "HTTP-REJECTIONS",
+      "description": "Invalid/missing/duplicate space, unknown tenantId, disabled scenario, POST 405, unknown path 404 are rejected",
+      "passed": true,
+      "details": {
+        "missingSpace": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview",
+          "method": "GET",
+          "status": 400,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "INVALID_REQUEST"
+          }
+        },
+        "invalidSpace": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=prod",
+          "method": "GET",
+          "status": 400,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "INVALID_REQUEST"
+          }
+        },
+        "dupSpace": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&space=real",
+          "method": "GET",
+          "status": 400,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "INVALID_REQUEST"
+          }
+        },
+        "unknownTenant": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&tenantId=t1",
+          "method": "GET",
+          "status": 400,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "INVALID_REQUEST"
+          }
+        },
+        "scenarioDisabled": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&scenario=empty",
+          "method": "GET",
+          "status": 400,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "INVALID_REQUEST"
+          }
+        },
+        "methodPost": {
+          "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo",
+          "method": "POST",
+          "status": 405,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": "GET"
+          },
+          "body": {
+            "kind": "error",
+            "code": "METHOD_NOT_ALLOWED"
+          }
+        },
+        "unknownPath": {
+          "url": "http://127.0.0.1:3100/api/dash/unknown",
+          "method": "GET",
+          "status": 404,
+          "headers": {
+            "contentType": "application/json; charset=utf-8",
+            "cacheControl": "no-store",
+            "allow": null
+          },
+          "body": {
+            "kind": "error",
+            "code": "NOT_FOUND"
+          }
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1920-DEMO",
+      "description": "1920x1080 displays 40/24/12/4 and 60.0% from HTTP feed with no overflow",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": 40,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1920-REAL",
+      "description": "1920x1080 switching to real clears demo numbers and displays not-connected",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：未连接机构",
+        "sourceBadge": "真实来源 (未接入)",
+        "statusBadge": "未接入",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "真实数据未接入",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1280-DEMO",
+      "description": "1280x720 displays 40/24/12/4 and 60.0% from HTTP feed with no overflow",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": 34,
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1280-REAL",
+      "description": "1280x720 switching to real clears demo numbers and displays not-connected",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：未连接机构",
+        "sourceBadge": "真实来源 (未接入)",
+        "statusBadge": "未接入",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "真实数据未接入",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "HTTP-REAL-SCENARIO-400",
+      "description": "real with scenario is rejected with 400 even when --demo-scenarios is enabled",
+      "passed": true,
+      "details": {
+        "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=real&scenario=empty",
+        "method": "GET",
+        "status": 400,
+        "headers": {
+          "contentType": "application/json; charset=utf-8",
+          "cacheControl": "no-store",
+          "allow": null
+        },
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        }
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-EMPTY",
+      "description": "Browser empty scenario via HTTP displays 0/0/0/0 and — occupancy rate",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "零床位空态",
+        "cardValues": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "occupancyRate": "—",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": "ℹ️当前机构床位总数为 0，系统处于零床位空态，入住率不计算。",
+        "cardFontSizePx": 40,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-EXPIRED",
+      "description": "Browser expired scenario via HTTP displays expired warning and 60.0%",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "快照已过期",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": "⚠️ 注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。",
+        "emptyBanner": null,
+        "cardFontSizePx": 40,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-INVALID",
+      "description": "Browser invalid scenario via HTTP clears numbers and shows invalid-data panel",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：—",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "数据校验未通过",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "数据校验未通过 (invalid-data)",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-ERROR",
+      "description": "Browser upstream 500 scenario via HTTP clears numbers and shows error panel",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：—",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "请求异常",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "快照获取异常 (error)",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-RESTORED-DEMO",
+      "description": "Standard demo restored before stopping backend",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": 40,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1920-BACKEND-STOPPED-ERROR",
+      "description": "1920x1080 shows error and clears demo numbers when dev:api is stopped",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：—",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "请求异常",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "快照获取异常 (error)",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "noOverflow": true
+        }
+      }
+    },
+    {
+      "id": "BROWSER-1280-BACKEND-STOPPED-ERROR",
+      "description": "1280x720 shows error and clears demo numbers when dev:api is stopped",
+      "passed": true,
+      "details": {
+        "title": "机构运营概览",
+        "institution": "机构：—",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "请求异常",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "快照获取异常 (error)",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "cardFontSizePx": null,
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "noOverflow": true
+        }
+      }
+    }
+  ],
+  "browserNetworkEvents": [
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:37 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-0f8751b0-ae18-41fc-8b2b-af4fd8200082\",\"generatedAt\":\"2026-10-13T01:08:37.459Z\",\"validUntil\":\"2026-10-13T01:13:37.459Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "method": "GET",
+      "status": 503,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:38 GMT"
+      },
+      "body": "{\"kind\":\"not-connected\",\"code\":\"REAL_SOURCE_NOT_CONNECTED\"}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:39 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-ba5eba42-75ae-44d6-8e53-ba72c6b9df9a\",\"generatedAt\":\"2026-10-13T01:08:39.091Z\",\"validUntil\":\"2026-10-13T01:13:39.091Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "method": "GET",
+      "status": 503,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:39 GMT"
+      },
+      "body": "{\"kind\":\"not-connected\",\"code\":\"REAL_SOURCE_NOT_CONNECTED\"}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=empty",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:41 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-d99f80d9-f720-4a11-9cf5-36da70b79a62\",\"generatedAt\":\"2026-10-13T01:08:41.051Z\",\"validUntil\":\"2026-10-13T01:13:41.051Z\",\"beds\":{\"totalBeds\":0,\"occupied\":0,\"vacant\":0,\"reserved\":0}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=expired",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:41 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-d94026a0-21bd-45e1-9302-59754e38bac9\",\"generatedAt\":\"2026-10-13T00:58:41.698Z\",\"validUntil\":\"2026-10-13T01:07:41.698Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=invalid",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:42 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-a55ef98a-aeab-4daf-ac11-c2a1c80d7975\",\"generatedAt\":\"2026-10-13T01:08:42.370Z\",\"validUntil\":\"2026-10-13T01:13:42.370Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":5}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=error",
+      "method": "GET",
+      "status": 500,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:42 GMT"
+      },
+      "body": "{\"kind\":\"error\",\"code\":\"DEMO_UPSTREAM_ERROR\"}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "status": 200,
+      "headers": {
+        "transfer-encoding": "chunked",
+        "vary": "Origin",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 01:08:43 GMT"
+      },
+      "body": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-SNAPSHOT-9704bb17-81b0-4e10-80ac-d856f96beef0\",\"generatedAt\":\"2026-10-13T01:08:43.399Z\",\"validUntil\":\"2026-10-13T01:13:43.399Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}}}"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "status": 502,
+      "headers": {
+        "connection": "keep-alive",
+        "content-type": "text/plain",
+        "date": "Tue, 13 Oct 2026 01:08:44 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "body": ""
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "status": 502,
+      "headers": {
+        "connection": "keep-alive",
+        "content-type": "text/plain",
+        "date": "Tue, 13 Oct 2026 01:08:44 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "body": ""
+    }
+  ],
+  "processLogs": {
+    "devApiNormal": {
+      "label": "dev:api (normal)",
+      "pid": 43276,
+      "command": "npm run dev:api",
+      "exitCode": 1,
+      "exitSignal": null,
+      "stdout": "\n> dev:api\n> node server/start.mjs\n\n[dash-local-api] Listening on http://127.0.0.1:3100 (demoScenarios=false)\n",
+      "stderr": ""
+    },
+    "devApiScenarios": {
+      "label": "dev:api (--demo-scenarios)",
+      "pid": 41560,
+      "command": "npm run dev:api -- --demo-scenarios",
+      "exitCode": 1,
+      "exitSignal": null,
+      "stdout": "\n> dev:api\n> node server/start.mjs --demo-scenarios\n\n[dash-local-api] Listening on http://127.0.0.1:3100 (demoScenarios=true)\n",
+      "stderr": ""
+    },
+    "viteDev": {
+      "label": "dev (vite)",
+      "pid": 17796,
+      "command": "npm run dev -- --port 5173 --strictPort",
+      "exitCode": 1,
+      "exitSignal": null,
+      "stdout": "\n> dev\n> vite --port 5173 --strictPort\n\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.3.4\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m245\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n",
+      "stderr": "\u001b[2m09:08:44\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/dash/hall-overview?space=demo\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:3100\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)\n\u001b[2m09:08:44\u001b[22m \u001b[31m\u001b[1m[vite]\u001b[22m\u001b[39m \u001b[31mhttp proxy error: /api/dash/hall-overview?space=demo\u001b[39m\nError: connect ECONNREFUSED 127.0.0.1:3100\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)\n"
+    }
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "ranAt": "2026-10-13T06:59:46.031Z",
+  "assertions": [
+    {
+      "name": "005a-error-shown",
+      "ok": true,
+      "detail": "数据加载失败 shown"
+    },
+    {
+      "name": "005a-no-snapshot-values",
+      "ok": true,
+      "detail": "no stale snapshot values"
+    },
+    {
+      "name": "005a-still-device",
+      "ok": true,
+      "detail": "still device dimension"
+    },
+    {
+      "name": "B-empty-api-ok",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B-empty-api-registered-0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "B-empty-api-coverage-dash",
+      "ok": true,
+      "detail": "-"
+    },
+    {
+      "name": "B-empty-api-online-rate-dash",
+      "ok": true,
+      "detail": "-"
+    },
+    {
+      "name": "B-empty-api-quality-324-STALE",
+      "ok": true,
+      "detail": "quality.todaySamplingCount still 324 with empty devices"
+    },
+    {
+      "name": "B-empty-no-crash",
+      "ok": true,
+      "detail": "page renders (no crash)"
+    },
+    {
+      "name": "B-empty-zero-shown",
+      "ok": true,
+      "detail": "0 devices shown"
+    },
+    {
+      "name": "B-empty-coverage-dash-shown",
+      "ok": true,
+      "detail": "coverage/online rate dash"
+    },
+    {
+      "name": "B-empty-temporary-msg",
+      "ok": false,
+      "detail": "\"暂无设备数据\" message"
+    },
+    {
+      "name": "B-empty-stale-324-hidden",
+      "ok": false,
+      "detail": "stale 324 次 hidden"
+    },
+    {
+      "name": "B-zero-api-bound-0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "B-zero-api-coverage-dash",
+      "ok": true,
+      "detail": "-"
+    },
+    {
+      "name": "B-zero-api-online-rate",
+      "ok": false,
+      "detail": "100.0%"
+    },
+    {
+      "name": "B-zero-ui-coverage-dash",
+      "ok": true,
+      "detail": "覆盖率 - in UI"
+    },
+    {
+      "name": "B-zero-ui-card-kept",
+      "ok": true,
+      "detail": "coverage card kept (not hidden)"
+    },
+    {
+      "name": "B-mix-demo-registered-12",
+      "ok": true,
+      "detail": "demo space registered=12 (mixed real excluded)"
+    },
+    {
+      "name": "B-mix-demo-sampling-9",
+      "ok": true,
+      "detail": "demo space sampling=9"
+    },
+    {
+      "name": "B-mix-real-503",
+      "ok": true,
+      "detail": [
+        503,
+        "REAL_SOURCE_NOT_CONNECTED"
+      ]
+    }
+  ],
+  "apiChecks": [
+    {
+      "label": "BOUND-empty-api",
+      "url": "/api/device-perspective?space=demo",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-ef39d47c-4be6-48b1-aa6e-15e8f9ef9227",
+        "generatedAt": "2026-10-13T06:59:49.761Z",
+        "validUntil": "2026-10-13T07:04:49.761Z",
+        "coverage": {
+          "registered": 0,
+          "bound": 0,
+          "sampling": 0,
+          "coverageRate": null,
+          "coverageRateFormatted": "-"
+        },
+        "runtime": {
+          "online": 0,
+          "offline": 0,
+          "onlineRate": null,
+          "onlineRateFormatted": "-"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 0
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 0,
+          "registered": 0,
+          "bound": 0,
+          "sampling": 0,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "label": "BOUND-zero-bound-api",
+      "url": "/api/device-perspective?space=demo",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-1247c3a7-4cd0-414c-9a25-d0d777fc864a",
+        "generatedAt": "2026-10-13T06:59:52.028Z",
+        "validUntil": "2026-10-13T07:04:52.028Z",
+        "coverage": {
+          "registered": 1,
+          "bound": 0,
+          "sampling": 0,
+          "coverageRate": null,
+          "coverageRateFormatted": "-"
+        },
+        "runtime": {
+          "online": 1,
+          "offline": 0,
+          "onlineRate": 1,
+          "onlineRateFormatted": "100.0%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 0
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 2,
+          "registered": 1,
+          "bound": 0,
+          "sampling": 0,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "label": "BOUND-mixed-demo-space",
+      "url": "/api/device-perspective?space=demo",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-66e0e414-de6c-4a08-a05a-9c245018b132",
+        "generatedAt": "2026-10-13T06:59:53.886Z",
+        "validUntil": "2026-10-13T07:04:53.886Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "label": "BOUND-mixed-real-space",
+      "url": "/api/device-perspective?space=real",
+      "status": 503,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "a165ef3e-88bb-4582-952a-116b7abf04ae"
+      }
+    }
+  ]
+}

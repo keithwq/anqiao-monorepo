@@ -1,0 +1,204 @@
+{
+  "auditPackage": "DASH-PREP-AUDIT-001",
+  "auditRunId": "20261012-205820",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "affected": [
+        "report.md 第 234-247 行 §五 OPEN 表（OPEN-01/03/04/05/07/08 行）",
+        "reconciliation A-39"
+      ],
+      "claim": "报告将 OPEN-01 表述为'真实机构首发业务清单'、OPEN-03 表述为'公共数据源与真实设备可用性'、OPEN-04 表述为'护士台具体业务动作范围'、OPEN-05 表述为'维度切换密码与鉴权方案'、OPEN-07 表述为'演示空间数据来源与生成策略'、OPEN-08 表述为'旧大屏资产与组件复用度'，并跳过 OPEN-06/09/12/13",
+      "source": [
+        "docs/engineering/open-decisions.md（冻结哈希 9D6C84C3…，v0.4）：OPEN-01=两维度必备指标与护士台动作；OPEN-02=MySQL schema 与公共接口映射；OPEN-03=实际后台与身份宿主归属；OPEN-04=演示/真实隔离实现；OPEN-05=护士台岗位范围与大厅可公开投影；OPEN-06=两类终端与视觉目标；OPEN-07=指标语义与可靠性预算；OPEN-08=技术栈与工程脚本；OPEN-09=商业交付与运行条件；OPEN-12=初始维度与恢复策略；OPEN-13=机构专用密码管理与访问策略",
+        "report.md L234-247"
+      ],
+      "steps": [
+        "核对 open-decisions.md 当前哈希 = 9D6C84C3AB5D7E1251953BC0BB5996E72EE26B8C671205950CB7D581593BE0BF（与清单一致）",
+        "逐行对比报告 OPEN 表与 v0.4 表格的 ID/名称/阻塞范围"
+      ],
+      "impact": "下一轮 SPEC（含 DASH-CORE-001 建议切片）可能按错误 OPEN 编号定案；'维度切换密码'实际属 OPEN-13（OPEN-10/11 已关闭），报告挂到 OPEN-05 会造成冻结口径混淆；违反任务包'逐项对照当前 open-decisions.md 的 ID、名称、阻塞范围和关闭条件'",
+      "suggestedFix": "按 v0.4 重列 OPEN-01~09/12/13 映射；删除非 OPEN 条目'旧大屏资产与组件复用度'；密码机制归入 OPEN-13；补 OPEN-06/09/12/13 现状（或明确标注未覆盖）"
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "affected": [
+        "report.md L58（org/tenant console 公共入口）",
+        "mapping.json row[1].publicEntry"
+      ],
+      "claim": "公共入口含 'POST /v1/auth/switch-tenant'（租户切换）",
+      "source": [
+        "anqiao-console/server/index.js:1772 —— if (method === 'POST' && path === '/v1/auth/switch') return await handleTenantSwitch(...)",
+        "anqiao-console/server/index.js:561 —— async function handleTenantSwitch(req, res, authPayload)（仅函数定义）"
+      ],
+      "steps": [
+        "grep 'switch-tenant' 无命中",
+        "grep 'auth/switch' 定位 L1772 路由与 L561 定义",
+        "读取 L561-620 与 L1772-1774"
+      ],
+      "impact": "公共接口映射失真，直接影响 OPEN-02/03 的接口口径与后续契约测试的断言",
+      "suggestedFix": "publicEntry 更正为 'POST /v1/auth/switch'；说明 handleTenantSwitch 定义行"
+    },
+    {
+      "id": "F-03",
+      "severity": "high",
+      "affected": [
+        "mapping.json row[15].publicEntry（session/revocation console）",
+        "report.md OPEN-05 行结论（撤权与只读会话模型）"
+      ],
+      "claim": "会话撤权公共入口为 'POST /v1/org/users/{username}'；storagePath 'accounts'",
+      "source": [
+        "anqiao-console/server/index.js:1810 —— GET /v1/org/users（user:manage，同租户列表）",
+        "anqiao-console/server/index.js:1966-2050 —— 用户管理：GET/POST /v1/admin/users（仅 su），PATCH|DELETE /v1/admin/users/{username}（仅 su）",
+        "anqiao-console/server/db.js:387-401 —— deleteSaaSUser 置 saas_users.is_active=0"
+      ],
+      "steps": [
+        "grep 'org/users' 仅得 L1810（GET）",
+        "读取 L1966-2050 定位 admin/users 的 POST/PATCH/DELETE 分支",
+        "核对 DELETE 分支 L2044-2050 调用 deleteSaaSUser"
+      ],
+      "impact": "撤权链/授权宿主映射失真：停用端点与权限宿主（su 而非 org 租户管理员）均被误报，影响 OPEN-03（身份宿主归属）与 OPEN-05 事实基础",
+      "suggestedFix": "更正为 DELETE /v1/admin/users/{username}（su）；列表 GET /v1/org/users（user:manage）；创建 POST /v1/admin/users（su）；storagePath 改为 saas_users（is_active=0），并说明 JWT 在 8h 内不因停用即时失效（verifyToken L384-409 不检查账号存在性）"
+    },
+    {
+      "id": "F-04",
+      "severity": "medium",
+      "affected": [
+        "report.md L99（care/fulfillment console 授权）",
+        "mapping.json row[5].authPath 佐证表述"
+      ],
+      "claim": "授权为 authorize(ctx, 'work_order:action')",
+      "source": [
+        "anqiao-console/server/ltc.js:4168-4169 —— actionWorkOrder(ctx,...) { assertPerm(ctx, 'supervision:operate') ... }",
+        "anqiao-console/server/ltc.js:4211 —— audit(ctx, 'work_order.action', ...)（审计事件串，非能力串）"
+      ],
+      "steps": [
+        "grep 'work_order' 于 ltc.js：无 'work_order:action' 能力串",
+        "读取 L4160-4215 确认 assertPerm 调用",
+        "grep 'assertPerm\\(ctx' 确认全库能力串列表（supervision:operate 等）"
+      ],
+      "impact": "LTC 工单动作的授权能力与语义被误报（监管操作 supervision:operate，非工单自身动作码），授权链事实失真",
+      "suggestedFix": "更正为 assertPerm(ctx,'supervision:operate')；注明 'work_order.action' 为审计事件串"
+    },
+    {
+      "id": "F-05",
+      "severity": "medium",
+      "affected": [
+        "evidence.json EVID-CONSOLE-DB-SCHEMAS（L82-140）",
+        "report.md L101/L122/L198（MEDIUMTEXT 断言）",
+        "mapping.json row[5]/row[7].storagePath"
+      ],
+      "claim": "L82-140 支撑 MEDIUMTEXT/device_registry 等断言；'payload MEDIUMTEXT in MySQL/SQLite'",
+      "source": [
+        "anqiao-console/server/db.js:82-140 —— 仅 SQLite DDL（tenant_alerts/accounts/ltc_state/tenant_vitals/saas_users/public_leads/perm_groups，payload TEXT）",
+        "anqiao-console/server/db.js:174-240 —— MySQL DDL（tenant_alerts/ltc_state/tenant_vitals 为 MEDIUMTEXT；device_registry L205-209 assets/lifecycle_logs MEDIUMTEXT，且仅 MySQL 建表）",
+        "anqiao-console/server/db.js:403-428 —— saveDeviceRegistry/loadDeviceRegistry 仅 mysql 分支"
+      ],
+      "steps": [
+        "grep db.js 中 CREATE TABLE 与 MEDIUMTEXT 行号",
+        "读取 L82-140 与 L174-240 对比",
+        "读取 L403-428 确认 device_registry 仅 MySQL"
+      ],
+      "impact": "可回查性下降：证据行号不支持报告中被引用的全部结论；'in MySQL/SQLite … MEDIUMTEXT' 对 SQLite 变体（TEXT）不成立",
+      "suggestedFix": "补充 MySQL DDL 行号（L174-240）与哈希；明确 MEDIUMTEXT 仅限 MySQL 变体、SQLite 为 TEXT；修正 storagePath 表述"
+    },
+    {
+      "id": "F-06",
+      "severity": "medium",
+      "affected": [
+        "report.md L61（org/tenant console 存储结论）",
+        "reconciliation A-14"
+      ],
+      "claim": "持久化仅有 saas_users 和 perm_groups 落库",
+      "source": [
+        "anqiao-console/server/db.js:84-240 —— 另建 meta/tenant_alerts/accounts/ltc_state/tenant_vitals/public_leads/perm_groups（+MySQL device_registry），并有 save/load 函数（L501-565 等）",
+        "anqiao-console/server/seed.js:1233 —— TENANT_CONFIGS 为内存对象，无落库（该断言正确）"
+      ],
+      "steps": [
+        "grep db.js CREATE TABLE 与 save*/load* 函数",
+        "读取 L84-240、L501-565"
+      ],
+      "impact": "过度断言：'仅有'将多张持久表排除在外；虽不影响'租户配置不落库'的核心结论，但会误导后台归属与迁移评估",
+      "suggestedFix": "改为'TENANT_CONFIGS 为内存态不落库；saas_users/perm_groups 及其它持久表另列'"
+    },
+    {
+      "id": "F-07",
+      "severity": "medium",
+      "affected": [
+        "report.md L217（数据源分流差距 4.1）",
+        "reconciliation A-38"
+      ],
+      "claim": "数据库连接不可用时服务'静默'回退到 seed 内存模拟数据",
+      "source": [
+        "anqiao-console/server/db.js:544 —— console.error('[db] mysql loadAllTenantAlerts failed, falling back to seed:', err.message)；返回 {}",
+        "anqiao-console/server/db.js:562 —— console.error('[db] loadAllTenantAlerts failed, falling back to seed:', err.message)；返回 {}"
+      ],
+      "steps": [
+        "读取 L528-565 确认回退分支与日志",
+        "核对报告用词"
+      ],
+      "impact": "回退行为真实存在且影响生产可观测性，但'静默'用词失准（有 error 日志）；下游以'静默'描述的排查困难程度会被夸大",
+      "suggestedFix": "改为'日志化回退（console.error）至 seed 内存态'；若需'静默/不可观测'结论，需运行态验证（超出本包）"
+    },
+    {
+      "id": "F-08",
+      "severity": "low",
+      "affected": [
+        "report.md L211（公屏身份机制）",
+        "evidence.json EVID-CONSOLE-KIOSK-AUTH description"
+      ],
+      "claim": "命中 SCREEN_GET_EXACT 白名单'或包含 X-Screen-Tenant 标头'即直接伪造注入 screen_viewer",
+      "source": [
+        "anqiao-console/server/index.js:1555-1571 —— isScreenPublicGet（GET 白名单门控；/v1/ltc//hardware//admin//auth//partner//sales//tenants 一律不放行）",
+        "anqiao-console/server/index.js:1513-1553 —— X-Screen-Tenant 仅用于 isSuqianScreenRequest 选择 suqian/anqiao 公屏身份口味",
+        "anqiao-console/server/index.js:1762-1764 —— 公屏 token 携带的 tenant 与 X-Screen-Tenant 不符时会话作废（authPayload=null）"
+      ],
+      "steps": [
+        "读取 L1495-1591 与 L1758-1770",
+        "比对报告/证据措辞"
+      ],
+      "impact": "把身份口味选择标头描述成鉴权绕过条件，对安全模型的表述失真（可能被误读为标头可独立获权）",
+      "suggestedFix": "明确：注入门控仅为 isScreenPublicGet 白名单；X-Screen-Tenant 只决定注入身份的口味且错配作废会话"
+    },
+    {
+      "id": "F-09",
+      "severity": "low",
+      "affected": [
+        "report.md L6（执行时间范围）",
+        "receipt.md L7（执行时间范围）"
+      ],
+      "claim": "执行时间 20:20:43–20:28:40（report）与 20:20:43–20:28:00（receipt）；receipt.md mtime 20:27、report.md mtime 20:29",
+      "source": [
+        "report.md L6",
+        "receipt.md L7",
+        "目录 stat（evidence.json 20:27、mapping.json 20:28、receipt.md 20:27、report.md 20:29）"
+      ],
+      "steps": [
+        "ls -la 观察 mtime",
+        "对比两份自述结束时间"
+      ],
+      "impact": "流程自述不一致；'Gemini 3.8 Flash (High)'与时间无法由本地文件独立确认（审计包 37 行边界）",
+      "suggestedFix": "统一结束时间并注明观察边界；如需模型/时间证明需执行日志"
+    },
+    {
+      "id": "F-10",
+      "severity": "low",
+      "affected": [
+        "evidence.json EVID-SAAS-ENTRY / EVID-SAAS-HTTP（未被引用）"
+      ],
+      "claim": "24 条证据全量支撑 mapping 与报告结论",
+      "source": [
+        "mapping.json 全部 evidenceIds（无 EVID-SAAS-ENTRY/EVID-SAAS-HTTP）",
+        "report.md 全文（无 EVID-SAAS-ENTRY/EVID-SAAS-HTTP 引用；EVID-SAAS-APP 在 L67 被引用）"
+      ],
+      "steps": [
+        "node 脚本交叉引用",
+        "grep report.md 'EVID-'"
+      ],
+      "impact": "证据冗余或引用不完整；不影响既有结论正确性，但降低可回查的完整性",
+      "suggestedFix": "补引用或说明留档原因"
+    }
+  ]
+}

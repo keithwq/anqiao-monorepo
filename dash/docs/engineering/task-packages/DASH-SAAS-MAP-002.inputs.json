@@ -1,0 +1,22 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-SAAS-MAP-002.md",
+  "generatedAt": "2026-10-14",
+  "generatedBy": "architect (dispatch-time frozen inputs)",
+  "saasGitHead": "bb22b6b",
+  "saasWorktreeNote": "相对 bb22b6b，下列 saas 文件有未提交改动；以本清单 SHA-256 为冻结内容，不以 HEAD 代替。",
+  "frozenInputs": {
+    "dash/docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "dash/docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "dash/docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "dash/docs/spec/backend-integration-contract.md": "A5B0A88B40336E48D9C057A47870B88AB3C35546BED5C2D140930B99178FA8A3",
+    "dash/docs/engineering/open-decisions.md": "0B2C21CDE83E3CE4540197BEA79A08D09DFDC8839800B4580700D48F50E60402",
+    "dash/AGENTS.md": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+    "saas/server/app.js": "C361279EE91AFFA7A737E2067FB2FAA3AA64EA6496134E0B072911A4657483E8",
+    "saas/server/modules/billing/internal/billing-http-routes.js": "7D2FC360BF7F504D6DE757ECCD287E8BA8F2DE4447FA2D0A7A42E6E75C7AC009",
+    "saas/server/modules/billing/internal/summary-service.js": "E92A8A1122512EFDEC669E3441E65B3B15C7BAF77B4F1F73F4C4A421AEBB8D48",
+    "saas/server/modules/discharge/internal/discharge-http-routes.js": "46936A37EDEDFEADE41128A97C05D1A7F11577F9F8FE6D99D916918F86B082E6",
+    "saas/server/modules/discharge/internal/query-service.js": "576FE5116318DDA735F72539A0837AD9D9C3E2E182306B43A60904B3D0F43F38",
+    "saas/docs/reference/domain-coverage.md": "AB81A9F58AF0F5F05519DFA390DBB645C49204CED1C28DDE2DE69CAF9EA9ECB9"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "independent-audit-findings",
+  "auditSession": "20261015-075638-kimi-k3-independent-audit",
+  "findings": [],
+  "observations": [
+    {
+      "id": "DASH-UI-LAYOUT-FIX-001-observation",
+      "classification": "observation-only",
+      "result": "observed-pass",
+      "scope": "No business check or acceptedId",
+      "evidence": "evidence/raw/browser-probe.json",
+      "summary": "Desktop stage centered within 1px and fully visible at 1920x1080, 1280x720, 1536x864, 1366x768, 800x600, 2560x1440, and 3840x2160 for both perspectives; 390x844 uses natural flow with no horizontal overflow."
+    }
+  ],
+  "notes": [
+    "No open or probe_error findings were observed in the requested ADMISSION/DEVICE-TREND scope.",
+    "Real-source behavior remains intentionally not-connected per frozen SPEC; this is not a defect finding."
+  ]
+}

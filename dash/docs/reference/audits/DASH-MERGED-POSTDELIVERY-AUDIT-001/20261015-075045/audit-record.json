@@ -1,0 +1,166 @@
+{
+  "kind": "independent-audit",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.md; docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md; docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md (merged post-delivery audit)",
+  "specPath": "docs/spec/device-trends.md",
+  "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+  "contracts": [
+    {
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "taskPackage": "docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.md",
+      "taskPackageVersion": "DASH-HALL-DEVICE-TREND-2026-10-15-v1.0",
+      "ids": ["DASH-HALL-DEVICE-TREND-001", "DASH-HALL-DEVICE-TREND-002", "DASH-HALL-DEVICE-TREND-003", "DASH-HALL-DEVICE-TREND-004"]
+    },
+    {
+      "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "taskPackage": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "taskPackageVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "ids": ["DASH-HALL-ADMISSION-001", "DASH-HALL-ADMISSION-002", "DASH-HALL-ADMISSION-003"]
+    }
+  ],
+  "implementationSession": {
+    "deviceTrends": "kimi-k3 (DeepSeek Harness coding agent), run docs/reference/handoffs/DASH-HALL-DEVICE-TREND-001/20261015-021001",
+    "admission": "grok-4.7, run docs/reference/handoffs/DASH-HALL-ADMISSION-001/20261014-233015",
+    "uiLayoutFix": "kimi-k3 (DeepSeek Harness coding agent), run docs/reference/handoffs/DASH-UI-LAYOUT-FIX-001/20261015-020819"
+  },
+  "auditSession": "independent-audit-session-DASH-MERGED-POSTDELIVERY-AUDIT-001-20261015-075045 (delegated subagent of session-27f02bd5-c6eb-4ff9-b53e-0a1ceee4bd2e; execution model kimi-k3 via DeepSeek Harness; zero shared context with implementation sessions)",
+  "inputManifest": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/input-manifest.json",
+  "report": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-HALL-DEVICE-TREND-001",
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/supplementary-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-trend-7d-1920x1080.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-trend-7d-1280x720.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-TREND-002",
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/supplementary-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-trend-empty-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-TREND-003",
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/supplementary-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-error-1920x1080.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-expired-1920x1080.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-real-notconnected-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-TREND-004",
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/lint-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/build-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/progress-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/supplementary-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-1920x1080.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-1280x720.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-ADMISSION-001",
+      "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt"
+      ]
+    },
+    {
+      "id": "DASH-HALL-ADMISSION-002",
+      "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt"
+      ]
+    },
+    {
+      "id": "DASH-HALL-ADMISSION-003",
+      "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/admission-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/http-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/lint-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/build-output.txt",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/progress-output.txt"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "CHECK-UI-LAYOUT-CENTERING",
+      "result": "closed",
+      "scope": "DASH-UI-LAYOUT-FIX-001 completion conditions (defect fix; recorded as check item, not a progress acceptance number)",
+      "evidence": [
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.log",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/raw/browser-probe.json",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-1920x1080.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-1280x720.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/operations-mobile-390x844.png",
+        "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/evidence/screenshots/device-mobile-390x844.png"
+      ]
+    },
+    {
+      "id": "FINDING-F-01",
+      "result": "observation",
+      "severity": "minor",
+      "scope": "ADMISSION-001.inputs.json AGENTS.md hash 1A4EEA58... differs from current worktree BCD2B9E8...; governance-doc drift after dispatch (progress.json history records later AGENTS.md updates). Per handoff efficiency rule 4, hash drift of an unrelated governance doc is not a business failure; ADMISSION acceptance semantics come from the frozen task package, which is unchanged.",
+      "evidence": ["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/input-manifest.json"]
+    },
+    {
+      "id": "FINDING-F-02",
+      "result": "observation",
+      "severity": "minor",
+      "scope": "src/views/HallDevicePerspective.vue current hash 4FAFFC38... differs from DEVICE-TREND impl-report hash C5DBB6FE... because the later UI-LAYOUT-FIX-001 run (allowed edit scope on the same file) changed fitStage. Behavioral checks in this audit were run against the current tree and all pass.",
+      "evidence": ["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075045/input-manifest.json"]
+    }
+  ]
+}

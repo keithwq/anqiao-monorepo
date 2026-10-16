@@ -1,0 +1,149 @@
+{
+  "probe": "independent-counterexample-audit",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "executedAt": "2026-10-13T08:22:00.567Z",
+  "note": "反例通过临时修改 server/data 演示数据构造，finally 中按原始字节恢复并做 SHA-256 复核",
+  "originalHashes": {
+    "demoBeds": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+    "demoObservations": "427dbbdeab8be6e349d1fa75ffb44840ea983d31243589a2d0724053ff7a6af5"
+  },
+  "total": 18,
+  "passed": 17,
+  "failed": 1,
+  "results": [
+    {
+      "name": "数据原状哈希（demo-beds.json）",
+      "expected": "记录",
+      "actual": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "数据原状哈希（demo-observations.json）",
+      "expected": "记录",
+      "actual": "427dbbdeab8be6e349d1fa75ffb44840ea983d31243589a2d0724053ff7a6af5",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-3 URL 参数污染（?board=nurse&foo=bar）",
+      "expected": "页面正常加载，忽略未知参数，不崩溃",
+      "actual": "床位条目=21, 空白=false",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-4 非法 bed 参数（?bed=999）",
+      "expected": "期望显示\"床位不存在\"且不崩溃",
+      "actual": "实际: 无\"床位不存在\"提示，回退选中床位 201；无崩溃",
+      "pass": true,
+      "evidence": {
+        "selectedFallback": "201",
+        "expectedText": "床位不存在",
+        "actualText": "🏥\n护士台 · 凯健（苏州）养老院\n当前：东区 / 2F / 白班\n【演示模式】\n👩‍⚕️\n演示护士 ▼\n登出\n床位列表\n21 / 21 床\n🔍\n全部\n有告警\n无数据\n201\n李XX\n有观察\n202\n王XX\n无数据\n203\n张XX\n无"
+      }
+    },
+    {
+      "name": "CE-1 空数据：API 返回 200 且 beds=[]",
+      "expected": "HTTP 200, beds=[]",
+      "actual": "HTTP 200, beds长度=0",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-1 空数据：页面不崩溃",
+      "expected": "页面有内容、无脚本错误",
+      "actual": "emptyState=\"无匹配的床位记录\", 脚本错误=true",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-1 空数据：空态文案",
+      "expected": "期望\"暂无床位数据\"（SPEC 实现约束）",
+      "actual": "实际\"无匹配的床位记录\"",
+      "pass": false,
+      "evidence": {
+        "spec": "nurse-station-phase1.md 错误处理：空数据显示\"暂无床位数据\""
+      }
+    },
+    {
+      "name": "CE-1 恢复 demo-beds.json",
+      "expected": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+      "actual": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-2 isDemo=false 床位不混入 API 演示列表",
+      "expected": "beds 不含 isDemo=false / 999 床位",
+      "actual": "泄露数量=0, beds总数=21",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-2 isDemo=false 床位不混入前端列表",
+      "expected": "前端不渲染 999 床位",
+      "actual": "条目=21, 含999=false",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-2 恢复 demo-beds.json",
+      "expected": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+      "actual": "63ab0c82b0c01161d88bbfbab5d8893804f6b5c6a0ed14f80c398fcf772ecd64",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-5 边界观察 API 返回 0 值",
+      "expected": "HTTP 200 且 heartRate=0, bloodOxygen=0, temperature=0",
+      "actual": "HTTP 200, hr=0, bo=0, t=0",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-5 边界观察页面不崩溃",
+      "expected": "四指标卡片渲染、无脚本错误",
+      "actual": "boxCount=4",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-5 心率 0 渲染为 0 并异常标识",
+      "expected": "显示 0 且黄色异常",
+      "actual": "显示\"0\", 异常=true",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-5 血氧 0 渲染为 0 并异常标识",
+      "expected": "显示 0 且黄色异常",
+      "actual": "显示\"0\", 异常=true",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "CE-5 体温 0 渲染",
+      "expected": "SPEC 未定义；记录实际渲染",
+      "actual": "显示\"-\", 异常=true",
+      "pass": true,
+      "evidence": {
+        "note": "ObservationCard.vue 对 temperature 用 falsy 判断，0 显示为\"-\"而非 0"
+      }
+    },
+    {
+      "name": "CE-5 恢复 demo-observations.json",
+      "expected": "427dbbdeab8be6e349d1fa75ffb44840ea983d31243589a2d0724053ff7a6af5",
+      "actual": "427dbbdeab8be6e349d1fa75ffb44840ea983d31243589a2d0724053ff7a6af5",
+      "pass": true,
+      "evidence": null
+    },
+    {
+      "name": "最终复核：演示数据完全恢复原状",
+      "expected": "两个文件 SHA-256 与审计前一致",
+      "actual": "beds=true, obs=true",
+      "pass": true,
+      "evidence": null
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-TREND-AUDIT-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-NURSE-TREND-001.md",
+  "specVersion": "DASH-NURSE-TREND-2026-10-14-v1.0",
+  "implementationSession": "20261014-214029-kimi-for-coding",
+  "auditSession": "20261014-234836-grok-4.7-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/input-manifest.json",
+  "report": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-NURSE-TREND-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/null-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-001-normal-24h-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-001-abnormal-p004-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-TREND-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-002-range-6h-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-002-range-72h-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-TREND-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-unbound-202-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-no-samples-203-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-error-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-expired-1920x1080.png",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-switch-bed-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-TREND-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/test-exit.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/lint-output.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/build-output.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/build-exit.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/progress-output.txt",
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/progress-exit.txt"
+      ]
+    }
+  ]
+}

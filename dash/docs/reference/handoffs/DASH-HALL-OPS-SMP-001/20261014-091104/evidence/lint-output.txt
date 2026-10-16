@@ -1,0 +1,11 @@
+命令: npm run lint (vue-tsc --noEmit && eslint .)
+执行时间: 2026-10-14 09:30:25 +08:00
+结论: 退出码 0 —— 类型检查 0 错误、ESLint 0 错误（无告警输出）
+
+--- 原始输出 ---
+
+> lint
+> vue-tsc --noEmit && eslint .
+
+
+--- 退出码: 0 ---

@@ -1,0 +1,73 @@
+# 截图与浏览器断言盘点（DASH-HALL-CONSOLIDATED-AUDIT-001）
+
+独立审计会话 | 2026-10-16
+
+方法：逐包统计 `*.png` 数量，读取 `evidence/browser-assertions.json` 并解析断言总数，
+与各包 report.md/receipt.md 的声称值逐项比对。**不做图像内容目视审核**（常设裁定 agent-handoff.md §8）。
+
+| 任务包 | 实际 run-id | 截图数(落盘) | browser-assertions.json | 断言数 | 报告声称 | 比对 |
+|---|---|---|---|---|---|---|
+| DASH-HALL-CRUISE-001 | `20261016-103240` | 10 | ✅ 存在 | 30 | 30/30 断言 + 10 张截图 | ✅ 一致 |
+| DASH-HALL-ROOMS-001 | `20261016-122206` | 6 | ✅ 存在 | 18 (`total:18, passed:18, failed:0`) | 18/18 断言 + 6 张截图 | ✅ 一致 |
+| DASH-HALL-GEO-001 | `20261016-133041` | 6 | ✅ 存在 | 21 | 21/21 断言 + 6 张截图 | ✅ 一致 |
+| DASH-HALL-PROFILE-001 | `20261016-162523` | **0** | ❌ 不存在 | — | 报告 §5.1 明载「浏览器实测未执行」 | ⚠️ 如实披露，无产物 |
+| DASH-HALL-NAV-001 | `20261016-hallnav-nav001` | 8 | ✅ 存在 | 60 | 60/60 断言 + 8 张截图 | ✅ 一致 |
+| DASH-DEMO-BPREM-001 | `20261016-145309` | **0** | ❌ 不存在 | — | 报告 §7.3 明载「浏览器验证未执行」 | ⚠️ 如实披露，无产物 |
+| DASH-UI-DEBT-001 | `20261016-debt-ui001-v2` | 16 | ✅ 存在（分组式结构：`desktop[4]`/`mobile[2]`/`reducedMotion`/`normalMotion`/`placeholderText`/`screenshots[8]`） | 结构分组（非扁平数组） | 报告 §二 表格逐视口列值 + 截图 16 张 | ✅ 值级一致（见下） |
+
+---
+
+## 明细
+
+### DASH-HALL-CRUISE-001（run 20261016-103240）
+截图：`browser-device-overview-slot0`、`browser-device-placeholder-device-plan`、`browser-device-wrap`、
+`browser-nurse-cruise-free`、`browser-ops-overview-slot0`、`browser-ops-overview-wrap`、
+`browser-ops-placeholder-plan`、`browser-ops-placeholder-profile`、`browser-ops-placeholder-rooms`、
+`browser-switch-success-device`（10 张，1920×1080）。
+断言 30/30；其中 CRUISE-004 的占位页位断言在交付时刻成立（三个占位截图在位），
+但当前树上该路径已不可达——见 findings F-02。
+
+### DASH-HALL-ROOMS-001（run 20261016-122206）
+截图：`ready`、`ready-2nd`、`error`、`real-notconnected`、`invalid`、`device-shared`（6 张）。
+断言明细摘要（全部 `ok:true`）：房间卡 10 / 床锚点 40、守恒 24/12/4 与 hall-overview 对账、
+快照元常驻、进入拉取 count=1 与重入 before=1→after=2、error→503 数据加载失败、
+real→503 真实未接入不回退、invalid→invalid-data 清数值（roomCards 0 / bedAnchors 0）、
+设备维度共用同一真实房间页（10 房间卡）。
+
+### DASH-HALL-GEO-001（run 20261016-133041）
+截图：`plan-ops-ready`、`plan-dev-ready`、`plan-error`、`plan-real-notconnected`、`plan-invalid`、`plan-invalid-dev`（6 张）。
+断言 21/21。
+
+### DASH-HALL-NAV-001（run 20261016-hallnav-nav001）
+截图：`ops-1920x1080-cruise-on`、`ops-1920x1080-cruise-off`、`ops-profile-manual-entry`、`ops-1280x720`、
+`dev-1920x1080-cruise-on`、`dev-1920x1080-cruise-off`、`dev-1280x720`、`nurse-1920x1080-no-navbar`（8 张）。
+断言 60/60（运营/设备各 30），覆盖 NAV-001~005，另附 `footer-layer-probe.log` 几何探针。
+
+### DASH-UI-DEBT-001（run 20261016-debt-ui001-v2）
+落盘 16 张：`desktop-{1920x1080,1280x720,1536x864,1366x768}`、`mobile-{390x844,360x640}`、
+`mobile-{390x844,360x640}-scrolled-bottom`、`loading-{reduced-motion,normal-motion}`、
+`before-fix-{1920x1080,1280x720,1536x864,1366x768,390x844,360x640}`。
+assertions.json 中 `screenshots[8]` 显式登记 8 张（`before-fix-*` 6 张与滚动到底 2 张为修复前/补充证据，
+未在该数组登记，但文件实存）。
+
+值级核对（本审计独立读取 assertions.json 原始值）：
+- `desktop[1920x1080/1280x720/1536x864/1366x768]`：`centerOff.dx=0, dy=0`、`hOverflow=0`、
+  `checks.centerWithin1px=true`、`noHorizontalOverflow=true` —— 与 DEBT-001「≥700px 四档中心偏差 ≤1px」一致 ✅
+- `mobile[390x844]`：`scrollRange=2427`、`maxScrollYReached=2427`、`hOverflow=0`、
+  `position=static`、`transform=none`、`htmlOverflow=visible/visible`、`checks.scrollable=true` ✅
+- `mobile[360x640]`：`scrollRange=2710`、`maxScrollYReached=2710`、同上自然流 ✅
+  （`checks.centerWithin1px=false` 属移动端适用性排除项，非缺陷——DEBT-001 中心偏差条款只适用于 ≥700px 四档）
+- `reducedMotion`：`animationName="none"`、`animationDuration="0s"` ✅（DEBT-003）
+- `normalMotion`：`animationName="skeleton-sweep-1cc4596c"`、`animationDuration="1.8s"`、
+  `animationIterationCount="infinite"` ✅（正常态不回归）
+- `placeholderText`：`null` —— 该键在本次采集中无值，未构成 DEBT-001~004 的判定依据（DEBT-004 的 warnings
+  断言由 `tests/ui-debt.test.ts` 经 eslint JSON 独立承载）。登记备查，不影响结论。
+
+---
+
+## 汇总
+
+- 5/7 包具完整浏览器产物，且截图数与断言数**与报告声称逐项一致**。
+- 2/7 包（PROFILE-001、BPREM-001）**无任何浏览器产物**，但报告均**如实披露未执行**，未以未执行冒充通过。
+- 0/7 包存在「声称 N 张截图/断言而实际不足」的虚报情形。
+- 结论：浏览器证据的**存在性与计数一致性**满足审计包 §3.4；PROFILE/BPREM 的**执行缺口**登记为 findings F-08。

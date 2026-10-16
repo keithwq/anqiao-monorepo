@@ -1,0 +1,37 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE2-001.md",
+  "generatedAt": "2026-10-14",
+  "generatedBy": "architect (dispatch-time frozen inputs, post-SMP-001 baseline)",
+  "rechecks": [
+    {
+      "date": "2026-10-14 执行模型去固定化后补正",
+      "result": "AGENTS.md 哈希漂移已核对：变化内容为用户 2026-10-14 指示（Antigravity 渠道退出，执行模型不再固定品牌/型号，实施与独立审计均由用户按次选择），不改变本切片验收语义与允许编辑范围；任务包同步升 v1.1（仅责任方与备注去固定化，验收编号 DASH-NURSE-HIST-001~006 与允许编辑范围不变，本清单未固定任务包自身哈希，无冲突）。其余冻结输入与基线工作区哈希不变。按交接协议效率规则就地补正哈希，不构成业务失败。"
+    },
+    {
+      "date": "2026-10-14 审计克制原则后补正",
+      "result": "AGENTS.md 第二次漂移已核对：增补「审计派发克制」条目（用户 2026-10-14 指示：审计含独立审计派发克制、效率优先），不改变本切片验收语义与允许编辑范围；其余冻结输入与基线工作区哈希不变。就地补正哈希，不构成业务失败。"
+    }
+  ],
+  "frozenInputs": {
+    "docs/spec/nurse-station-phase2.md": "0471776F92B76DBE8B97E0C8899D462765EA01EB9A553AFB6F1DC769C5BB6276",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+    "docs/spec/error-protocol.md": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "docs/spec/device-lifecycle.md": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+    "docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "AGENTS.md": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6"
+  },
+  "baselineWorktree": {
+    "server/routes/nurse-api.mjs": "2E232FB02BE6E7001516D19D0775F45827C0FF4DFD8FE3A06D1DBAB7924B8E4E",
+    "server/hall-api.mjs": "B8A88535E0A14C2D2F61B85AE9FA6AFEA811339DE8BE702AC3981DF2E0950BB9",
+    "src/components/nurse/PatientWorkspace.vue": "9E698C31A50423BC2E1F520004712C2639F83F43E060EE24C640CDDD775B9D0B",
+    "src/components/nurse/ObservationCard.vue": "5E8FF705DD6703960BBD357B52124A39566ADFACAC8D81BEEDE2EF92FA373977",
+    "src/views/NurseStation.vue": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+    "tests/nurse-station.test.ts": "D3742CDFC4FA8F9FBB1CABC66F64346BC9EA0D9C5C31D59917EE8C245114C86B",
+    "server/data/demo-observations.json": "427DBBDEAB8BE6E349D1FA75FFB44840EA983D31243589A2D0724053FF7A6AF5",
+    "server/data/demo-patients.json": "DF66824E2DA1491C38BA7756B8EE416D483ABA020729272EC1E46A35AD931AFB",
+    "server/data/demo-beds.json": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64"
+  }
+}

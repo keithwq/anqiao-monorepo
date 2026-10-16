@@ -1,0 +1,132 @@
+# tests/hall-cruise.test.ts 改动前后 diff（DASH-HALL-NAV-001 允许的唯一既有测试文件改动）
+
+## 零改动证明（哈希级）
+
+- 派发基线 sha256（DASH-HALL-NAV-001.inputs.json）：`1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43`
+- 交付工作树 sha256：`2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27`
+- 反向重建：仅把下面两处按「改动前」文本逐字还原后重算 → `1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43`
+- 重建校验：**PASS —— 与派发基线逐字节一致**
+
+两个替换目标文本在文件中唯一，`String.replace` 各执行一次，故重建是确定性的：
+重建哈希等于派发基线，等价于「除下面两处外该文件零改动」。
+
+依据：[hall-cruise.md](../../../../spec/hall-cruise.md) v1.3 §三「控制器新增 `select(pageId)`」（§3.1 底部导航点选直达）；
+公共方法集由 6 方法变为 7 方法，故既有两处方法集断言按任务包允许范围同步更新，其余断言与文案逐字未动。
+
+## 处 1：DASH-HALL-CRUISE-001「序列为冻结常量」用例内的控制器方法集断言
+
+调用点：`Object.keys(controller).sort()`
+
+### 改动前（原文件第 82 行起）
+
+```ts
+  82 |       'getState',
+  83 |       'reset',
+  84 |       'start',
+  85 |       'stop',
+  86 |       'subscribe',
+  87 |     ]);
+  88 |     controller.dispose();
+  89 |   });
+  90 | 
+```
+
+### 改动后（交付工作树第 83 行起）
+
+```ts
+  83 |       'reset',
+  84 |       'select',
+  85 |       'start',
+  86 |       'stop',
+  87 |       'subscribe',
+  88 |     ]);
+  89 |     controller.dispose();
+  90 |   });
+  91 | 
+```
+
+`Object.keys(controller).sort()` 期望值变化（逐元素）：
+
+```text
+- 改动前: dispose, getState, reset, start, stop, subscribe      （6 方法）
++ 改动后: dispose, getState, reset, select, start, stop, subscribe  （7 方法，新增 select）
+```
+
+单一改动行（统一 diff 形式）：
+
+```diff
+@@ tests/hall-cruise.test.ts @@
+       'dispose',
+       'getState',
+       'reset',
+-      'start',
++      'select',
++      'start',
+       'stop',
+       'subscribe',
+     ]);
+```
+
+## 处 2：DASH-HALL-CRUISE-003「巡航自身不发起维度切换」用例内的控制器方法集断言
+
+调用点：`Object.keys(c).sort()`
+
+### 改动前（原文件第 221 行起）
+
+```ts
+ 221 |     const c = makeController('device', clock);
+ 222 |     c.start();
+ 223 |     expect(
+ 224 |       Object.keys(c).sort()
+ 225 |     ).toEqual(['dispose', 'getState', 'reset', 'start', 'stop', 'subscribe']);
+ 226 |     for (let i = 0; i < 9; i += 1) {
+ 227 |       clock.advance(HALL_CRUISE_DWELL_MS);
+ 228 |       expect(c.getState().perspective).toBe('device');
+ 229 |     }
+```
+
+### 改动后（交付工作树第 222 行起）
+
+```ts
+ 222 |     const c = makeController('device', clock);
+ 223 |     c.start();
+ 224 |     expect(
+ 225 |       Object.keys(c).sort()
+ 226 |     ).toEqual(['dispose', 'getState', 'reset', 'select', 'start', 'stop', 'subscribe']);
+ 227 |     for (let i = 0; i < 9; i += 1) {
+ 228 |       clock.advance(HALL_CRUISE_DWELL_MS);
+ 229 |       expect(c.getState().perspective).toBe('device');
+ 230 |     }
+```
+
+`Object.keys(c).sort()` 期望值变化（逐元素）：
+
+```text
+- 改动前: dispose, getState, reset, start, stop, subscribe      （6 方法）
++ 改动后: dispose, getState, reset, select, start, stop, subscribe  （7 方法，新增 select）
+```
+
+单一改动行（统一 diff 形式）：
+
+```diff
+@@ tests/hall-cruise.test.ts @@
+     ).toEqual(['dispose', 'getState', 'reset', 
+-      'start', 'stop', 'subscribe']);
++      'select', 'start', 'stop', 'subscribe']);
+```
+
+## 复算命令
+
+```powershell
+# 1) 交付工作树哈希
+Get-FileHash -Algorithm SHA256 tests/hall-cruise.test.ts  # => 2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27
+# 2) 按上面两处「改动前」文本逐字回退后重算哈希
+#    => 1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43
+#    => 等于派发基线 1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43
+```
+
+## 其余测试文件
+
+`tests/hall-cruise.test.ts` 其余 28 条用例（CRUISE-001~006 全部）零改动；
+`hall-rooms / hall-plan / hall-profile / hall-signal-rail / hall-overview / hall-device / nurse*` 全部既有测试文件哈希与派发基线一致（见 [inputs.json](../inputs.json)）。
+本包新增断言全部落在新文件 `tests/hall-nav.test.ts`（29 条）。

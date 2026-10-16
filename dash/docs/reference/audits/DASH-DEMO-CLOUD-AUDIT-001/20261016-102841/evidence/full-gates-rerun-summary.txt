@@ -1,0 +1,4 @@
+FULL_TEST=236/236 passed (12 files), exit 0 (复跑于 10:45-11:00，含在途 hall-cruise 已收敛)
+FULL_LINT=exit 0 (0 errors; 8 warnings 均在在途 src/features/hall-cruise/ 文件)
+FULL_BUILD=exit 0 (vite build 成功)
+PROGRESS=exit 0 (node scripts/progress.mjs --no-open)

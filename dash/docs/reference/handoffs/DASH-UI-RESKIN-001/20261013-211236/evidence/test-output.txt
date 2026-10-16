@@ -1,0 +1,19 @@
+test exit: 0
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (14 tests) 9ms
+ ✓ tests/hall-device.test.ts (11 tests) 67ms
+ ✓ tests/nurse-station.test.ts (11 tests) 59ms
+ ✓ tests/hall-api-feed.test.ts (10 tests) 449ms
+
+ Test Files  4 passed (4)
+      Tests  46 passed (46)
+   Start at  23:35:22
+   Duration  653ms (tests 54%, transform 30%, import 14%, worker 2%)
+
+

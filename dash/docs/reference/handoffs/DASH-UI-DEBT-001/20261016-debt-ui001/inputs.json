@@ -1,0 +1,68 @@
+{
+  "taskPackage": "docs/engineering/task-packages/DASH-UI-DEBT-001.md",
+  "verifiedAt": "2026-10-16T13:55:42.222Z",
+  "verifiedBy": "executor (DeepSeek Harness / deepseek-flash)",
+  "checked": 68,
+  "matched": 60,
+  "mismatched": [
+    {
+      "group": "frozenInputs",
+      "path": "AGENTS.md",
+      "expected": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+      "actual": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3",
+      "cause": "architect edit 2026-10-16 21:29:56"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/styles/base.css",
+      "expected": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+      "actual": "EFB261C3149AD66DCFE6F0BEA2B43CCF7483E91C6C8EAB7D112B1E53E11A6B7E",
+      "cause": "expected value = 2026-10-15 snapshot (unrecoverable)"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/views/HallOperationsPerspective.vue",
+      "expected": "92CC89F84E513D91C14DA502B3E3DD341BBB5EFA59463A3B0AB860C8189846B1",
+      "actual": "368F63FEDCD3A21ACF61CF9D2B1E638275A348C74A65D7A44B68B057568357A1",
+      "cause": "expected value = 2026-10-15 snapshot (unrecoverable)"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/views/HallDevicePerspective.vue",
+      "expected": "3963502EDAFC1277470053388555D1B86C6EC81629636FDBDE0BA972E3A6E7AE",
+      "actual": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C",
+      "cause": "expected value = NAV-001 pre-dispatch baseline; reverted would undo NAV-001 delivery"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/controller.ts",
+      "expected": "CB6A9C8D34E4F05150ED3E486A4B31B2022846DADFA473559A1AB6C9C7FEEDD4",
+      "actual": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0",
+      "cause": "expected value = NAV-001 pre-dispatch baseline; reverted would undo NAV-001 delivery"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/HallCruiseContainer.vue",
+      "expected": "11DF9A692B8B11AA993C73D9966805D9B0F3B00F830C65533AEAA888B8FE2522",
+      "actual": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94",
+      "cause": "expected value = NAV-001 pre-dispatch baseline; reverted would undo NAV-001 delivery"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/index.ts",
+      "expected": "F69A5988B0664D751D8E12AEFD1D2BE227503214E64112F2511A4E16EABD35F9",
+      "actual": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49",
+      "cause": "expected value = NAV-001 pre-dispatch baseline; reverted would undo NAV-001 delivery"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-cruise.test.ts",
+      "expected": "1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43",
+      "actual": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27",
+      "cause": "expected value = NAV-001 pre-dispatch baseline; reverted would undo NAV-001 delivery"
+    }
+  ],
+  "packageHash": "45D665D4BF97B260E407432E9A3F099C1EB1A8B2FE98551E6E8C46B82FB5E5D4",
+  "inputsHash": "955ED2610E02ED50DF386346B453F4E1B3D0E58F0DB6E009FBD267F51E3F7FC9",
+  "decision": "STOP_AND_REPORT_BLOCKER"
+}

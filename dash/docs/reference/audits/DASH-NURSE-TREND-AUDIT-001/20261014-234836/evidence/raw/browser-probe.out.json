@@ -1,0 +1,256 @@
+{
+  "ranAt": "2026-10-14T15:56:16.288Z",
+  "web": "http://127.0.0.1:5176",
+  "viewport": "1920x1080",
+  "visualJudgement": "截图只落盘，审计会话不做图像内容判断",
+  "passed": 11,
+  "failed": [],
+  "results": [
+    {
+      "id": "TREND-001",
+      "assertion": "201/P001 三 SVG，24h 各 47 段，轴 ISO 左旧右新，列表 48 行",
+      "pass": true,
+      "detail": {
+        "labels": [
+          "心率",
+          "血氧",
+          "体温"
+        ],
+        "lines": [
+          47,
+          47,
+          47
+        ],
+        "axis": [
+          [
+            {
+              "text": "00:24",
+              "iso": "2026-10-13T16:24:08.553Z"
+            },
+            {
+              "text": "23:54",
+              "iso": "2026-10-14T15:54:08.553Z"
+            }
+          ],
+          [
+            {
+              "text": "00:24",
+              "iso": "2026-10-13T16:24:08.553Z"
+            },
+            {
+              "text": "23:54",
+              "iso": "2026-10-14T15:54:08.553Z"
+            }
+          ],
+          [
+            {
+              "text": "00:24",
+              "iso": "2026-10-13T16:24:08.553Z"
+            },
+            {
+              "text": "23:54",
+              "iso": "2026-10-14T15:54:08.553Z"
+            }
+          ]
+        ],
+        "rowCount": 48,
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-001-normal-24h-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-002-72h",
+      "assertion": "72h 三图各 143 段、列表 144 行、按钮文案 6h/24h/72h",
+      "pass": true,
+      "detail": {
+        "lines": [
+          143,
+          143,
+          143
+        ],
+        "rowCount": 144,
+        "buttons": [
+          {
+            "text": "6h",
+            "active": false
+          },
+          {
+            "text": "24h",
+            "active": false
+          },
+          {
+            "text": "72h",
+            "active": true
+          }
+        ],
+        "axis": [
+          {
+            "text": "00:24",
+            "iso": "2026-10-11T16:24:08.689Z"
+          },
+          {
+            "text": "23:54",
+            "iso": "2026-10-14T15:54:08.689Z"
+          }
+        ],
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-002-range-72h-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-002-6h",
+      "assertion": "6h 三图各 11 段、列表 12 行，6h 按钮激活",
+      "pass": true,
+      "detail": {
+        "lines": [
+          11,
+          11,
+          11
+        ],
+        "rowCount": 12,
+        "buttons": [
+          {
+            "text": "6h",
+            "active": true
+          },
+          {
+            "text": "24h",
+            "active": false
+          },
+          {
+            "text": "72h",
+            "active": false
+          }
+        ],
+        "axis": [
+          {
+            "text": "18:24",
+            "iso": "2026-10-14T10:24:08.828Z"
+          },
+          {
+            "text": "23:54",
+            "iso": "2026-10-14T15:54:08.828Z"
+          }
+        ],
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-002-range-6h-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-002-back-24h",
+      "assertion": "回到 24h 后恢复 47 段 / 48 行",
+      "pass": true,
+      "detail": {
+        "lines": [
+          47,
+          47,
+          47
+        ],
+        "rowCount": 48
+      }
+    },
+    {
+      "id": "TREND-001-abnormal",
+      "assertion": "204/P004 心率 48 个异常标记，血氧与体温 0",
+      "pass": true,
+      "detail": {
+        "rings": [
+          {
+            "label": "心率",
+            "rings": 48,
+            "cores": 48
+          },
+          {
+            "label": "血氧",
+            "rings": 0,
+            "cores": 0
+          },
+          {
+            "label": "体温",
+            "rings": 0,
+            "cores": 0
+          }
+        ],
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-001-abnormal-p004-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-003-unbound",
+      "assertion": "202 未绑定无图，文案不变",
+      "pass": true,
+      "detail": {
+        "empty": "该对象暂未绑定健康守护仪",
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-unbound-202-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-003-no-samples",
+      "assertion": "203 无采样无图，文案不变",
+      "pass": true,
+      "detail": {
+        "empty": "该时间范围内暂无历史观察",
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-no-samples-203-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-003-error",
+      "assertion": "503 后无图无列表，文案为数据加载失败",
+      "pass": true,
+      "detail": {
+        "error": "数据加载失败",
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-error-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-003-expired",
+      "assertion": "过期后三图与 48 行保留并标注快照已过期",
+      "pass": true,
+      "detail": {
+        "expired": "快照已过期（2000-01-01 08:00:00），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+        "lines": [
+          47,
+          47,
+          47
+        ],
+        "rowCount": 48,
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-expired-1920x1080.png"
+      }
+    },
+    {
+      "id": "TREND-003-switch-bed",
+      "assertion": "页内从 204 点到 201：历史页签保持，心率异常点 48→0，列表 48 行",
+      "pass": true,
+      "detail": {
+        "clicked": true,
+        "before": {
+          "sub": "对象：赵XX · 床位：204",
+          "rings": [
+            48,
+            0,
+            0
+          ],
+          "activeTab": "历史观察NA-008"
+        },
+        "after": {
+          "sub": "对象：李XX · 床位：201",
+          "rings": [
+            0,
+            0,
+            0
+          ],
+          "activeTab": "历史观察NA-008",
+          "rowCount": 48
+        },
+        "screenshot": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/screenshots/trend-003-switch-bed-1920x1080.png"
+      }
+    },
+    {
+      "id": "HIST-001",
+      "assertion": "切床后列表 48 行且时间文本倒序",
+      "pass": true,
+      "detail": {
+        "count": 48,
+        "first": "2026-10-14 23:54:16",
+        "last": "2026-10-14 00:24:16",
+        "desc": true
+      }
+    }
+  ]
+}

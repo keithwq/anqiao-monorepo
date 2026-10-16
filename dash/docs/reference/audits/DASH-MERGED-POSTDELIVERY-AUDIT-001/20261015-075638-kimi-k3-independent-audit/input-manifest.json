@@ -1,0 +1,50 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "taskPackage": "docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md",
+  "taskPackageVersion": "DASH-MERGED-POSTDELIVERY-AUDIT-2026-10-15-v1.0",
+  "auditRunId": "20261015-075638-kimi-k3-independent-audit",
+  "auditSession": "20261015-075638-kimi-k3-independent-audit",
+  "implementationSessions": {
+    "admission": "20261014-233015",
+    "deviceTrend": "20261015-021001",
+    "uiLayoutObservation": "20261015-020819"
+  },
+  "recomputedAt": "2026-10-15T08:12:29+08:00",
+  "method": "PowerShell Get-FileHash -Algorithm SHA256 in this independent audit session; implementation reports were used only for version comparison, never as behavioral evidence.",
+  "files": [
+    {"path":"docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md","sha256":"CF767698855C7D396E82D8F1210399B8635F7BC187DF91DD0339D42061978C15"},
+    {"path":"docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md","sha256":"619165305B2B88056C7320D7301C81A8A1DB5ABBFD1609DC9291B41B35F13670"},
+    {"path":"docs/engineering/task-packages/DASH-HALL-ADMISSION-001.inputs.json","sha256":"7DFCC3B734E8D809D93711E886808CEFAF25BB235D4DFB1CD4F7A87197780950"},
+    {"path":"docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.md","sha256":"2BBF1602C5344B9E8A1F776DE326581FD59CEE17BB34CDA327026891D43D33DF"},
+    {"path":"docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.inputs.json","sha256":"9E5D7016E54E720D54FA8E42B62E5A396B08E7FAA16DE8458ACD9D96EB819888"},
+    {"path":"docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md","sha256":"DEF7173D8326DEA7BFE62D3FB9981FFE98DC4AF1BC4EA3E66606D1204807464E"},
+    {"path":"docs/spec/device-trends.md","sha256":"E5797B4590E2EF6A484D6E6EE4CD0397EBC7D301C58190810BBF66BFDE49B362"},
+    {"path":"docs/spec/hall-device-perspective.md","sha256":"345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8"},
+    {"path":"docs/spec/device-lifecycle.md","sha256":"806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A"},
+    {"path":"docs/spec/error-protocol.md","sha256":"8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3"},
+    {"path":"docs/spec/data-isolation-model.md","sha256":"2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4"},
+    {"path":"docs/spec/ui-design-language.md","sha256":"E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0"},
+    {"path":"docs/spec/hall-operations-overview.md","sha256":"B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF"},
+    {"path":"docs/spec/operations-metrics-dictionary.md","sha256":"396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE"},
+    {"path":"docs/spec/institution-boards.md","sha256":"B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6"},
+    {"path":"docs/spec/delivery-evidence.md","sha256":"98718F70B7799D0A29CCDE7629D81C6F9FA3B99DF95CBC7B8F0EA36F070753FD"},
+    {"path":"AGENTS.md","sha256":"BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283"}
+  ],
+  "auditedTree": [
+    {"path":"src/features/hall-overview/project-saas-room-state.ts","sha256":"ECD28152BBBA29A104A5575BD19D75BF1C85A4C6F2ACCFA0B7931C3C6744FC74","expected":"ADMISSION implementation post-hash","match":true},
+    {"path":"src/features/hall-overview/index.ts","sha256":"C70CB1CFB6227243C95B6B305FF4F11D6215FC7DC9489DB53A51CFD40B211F05","expected":"ADMISSION implementation post-hash","match":true},
+    {"path":"tests/hall-admission-projection.test.ts","sha256":"9BB22C71AC2BEC48F4C52C1793B01965811C8BE9E47A20846263325694E4703C","expected":"ADMISSION implementation post-hash","match":true},
+    {"path":"server/routes/device-perspective.mjs","sha256":"1C98FA08F41F90DCD91793F040C9A61A3609DAFF45C31992119C834EBB98A7CC","expected":"DEVICE-TREND implementation post-hash","match":true},
+    {"path":"server/hall-api.mjs","sha256":"99D3FF64DFFD1A66A37448219BAC9391C3B0C4BC5FBA4EEEBACD041E663B6E5D","expected":"DEVICE-TREND implementation post-hash","match":true},
+    {"path":"tests/hall-device.test.ts","sha256":"22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1","expected":"DEVICE-TREND implementation post-hash","match":true},
+    {"path":"src/views/HallDevicePerspective.vue","sha256":"4FAFFC3899F9C25C7CCB8918FD3D7A3FD7636B0CFC5BC3EA1270F8318D2784F1","expected":"current tree after DEVICE-TREND plus UI-LAYOUT-FIX later-slice drift","match":true},
+    {"path":"src/views/HallOperationsPerspective.vue","sha256":"039BD68B3254A2DD2AD16263499D542BBDD5588E55D89429639F077B97C7B880","expected":"current tree after UI-LAYOUT-FIX","match":true},
+    {"path":"src/styles/base.css","sha256":"22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602","expected":"current tree after UI-LAYOUT-FIX","match":true},
+    {"path":"docs/traceability/progress.json","sha256":"33F905AA2A0F592E944F09D6BE9BFAC619165543DE3A2D2077AF90C965A8804B","expected":"unchanged before/after audit gates","match":true}
+  ],
+  "notes": [
+    "No source, SPEC, ADR, task package, or progress.json files were modified by this audit.",
+    "HallDevicePerspective.vue and hall-api.mjs reflect later merged slices as expected; behavioral conclusions use the current tree.",
+    "Historical implementation reports are traceability inputs only; independent conclusions cite this run's own logs, probes, browser JSON, and screenshots."
+  ]
+}

@@ -1,0 +1,12 @@
+===== fn-probe START 2026-10-15T09:05:36.8370414+08:00 =====
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261015-090021-kimi-k3-independent-audit/evidence/scripts/audit-fn-probe.test.ts (14 tests) 89ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  09:05:37
+   Duration  450ms (transform 48%, tests 27%, import 23%, worker 2%)
+
+===== fn-probe END exit=0 =====

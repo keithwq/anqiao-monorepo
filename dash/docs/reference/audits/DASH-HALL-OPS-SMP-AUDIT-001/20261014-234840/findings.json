@@ -1,0 +1,48 @@
+{
+  "kind": "independent-audit-findings",
+  "auditRunId": "20261014-234840",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-OPS-SMP-AUDIT-001.md",
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "low",
+      "title": "小样本页面仍展示可算术反推的空闲占比与原始床位计数",
+      "status": "for-architecture-decision",
+      "acceptanceImpact": "none",
+      "summary": "scenario=small-sample（40/3/35/2）时，入住率与在住/预约明细已脱敏为“—”，但空闲卡与构成图例仍显示 35 与 87.5%。HTTP 响应体同时保留 beds.occupied=3、beds.reserved=2，趋势点保留 occupied=3 且 occupancyRate=null。审计包明确这些原始计数字段不作为 A1 失败依据。",
+      "reproduction": [
+        "本会话启动 server/start.mjs --demo-scenarios，端口 3188。",
+        "GET /api/dash/hall-overview?space=demo&scenario=small-sample。",
+        "打开本会话 Vite http://127.0.0.1:5188/，点击“小样本保护 (40/3/35/2)”。"
+      ],
+      "observed": "页面可见“35 张”和“87.5%”。40 总床位、35 空闲、预约脱敏后，访客仍可由 40−35 得到非空闲床位 5；若再结合响应体 reserved=2，可得到 occupied=3。响应体 beds 与趋势 occupied 原样存在。",
+      "impact": "A1 要求的 7.5% 与“3人”未出现在可见文本、aria 或 title。风险低于直接展示在住人数，但空闲占比降低了脱敏效果。",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/small-sample-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json"
+      ],
+      "recommendation": "由架构方裁定空闲占比是否属于 SMP-003“可反推分段比例”。若裁定属实，后续切片再脱敏 vacant 占比；不要用本发现把 SMP-001~004 或 A1 改判为 open。"
+    },
+    {
+      "id": "F-002",
+      "severity": "info",
+      "title": "演示故障场景返回 500 DEMO_UPSTREAM_ERROR，不是 503 SERVICE_UNAVAILABLE",
+      "status": "for-architecture-decision",
+      "acceptanceImpact": "none",
+      "summary": "大厅运营页页脚“网络错误”打到 scenario=error，实测 HTTP 500、code=DEMO_UPSTREAM_ERROR，页面进入 error 且无趋势业务数据。错误协议把 DEMO_UPSTREAM_ERROR 登记为 500 测试场景，把 SERVICE_UNAVAILABLE 登记为 503。",
+      "reproduction": [
+        "GET http://127.0.0.1:3188/api/dash/hall-overview?space=demo&scenario=error。",
+        "浏览器点击“网络错误”。"
+      ],
+      "observed": "status=500，body={kind:error, code:DEMO_UPSTREAM_ERROR}，页面文案为“快照获取异常 (error)”。503 SERVICE_UNAVAILABLE 由既有测试用注入 Response 覆盖，本会话也用 controller 抛错覆盖了 error 且无 trend。",
+      "impact": "页面故障不回退演示数据，TREND-003 的行为结果成立。字面“供数故障 → 503 SERVICE_UNAVAILABLE”没有一条大厅运营 HTTP 路径可直接打到。",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/controller-probe.json"
+      ],
+      "recommendation": "若架构方要求大厅运营故障路径字面返回 503 SERVICE_UNAVAILABLE，应另开切片；本审计不据此判 TREND-003 open。"
+    }
+  ]
+}

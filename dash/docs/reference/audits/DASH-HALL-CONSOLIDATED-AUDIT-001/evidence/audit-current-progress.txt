@@ -1,0 +1,17 @@
+
+=== progress ===
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 127,
+    "implemented": 105,
+    "accepted": 70,
+    "production": 0,
+    "open": 9,
+    "closed": 9,
+    "docs": 218
+  },
+  "scopeFrozen": false
+}
+EXITCODE=0

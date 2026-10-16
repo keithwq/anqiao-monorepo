@@ -1,0 +1,43 @@
+{
+  "packageId": "DASH-NURSE-PHASE1-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-13",
+  "executor": "Gemini 3.8 Flash",
+  "runId": "20261013-140000",
+  "status": "implemented",
+  "gitCommit": "0e3b466 (parent HEAD)",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256": "EDC0ADFCDF3C3CAAF84215CCA7313426B1D9EEA1B422C6DF8C8233B78197B696"
+    },
+    {
+      "path": "docs/spec/nurse-station-phase1.md",
+      "sha256": "9FC2CC39558A9BB18D8DAE6AC3B8E2E195E9E3BAD81ED1F2C2032FDD4436839F"
+    },
+    {
+      "path": "docs/spec/institution-boards.md",
+      "sha256": "7F46683580DBE7A0DCDEA5F170BE455E9FBF604143A6BEB20D9B40F57BE662CC"
+    },
+    {
+      "path": "docs/spec/device-lifecycle.md",
+      "sha256": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A"
+    },
+    {
+      "path": "docs/spec/data-isolation-model.md",
+      "sha256": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4"
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "sha256": "18C1EFF59141AF12DA3E921BA63E1F95FB3161A37B766535EB593B0707E2FF02"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.md",
+      "sha256": "AF69F7460056ACFC846B1553198DED0A1A14D3283DA230398C546B560B72F583"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-FEED-AUDIT-001.md",
+  "specPath": "docs/spec/hall-api-feed.md",
+  "specVersion": "DASH-HALL-FEED-2026-10-13-v1.0",
+  "implementationSession": "Antigravity Gemini 3.8 Flash (High); implementation session ID not stated in handoff report",
+  "auditSession": "20261013-110225-kimi-k3-independent-subagent",
+  "inputManifest": "docs/engineering/task-packages/DASH-HALL-FEED-AUDIT-001.inputs.json",
+  "report": "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/audit-report.md",
+  "checks": [
+    { "id": "DASH-HALL-FEED-001", "result": "closed", "evidence": ["docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/audit-http-check.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase1.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/screenshot-1920-demo.png"] },
+    { "id": "DASH-HALL-FEED-002", "result": "closed", "evidence": ["docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/audit-http-check.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase1.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/screenshot-1920-real-not-connected.png"] },
+    { "id": "DASH-HALL-FEED-003", "result": "closed", "evidence": ["docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase2-stopped.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase3-scenarios.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/audit-http-check.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/test.log"] },
+    { "id": "DASH-HALL-FEED-004", "result": "closed", "evidence": ["docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/lint.log", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/test.log", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/build.log", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/progress.log", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase1.out.json", "docs/reference/audits/DASH-HALL-FEED-AUDIT-001/20261013-110225/raw/browser-phase2-stopped.out.json"] }
+  ]
+}

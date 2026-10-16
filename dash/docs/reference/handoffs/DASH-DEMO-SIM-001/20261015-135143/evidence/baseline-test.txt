@@ -1,0 +1,37 @@
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (33 tests) 39ms
+ ✓ tests/hall-admission-projection.test.ts (7 tests) 7ms
+ ❯ tests/nurse-demo-sim.test.ts (0 test)
+ ✓ tests/hall-device.test.ts (19 tests) 139ms
+ ✓ tests/nurse-station.test.ts (11 tests) 66ms
+ ✓ tests/nurse-trend.test.ts (13 tests) 153ms
+ ✓ tests/nurse-bp-trend.test.ts (17 tests) 147ms
+ ✓ tests/nurse-history.test.ts (14 tests) 179ms
+ ✓ tests/hall-api-feed.test.ts (22 tests) 412ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/nurse-demo-sim.test.ts [ tests/nurse-demo-sim.test.ts ]
+Error: Cannot find module '../server/sim/episodes.mjs' imported from D:/Project/中科安樵/dash/tests/nurse-demo-sim.test.ts
+ ❯ tests/nurse-demo-sim.test.ts:14:1
+     12|   isEnginePatient,
+     13| } from '../server/sim/profiles.mjs';
+     14| import { planDayEvents } from '../server/sim/episodes.mjs';
+       | ^
+     15| import {
+     16|   buildHistoryPoints,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  136 passed (136)
+   Start at  13:52:48
+   Duration  756ms (tests 59%, import 26%, transform 13%, worker 3%)
+

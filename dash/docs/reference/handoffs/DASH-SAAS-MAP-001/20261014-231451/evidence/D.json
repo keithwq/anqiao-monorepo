@@ -1,0 +1,21 @@
+{
+  "scenario": "D no anqiao_session cookie",
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/admission/room-state?facilityId=fac-map-001",
+    "cookieSent": false
+  },
+  "status": 401,
+  "cacheControl": "no-store",
+  "requestIdHeader": "e4cf5853-db84-4d73-8106-809987d5939c",
+  "body": {
+    "ok": false,
+    "error": {
+      "code": "UNAUTHENTICATED",
+      "message": "会话无效或已过期",
+      "retryable": false,
+      "requestId": "e4cf5853-db84-4d73-8106-809987d5939c"
+    }
+  },
+  "bedCountKeysPresent": []
+}

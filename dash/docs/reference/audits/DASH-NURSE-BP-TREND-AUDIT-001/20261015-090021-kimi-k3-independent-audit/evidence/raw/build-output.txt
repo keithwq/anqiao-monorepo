@@ -1,0 +1,16 @@
+===== build START 2026-10-15T09:01:00.1274204+08:00 =====
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.51 kB
+dist/assets/index-DjVaFH0C.css   72.76 kB │ gzip: 11.21 kB
+dist/assets/index-TefPpW30.js   162.68 kB │ gzip: 52.91 kB
+
+✓ built in 288ms
+===== build END exit=0 2026-10-15T09:01:02.8598621+08:00 =====

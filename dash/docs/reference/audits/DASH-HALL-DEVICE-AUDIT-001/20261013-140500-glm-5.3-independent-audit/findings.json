@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "major",
+      "check": "DASH-HALL-DEVICE-006(接口)/边界",
+      "summary": "GET /api/device-perspective 不校验 space 参数：space=other 静默返回 200 演示快照，未按 error-protocol 对未知参数返回 400；与 hall-overview 路由（space 必须是 demo|real 否则 400）行为不一致。配置错误或 URL 污染时页面会静默展示演示数据。",
+      "evidence": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json (B1-unknown-space-400 FAIL)",
+      "recommendation": "在 device-perspective 路由增加 space 参数校验：缺省按 demo；非 demo|real 返回 400 INVALID_REQUEST（与 error-protocol §一 及 hall-overview 路由一致）。"
+    },
+    {
+      "id": "F-02",
+      "severity": "major",
+      "check": "DASH-HALL-DEVICE-006",
+      "summary": "设备维度前端（HallDevicePerspective.vue）忽略 URL space=real：请求仍为 /api/device-perspective?demo=true，页面显示【演示模式】设备数据而非审计包步骤6预期的“真实数据未接入”。运营维度页面已有 real→未接入处理，设备维度缺失。",
+      "evidence": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json (006-real-not-connected-shown FAIL; requests 显示 demo=true)",
+      "recommendation": "在设备维度页面解析 space 参数：space=real 时请求真实来源或展示“真实数据未接入”安全遮罩，不以演示数据兜底；或由架构方明确该路径不在本切片范围后关闭。"
+    },
+    {
+      "id": "F-03",
+      "severity": "major",
+      "check": "DASH-HALL-DEVICE-001/边界(空数据)",
+      "summary": "quality.todaySamplingCount=324 与 averageSamplingIntervalMinutes=8.5 为后端硬编码常量，非按 SPEC 定义从观察记录计算；演示台账替换为空数组后页面仍显示 324 次/8.5 分钟陈旧值，且无“暂无设备数据”文案（审计包边界预期）。",
+      "evidence": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser2.out.json (B-empty-no-stale-324 FAIL), evidence/screenshots/scenario-empty.png",
+      "recommendation": "质量指标按定义从演示观察数据计算（或随数据源同步生成）；空数据时不显示陈旧值并给出“暂无设备数据”空态。"
+    },
+    {
+      "id": "F-04",
+      "severity": "minor",
+      "check": "前置检查/输入绑定",
+      "summary": "审计包引用的输入清单文件 DASH-HALL-DEVICE-AUDIT-001.inputs.json 在仓库中不存在；审计以实施包 inputs.json + 现场独立复算 SHA-256 完成核对（全部 MATCH）。",
+      "evidence": "docs/engineering/task-packages/ 目录清单",
+      "recommendation": "架构方补充生成审计包输入清单文件，或确认以实施包 inputs.json 为绑定基准。"
+    },
+    {
+      "id": "F-05",
+      "severity": "info",
+      "check": "DASH-HALL-DEVICE-002/003 边界",
+      "summary": "维度切换签发 token 后未用于设备数据接口鉴权：直接访问 ?perspective=device 无需密码即可查看设备数据（演示数据）。DASH-SWITCH-004 属依赖 SPEC 编号验收，perspective-switch.md 注明“本切片不实施密码或业务接口”，超出本次六项验收范围，交架构方裁决后续切片。",
+      "evidence": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+      "recommendation": "架构方在后续 DASH-SWITCH 相关切片冻结设备数据接口的切换上下文校验。"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIMIT-001",
+      "severity": "info",
+      "description": "审计模型（glm-5.3）不支持图像输入，截图未用 read_image 目视；以独立 DOM 文本断言 + 截图文件真实性（10 张均生成且非空）替代，如实说明。"
+    },
+    {
+      "id": "LIMIT-002",
+      "severity": "info",
+      "description": "独立 npm test 为 40 项（4 文件），含并行护士台会话新增 tests/nurse-station.test.ts（8 项）；被审报告记录 32 项（3 文件）。本审计不评估 nurse-station，记录工作树并发变化。"
+    },
+    {
+      "id": "LIMIT-003",
+      "severity": "info",
+      "description": "仅验证本切片六项验收及审计包所列边界；真实 MySQL 接入、密码管理后台、DASH-SWITCH-002~011 其余编号验收不在本审计范围。local closed 不代表真实接入或 production-ready。"
+    }
+  ]
+}

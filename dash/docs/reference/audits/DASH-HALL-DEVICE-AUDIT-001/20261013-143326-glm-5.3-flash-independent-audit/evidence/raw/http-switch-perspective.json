@@ -1,0 +1,240 @@
+{
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "ranAt": "2026-10-13T06:47:18.961Z",
+  "description": "独立 HTTP 验证：密码切换（成功/错误/限流/非法 target）",
+  "requests": [
+    {
+      "id": "HTTP-002-switch-device",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "success",
+        "targetPerspective": "device",
+        "token": "SWITCH-CTX-0eaf37c8-8fdf-4610-9891-62c395179993",
+        "expiresInSeconds": 7200,
+        "requestId": "8553fa6a-5404-4416-af73-b1ff2a1dd7fd"
+      }
+    },
+    {
+      "id": "HTTP-003-switch-operations",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "success",
+        "targetPerspective": "operations",
+        "token": "SWITCH-CTX-5c0dbf2e-bec6-4c22-b4bc-ef19ce346a12",
+        "expiresInSeconds": 7200,
+        "requestId": "acf63105-5620-4b41-8ae8-9233273cb6a2"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "28a18562-ddf1-4b29-af8c-2ce0ccd13636"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "f5d5de0a-1b34-4fb4-bec9-1a1a7e1c5cbf"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-2",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "4b3866f0-1d53-4c22-bcd9-cd5407aab8aa"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-3",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "1f05c407-f840-4f24-ad5d-e42cc079c9bd"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-4",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "6a0126c9-2e02-4723-8532-09f790646cd0"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-5",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "8b096f83-dacb-4b33-a334-021f9291be90"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-locked",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 429,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 300,
+        "requestId": "fbd8eb68-c27f-4524-bd6f-12977922a735"
+      }
+    },
+    {
+      "id": "HTTP-B-invalid-target",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 400,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "无效的目标维度 \"xxx\"",
+        "requestId": "02edfc72-126d-472d-b1f7-915b3cff107b"
+      }
+    }
+  ]
+}

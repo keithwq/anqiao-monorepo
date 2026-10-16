@@ -1,0 +1,16 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md",
+  "specPath": "docs/spec/device-trends.md",
+  "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+  "implementationSession": "20261015-021001",
+  "auditSession": "20261015-075309-kimi-k3-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/input-manifest.json",
+  "report": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/audit-report.md",
+  "checks": [
+    {"id":"DASH-HALL-DEVICE-TREND-001","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-trend-7d-1920x1080.png"]},
+    {"id":"DASH-HALL-DEVICE-TREND-002","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-empty-1920x1080.png"]},
+    {"id":"DASH-HALL-DEVICE-TREND-003","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-expired-1920x1080.png","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-real-1920x1080.png"]},
+    {"id":"DASH-HALL-DEVICE-TREND-004","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/test-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/lint-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/build-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/progress-output.txt"]}
+  ]
+}

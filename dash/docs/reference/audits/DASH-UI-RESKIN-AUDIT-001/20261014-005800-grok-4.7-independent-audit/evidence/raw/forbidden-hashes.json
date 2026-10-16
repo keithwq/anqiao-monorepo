@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-10-13T17:02:28.785Z",
+  "note": "Observed after the empty-ledger mutation was restored. demo-beds.json must equal the pre-mutation hash in evidence/raw/empty-ledger.json.",
+  "rows": [
+    {
+      "path": "server/data/demo-beds.json",
+      "sha256": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64",
+      "bytes": 6370
+    },
+    {
+      "path": "server/data/demo-patients.json",
+      "sha256": "DF66824E2DA1491C38BA7756B8EE416D483ABA020729272EC1E46A35AD931AFB",
+      "bytes": 4610
+    },
+    {
+      "path": "server/data/demo-observations.json",
+      "sha256": "427DBBDEAB8BE6E349D1FA75FFB44840EA983D31243589A2D0724053FF7A6AF5",
+      "bytes": 6579
+    },
+    {
+      "path": "server/data/demo-device-alerts.json",
+      "sha256": "8E1A397515EED39C646C54CF0978F8CBC074BAB5D6A82A8684C934D48213C2F9",
+      "bytes": 1618
+    },
+    {
+      "path": "server/data/demo-devices.json",
+      "sha256": "6BA2581CC58BBD3B241A6B169B7A42350B73319C85F5A9600E463AA6E4A7E4C4",
+      "bytes": 4631
+    },
+    {
+      "path": "server/routes/nurse-api.mjs",
+      "sha256": "2E232FB02BE6E7001516D19D0775F45827C0FF4DFD8FE3A06D1DBAB7924B8E4E",
+      "bytes": 7022
+    },
+    {
+      "path": "server/routes/switch-perspective.mjs",
+      "sha256": "2BA373DDB6C8929675497A2659A9D5DC2FEBCF797F25545260DE55F3D483B7BB",
+      "bytes": 2986
+    },
+    {
+      "path": "server/routes/device-perspective.mjs",
+      "sha256": "9490F5238712FFB70500A47EBD4C5110961F774B7F30A8206E41A25DC6657019",
+      "bytes": 7575
+    },
+    {
+      "path": "server/routes/device-perspective.d.mts",
+      "sha256": "E1644AC38008C9669D710F5E6B3E94BFB9EFDF82D1CF692D09E0C72531CE71B9",
+      "bytes": 1871
+    },
+    {
+      "path": "server/hall-api.mjs",
+      "sha256": "B7ACDFD06C2C94A80988B74B338185C44E5C132EF6983DA248CE570B31E5D474",
+      "bytes": 11716
+    },
+    {
+      "path": "docs/spec/hall-device-perspective.md",
+      "sha256": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "bytes": 12389
+    },
+    {
+      "path": "docs/spec/device-lifecycle.md",
+      "sha256": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+      "bytes": 5554
+    },
+    {
+      "path": "docs/spec/delivery-evidence.md",
+      "sha256": "98718F70B7799D0A29CCDE7629D81C6F9FA3B99DF95CBC7B8F0EA36F070753FD",
+      "bytes": 6413
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-UI-RESKIN-001.md",
+      "sha256": "9E6648FC36DDE5028C1BF8854EC94EB97EFBB3C8429538922ED79C43D1F29535",
+      "bytes": 10160
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-UI-RESKIN-001-quality-check.md",
+      "sha256": "4496580B204D94AA75D2D244F2991C3171B8B8E0804804C1B471B3EB98EDB4DC",
+      "bytes": 4911
+    },
+    {
+      "path": "docs/traceability/progress.json",
+      "sha256": "177E20714DBFA40BBCF4460EF7835F6D14097D6982DF1D6B71DDBE497BDC7DB0",
+      "bytes": 53320
+    },
+    {
+      "path": "src/views/HallDevicePerspective.vue",
+      "sha256": "D0F58C10C2D798793F51480ED7E0EEEC2DBA024FEEA25BA51E9DB6DFB3A7ABB4",
+      "bytes": 45163
+    },
+    {
+      "path": "src/views/HallOperationsPerspective.vue",
+      "sha256": "4969DB6EA8938BAC2B81182459D46DB602335E727A876CAEB10B5A45FF048C71",
+      "bytes": 46199
+    },
+    {
+      "path": "src/views/NurseStation.vue",
+      "sha256": "DCE627A59B0FD37811B81BCE83C5CD11EA49B305256944853C16FE04DBC8999B",
+      "bytes": 15482
+    },
+    {
+      "path": "src/components/nurse/ObservationCard.vue",
+      "sha256": "5E8FF705DD6703960BBD357B52124A39566ADFACAC8D81BEEDE2EF92FA373977",
+      "bytes": 12574
+    },
+    {
+      "path": "src/components/nurse/BedList.vue",
+      "sha256": "3F007CCEA4795BAB25584DB87A0364F36E1072F3F69DACDE0FE9CCAC3A47AC91",
+      "bytes": 13536
+    },
+    {
+      "path": "src/components/nurse/PatientWorkspace.vue",
+      "sha256": "9E698C31A50423BC2E1F520004712C2639F83F43E060EE24C640CDDD775B9D0B",
+      "bytes": 19712
+    }
+  ]
+}

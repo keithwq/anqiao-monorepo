@@ -1,0 +1,21 @@
+command: npm run build
+startedAt: 2026-10-14 23:37:55.702 +08:00
+cwd: D:\Project\中科安樵\dash
+
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.51 kB
+dist/assets/index-tMD08t4C.css   66.14 kB │ gzip: 10.47 kB
+dist/assets/index-Ci2mcQXp.js   153.78 kB │ gzip: 50.80 kB
+
+✓ built in 302ms
+
+endedAt: 2026-10-14 23:37:58.254 +08:00
+exitCode: 0

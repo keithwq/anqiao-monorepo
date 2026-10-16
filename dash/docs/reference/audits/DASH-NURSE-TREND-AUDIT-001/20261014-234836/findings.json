@@ -1,0 +1,33 @@
+{
+  "kind": "independent-audit-findings",
+  "auditRunId": "20261014-234836",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-TREND-AUDIT-001.md",
+  "counts": {
+    "total": 1,
+    "blocking": 0,
+    "major": 0,
+    "minor": 0,
+    "observation": 1
+  },
+  "findings": [
+    {
+      "id": "OBS-01",
+      "severity": "observation",
+      "checks": ["DASH-NURSE-TREND-001"],
+      "title": "Number.NaN 不被当作 null 跳点",
+      "resultImpact": "不改变 DASH-NURSE-TREND-001 的 closed。冻结契约只要求 null 跳点；演示 JSON 不产生 NaN。",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/null-probe.out.json"
+      ],
+      "observed": "合成 payload 中 heartRate=Number.NaN 时，resolveTrendSeries 因 typeof NaN === 'number' 将其计入序列。复现路径为 M8,NaNL180,NaNL352,NaN，segmentCount=1，minValue/maxValue 均为 null。同探针中真实 null 仍断开，不跨缺口连线。",
+      "reach": "演示历史由 JSON number|null 供数，HTTP 抽查 DEMO-P001 24h 三个指标 null 计数均为 0，浏览器路径未注入 NaN。",
+      "recommendation": "无需为本次签收回改实现。若后续允许非 JSON 数值进入 HistoryPoint，再单独冻结 NaN/Infinity 的跳点口径。"
+    }
+  ],
+  "nullRulingReview": {
+    "architectRuling": "null 跳点为纯函数级证据（demo 无 null 采样点）",
+    "auditResult": "成立，未找到反例",
+    "counterexample": null,
+    "evidence": "docs/reference/audits/DASH-NURSE-TREND-AUDIT-001/20261014-234836/evidence/raw/null-probe.out.json"
+  }
+}

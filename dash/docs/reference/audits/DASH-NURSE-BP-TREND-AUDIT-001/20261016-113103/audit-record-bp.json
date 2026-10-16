@@ -1,0 +1,66 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-BP-TREND-001.md",
+  "specPath": "docs/spec/nurse-bp-trend.md",
+  "specVersion": "DASH-NURSE-BP-TREND-2026-10-15-v1.0",
+  "implementationSession": "kimi-k3（DeepSeek Harness）＋run 20261015-083429",
+  "auditSession": "deepseek-v4.1-flash（goai 路由，DSH harness 独立审计子代理会话，parent session-155acb95-97e2-4188-83ac-5a10115c2bf1）",
+  "runId": "20261016-113103",
+  "inputManifest": "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/input-manifest.json",
+  "report": "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/report.md",
+  "architectCorrection": "2026-10-16 架构署名机械补正：原记录的 inputManifest/report/evidence 使用了相对路径与「路径: 说明」混写字符串，无法通过结构校验（requireFile 按仓库根解析）；本补正仅将路径规范为仓库相对路径并剥离说明文字，checks 结果与证据内容零改动。补正记录见 reviews/DASH-NURSE-BP-TREND-AUDIT-001-acceptance.md。",
+  "checks": [
+    {
+      "id": "DASH-NURSE-BP-TREND-001",
+      "result": "closed",
+      "evidence": [
+        "src/components/nurse/HistoryPanel.vue",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/scripts/audit-bp-counterexamples.test.ts",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/fn-probe-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/http-probe-output.txt",
+        "docs/reference/handoffs/DASH-NURSE-BP-TREND-001/20261015-083429/evidence/screenshot-bp-normal-1920x1080.png"
+      ],
+      "note": "B1/B2/B6 反例：BLOOD_PRESSURE_METRICS 与 resolveBloodPressureSeries 双序列（48 点、左旧右新、独立值域、mmHg、与列表同源）；独立反例探针 16/16 exit 0；HTTP 24h=48 点。"
+    },
+    {
+      "id": "DASH-NURSE-BP-TREND-002",
+      "result": "closed",
+      "evidence": [
+        "src/components/nurse/HistoryPanel.vue",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/scripts/audit-bp-counterexamples.test.ts",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/fn-probe-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/http-probe-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/isolated-test-output.txt"
+      ],
+      "note": "A1-A3/B3-B5 反例：parseBloodPressure 严格整数/整数文法，null/空串/单值/非数字/非法格式跳点不连线；6h/24h/72h=12/48/144；隔离回归 44/44。"
+    },
+    {
+      "id": "DASH-NURSE-BP-TREND-003",
+      "result": "closed",
+      "evidence": [
+        "src/components/nurse/HistoryPanel.vue",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/scripts/audit-bp-counterexamples.test.ts",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/fn-probe-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/http-probe-output.txt",
+        "docs/reference/handoffs/DASH-NURSE-BP-TREND-001/20261015-083429/evidence/browser-verification.json"
+      ],
+      "note": "C1-C5/D2 反例：异常规则复用、未绑定/无采样无图、故障清空、过期保留标注、切床随动；space=real 503 REAL_SOURCE_NOT_CONNECTED 无 points；browser-verification 仅作交叉对照。"
+    },
+    {
+      "id": "DASH-NURSE-BP-TREND-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/isolated-test-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/full-test-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/lint-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/build-output.txt",
+        "docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/raw/progress-output.txt"
+      ],
+      "note": "隔离 3 文件 44/44 exit 0（BP＋HIST/TREND 回归）；全量 12 文件 236/236 exit 0；lint 0 errors（8 warnings 全来自并发 hall-cruise 新文件）exit 0；build exit 0；progress exit 0。"
+    }
+  ],
+  "summary": { "closed": 4, "open": 0, "probe_error": 0 },
+  "architectureQuestions": [
+    "既有列表异常解析 resolveVitalAbnormalFlags 使用宽松 parseInt（如 200x/80 列表可标异常），BP 趋势按 BP3 严格文法跳点——是否统一列表/图表解析语义（非阻断，交架构记录性裁决）。"
+  ]
+}

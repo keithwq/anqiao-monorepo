@@ -1,0 +1,164 @@
+{
+  "packageId": "DASH-HALL-FEED-001",
+  "packageVersion": "1.0",
+  "specVersion": "DASH-HALL-FEED-2026-10-13-v1.0",
+  "runId": "20261013-085600",
+  "generatedAt": "2026-10-13T09:09:56.5181271+08:00",
+  "readOnlyInputsVerification": [
+    {
+      "path": "AGENTS.md",
+      "expectedSha256": "4CEDD987A1DD5D3170D66653E9D7D8DC036E48D975A50C0D2F7DB6B3548DDD41",
+      "actualSha256": "4CEDD987A1DD5D3170D66653E9D7D8DC036E48D975A50C0D2F7DB6B3548DDD41",
+      "matched": true
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "expectedSha256": "19DF6AB525DD39CED5B54171280A940389BF502E66DBD8AF33C29C2B9EE5C24B",
+      "actualSha256": "19DF6AB525DD39CED5B54171280A940389BF502E66DBD8AF33C29C2B9EE5C24B",
+      "matched": true
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "expectedSha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "actualSha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "matched": true
+    },
+    {
+      "path": "docs/spec/hall-api-feed.md",
+      "expectedSha256": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "actualSha256": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "matched": true
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-FEED-001.md",
+      "expectedSha256": "F26E787B5BE30376B78CB12C70C6A9ECBB444F9DD655CC8C5B10B93CB14E4697",
+      "actualSha256": "F26E787B5BE30376B78CB12C70C6A9ECBB444F9DD655CC8C5B10B93CB14E4697",
+      "matched": true
+    }
+  ],
+  "preChangeSnapshots": [
+    {
+      "path": "src/App.vue",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/src/App.vue",
+      "expectedBeforeSha256": "8C95F761C9C6C695941E608989B15D3B7C1B093FC12F100F34E6512CD2BC6DD6",
+      "actualBeforeSha256": "8C95F761C9C6C695941E608989B15D3B7C1B093FC12F100F34E6512CD2BC6DD6",
+      "matched": true
+    },
+    {
+      "path": "src/features/hall-overview/index.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/src/features/hall-overview/index.ts",
+      "expectedBeforeSha256": "CA7A1EDC25E1860E1D8217E85E488E0A5B110481C704A082413FE89E9E9F3B2D",
+      "actualBeforeSha256": "CA7A1EDC25E1860E1D8217E85E488E0A5B110481C704A082413FE89E9E9F3B2D",
+      "matched": true
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/tests/hall-overview.test.ts",
+      "expectedBeforeSha256": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+      "actualBeforeSha256": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+      "matched": true
+    },
+    {
+      "path": "package.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/package.json",
+      "expectedBeforeSha256": "E5D4278F2A68BFB247FFF1AEA701812BE95A4EA1DF5EB86557427E30559310F0",
+      "actualBeforeSha256": "E5D4278F2A68BFB247FFF1AEA701812BE95A4EA1DF5EB86557427E30559310F0",
+      "matched": true
+    },
+    {
+      "path": "package-lock.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/package-lock.json",
+      "expectedBeforeSha256": "09575FBE6B7E5E11B7DAE60BF0430A0BD332636369BD628233838A16429E9591",
+      "actualBeforeSha256": "09575FBE6B7E5E11B7DAE60BF0430A0BD332636369BD628233838A16429E9591",
+      "matched": true
+    },
+    {
+      "path": "vite.config.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/vite.config.ts",
+      "expectedBeforeSha256": "1601705E8D129439FEED283FCC435F5A0E567689D591AC1A0073E6BFD15DAFAD",
+      "actualBeforeSha256": "1601705E8D129439FEED283FCC435F5A0E567689D591AC1A0073E6BFD15DAFAD",
+      "matched": true
+    },
+    {
+      "path": "tsconfig.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/tsconfig.json",
+      "expectedBeforeSha256": "DC3E8408EA872336C3295F17211FD999CBBE2DE0AAF63172E22754EC95F5848C",
+      "actualBeforeSha256": "DC3E8408EA872336C3295F17211FD999CBBE2DE0AAF63172E22754EC95F5848C",
+      "matched": true
+    },
+    {
+      "path": "eslint.config.js",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-before/eslint.config.js",
+      "expectedBeforeSha256": "5A891000037C5BA2C8CDDBE29A55856B6CD3B8D4315B0BF8DDCED83E175221A7",
+      "actualBeforeSha256": "5A891000037C5BA2C8CDDBE29A55856B6CD3B8D4315B0BF8DDCED83E175221A7",
+      "matched": true
+    }
+  ],
+  "postChangeSnapshots": [
+    {
+      "path": "src/App.vue",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/src/App.vue",
+      "sha256": "A290F9527C819048EE722CD980A120468B70F2DDBCF7782A9B950D9A68BACD2B"
+    },
+    {
+      "path": "src/node-env.d.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/src/node-env.d.ts",
+      "sha256": "E7D3C3EEBCAFD1F436B054B092081A17E34926D98C33055CA12563A6BEEB5452"
+    },
+    {
+      "path": "src/features/hall-overview/index.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/src/features/hall-overview/index.ts",
+      "sha256": "C05F9998D4D089AF4E35FE6EFE5805DFF8B8A93D47AFC36C4337A382D04A3460"
+    },
+    {
+      "path": "server/hall-api.mjs",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/server/hall-api.mjs",
+      "sha256": "0933F3E090C45CF37B521D2E20AFD8D138AC9CC18F517B443CD8734DA21B21E7"
+    },
+    {
+      "path": "server/hall-api.d.mts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/server/hall-api.d.mts",
+      "sha256": "D88AF5C9604CDBD25372E7D9EE33A7D4965B3F984D29547457E63E2AC1DB479D"
+    },
+    {
+      "path": "server/start.mjs",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/server/start.mjs",
+      "sha256": "BA26D2F8A337481413E18133DD167CE72F9312F7EC5AC303F22898B2EBF0392F"
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/tests/hall-overview.test.ts",
+      "sha256": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0"
+    },
+    {
+      "path": "tests/hall-api-feed.test.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/tests/hall-api-feed.test.ts",
+      "sha256": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139"
+    },
+    {
+      "path": "package.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/package.json",
+      "sha256": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388"
+    },
+    {
+      "path": "package-lock.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/package-lock.json",
+      "sha256": "09575FBE6B7E5E11B7DAE60BF0430A0BD332636369BD628233838A16429E9591"
+    },
+    {
+      "path": "vite.config.ts",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/vite.config.ts",
+      "sha256": "8EC98A4DDE9B7EEB134BF1667607C40E51EDF74F6AD0F51B5821F4D75B7AAC5C"
+    },
+    {
+      "path": "tsconfig.json",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/tsconfig.json",
+      "sha256": "A561C61A4CFCD0CFEE39FFF14ECF88500E48F883D6DE5BE08F73426AC63A2444"
+    },
+    {
+      "path": "eslint.config.js",
+      "snapshotPath": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/snapshot-after/eslint.config.js",
+      "sha256": "8039550616997AC29C64FA5D6CF425957225843A3B89AE32B52BAA3BBF1D8713"
+    }
+  ]
+}

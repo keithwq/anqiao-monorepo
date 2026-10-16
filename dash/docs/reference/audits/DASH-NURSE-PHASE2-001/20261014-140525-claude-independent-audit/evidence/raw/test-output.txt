@@ -1,0 +1,23 @@
+command: npm test (vitest run)
+executedAt: 2026-10-14 14:57:55
+exitCode: 0
+conclusion: 74/74 passed, 0 failed (hall-overview 23 + hall-device 11 + hall-api-feed 15 + nurse-station 11 + nurse-history 14)
+--- raw output below ---
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (23 tests) 15ms
+ ✓ tests/hall-device.test.ts (11 tests) 81ms
+ ✓ tests/nurse-station.test.ts (11 tests) 57ms
+ ✓ tests/nurse-history.test.ts (14 tests) 176ms
+ ✓ tests/hall-api-feed.test.ts (15 tests) 378ms
+
+ Test Files  5 passed (5)
+      Tests  74 passed (74)
+   Start at  14:14:57
+   Duration  624ms (tests 66%, import 23%, transform 8%, worker 3%)
+

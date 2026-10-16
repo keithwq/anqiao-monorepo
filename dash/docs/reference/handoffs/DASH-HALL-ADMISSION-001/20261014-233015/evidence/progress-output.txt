@@ -1,0 +1,21 @@
+command: node scripts/progress.mjs --no-open
+startedAt: 2026-10-14 23:37:58.259 +08:00
+cwd: D:\Project\中科安樵\dash
+
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 66,
+    "implemented": 48,
+    "accepted": 30,
+    "production": 0,
+    "open": 7,
+    "closed": 8,
+    "docs": 125
+  },
+  "scopeFrozen": false
+}
+
+endedAt: 2026-10-14 23:37:58.453 +08:00
+exitCode: 0

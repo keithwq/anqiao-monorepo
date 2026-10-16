@@ -1,0 +1,91 @@
+{
+  "packageId": "DASH-HALL-FEED-AUDIT-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-13",
+  "executor": "架构方推荐：本工作区独立审计 subagent 会话（实际模型/工具记录于 audit-record.json；用户可按次更换）",
+  "dispatchStatus": "ready-to-send",
+  "specVersion": "DASH-HALL-FEED-2026-10-13-v1.0",
+  "root": "D:/Project/中科安樵/dash",
+  "targetRunId": "20261013-085600",
+  "acceptanceIds": [
+    "DASH-HALL-FEED-001",
+    "DASH-HALL-FEED-002",
+    "DASH-HALL-FEED-003",
+    "DASH-HALL-FEED-004"
+  ],
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-FEED-AUDIT-001.md",
+      "sha256": "543E5895EBAAEA34479F6FF782CB9E4BAAE50AD21F765965071CEB7BE7D3E264"
+    },
+    {
+      "path": "docs/spec/hall-api-feed.md",
+      "sha256": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24"
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "sha256": "18C1EFF59141AF12DA3E921BA63E1F95FB3161A37B766535EB593B0707E2FF02"
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "sha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-FEED-001.md",
+      "sha256": "F26E787B5BE30376B78CB12C70C6A9ECBB444F9DD655CC8C5B10B93CB14E4697"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/report.md",
+      "sha256": "77905E625B3C26B5AF7B563FE7C27255E2E958F4152CD8772C7AA4145B520D20"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/http-evidence.json",
+      "sha256": "DB917BC0D33D52299D16A302D405DC3D1E2B46C2C83FF839A6DC70EF1F5C0D4C"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-HALL-FEED-001/20261013-085600/browser-verification.json",
+      "sha256": "CA7A8BBB131D2BDEFB1F924F5EDDEBB2E17A5991449A8CD5AF0EB2D8A8B4BBB4"
+    },
+    {
+      "path": "src/features/hall-overview/index.ts",
+      "sha256": "C05F9998D4D089AF4E35FE6EFE5805DFF8B8A93D47AFC36C4337A382D04A3460"
+    },
+    {
+      "path": "src/App.vue",
+      "sha256": "A290F9527C819048EE722CD980A120468B70F2DDBCF7782A9B950D9A68BACD2B"
+    },
+    {
+      "path": "server/hall-api.mjs",
+      "sha256": "0933F3E090C45CF37B521D2E20AFD8D138AC9CC18F517B443CD8734DA21B21E7"
+    },
+    {
+      "path": "server/start.mjs",
+      "sha256": "BA26D2F8A337481413E18133DD167CE72F9312F7EC5AC303F22898B2EBF0392F"
+    },
+    {
+      "path": "tests/hall-api-feed.test.ts",
+      "sha256": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139"
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "sha256": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0"
+    },
+    {
+      "path": "package.json",
+      "sha256": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "8EC98A4DDE9B7EEB134BF1667607C40E51EDF74F6AD0F51B5821F4D75B7AAC5C"
+    }
+  ],
+  "existingCommands": [
+    "npm run dev:api",
+    "npm run dev",
+    "npm run lint",
+    "npm test",
+    "npm run build",
+    "npm run progress -- --no-open"
+  ],
+  "realBackendStatus": "unverified; local slice only, no credentials needed"
+}

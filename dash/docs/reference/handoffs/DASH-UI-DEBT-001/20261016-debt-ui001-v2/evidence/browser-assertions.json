@@ -1,0 +1,346 @@
+{
+  "generatedAt": "2026-10-16T14:19:20.171Z",
+  "base": "http://localhost:5174",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "desktop": [
+    {
+      "viewport": "1920x1080",
+      "vw": 1920,
+      "vh": 1080,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080,
+        "cx": 960,
+        "cy": 540,
+        "position": "absolute",
+        "transform": "matrix(1, 0, 0, 1, -960, -540)",
+        "overflow": "hidden"
+      },
+      "viewportElStyle": {
+        "display": "grid",
+        "height": "1080px",
+        "overflowY": "hidden"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 1004
+      },
+      "doc": {
+        "scrollHeight": 1080,
+        "clientHeight": 1080,
+        "bodyScrollHeight": 1080,
+        "bodyClientHeight": 1080,
+        "scrollRange": 0,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "1080px",
+        "htmlHeight": "1080px",
+        "bodyCssHeight": "1080px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 0,
+      "maxScrollYReached": 0,
+      "footerBottomViewport": null,
+      "centerOff": {
+        "dx": 0,
+        "dy": 0
+      },
+      "checks": {
+        "centerWithin1px": true,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    },
+    {
+      "viewport": "1280x720",
+      "vw": 1280,
+      "vh": 720,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "cx": 640,
+        "cy": 360,
+        "position": "absolute",
+        "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+        "overflow": "hidden"
+      },
+      "viewportElStyle": {
+        "display": "grid",
+        "height": "720px",
+        "overflowY": "hidden"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 669.33
+      },
+      "doc": {
+        "scrollHeight": 720,
+        "clientHeight": 720,
+        "bodyScrollHeight": 720,
+        "bodyClientHeight": 720,
+        "scrollRange": 0,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "720px",
+        "htmlHeight": "720px",
+        "bodyCssHeight": "720px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 0,
+      "maxScrollYReached": 0,
+      "footerBottomViewport": null,
+      "centerOff": {
+        "dx": 0,
+        "dy": 0
+      },
+      "checks": {
+        "centerWithin1px": true,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    },
+    {
+      "viewport": "1536x864",
+      "vw": 1536,
+      "vh": 864,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 864,
+        "cx": 768,
+        "cy": 432,
+        "position": "absolute",
+        "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+        "overflow": "hidden"
+      },
+      "viewportElStyle": {
+        "display": "grid",
+        "height": "864px",
+        "overflowY": "hidden"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 803.2
+      },
+      "doc": {
+        "scrollHeight": 864,
+        "clientHeight": 864,
+        "bodyScrollHeight": 864,
+        "bodyClientHeight": 864,
+        "scrollRange": 0,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "864px",
+        "htmlHeight": "864px",
+        "bodyCssHeight": "864px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 0,
+      "maxScrollYReached": 0,
+      "footerBottomViewport": null,
+      "centerOff": {
+        "dx": 0,
+        "dy": 0
+      },
+      "checks": {
+        "centerWithin1px": true,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    },
+    {
+      "viewport": "1366x768",
+      "vw": 1366,
+      "vh": 768,
+      "stage": {
+        "x": 0.33,
+        "y": 0,
+        "width": 1365.33,
+        "height": 768,
+        "cx": 683,
+        "cy": 384,
+        "position": "absolute",
+        "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+        "overflow": "hidden"
+      },
+      "viewportElStyle": {
+        "display": "grid",
+        "height": "768px",
+        "overflowY": "hidden"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 713.96
+      },
+      "doc": {
+        "scrollHeight": 768,
+        "clientHeight": 768,
+        "bodyScrollHeight": 768,
+        "bodyClientHeight": 768,
+        "scrollRange": 0,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "768px",
+        "htmlHeight": "768px",
+        "bodyCssHeight": "768px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 0,
+      "maxScrollYReached": 0,
+      "footerBottomViewport": null,
+      "centerOff": {
+        "dx": 0,
+        "dy": 0
+      },
+      "checks": {
+        "centerWithin1px": true,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "viewport": "390x844",
+      "vw": 390,
+      "vh": 844,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 3270.56,
+        "cx": 195,
+        "cy": 1635.28,
+        "position": "static",
+        "transform": "none",
+        "overflow": "visible"
+      },
+      "viewportElStyle": {
+        "display": "block",
+        "height": "844px",
+        "overflowY": "visible"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 3194.56
+      },
+      "doc": {
+        "scrollHeight": 3271,
+        "clientHeight": 844,
+        "bodyScrollHeight": 3271,
+        "bodyClientHeight": 844,
+        "scrollRange": 2427,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "844px",
+        "htmlHeight": "844px",
+        "bodyCssHeight": "844px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 2427,
+      "maxScrollYReached": 2427,
+      "footerBottomViewport": 767.56,
+      "centerOff": {
+        "dx": 0,
+        "dy": 1213.28
+      },
+      "checks": {
+        "centerWithin1px": false,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    },
+    {
+      "viewport": "360x640",
+      "vw": 360,
+      "vh": 640,
+      "stage": {
+        "x": 0,
+        "y": 0,
+        "width": 360,
+        "height": 3349.95,
+        "cx": 180,
+        "cy": 1674.98,
+        "position": "static",
+        "transform": "none",
+        "overflow": "visible"
+      },
+      "viewportElStyle": {
+        "display": "block",
+        "height": "640px",
+        "overflowY": "visible"
+      },
+      "content": {
+        "lastClass": "stage-footer",
+        "lastBottomDoc": 3273.95
+      },
+      "doc": {
+        "scrollHeight": 3350,
+        "clientHeight": 640,
+        "bodyScrollHeight": 3350,
+        "bodyClientHeight": 640,
+        "scrollRange": 2710,
+        "scrollingElement": "html",
+        "htmlOverflow": "visible/visible",
+        "appHeight": "640px",
+        "htmlHeight": "640px",
+        "bodyCssHeight": "640px"
+      },
+      "hOverflow": 0,
+      "scrollableBy": 2710,
+      "maxScrollYReached": 2710,
+      "footerBottomViewport": 563.95,
+      "centerOff": {
+        "dx": 0,
+        "dy": 1354.98
+      },
+      "checks": {
+        "centerWithin1px": false,
+        "noHorizontalOverflow": true,
+        "naturalFlow": true,
+        "scrollable": true
+      }
+    }
+  ],
+  "reducedMotion": {
+    "loadingStateMeasured": true,
+    "skeletonPresent": true,
+    "itemPresent": true,
+    "animationName": "none",
+    "animationDuration": "0s",
+    "animationIterationCount": "1",
+    "animationTimingFunction": "ease",
+    "backgroundSize": "200% 100%"
+  },
+  "normalMotion": {
+    "loadingStateMeasured": true,
+    "skeletonPresent": true,
+    "itemPresent": true,
+    "animationName": "skeleton-sweep-1cc4596c",
+    "animationDuration": "1.8s",
+    "animationIterationCount": "infinite",
+    "animationTimingFunction": "linear",
+    "backgroundSize": "200% 100%"
+  },
+  "placeholderText": null,
+  "screenshots": [
+    "desktop-1920x1080.png",
+    "desktop-1280x720.png",
+    "desktop-1536x864.png",
+    "desktop-1366x768.png",
+    "mobile-390x844.png",
+    "mobile-360x640.png",
+    "loading-reduced-motion.png",
+    "loading-normal-motion.png"
+  ]
+}

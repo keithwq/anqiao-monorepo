@@ -1,0 +1,15 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+  "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+  "implementationSession": "20261014-233015",
+  "auditSession": "20261015-075638-kimi-k3-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/input-manifest.json",
+  "report": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/audit-report.md",
+  "checks": [
+    {"id":"DASH-HALL-ADMISSION-001","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/admission-probe.log","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/browser-probe.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/screenshots/admission-operations-demo-1920x1080.png"]},
+    {"id":"DASH-HALL-ADMISSION-002","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/admission-probe.log","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/browser-probe.json"]},
+    {"id":"DASH-HALL-ADMISSION-003","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/admission-probe.log","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/device-trend-http-probe.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/browser-probe.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/test-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/lint-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/build-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075638-kimi-k3-independent-audit/evidence/raw/progress-output.txt"]}
+  ]
+}

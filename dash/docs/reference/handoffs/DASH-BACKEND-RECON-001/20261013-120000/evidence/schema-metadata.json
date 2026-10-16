@@ -1,0 +1,7600 @@
+{
+ "connection": {
+  "host": "1.94.51.126",
+  "port": 3306,
+  "database": "api_health_track",
+  "time": "2026-10-13T12:20:27.667591+08:00"
+ },
+ "server": [
+  "5.7.44-log",
+  "aqkj",
+  0,
+  "utf8mb4"
+ ],
+ "tables": [
+  {
+   "name": "abnormal_records",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 956,
+   "createTime": "2026-06-12 10:47:46",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "alarm_logs",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 37,
+   "createTime": "2026-09-20 11:42:58",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "alembic_version",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 1,
+   "createTime": "2026-06-25 09:33:13",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "app_versions",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 1,
+   "createTime": "2026-06-03 14:51:22",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "beds",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 11,
+   "createTime": "2026-09-15 14:56:25",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "call_records",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 2,
+   "createTime": "2026-05-18 17:24:13",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "check",
+   "comment": "View 'api_health_track.check' references invalid table(s) or column(s) or function(s) or definer/invoker of view lack rights to use them",
+   "engine": null,
+   "estimatedRows": null,
+   "createTime": "None",
+   "collation": null
+  },
+  {
+   "name": "check users",
+   "comment": "View 'api_health_track.check users' references invalid table(s) or column(s) or function(s) or definer/invoker of view lack rights to use them",
+   "engine": null,
+   "estimatedRows": null,
+   "createTime": "None",
+   "collation": null
+  },
+  {
+   "name": "clients",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-06-18 10:10:22",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "daily_sleep_stats",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 3478,
+   "createTime": "2026-04-22 16:19:44",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "devices",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 53,
+   "createTime": "2026-06-03 14:51:22",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "device_shares",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 52,
+   "createTime": "2026-08-26 10:53:21",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "emergency_contacts",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 5,
+   "createTime": "2026-06-03 14:51:22",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_alarm_records",
+   "comment": "�豸�澯��ʷ��¼��",
+   "engine": "InnoDB",
+   "estimatedRows": 12473,
+   "createTime": "2026-09-02 16:51:27",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_devices",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 7,
+   "createTime": "2026-07-10 11:07:17",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_device_properties",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-06-25 09:40:41",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_device_raw_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 13833,
+   "createTime": "2026-08-03 14:08:26",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_elders",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-06-24 16:44:37",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_homes",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 4,
+   "createTime": "2026-06-25 09:52:43",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_home_contacts",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-06-24 16:42:25",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_products",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 10,
+   "createTime": "2026-07-06 13:20:17",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "fall_projects",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 3,
+   "createTime": "2026-06-18 10:10:22",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "hardware_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 2071375,
+   "createTime": "2026-06-25 13:36:03",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_bed_info",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 4,
+   "createTime": "2026-08-27 14:52:50",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 146,
+   "createTime": "2026-07-23 10:09:52",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_device_status_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 55,
+   "createTime": "2026-09-01 14:46:54",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_monitor_data",
+   "comment": "�����໤�״����ݱ�",
+   "engine": "InnoDB",
+   "estimatedRows": 50563,
+   "createTime": "2026-09-01 14:32:17",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_monitor_device_map",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 7,
+   "createTime": "2026-09-14 13:32:25",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_sleep_report_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 89,
+   "createTime": "2026-08-26 15:43:39",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "health_warning_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 52,
+   "createTime": "2026-09-01 13:37:47",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "inventory_records",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 1,
+   "createTime": "2026-08-03 11:05:53",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_command_log",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 1,
+   "createTime": "2026-10-09 10:16:37",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_coord_point_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-30 16:26:07",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_coord_report_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 6,
+   "createTime": "2026-09-30 16:26:07",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_device_status_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 30,
+   "createTime": "2026-09-29 17:17:13",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_gps_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 99,
+   "createTime": "2026-09-30 16:46:08",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_power_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 25,
+   "createTime": "2026-09-30 14:00:13",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_recording_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-30 17:05:42",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l6_service_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 6,
+   "createTime": "2026-09-30 15:27:49",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l7p_device_status_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-20 10:21:48",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l7p_monitor_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-20 10:21:48",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l7p_trace_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-20 10:21:48",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "l7p_warning_data",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 0,
+   "createTime": "2026-09-20 10:21:48",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "users",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 50,
+   "createTime": "2026-08-06 10:22:39",
+   "collation": "utf8mb4_general_ci"
+  },
+  {
+   "name": "user_alarm_config",
+   "comment": "",
+   "engine": "InnoDB",
+   "estimatedRows": 9,
+   "createTime": "2026-07-20 15:00:55",
+   "collation": "utf8mb4_general_ci"
+  }
+ ],
+ "columns": {
+  "abnormal_records": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "abnormal_type",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�쳣����",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "record_time",
+    "type": "datetime",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�쳣����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "alarm_logs": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alert_type",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alert_value",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�쳣״̬",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "session_id",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϊ��ͨ��ID",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "handled_by_user_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������û�ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "status",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "״̬: triggered, calling, connected, missed, finished, handled",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "current_priority",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "1",
+    "comment": "��ǰ���򵽵���ϵ�����ȼ�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "person_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "trigger_time",
+    "type": "datetime",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "handle_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "alembic_version": [
+   {
+    "column": "version_num",
+    "type": "varchar(32)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "app_versions": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "platform",
+    "type": "varchar(10)",
+    "nullable": "YES",
+    "key": "UNI",
+    "default": null,
+    "comment": "ƽ̨Android/iOS",
+    "dataType": "varchar",
+    "maxLen": 10,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "version_code",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�ڲ��汾��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "version_name",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��ʾ�汾��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "update_note",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������־",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "download_url",
+    "type": "varchar(500)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 500,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "is_force",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ƿ�ǿ�Ƹ���",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "��¼����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "beds": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "bed_name",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��λ�� (��: 1�Ŵ�)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "nursing_home_id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": "1",
+    "comment": "��������ԺID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "user_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�����û�ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "user_name",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�����ػ����豸��/����������豸��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�����豸�ţ�SN��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "floor_id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "¥��ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "room_name",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "����� (��: 101)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "floor_name",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "¥������ (��: 1¥)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "status",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�ڴ�/�봲",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "call_records": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "session_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��Ϊ�ƵĻỰID",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "caller",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���к���",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "callee",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���к���",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͨ��ʱ�����룩",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "fee",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "start_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͨ����ʼʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "end_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͨ������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "carrier",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ӫ�� (�� China Mobile)",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "status",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����״̬ (connected, noAnswer ��)",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "clients": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "client_id",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "�ͻ���ID",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "client_secret_hash",
+    "type": "varchar(255)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�ͻ�����Կ(��ϣ)",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Ӧ������",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "is_active",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ƿ�����",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "daily_sleep_stats": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "stat_date",
+    "type": "date",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ�ƹ�������",
+    "dataType": "date",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hr_avg",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ������",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "br_avg",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ������",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "tp_avg",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ������",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "count",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleepReport",
+    "type": "json",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯�߱���JSON",
+    "dataType": "json",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "devices": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "UNI",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "account",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���˺�",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "device_shares": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "user_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�û�ID (��Ů/������ID)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "relation_type",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���豸���˵Ĺ�ϵ",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_alias",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸��ע/�ǳ�",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_category",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸���� (health_guardian-�����ػ���, fall_detector-���������, health_monitor-���������)",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "emergency_contacts": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�����豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "name",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ϵ������",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "phone",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "������ϵ�˵绰",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "priority",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "���ȼ���1-��һ��ϵ��, 2-�ڶ���ϵ��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "user_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ϵ�������û�ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   }
+  ],
+  "fall_alarm_records": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "��¼ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�������豸ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "home_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "������ͥID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "project_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "������ĿID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "alarm_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�澯ID",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_level",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "value",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯��־λ",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "stop_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "stop_mode",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯�����ʽ��0-�Զ���1-�ֶ���",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_params",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����(AlarmParamsԭʼJSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "run_mode",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ģʽ: 1-����, 2-ά��, 3-��ʾ, 4-ģ��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "��¼����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_devices": [
+   {
+    "column": "id",
+    "type": "bigint(20) unsigned",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 20,
+    "numScale": 0
+   },
+   {
+    "column": "device_sn",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "�豸Ψһ���к�/SN��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "home_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ͥID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "project_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ĿID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "status",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸״̬��UNACTIVE-δ���ONLINE-���ߣ�OFFLINE-����",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "guard_mode",
+    "type": "varchar(10)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ػ�ģʽ: 0-����, 1-���",
+    "dataType": "varchar",
+    "maxLen": 10,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "parent_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���豸ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_property",
+    "type": "json",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸��ģ������(JSON��ʽ)",
+    "dataType": "json",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_level",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "value",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "alarm_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "alarm_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�澯����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "active_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�״μ���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "report_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ϱ�ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_rssi",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ź�ǿ��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "firmware_version",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�̼��汾��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "algorithm_version",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�㷨�汾��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hardware_version",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Ӳ���汾��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_device_properties": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "���Լ�¼ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "bigint(20) unsigned",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�������豸ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 20,
+    "numScale": 0
+   },
+   {
+    "column": "identifier",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "���Ա�ʶ�� (��: FwVer, CpStatus)",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�������� (��: �̼��汾)",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "value",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ֵ",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "data_type",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�������� (��: text, int, float, bool)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "unit",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��λ���� (��: ��, %)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "unit_name",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��λ���� (��: ���϶�, �ٷֱ�)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�����ϱ�/����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_device_raw_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸���",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "home_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ͥID��0 - �豸δ�󶨼�ͥ��",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "data_type",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "data_content",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼ�������� (JSON�ַ���)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ݽ���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_elders": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "elder_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "elder_card",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "��������֤��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "telephone",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ϵ�绰",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "home_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�����ļ�ͥID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_homes": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "��ͥID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "home_name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��ͥ����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "inst_address",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��װ��ϸ��ַ",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "inst_district",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��װ��������",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "inst_latitude",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��װλ��γ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "inst_longitude",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��װλ�þ�γ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "telephone",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ͥ��ϵ�绰",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "elder_card",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������֤��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "address",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ַ",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "address_detail",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ϸ��ַ",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "project_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "������ĿID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_home_contacts": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "��ϵ��ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "home_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�����ļ�ͥID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "telephone",
+    "type": "varchar(20)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "������ϵ�˵绰",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "relation_ship",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�����˵Ĺ�ϵ",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "order",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "����Ȩ��(����ԽСԽ��ǰ)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_products": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "��ƷID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��Ʒ����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_model",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��Ʒ�ͺ�",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "fall_projects": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "��ĿID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "project_name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��Ŀ����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "hardware_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "account",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�˺�",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "br",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����Ƶ��",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "hr",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "tp",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "isBed",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ƿ��ڴ���",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "sleepReport",
+    "type": "json",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯�߱���",
+    "dataType": "json",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "body_movement",
+    "type": "smallint(6)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�嶯��־(0:��ֹ, 1:�嶯)",
+    "dataType": "smallint",
+    "maxLen": null,
+    "numPrecision": 5,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_bed_info": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸Ψһ��־",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "db_name",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ݿ�����",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "bed_width",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����(����)",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "mattress_thickness",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������(����)",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "sleep_env",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯�߻��� 0-����˯ 1-˫��˯",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "updated_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼ������(�Ų���)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "bed_time",
+    "type": "time",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��˯ʱ��",
+    "dataType": "time",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "wake_time",
+    "type": "time",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ʱ��",
+    "dataType": "time",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "deep_sleep_minutes",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "��˯�߷�����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "light_sleep_minutes",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "ǳ˯�߷�����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "rem_sleep_minutes",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "REM˯�߷�����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_efficiency",
+    "type": "decimal(5,2)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0.00",
+    "comment": "˯��Ч��(%)",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 5,
+    "numScale": 2
+   },
+   {
+    "column": "sleep_interruptions",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "˯���жϴ���",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "avg_temperature",
+    "type": "decimal(3,1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0.0",
+    "comment": "ƽ������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 1
+   },
+   {
+    "column": "avg_heart_rate",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "ƽ������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "max_heart_rate",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "min_heart_rate",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "temperature",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ������",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "sleep_data",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯����ϸJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "heart_rate",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ʵʱ����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "breath_rate",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����Ƶ��",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "is_in_bed",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ƿ��ڴ���",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "resting_hr",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ���� (�����ܱ�����ͼ)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "apnea_count",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣ���� (�����±��쳣����ͳ��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_score",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯������ (����Ѱ�����/���˯����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "record_date",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "���ݶ�Ӧ��ҵ������",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "���ݴ���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_device_status_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "iot_id",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "IoT�豸Ψһ��ʶ",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "status",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸״̬ (online / offline)",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "client_ip",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ͻ���IP��ַ",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����ʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "utc_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "UTCʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "last_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����Ծʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "utc_last_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���UTCʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "MQTT Topic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_monitor_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸ID (��Ӧ items.id.value)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "MQTT Topic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸���� (��Ӧ items.DeviceName.value)",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "heart_rate",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "���� (bpm)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "respiratory_rate",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "������ (bpm)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "hrv",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "HRV (���ʱ�����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_stage_raw",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "˯�߷���ԭʼֵ (D): 0-��ʼ��, 1-����, 2-REM, 3-ǳ˯, 4-��˯",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "apnea_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "������ͣʱ�� (��) (E)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "firmware_version",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�̼��汾 (Version)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "signal_amplitude",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�źŷ��� (Amp_value) 0-10000+",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "people_flag_raw",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "������ڱ�ʶԭʼֵ (O)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "rssi",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "-100",
+    "comment": "�ź�ǿ�� (dBm)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "moving_status",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�嶯״̬ (moving): 0-��, 1-С, 2-��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_time_str",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ϱ���ʱ���ַ��� (time_now)",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_monitor_device_map": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "hardware_sn",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "Ӳ��SN",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "ҵ���豸��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_model",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ʒ�ͺ�",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "remark",
+    "type": "varchar(200)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ע",
+    "dataType": "varchar",
+    "maxLen": 200,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_sleep_report_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "bluetooth_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "date",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "sleep_score",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯��ʱ��(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "bed_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Դ�ʱ��(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "deep_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��˯ʱ��(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "light_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ǳ˯ʱ��(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_latency",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��˯Ǳ����(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "wake_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��(����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_efficiency",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯��Ч��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "sleep_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��˯ʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "gotobed_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ϴ�ʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "getoffbed_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�´�ʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "wake_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "mood",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ֵ",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "tiredness",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƣ�Ͷ�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "respiration_score",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "ave_hr",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "ave_br",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ƽ��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "hrv",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "HRV ���ʱ�����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "max_hr",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "min_hr",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��С����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "max_br",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "min_br",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��С������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "heart_hp",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ʽ�������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "moving_num",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�嶯����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "moving_index",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�嶯ָ��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "moving_array",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�嶯����(0/1�ַ���)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "apnea_num",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣ����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "apnea_duration_max",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣ���ʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "apnea_duration_average",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣƽ��ʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "ahi",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "AHI ������ͣ��ͨ��ָ��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "wake_num",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "ambulation_num",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ߴ���",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "onbed_valid",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ڴ���Ч��ʶ",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sleep_valid",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯����Ч��ʶ",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "brs",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����������(JSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hrs",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������(JSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "stages",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "˯�߷�������(JSON): [start,end,type]",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "apn_lens",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣʱ������(JSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "apn_begins",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������ͣ��ʼʱ������(JSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hr_br_time_split_point",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����/������ʱ��ָ������(JSON)",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "MQTT Topic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "health_warning_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_id_num",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸id�������֣�ͬAPI�ӿ�device_name���壬���ڿ��������",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "warning_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ���� (0.������ 1.���� 2.�봲 3.�豸���� 4.�豸����)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "warning_type_str",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ�������ģ�������Ԥ��/����Ԥ��/�봲Ԥ��/�豸����/�豸���ߣ�",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "title",
+    "type": "varchar(200)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ����",
+    "dataType": "varchar",
+    "maxLen": 200,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "content",
+    "type": "varchar(500)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ����",
+    "dataType": "varchar",
+    "maxLen": 500,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "phone",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ֻ���",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_type",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_time",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��ԭ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "warning_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "MQTT Topic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "inventory_records": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "��¼ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "order_number",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "UNI",
+    "default": null,
+    "comment": "��ⵥ��",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "entry_time",
+    "type": "datetime",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "item_name",
+    "type": "varchar(100)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "��Ʒ����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "quantity",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "item_code",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ʒ���",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "signature_image",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�����ǩ��ͼƬ·��",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "pickup_image",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ȡ��ͼ·��",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "updated_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_command_log": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "Ŀ���豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "cmd_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ָ������ 0��Ԫ�� 1����MQTT 2��ѯMQTT 3��״̬ 4¼������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "seq",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "ָ�����",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "command_payload",
+    "type": "text",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�·�������JSON",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "status",
+    "type": "varchar(16)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "sent/success/fail/timeout/no_ack",
+    "dataType": "varchar",
+    "maxLen": 16,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "ack_msg",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ACK�е�msg�ֶ�",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "ack_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ACK����JSON",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "sent_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "�·�ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "ack_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�յ�ACKʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_coord_point_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "report_id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "����l6_coord_report_data.id",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_batch_code",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������κ�",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "ts",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "pt",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ա���� 1-���� 2-����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "sc",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���񳡾��������Ǵ������ӣ�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "x",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "X����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "y",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Y����",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "lv",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������Ծ�ȣ��������ϱ���",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_coord_report_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "message_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ǳ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_batch_code",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������κ�",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_start_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʼʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_end_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "data_start_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ݵĿ�ʼʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "data_end_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ݵĽ���ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "stat_a",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��A������ʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_b",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��B������ʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_c",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��C������0~50cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_d",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��D������51~100cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_e",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��E������101~150cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_f",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��F������151~200cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_g",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��G������201~250cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_h",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��H������251~300cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_i",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��I������301~350cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "stat_j",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ͳ��J������351~400cmʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "coord_count",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������Ϣ���������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_device_status_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "msg_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ϱ���Ϣ��ʶ",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "message_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_status",
+    "type": "smallint(6)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����״̬ 0-������ 1-������",
+    "dataType": "smallint",
+    "maxLen": null,
+    "numPrecision": 5,
+    "numScale": 0
+   },
+   {
+    "column": "battery_level",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���� 0-100",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "signal_quality",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ź����� 0-100",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_gps_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "message_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ǳ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "latitude",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "γ��",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "longitude",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "gps_date_time",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "GPSʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "source",
+    "type": "varchar(4)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��λ��Դ 0-GPS 1-4Gģ��",
+    "dataType": "varchar",
+    "maxLen": 4,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "signal",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ź�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "service_batch_code",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_power_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "message_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ���ͣ�1=���� 2=�ػ���",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ǳ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "open_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "close_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ػ�ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "self_check_status",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Լ�״̬λ����ԭʼֵ",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "reset_reason",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������λԭ��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "fault_flags",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������Լ����λ",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "has_fault",
+    "type": "smallint(6)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ƿ���� 0-�� 1-��",
+    "dataType": "smallint",
+    "maxLen": null,
+    "numPrecision": 5,
+    "numScale": 0
+   },
+   {
+    "column": "s3_version",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "S3�̼��汾��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "v3_version",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "V3�̼��汾��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "sky_version",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "SKY�̼��汾��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hardware_version",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Ӳ���汾��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "iccid",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "4G������",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_recording_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "message_type",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ����",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ǳ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_batch_code",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "service_start_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʼʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_end_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "file_url",
+    "type": "varchar(512)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "¼���ļ�OSS��ַ",
+    "dataType": "varchar",
+    "maxLen": 512,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "file_name",
+    "type": "varchar(128)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�ļ���",
+    "dataType": "varchar",
+    "maxLen": 128,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l6_service_data": [
+   {
+    "column": "id",
+    "type": "bigint(20)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "message_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "json��Ϣ���ͣ�4=��ʼ���� 5=��������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸�ǳƣ�����deviceId�ֶΣ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_batch_code",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "service_start_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ʼʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "service_end_date",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ʱ��",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "disabled_grade",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ʧ�ܵȼ�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "received_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����������ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l7p_device_status_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸id",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "iot_id",
+    "type": "varchar(128)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������豸��Ψһid",
+    "dataType": "varchar",
+    "maxLen": 128,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "status",
+    "type": "varchar(16)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸״̬",
+    "dataType": "varchar",
+    "maxLen": 16,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "client_ip",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������豸������ip",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "offline_reason_code",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���������ߴ�����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "time",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣʱ�䣨����ʱ�䣩",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "utc_time",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣʱ�䣨��������ʱ�䣩",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "last_time",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣʱ�䣨����ʱ�䣩�������timeһ��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "utc_last_time",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣʱ�䣨��������ʱ�䣩�������utcTimeһ��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON���Ķ��״洢",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "create_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ʱ�䣨������ʱ�䣩",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l7p_monitor_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_type",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "iot_id",
+    "type": "varchar(128)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "IoT�豸Ψһ��ʶ",
+    "dataType": "varchar",
+    "maxLen": 128,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "request_id",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "check_failed_data",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ݸ�ʽ��������",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "gmt_create",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ����ʱ��",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸����ʶ��",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "sensitivity",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "������",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "distance_back_wall",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�󷽵ļ�ⷶΧ(�豸�Ƶķ���",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "version",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Version",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_id_str",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸ID",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "distance_front_wall",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ǰ���ļ�ⷶΧ���豸�Ƶķ���",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "people_flag",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��Ա����",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "height",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�״ﰲװ�߶�",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "distance_right_wall",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�Ҳ�ļ�ⷶΧ����װ��ĳ�����ʱ���˵��ұߣ�",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "distance_left_wall",
+    "type": "float",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ļ�ⷶΧ����װ��ĳ�����ʱ���˵���ߣ�",
+    "dataType": "float",
+    "maxLen": null,
+    "numPrecision": 12,
+    "numScale": null
+   },
+   {
+    "column": "nickname",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸���",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON���Ķ��״洢",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "create_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l7p_trace_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸����ʶ",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "product_key",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��ƷKey",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "frame_count",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "����֡��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "person_total",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�����ۼ��˴�",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "person_ids",
+    "type": "varchar(512)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�������ֹ���������Աidȥ���б�",
+    "dataType": "varchar",
+    "maxLen": 512,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "frames_json",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֡����JSON����",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON���Ķ��״洢",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "create_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "l7p_warning_data": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_name",
+    "type": "varchar(64)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�豸����",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_id_str",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸id",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "device_type",
+    "type": "varchar(64)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "�豸���ͣ�",
+    "dataType": "varchar",
+    "maxLen": 64,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "content",
+    "type": "varchar(512)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ����",
+    "dataType": "varchar",
+    "maxLen": 512,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "date_time",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "Ԥ��ʱ��",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "title",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "֪ͨ����",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "warning_type",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Ԥ������ 0-����Ԥ�� 1-פ��Ԥ�� 2-����Ԥ��",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "warning_type_str",
+    "type": "varchar(32)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "Ԥ����������",
+    "dataType": "varchar",
+    "maxLen": 32,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "topic",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��Ϣ��ԴTopic",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "raw_payload",
+    "type": "text",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "ԭʼJSON���Ķ��״洢",
+    "dataType": "text",
+    "maxLen": 65535,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "create_time",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "���ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "users": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "username",
+    "type": "varchar(50)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "hashed_password",
+    "type": "varchar(255)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "",
+    "dataType": "varchar",
+    "maxLen": 255,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "account",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "UNI",
+    "default": null,
+    "comment": "",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "account_type",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "role",
+    "type": "varchar(20)",
+    "nullable": "YES",
+    "key": "",
+    "default": "INDIVIDUAL",
+    "comment": "�����û�/��������Ա",
+    "dataType": "varchar",
+    "maxLen": 20,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "nursing_home_id",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������ԺID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "nursing_home_name",
+    "type": "varchar(100)",
+    "nullable": "YES",
+    "key": "",
+    "default": null,
+    "comment": "��������Ժ����",
+    "dataType": "varchar",
+    "maxLen": 100,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "project_id",
+    "type": "bigint(20)",
+    "nullable": "YES",
+    "key": "MUL",
+    "default": null,
+    "comment": "��������ĿID",
+    "dataType": "bigint",
+    "maxLen": null,
+    "numPrecision": 19,
+    "numScale": 0
+   },
+   {
+    "column": "created_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ],
+  "user_alarm_config": [
+   {
+    "column": "id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "PRI",
+    "default": null,
+    "comment": "����ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "user_id",
+    "type": "int(11)",
+    "nullable": "NO",
+    "key": "MUL",
+    "default": null,
+    "comment": "�������û�ID",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "device_id",
+    "type": "varchar(50)",
+    "nullable": "NO",
+    "key": "",
+    "default": null,
+    "comment": "�������豸ID",
+    "dataType": "varchar",
+    "maxLen": 50,
+    "numPrecision": null,
+    "numScale": null
+   },
+   {
+    "column": "is_phone_alert_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�绰Ԥ���ܿ���(0:��, 1:��)",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "is_hr_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "����Ԥ������",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "hr_max",
+    "type": "decimal(3,0)",
+    "nullable": "YES",
+    "key": "",
+    "default": "120",
+    "comment": "��������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "hr_min",
+    "type": "decimal(3,0)",
+    "nullable": "YES",
+    "key": "",
+    "default": "50",
+    "comment": "��������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "is_br_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "����Ԥ������",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "br_max",
+    "type": "decimal(2,0)",
+    "nullable": "YES",
+    "key": "",
+    "default": "24",
+    "comment": "����Ƶ������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 2,
+    "numScale": 0
+   },
+   {
+    "column": "br_min",
+    "type": "decimal(2,0)",
+    "nullable": "YES",
+    "key": "",
+    "default": "8",
+    "comment": "����Ƶ������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 2,
+    "numScale": 0
+   },
+   {
+    "column": "is_tp_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "����Ԥ������",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "tp_max",
+    "type": "decimal(3,1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "38.5",
+    "comment": "��������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 1
+   },
+   {
+    "column": "tp_min",
+    "type": "decimal(3,1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "35.0",
+    "comment": "��������",
+    "dataType": "decimal",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 1
+   },
+   {
+    "column": "is_off_bed_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "�봲����Ԥ������",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "off_bed_duration",
+    "type": "int(11)",
+    "nullable": "YES",
+    "key": "",
+    "default": "1800",
+    "comment": "�봲����ʱ��(��)",
+    "dataType": "int",
+    "maxLen": null,
+    "numPrecision": 10,
+    "numScale": 0
+   },
+   {
+    "column": "is_fall_alert_enabled",
+    "type": "tinyint(1)",
+    "nullable": "YES",
+    "key": "",
+    "default": "0",
+    "comment": "������������(0:��, 1:��)",
+    "dataType": "tinyint",
+    "maxLen": null,
+    "numPrecision": 3,
+    "numScale": 0
+   },
+   {
+    "column": "updated_at",
+    "type": "datetime",
+    "nullable": "YES",
+    "key": "",
+    "default": "CURRENT_TIMESTAMP",
+    "comment": "����ʱ��",
+    "dataType": "datetime",
+    "maxLen": null,
+    "numPrecision": null,
+    "numScale": null
+   }
+  ]
+ },
+ "indexes": {
+  "abnormal_records": [
+   {
+    "index": "ix_abnormal_records_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_abnormal_records_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "alarm_logs": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "alembic_version": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "version_num"
+    ]
+   }
+  ],
+  "app_versions": [
+   {
+    "index": "ix_app_versions_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "ix_app_versions_platform",
+    "columns": [
+     "platform"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "beds": [
+   {
+    "index": "device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_beds_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "uq_floor_room_bed",
+    "columns": [
+     "floor_name",
+     "room_name",
+     "bed_name"
+    ]
+   },
+   {
+    "index": "user_id",
+    "columns": [
+     "user_id"
+    ]
+   }
+  ],
+  "call_records": [
+   {
+    "index": "ix_call_records_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "ix_call_records_session_id",
+    "columns": [
+     "session_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "clients": [
+   {
+    "index": "ix_clients_client_id",
+    "columns": [
+     "client_id"
+    ]
+   },
+   {
+    "index": "ix_clients_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "daily_sleep_stats": [
+   {
+    "index": "ix_daily_sleep_stats_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_daily_sleep_stats_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "devices": [
+   {
+    "index": "ix_devices_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_devices_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "device_shares": [
+   {
+    "index": "ix_device_shares_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_device_shares_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "ix_device_shares_user_id",
+    "columns": [
+     "user_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "uq_device_user",
+    "columns": [
+     "device_id",
+     "user_id"
+    ]
+   }
+  ],
+  "emergency_contacts": [
+   {
+    "index": "ix_emergency_contacts_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "ix_emergency_contacts_user_id",
+    "columns": [
+     "user_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "uq_device_priority",
+    "columns": [
+     "device_id",
+     "priority"
+    ]
+   }
+  ],
+  "fall_alarm_records": [
+   {
+    "index": "fall_alarm_records_ibfk_1",
+    "columns": [
+     "product_id"
+    ]
+   },
+   {
+    "index": "fk_alarm_home",
+    "columns": [
+     "home_id"
+    ]
+   },
+   {
+    "index": "fk_alarm_project",
+    "columns": [
+     "project_id"
+    ]
+   },
+   {
+    "index": "ix_fall_alarm_records_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_fall_alarm_records_identifier",
+    "columns": [
+     "alarm_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_devices": [
+   {
+    "index": "fall_devices_ibfk_1",
+    "columns": [
+     "product_id"
+    ]
+   },
+   {
+    "index": "home_id",
+    "columns": [
+     "home_id"
+    ]
+   },
+   {
+    "index": "ix_fall_devices_device_sn",
+    "columns": [
+     "device_sn"
+    ]
+   },
+   {
+    "index": "ix_fall_devices_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "project_id",
+    "columns": [
+     "project_id"
+    ]
+   }
+  ],
+  "fall_device_properties": [
+   {
+    "index": "device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_device_raw_data": [
+   {
+    "index": "fall_device_raw_data_ibfk_1",
+    "columns": [
+     "product_id"
+    ]
+   },
+   {
+    "index": "idx_device_time",
+    "columns": [
+     "device_name",
+     "created_at"
+    ]
+   },
+   {
+    "index": "ix_fall_device_raw_data_data_type",
+    "columns": [
+     "data_type"
+    ]
+   },
+   {
+    "index": "ix_fall_device_raw_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_fall_device_raw_data_home_id",
+    "columns": [
+     "home_id"
+    ]
+   },
+   {
+    "index": "ix_fall_device_raw_data_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_elders": [
+   {
+    "index": "home_id",
+    "columns": [
+     "home_id"
+    ]
+   },
+   {
+    "index": "ix_fall_elders_elder_card",
+    "columns": [
+     "elder_card"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_homes": [
+   {
+    "index": "idx_project_id",
+    "columns": [
+     "project_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_home_contacts": [
+   {
+    "index": "ix_fall_home_contacts_home_id",
+    "columns": [
+     "home_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "fall_products": [
+   {
+    "index": "ix_fall_products_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "product_id",
+    "columns": [
+     "product_id"
+    ]
+   }
+  ],
+  "fall_projects": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "hardware_data": [
+   {
+    "index": "ix_hardware_data_account",
+    "columns": [
+     "account"
+    ]
+   },
+   {
+    "index": "ix_hardware_data_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_bed_info": [
+   {
+    "index": "ix_health_bed_info_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_data": [
+   {
+    "index": "idx_device_record_date",
+    "columns": [
+     "device_id",
+     "record_date"
+    ]
+   },
+   {
+    "index": "ix_health_data_record_date",
+    "columns": [
+     "record_date"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_device_status_data": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_monitor_data": [
+   {
+    "index": "idx_device_time",
+    "columns": [
+     "device_id",
+     "received_at"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_monitor_device_map": [
+   {
+    "index": "ix_health_monitor_device_map_device_id",
+    "columns": [
+     "device_id"
+    ]
+   },
+   {
+    "index": "ix_health_monitor_device_map_hardware_sn",
+    "columns": [
+     "hardware_sn"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_sleep_report_data": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "health_warning_data": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "inventory_records": [
+   {
+    "index": "order_number",
+    "columns": [
+     "order_number"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_command_log": [
+   {
+    "index": "idx_l6_cmd_device_time",
+    "columns": [
+     "device_name",
+     "sent_at"
+    ]
+   },
+   {
+    "index": "ix_l6_command_log_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_command_log_seq",
+    "columns": [
+     "seq"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_coord_point_data": [
+   {
+    "index": "idx_l6_coord_point_device_ts",
+    "columns": [
+     "device_name",
+     "ts"
+    ]
+   },
+   {
+    "index": "idx_l6_coord_point_report",
+    "columns": [
+     "report_id"
+    ]
+   },
+   {
+    "index": "ix_l6_coord_point_data_report_id",
+    "columns": [
+     "report_id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_coord_report_data": [
+   {
+    "index": "idx_l6_coord_report_device_time",
+    "columns": [
+     "device_name",
+     "received_at"
+    ]
+   },
+   {
+    "index": "ix_l6_coord_report_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_coord_report_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_device_status_data": [
+   {
+    "index": "idx_l6_status_device_time",
+    "columns": [
+     "device_name",
+     "received_at"
+    ]
+   },
+   {
+    "index": "ix_l6_device_status_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_device_status_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_gps_data": [
+   {
+    "index": "idx_l6_gps_device_time",
+    "columns": [
+     "device_name",
+     "gps_date_time"
+    ]
+   },
+   {
+    "index": "ix_l6_gps_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_gps_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_power_data": [
+   {
+    "index": "idx_l6_power_device_time",
+    "columns": [
+     "device_name",
+     "received_at"
+    ]
+   },
+   {
+    "index": "ix_l6_power_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_power_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_recording_data": [
+   {
+    "index": "idx_l6_recording_device_batch",
+    "columns": [
+     "device_name",
+     "service_batch_code"
+    ]
+   },
+   {
+    "index": "idx_l6_recording_device_time",
+    "columns": [
+     "device_name",
+     "received_at"
+    ]
+   },
+   {
+    "index": "ix_l6_recording_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_recording_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l6_service_data": [
+   {
+    "index": "idx_l6_service_device_batch",
+    "columns": [
+     "device_name",
+     "service_batch_code"
+    ]
+   },
+   {
+    "index": "idx_l6_service_device_time",
+    "columns": [
+     "device_name",
+     "received_at"
+    ]
+   },
+   {
+    "index": "ix_l6_service_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l6_service_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l7p_device_status_data": [
+   {
+    "index": "idx_l7p_status_device_time",
+    "columns": [
+     "device_name",
+     "time"
+    ]
+   },
+   {
+    "index": "idx_l7p_status_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "idx_l7p_status_status",
+    "columns": [
+     "status"
+    ]
+   },
+   {
+    "index": "ix_l7p_device_status_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l7p_device_status_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l7p_monitor_data": [
+   {
+    "index": "idx_l7p_monitor_device_time",
+    "columns": [
+     "device_name",
+     "create_time"
+    ]
+   },
+   {
+    "index": "idx_l7p_monitor_people_flag",
+    "columns": [
+     "people_flag"
+    ]
+   },
+   {
+    "index": "ix_l7p_monitor_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "ix_l7p_monitor_data_product_key",
+    "columns": [
+     "product_key"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l7p_trace_data": [
+   {
+    "index": "idx_l7p_trace_device_time",
+    "columns": [
+     "device_name",
+     "create_time"
+    ]
+   },
+   {
+    "index": "ix_l7p_trace_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "l7p_warning_data": [
+   {
+    "index": "idx_l7p_warning_datetime",
+    "columns": [
+     "date_time"
+    ]
+   },
+   {
+    "index": "idx_l7p_warning_device_type",
+    "columns": [
+     "device_name",
+     "warning_type"
+    ]
+   },
+   {
+    "index": "ix_l7p_warning_data_device_name",
+    "columns": [
+     "device_name"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "users": [
+   {
+    "index": "account",
+    "columns": [
+     "account"
+    ]
+   },
+   {
+    "index": "fk_user_project",
+    "columns": [
+     "project_id"
+    ]
+   },
+   {
+    "index": "idx_users_account",
+    "columns": [
+     "account"
+    ]
+   },
+   {
+    "index": "ix_users_id",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   }
+  ],
+  "user_alarm_config": [
+   {
+    "index": "PRIMARY",
+    "columns": [
+     "id"
+    ]
+   },
+   {
+    "index": "user_id_2",
+    "columns": [
+     "user_id",
+     "device_id"
+    ]
+   }
+  ]
+ }
+}

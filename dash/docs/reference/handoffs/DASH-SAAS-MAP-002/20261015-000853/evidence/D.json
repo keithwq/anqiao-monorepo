@@ -1,0 +1,36 @@
+{
+  "probe": "D",
+  "searched": [
+    "isDemo",
+    "space",
+    "name/fullName/displayName",
+    "bedId/bedNo/displayNumber"
+  ],
+  "sources": [
+    "A authenticated summary",
+    "B authenticated financial-status"
+  ],
+  "scan": {
+    "A": {
+      "keyCount": 26,
+      "hits": {
+        "isDemo": [],
+        "space": [],
+        "name": [],
+        "bed": []
+      },
+      "hitCount": 0
+    },
+    "B": {
+      "keyCount": 21,
+      "hits": {
+        "isDemo": [],
+        "space": [],
+        "name": [],
+        "bed": []
+      },
+      "hitCount": 0
+    }
+  },
+  "note": "0 hits are recorded as 0 hits; no inferred fields were added"
+}

@@ -1,0 +1,298 @@
+{
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "ranAt": "2026-10-13T06:55:17.357Z",
+  "assertions": [
+    {
+      "name": "001-title",
+      "ok": true,
+      "detail": "title"
+    },
+    {
+      "name": "001-demo-badge",
+      "ok": true,
+      "detail": "demo badge"
+    },
+    {
+      "name": "001-snapshot-time-explicit",
+      "ok": true,
+      "detail": "snapshot time ISO"
+    },
+    {
+      "name": "001-snapshot-valid-until",
+      "ok": true,
+      "detail": "valid until"
+    },
+    {
+      "name": "001-card-coverage",
+      "ok": true,
+      "detail": "coverage card"
+    },
+    {
+      "name": "001-card-runtime",
+      "ok": true,
+      "detail": "runtime card"
+    },
+    {
+      "name": "001-card-quality",
+      "ok": true,
+      "detail": "quality card"
+    },
+    {
+      "name": "001-card-alerts",
+      "ok": true,
+      "detail": "alerts card"
+    },
+    {
+      "name": "001-status-7",
+      "ok": true,
+      "detail": "7 statuses"
+    },
+    {
+      "name": "001-values",
+      "ok": true,
+      "detail": "aggregate values"
+    },
+    {
+      "name": "001-no-stale-fallback",
+      "ok": true,
+      "detail": "no ops content leaked"
+    },
+    {
+      "name": "002-start-ops",
+      "ok": true,
+      "detail": "ops page"
+    },
+    {
+      "name": "002-modal-title",
+      "ok": true,
+      "detail": "modal opened"
+    },
+    {
+      "name": "002-url-perspective-device",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=device"
+    },
+    {
+      "name": "002-device-shown",
+      "ok": true,
+      "detail": "device dashboard"
+    },
+    {
+      "name": "003-url-perspective-operations",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=operations"
+    },
+    {
+      "name": "003-ops-shown",
+      "ok": true,
+      "detail": "ops dashboard"
+    },
+    {
+      "name": "004-url-unchanged",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=operations"
+    },
+    {
+      "name": "004-ops-still",
+      "ok": true,
+      "detail": "ops still shown"
+    },
+    {
+      "name": "004-error-alert",
+      "ok": true,
+      "detail": "error alert shown"
+    },
+    {
+      "name": "004-cancel-closes-modal",
+      "ok": true,
+      "detail": "modal closed"
+    },
+    {
+      "name": "004-cancel-ops-same",
+      "ok": true,
+      "detail": "ops still after cancel"
+    },
+    {
+      "name": "004-cancel-no-api-request",
+      "ok": true,
+      "detail": "requests before=3 after=3"
+    },
+    {
+      "name": "B-url-foo-ignored-device",
+      "ok": true,
+      "detail": "foo=bar ignored, device shown"
+    },
+    {
+      "name": "B-url-invalid-fallback-ops",
+      "ok": true,
+      "detail": "invalid perspective → ops"
+    },
+    {
+      "name": "006-device-space-real-url",
+      "ok": true,
+      "detail": "space=real in URL"
+    },
+    {
+      "name": "006-device-shows-not-connected",
+      "ok": false,
+      "detail": "真实数据未接入 shown?"
+    },
+    {
+      "name": "006-device-demo-badge-present",
+      "ok": true,
+      "detail": "demo badge present"
+    },
+    {
+      "name": "006-device-demo-values-present",
+      "ok": true,
+      "detail": "demo aggregates visible?"
+    },
+    {
+      "name": "006-ops-real-not-connected",
+      "ok": true,
+      "detail": "ops real shows 真实数据未接入"
+    },
+    {
+      "name": "006-ops-real-no-demo-numbers",
+      "ok": true,
+      "detail": "no demo numbers in real"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "status": 403,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "type": "response"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "method": "GET",
+      "type": "request"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "status": 503,
+      "type": "response"
+    }
+  ]
+}

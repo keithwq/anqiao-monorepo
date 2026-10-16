@@ -1,0 +1,34 @@
+{
+  "probe": "C",
+  "method": "GET",
+  "session": "absent",
+  "summary": {
+    "path": "/api/v1/billing/summary",
+    "httpStatus": 401,
+    "body": {
+      "ok": false,
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "会话无效或已过期",
+        "retryable": false,
+        "requestId": "1ec43e49-ba94-4ca8-a136-06fac14d59fe"
+      }
+    },
+    "amountKeysPresent": false
+  },
+  "financial": {
+    "path": "/api/v1/discharge/admissions/{admissionId}/financial-status",
+    "httpStatus": 401,
+    "body": {
+      "ok": false,
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "会话无效或已过期",
+        "retryable": false,
+        "requestId": "802bf7e7-26ec-4bb7-aada-7f89f68f1e52"
+      }
+    },
+    "amountKeysPresent": false
+  },
+  "rejectedWithoutAmount": true
+}

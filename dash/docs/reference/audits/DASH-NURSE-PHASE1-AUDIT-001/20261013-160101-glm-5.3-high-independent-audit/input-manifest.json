@@ -1,0 +1,40 @@
+{
+  "kind": "audit-input-manifest",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "implementationSession": "gemini-3.8-flash-20261013-140000",
+  "generatedAt": "2026-10-13T16:01:01+08:00",
+  "generatedBy": "独立审计会话自行计算（Get-FileHash SHA256，Windows PowerShell）",
+  "note": "审计任务包引用的 docs/engineering/task-packages/DASH-NURSE-PHASE1-AUDIT-001.inputs.json 在审计执行时不存在（前一审计 run 20261013-154735 目录内有等价 manifest）。本审计会话在执行前独立重算了全部冻结输入的 SHA-256 并与本文件一并落盘；此为与任务包预期位置的偏差，交回架构方知悉。",
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-AUDIT-001.md",
+      "sha256": "C4C0B6B8FB3F73C1D523F5CEEA989CDEA94D9D7CA7902842E58FED4E19E21414",
+      "matchWithPriorManifest": true
+    },
+    {
+      "path": "docs/spec/nurse-station-phase1.md",
+      "sha256": "9FC2CC39558A9BB18D8DAE6AC3B8E2E195E9E3BAD81ED1F2C2032FDD4436839F",
+      "matchWithImplementationReport": true
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.md",
+      "sha256": "AF69F7460056ACFC846B1553198DED0A1A14D3283DA230398C546B560B72F583",
+      "matchWithImplementationReport": true
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-NURSE-PHASE1-001/20261013-140000/report.md",
+      "sha256": "23F6FD0B87D2B51AF8E84EA9214FB5BA4FD614151081707AF8CECCF2355D333D",
+      "matchWithPriorManifest": true
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E",
+      "matchWithImplementationReport": true
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.inputs.json",
+      "sha256": "E8E7F5C50FB01D9BC35CAD3CA2EB13CBC0FFE92CB39BBECFF000037F8258CA4F",
+      "note": "实施包输入清单，供对照"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+command: npm run lint
+startedAt: 2026-10-14 23:37:51.346 +08:00
+cwd: D:\Project\中科安樵\dash
+
+
+> lint
+> vue-tsc --noEmit && eslint .
+
+
+endedAt: 2026-10-14 23:37:55.695 +08:00
+exitCode: 0

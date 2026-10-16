@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计稿 · 大厅 · 机构运营维度 · 1920×1080</title>
+<style>
+  /* ============ 令牌（与 docs/design/tokens.css 同步，行内保可移植） ============ */
+  :root{
+    --dk-bg:#070D1C; --dk-bg-2:#0B1426; --dk-panel:#101B31; --dk-panel-2:#14233F;
+    --dk-line:#223355; --dk-ink:#EAF2FF; --dk-ink-2:#93A7C4; --dk-ink-3:#5F728F;
+    --dk-brand:#38E1FF; --dk-brand-deep:#2E7CF6; --dk-ok:#2EE6A8; --dk-warn:#FFB454;
+    --dk-danger:#FF5C74; --dk-violet:#9B8CFF;
+    --font-zh:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-num:"Bahnschrift","DIN Alternate","Inter","PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#04070F;font-family:var(--font-zh);color:var(--dk-ink)}
+  .num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  /* ============ 1920×1080 画布 + 自适应缩放 ============ */
+  #stage{width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;background:var(--dk-bg)}
+  /* 背景：顶部径向微光 + 细网格 */
+  #stage::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(1200px 420px at 50% -8%, rgba(56,225,255,.10), transparent 60%),
+    radial-gradient(900px 380px at 88% 108%, rgba(46,124,246,.08), transparent 60%);}
+  #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    repeating-linear-gradient(0deg, rgba(56,225,255,.028) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(56,225,255,.028) 0 1px, transparent 1px 64px);}
+  .inner{position:absolute;inset:0;padding:0 40px;display:flex;flex-direction:column;z-index:1}
+
+  /* ============ 页眉 HallChrome（高 84 + 标线） ============ */
+  header{height:84px;display:flex;align-items:center;justify-content:space-between;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--dk-brand) 18%,var(--dk-brand-deep) 82%,transparent);opacity:.55}
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo{width:44px;height:44px;border-radius:10px;border:1px solid var(--dk-line);display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--dk-panel),var(--dk-panel-2))}
+  .brand .t1{font-size:34px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(90deg,#EAF2FF,var(--dk-brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand .t2{margin-top:2px;font-size:13px;color:var(--dk-ink-2);letter-spacing:2px}
+  .h-right{display:flex;align-items:center;gap:12px}
+  .chip{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--dk-line);
+    font-size:14px;background:rgba(16,27,49,.7)}
+  .chip.demo{color:var(--dk-warn);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.08)}
+  .chip.live{color:var(--dk-ok)}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .dot.ok{background:var(--dk-ok);box-shadow:0 0 8px var(--dk-ok)}
+  .clock{text-align:right;line-height:1.35;margin-right:4px}
+  .clock .a{font-size:14px;color:var(--dk-ink-2)}
+  .clock .b{font-size:16px;color:var(--dk-ink)}
+  .switch-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;cursor:pointer;
+    border:1px solid rgba(56,225,255,.5);background:rgba(56,225,255,.10);color:var(--dk-brand);font-size:15px;font-weight:600}
+  .ghost-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;
+    border:1px solid var(--dk-line);background:rgba(16,27,49,.7);color:var(--dk-ink-2);cursor:pointer}
+
+  /* ============ 布局骨架 ============ */
+  main{flex:1;display:flex;flex-direction:column;gap:24px;padding:24px 0 20px}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:192px}
+  .row-2{display:grid;grid-template-columns:5fr 7fr;gap:24px;height:344px}
+  .row-3{display:grid;grid-template-columns:7fr 5fr;gap:24px;height:268px}
+  footer{height:40px;display:flex;align-items:center;justify-content:space-between;color:var(--dk-ink-3);font-size:13px;
+    border-top:1px solid rgba(34,51,85,.6)}
+
+  /* ============ 卡片/面板 ============ */
+  .card{position:relative;background:linear-gradient(160deg,var(--dk-panel),#0C1526 130%);border:1px solid var(--dk-line);
+    border-radius:12px;padding:20px 24px;display:flex;flex-direction:column}
+  .card::before{content:"";position:absolute;top:20px;left:0;width:3px;height:26px;border-radius:0 3px 3px 0;background:var(--dk-brand);opacity:.9}
+  .kicker{display:flex;align-items:center;justify-content:space-between}
+  .kicker .zh{font-size:18px;font-weight:600;color:var(--dk-ink-2)}
+  .kicker .en{font-size:12px;color:var(--dk-ink-3);letter-spacing:2px}
+  .slicetag{font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid var(--dk-line);color:var(--dk-ink-3);background:rgba(11,20,38,.6)}
+  .pr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dk-ink-3)}
+  .panel-title{font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+
+  /* KPI 卡 */
+  .kpi .value{margin-top:14px;font-size:64px;font-weight:700;line-height:1;letter-spacing:-1px}
+  .kpi .value small{font-size:22px;font-weight:500;color:var(--dk-ink-2);margin-left:6px}
+  .kpi .sub{margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+  .kpi .sub .s1{font-size:14px;color:var(--dk-ink-2)}
+  .trend{display:flex;align-items:center;gap:6px;font-size:14px}
+  .trend.up{color:var(--dk-ok)} .trend.flat{color:var(--dk-ink-3)}
+  .spark{position:absolute;right:20px;bottom:16px;opacity:.9}
+
+  /* 环形占比 */
+  .ring-wrap{display:flex;align-items:center;gap:28px;flex:1;justify-content:center}
+  .ring{position:relative;width:230px;height:230px}
+  .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .v{font-size:56px;font-weight:700;line-height:1}
+  .ring .v small{font-size:24px;color:var(--dk-ink-2)}
+  .ring .l{margin-top:8px;font-size:15px;color:var(--dk-ink-2)}
+  .legend{display:flex;flex-direction:column;gap:14px;min-width:250px}
+  .legend .li{display:flex;align-items:center;gap:10px;font-size:16px}
+  .legend .sw{width:12px;height:12px;border-radius:3px}
+  .legend .li .n{margin-left:auto;font-size:20px;font-weight:700}
+  .legend .li .pct{width:64px;text-align:right;color:var(--dk-ink-2);font-size:14px}
+  .bar-stack{margin-top:18px;height:14px;border-radius:7px;overflow:hidden;display:flex;border:1px solid var(--dk-line)}
+
+  .caption{font-size:13px;color:var(--dk-ink-3)}
+  .hr{height:1px;background:var(--dk-line);opacity:.7;margin:14px 0}
+
+  /* 趋势图 */
+  .chart{flex:1;margin-top:10px}
+
+  /* 服务/事件列表 */
+  .mrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed rgba(34,51,85,.7)}
+  .mrow:last-child{border-bottom:none}
+  .mrow .lb{font-size:16px;color:var(--dk-ink-2);width:150px}
+  .mrow .bar{flex:1;height:10px;border-radius:5px;background:var(--dk-panel-2);overflow:hidden}
+  .mrow .bar i{display:block;height:100%;border-radius:5px}
+  .mrow .v{width:170px;text-align:right;font-size:20px;font-weight:700}
+  .mrow .v small{font-size:13px;color:var(--dk-ink-3);font-weight:400}
+
+  /* 来源/公告 */
+  .kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(34,51,85,.7);font-size:14px}
+  .kv:last-child{border-bottom:none}
+  .kv .k{color:var(--dk-ink-3)} .kv .v{color:var(--dk-ink-2)}
+  .kv .v.mono{font-family:var(--font-num)}
+  .badge-src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dk-warn);
+    border:1px solid rgba(255,180,84,.45);border-radius:4px;padding:2px 8px;background:rgba(255,180,84,.08)}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="inner">
+
+  <!-- ================= 页眉 ================= -->
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="#38E1FF" stroke-width="1.5"/>
+          <path d="M7.5 12h2.4l1.2-3 1.9 6 1.2-3h2.3" stroke="#2EE6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="t1">机构运营概览</div>
+        <div class="t2">示例养老机构 · EXAMPLE ELDERCARE INSTITUTION</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="chip demo">【演示模式】</div>
+      <div class="chip live"><span class="dot ok"></span>供数正常</div>
+      <div class="clock">
+        <div class="a">快照时间 <span class="num">2026-01-15 10:32:18</span></div>
+        <div class="b">有效期至 <span class="num">10:37:18</span></div>
+      </div>
+      <button class="switch-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 8h13l-3-3M20 16H7l3 3" stroke="#38E1FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        当前：机构运营
+      </button>
+      <button class="ghost-btn" aria-label="刷新">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" stroke="#93A7C4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= KPI 行（已验收切片内容） ================= -->
+    <section class="kpi-row">
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">总床位</span><span class="slicetag">已验收切片</span></div>
+        <div class="value num">40<small>张</small></div>
+        <div class="sub"><span class="s1">东区 / 全院合计口径</span>
+          <span class="trend flat">— 无环比口径</span></div>
+        <svg class="spark" width="96" height="30" viewBox="0 0 96 30"><polyline points="0,20 14,18 28,19 42,16 56,17 70,15 84,16 96,14" fill="none" stroke="#38E1FF" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">在住</span><span class="slicetag">已验收切片</span></div>
+        <div class="value num" style="color:var(--dk-brand)">24<small>人</small></div>
+        <div class="sub"><span class="s1">占床位 60.0%</span>
+          <span class="trend up">▲ 较昨日 +1</span></div>
+        <svg class="spark" width="96" height="30" viewBox="0 0 96 30"><polyline points="0,22 14,21 28,21 42,19 56,19 70,17 84,16 96,15" fill="none" stroke="#2EE6A8" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">空闲</span><span class="slicetag">已验收切片</span></div>
+        <div class="value num" style="color:var(--dk-violet)">12<small>张</small></div>
+        <div class="sub"><span class="s1">可安排入住</span>
+          <span class="trend flat">接待可用</span></div>
+        <svg class="spark" width="96" height="30" viewBox="0 0 96 30"><polyline points="0,14 14,15 28,14 42,16 56,15 70,16 84,16 96,17" fill="none" stroke="#9B8CFF" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">预约保留</span><span class="slicetag">已验收切片</span></div>
+        <div class="value num" style="color:var(--dk-warn)">4<small>张</small></div>
+        <div class="sub"><span class="s1">7 日内预计入住</span>
+          <span class="trend flat">占位锁定期</span></div>
+        <svg class="spark" width="96" height="30" viewBox="0 0 96 30"><polyline points="0,24 14,23 28,23 42,22 56,22 70,21 84,21 96,21" fill="none" stroke="#FFB454" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      </div>
+    </section>
+
+    <!-- ================= 行2：入住率构成 + 趋势 ================= -->
+    <section class="row-2">
+      <div class="card">
+        <div class="panel-title">床位构成
+          <span class="pr">同一快照 <span class="num">2026-01-15 10:32</span> · 口径 hall-ops/1</span></div>
+        <div class="ring-wrap">
+          <div class="ring">
+            <svg width="230" height="230" viewBox="0 0 230 230">
+              <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38E1FF"/><stop offset="1" stop-color="#2E7CF6"/></linearGradient></defs>
+              <circle cx="115" cy="115" r="96" fill="none" stroke="#14233F" stroke-width="16"/>
+              <circle cx="115" cy="115" r="96" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round"
+                stroke-dasharray="603.2" stroke-dashoffset="241.3" transform="rotate(-90 115 115)"
+                style="filter:drop-shadow(0 0 10px rgba(56,225,255,.45))"/>
+            </svg>
+            <div class="c">
+              <div class="v num">60.0<small>%</small></div>
+              <div class="l">入住率</div>
+            </div>
+          </div>
+          <div class="legend">
+            <div class="li"><span class="sw" style="background:#38E1FF"></span>在住 <span class="n num">24</span> <span class="pct num">60.0%</span></div>
+            <div class="li"><span class="sw" style="background:#9B8CFF"></span>空闲 <span class="n num">12</span> <span class="pct num">30.0%</span></div>
+            <div class="li"><span class="sw" style="background:#FFB454"></span>预约保留 <span class="n num">4</span> <span class="pct num">10.0%</span></div>
+            <div class="hr"></div>
+            <div class="caption">总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）</div>
+          </div>
+        </div>
+        <div class="bar-stack">
+          <span style="width:60%;background:linear-gradient(90deg,#38E1FF,#2E7CF6)"></span>
+          <span style="width:30%;background:#9B8CFF"></span>
+          <span style="width:10%;background:#FFB454"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">近 7 日入住趋势
+          <span class="slicetag warn">待冻结 · 趋势口径未定（需历史快照投影）</span></div>
+        <div class="chart">
+          <svg width="100%" height="100%" viewBox="0 0 1000 250" preserveAspectRatio="none">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="rgba(56,225,255,.30)"/><stop offset="1" stop-color="rgba(56,225,255,0)"/></linearGradient></defs>
+            <g stroke="#1B2A45" stroke-dasharray="4 6"><line x1="0" y1="40" x2="1000" y2="40"/><line x1="0" y1="105" x2="1000" y2="105"/><line x1="0" y1="170" x2="1000" y2="170"/><line x1="0" y1="235" x2="1000" y2="235"/></g>
+            <path d="M20,110 C120,100 160,140 260,132 S430,88 520,96 S700,130 800,108 S950,84 980,88 L980,250 L20,250 Z" fill="url(#lg)"/>
+            <path d="M20,110 C120,100 160,140 260,132 S430,88 520,96 S700,130 800,108 S950,84 980,88" fill="none" stroke="#38E1FF" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#0B1426" stroke="#38E1FF" stroke-width="2">
+              <circle cx="20" cy="110" r="5"/><circle cx="260" cy="132" r="5"/><circle cx="520" cy="96" r="5"/><circle cx="800" cy="108" r="5"/><circle cx="980" cy="88" r="5"/></g>
+            <g fill="#5F728F" font-size="13" font-family="Inter,sans-serif">
+              <text x="14" y="270">01-09</text><text x="254" y="270">01-11</text><text x="514" y="270">01-13</text><text x="794" y="270">01-14</text><text x="974" y="270">01-15</text></g>
+            <g fill="#EAF2FF" font-size="14" font-family="Bahnschrift,Inter,sans-serif">
+              <text x="8" y="98">21</text><text x="248" y="120">22</text><text x="508" y="84">23</text><text x="788" y="96">23</text><text x="968" y="76">24</text></g>
+          </svg>
+        </div>
+        <div class="caption">单位：在住人数 · 窗口：近 7 自然日 · 趋势数值为设计占位，口径须与指标字典冻结值一致后可上线</div>
+      </div>
+    </section>
+
+    <!-- ================= 行3：照护服务/事件 + 来源口径 ================= -->
+    <section class="row-3">
+      <div class="card">
+        <div class="panel-title">今日照护服务与事件
+          <span class="slicetag warn">口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02</span></div>
+        <div style="margin-top:8px">
+          <div class="mrow"><span class="lb">照护任务完成率</span>
+            <span class="bar"><i style="width:92.3%;background:linear-gradient(90deg,#2EE6A8,#38E1FF)"></i></span>
+            <span class="v num">92.3% <small>24/26</small></span></div>
+          <div class="mrow"><span class="lb">服务覆盖人数</span>
+            <span class="bar"><i style="width:87.5%;background:#2E7CF6"></i></span>
+            <span class="v num">21 <small>人</small></span></div>
+          <div class="mrow"><span class="lb">今日事件处置率</span>
+            <span class="bar"><i style="width:60%;background:linear-gradient(90deg,#FFB454,#FF8A5C)"></i></span>
+            <span class="v num">60% <small>3/5 起</small></span></div>
+          <div class="mrow"><span class="lb">待处置事件</span>
+            <span class="bar"><i style="width:40%;background:#FF5C74"></i></span>
+            <span class="v num" style="color:var(--dk-warn)">2 <small>起 · 未含个人信息</small></span></div>
+        </div>
+        <div class="caption" style="margin-top:10px">均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线</div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">数据来源与口径
+          <span class="slicetag">已验收切片</span></div>
+        <div style="margin-top:10px">
+          <div class="kv"><span class="k">数据空间</span><span class="v"><span class="badge-src">演示空间 · SIM-INSTITUTION-001</span></span></div>
+          <div class="kv"><span class="k">机构显示名</span><span class="v">示例养老机构（演示合成机构）</span></div>
+          <div class="kv"><span class="k">快照编号</span><span class="v mono">SNAP-DEMO-20260115-103218</span></div>
+          <div class="kv"><span class="k">指标定义版本</span><span class="v mono">hall-ops/1</span></div>
+          <div class="kv"><span class="k">时区 / 窗口</span><span class="v">Asia/Shanghai · 自然日</span></div>
+        </div>
+        <div class="hr"></div>
+        <div class="caption">机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 页脚 ================= -->
+  <footer>
+    <span>只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作</span>
+    <span class="num">刷新与失效遵循快照有效期 · v1.0 设计基线 © 品牌占位</span>
+  </footer>
+
+</div>
+</div>
+<script>
+  // 1920×1080 画布自适应缩放（不改变设计坐标系）
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');
+    st.style.transform='scale('+s+')';
+    document.body.style.width=1920*s+'px';document.body.style.height=1080*s+'px';}
+  addEventListener('resize',fit);fit();
+  document.body.style.margin='0';document.body.style.overflow='hidden';
+</script>
+</body>
+</html>

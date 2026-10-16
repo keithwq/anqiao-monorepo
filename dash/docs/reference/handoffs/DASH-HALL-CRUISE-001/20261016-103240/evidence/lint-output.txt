@@ -1,0 +1,24 @@
+# lint-output.txt
+command: npm run lint (vue-tsc --noEmit && eslint .)
+timestamp: 2026-10-16 10:52:34 +08:00
+
+> lint
+> vue-tsc --noEmit && eslint .
+
+
+D:\Project\中科安樵\dash\src\features\hall-cruise\HallCruisePlaceholderPage.vue
+   49:30  warning  Expected 1 line break after opening tag (`<div>`), but no line breaks found    vue/singleline-html-element-content-newline
+   49:60  warning  Expected 1 line break before closing tag (`</div>`), but no line breaks found  vue/singleline-html-element-content-newline
+   50:30  warning  Expected 1 line break after opening tag (`<div>`), but no line breaks found    vue/singleline-html-element-content-newline
+   50:56  warning  Expected 1 line break before closing tag (`</div>`), but no line breaks found  vue/singleline-html-element-content-newline
+   99:30  warning  Expected 1 line break after opening tag (`<h2>`), but no line breaks found     vue/singleline-html-element-content-newline
+   99:35  warning  Expected 1 line break before closing tag (`</h2>`), but no line breaks found   vue/singleline-html-element-content-newline
+  104:30  warning  Expected 1 line break after opening tag (`<div>`), but no line breaks found    vue/singleline-html-element-content-newline
+  104:58  warning  Expected 1 line break before closing tag (`</div>`), but no line breaks found  vue/singleline-html-element-content-newline
+
+✖ 8 problems (0 errors, 8 warnings)
+  0 errors and 8 warnings potentially fixable with the `--fix` option.
+
+
+exit-code: 0
+CONCLUSION: PASS (0 errors)

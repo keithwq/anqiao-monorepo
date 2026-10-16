@@ -1,0 +1,104 @@
+{
+  "kind": "independent-http-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "startedAt": "2026-10-14T23:56:11.954Z",
+  "endedAt": "2026-10-14T23:56:12.041Z",
+  "results": [
+    {
+      "name": "unit: 7 ascending Asia/Shanghai dates",
+      "pass": true,
+      "detail": "[\"2026-10-09\",\"2026-10-10\",\"2026-10-11\",\"2026-10-12\",\"2026-10-13\",\"2026-10-14\",\"2026-10-15\"]"
+    },
+    {
+      "name": "unit: D-0 equals snapshot-day, D-6..D-0",
+      "pass": true,
+      "detail": "2026-10-15"
+    },
+    {
+      "name": "unit: DT2 onlineRate formula (D-6..D-0)",
+      "pass": true,
+      "detail": "[0.75,0.9166666666666666,0.8333333333333334,0.6666666666666666,0.8333333333333334,0.9166666666666666,0.8333333333333334] vs [0.75,0.9166666666666666,0.8333333333333334,0.6666666666666666,0.8333333333333334,0.9166666666666666,0.8333333333333334]"
+    },
+    {
+      "name": "unit: DT3 samplingCount formula",
+      "pass": true,
+      "detail": "[292,275,340,0,324,308,324] vs [292,275,340,0,324,308,324]"
+    },
+    {
+      "name": "unit: 300s validity",
+      "pass": true,
+      "detail": "2026-10-15T04:00:00.000Z -> 2026-10-15T04:05:00.000Z"
+    },
+    {
+      "name": "unit: empty set -> all null points",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "unit: real aggregation has no trend field",
+      "pass": true,
+      "detail": "kind,schemaVersion,space,isDemo,institutionLabel,snapshotId,generatedAt,validUntil,coverage,runtime,quality,alerts,statusBreakdown"
+    },
+    {
+      "name": "http: normal demo snapshot 200 + trend 7d + 7 points",
+      "pass": true,
+      "detail": "status=200 window=7d points=7"
+    },
+    {
+      "name": "http: normal demo trend D-0 onlineRate == runtime.onlineRate",
+      "pass": true,
+      "detail": "0.8333333333333334 vs 0.8333333333333334"
+    },
+    {
+      "name": "http: demo snapshot+trend leak-free of individual/bed/finance fields",
+      "pass": true,
+      "detail": "no-leak"
+    },
+    {
+      "name": "http: space=real -> 503 REAL_SOURCE_NOT_CONNECTED, no trend",
+      "pass": true,
+      "detail": "status=503 code=REAL_SOURCE_NOT_CONNECTED"
+    },
+    {
+      "name": "http: supply failure -> 503 SERVICE_UNAVAILABLE, no trend fallback",
+      "pass": true,
+      "detail": "status=503 code=SERVICE_UNAVAILABLE"
+    },
+    {
+      "name": "http: expired snapshot 200, generatedAt past, validUntil past, trend retained 7pts",
+      "pass": true,
+      "detail": "gen=2026-10-14T23:46:12.018Z valid=2026-10-14T23:51:12.018Z trendPts=7"
+    },
+    {
+      "name": "http: expired validity still 300s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "http: trend-empty -> 200 with all-null 7 points (DT4 no-trend-data input)",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "http: illegal space -> 400 INVALID_REQUEST",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "http: hall-overview demo 40/24/12/4 unchanged",
+      "pass": true,
+      "detail": "{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "name": "http: hall-overview space=real still 503 REAL_SOURCE_NOT_CONNECTED",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "name": "http: scenario param rejected when demo scenarios disabled -> 400 INVALID_REQUEST",
+      "pass": true,
+      "detail": "status=400"
+    }
+  ]
+}

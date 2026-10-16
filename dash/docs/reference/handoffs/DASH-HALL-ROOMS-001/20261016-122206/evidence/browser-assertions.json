@@ -1,0 +1,99 @@
+{
+  "generatedAt": "2026-10-16T04:44:37.582Z",
+  "dwellTestMs": 1300,
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "name": "api server demo-scenarios enabled (scenario=error → 503)",
+      "ok": true,
+      "detail": "status=503"
+    },
+    {
+      "name": "api server (dev:api --demo-scenarios) up on 3100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "vite dev server ready (http://localhost:5173)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "cruise reaches hall-rooms slot (operations)",
+      "ok": true,
+      "detail": "{\"page\":\"hall-rooms\",\"index\":1,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "hall-rooms 页渲染：房间卡 10 + 床锚点 40 + 楼层计数条",
+      "ok": true,
+      "detail": "{\"roomCards\":10,\"bedAnchors\":40}"
+    },
+    {
+      "name": "守恒计数：总床40/在住24/空闲12/预留4（与 hall-overview 同快照对账）",
+      "ok": true,
+      "detail": "{\"occupied\":\"在住 24\",\"vacant\":\"空闲 12\",\"reserved\":\"预留 4\"}"
+    },
+    {
+      "name": "房间页快照元常驻：快照时间 + 演示标识 + 只读声明",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 2026/10/16 12:44:24\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "房间页数据进入页位拉取（至少一次 /api/dash/hall-rooms）",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "房间页无房间/床位数字源注入错误状态（ready 态含床号锚点）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "离开 hall-rooms 页位：房间页组件卸载（组件数据清理）",
+      "ok": true,
+      "detail": "{\"page\":\"hall-plan\",\"index\":2,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "再次进入 hall-rooms：页面重新拉取数据（rooms API 计数递增）",
+      "ok": true,
+      "detail": "before=1 after=2"
+    },
+    {
+      "name": "scenario=error → 503 SERVICE_UNAVAILABLE → 数据加载失败态（无业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"error\",\"label\":\"数据加载失败\"}"
+    },
+    {
+      "name": "error 态快照元常驻（快照时间/演示标识仍显示）",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 —\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "space=real → 503 REAL_SOURCE_NOT_CONNECTED → 真实未接入态且不回退演示（无业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"not-connected\",\"label\":\"真实未接入\"}"
+    },
+    {
+      "name": "not-connected 态快照元常驻 + 演示标识",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 —\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "非法快照 → invalid-data 清数值（无房间卡/床锚点/业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"invalid-data\",\"roomCards\":0,\"bedAnchors\":0}"
+    },
+    {
+      "name": "invalid-data 态快照元常驻",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 —\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "设备维度序列 hall-rooms 共用真实房间页（ready、10 房间卡、拉取 /api/dash/hall-rooms）",
+      "ok": true,
+      "detail": "{\"status\":\"ready\",\"roomCards\":10} api=1"
+    }
+  ]
+}

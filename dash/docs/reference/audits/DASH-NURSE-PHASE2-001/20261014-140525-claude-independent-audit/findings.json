@@ -1,0 +1,61 @@
+{
+  "kind": "independent-audit-findings",
+  "auditRunId": "20261014-140525-claude-independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE2-001.md",
+  "implementationRun": "20261014-131900",
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "minor",
+      "check": "DASH-NURSE-HIST-002",
+      "type": "spec-gap（架构方补正项，实现者已自行交回）",
+      "summary": "nurse-station-phase2.md「数据来源」节写 400 INVALID_PARAM，与 error-protocol.md 注册表（400 参数错误 = INVALID_REQUEST，且禁止执行者新增 code）冲突。本审计独立确认冲突真实存在；实现按注册表既有 code INVALID_REQUEST 执行，符合「按错误协议拒绝」的验收语义，不构成实现缺陷。",
+      "evidence": "docs/spec/nurse-station-phase2.md:34 vs docs/spec/error-protocol.md:75；独立 HTTP 探针 8 种非法 range 全部 400 INVALID_REQUEST（evidence/raw/http-probe.out.json PROBE 段 HIST-002:invalid-range-400）",
+      "recommendation": "架构方补正 phase2 SPEC 措辞（INVALID_PARAM → INVALID_REQUEST），或在注册表登记 INVALID_PARAM 并明确适用面。补正前维持现实现。"
+    },
+    {
+      "id": "F-02",
+      "severity": "minor",
+      "check": "报告准确性（不触及 HIST-001~006 断言）",
+      "type": "报告不实陈述",
+      "summary": "实施报告 §4-3 两处描述与数据实测不符：(a) 声称「最近点与 Phase 1 当前观察数值对齐」，实测 15/15 个有观察对象的最近历史点数值全部与 Phase 1 当前观察不同（如 P001 心率 72→68、血氧 98→97），生成器 i=0 偏移 ((pIdx*3)%9)−4 恒非零；(b) 公式参数 p 未定义语义，实为 observedIds.sort() 的数组索引而非对象编号。数据本身确定性成立（独立重算 2160/2160 全匹配）、异常走廊与正常范围全部合规；冻结 SPEC 无「最近点对齐」要求，故不构成验收缺陷，属报告判断依据层面的不准确。",
+      "evidence": "evidence/raw/data-probe.out.json（recentAlignDetails 15 对象实差明细、formulaMatch 2160/2160）；evidence/scripts/audit-data-probe.mjs；对照 docs/reference/handoffs/DASH-NURSE-PHASE2-001/20261014-131900/evidence/demo-history-generator.mjs:19-27,40",
+      "recommendation": "实现者集中补正报告 §4-3 表述（删除「最近点对齐」声明、补全 p 的定义），或由架构方裁定是否要求最近点真实对齐（若要求则需重生成数据文件并复核计数，当前 SPEC 无此要求）。按效率规则集中补正，不触发全量重审。"
+    },
+    {
+      "id": "F-03",
+      "severity": "minor",
+      "check": "DASH-NURSE-HIST-004",
+      "type": "协议注册表历史缺口（沿用既有口径）",
+      "summary": "供数故障 503 使用 code SERVICE_UNAVAILABLE，该 code 不在 error-protocol.md 注册表中。本包新增处理器沿用 Phase 1 三个既有处理器的同款 code（行为一致性优先）；属错误协议冻结时未收纳 Phase 1 已用 code 的注册表历史缺口，非本包新造违规。",
+      "evidence": "docs/spec/error-protocol.md:73-91（注册表无 SERVICE_UNAVAILABLE）；server/routes/nurse-api.mjs 既有处理器与本包处理器同 code；独立 HTTP 探针 HIST-004:scenario-error-503",
+      "recommendation": "架构方在注册表补登 SERVICE_UNAVAILABLE（503 供数故障，本地演示供数场景）或统一替换为注册表内 code；涉及 Phase 1 既有端点口径，按历史一致原则处理，不要求本包回改。"
+    },
+    {
+      "id": "F-04",
+      "severity": "minor",
+      "check": "UI 文案（范围外集中补正）",
+      "type": "历史文案语义过时",
+      "summary": "PatientWorkspace.vue 内 Phase 1 遗留预告卡「历史观察趋势 · Phase 2 · 待实施（NA-008）」与本切片已交付的「历史观察」页签（NA-008 观察历史部分，时间倒序列表）并存，卡片实际所指仅剩趋势图表（后续切片），文案易与已激活页签混淆。",
+      "evidence": "src/components/nurse/PatientWorkspace.vue:417-429（本包未修改该区域，Phase 1 基线内容）；独立浏览器探针截图 hist001-24h-48rows.png",
+      "recommendation": "纳入文案集中补正清单（架构方统一安排），改为「趋势图表 · 后续切片」等表述。不阻断本切片验收。"
+    }
+  ],
+  "outOfScopeObservations": [
+    {
+      "id": "OBS-01",
+      "summary": "构建产物 dist/ 含静态文案「凯健（苏州）养老院」（NurseStation.vue:229 顶栏、HallDevicePerspective.vue:158 回退标签）。L6 反例字面为「构建产物不含真实机构标识」；该名称是用户已确认的首个真实项目名，作为演示机构标签写死于前端模板，且均在本包允许编辑范围之外（Phase 1/更早切片引入，本包 6 个文件不含该字样，不得修改文件哈希与基线一致）。前端 bundle 不含任何演示/真实业务数据（DEMO-P001 零命中，数据全部经 API 供数）。是否属 L6 拦截范围由架构方在隔离切片审计统一裁定，本审计仅如实记录，不构成本包缺陷。",
+      "evidence": "grep dist/assets/index--D2PO_Yl.js 命中 2 处；src 溯源 2 处；input-manifest baselineUnchanged 6/6"
+    },
+    {
+      "id": "OBS-02",
+      "summary": "space 参数非 real 值（含大写 REAL、未知串、缺省）一律按 demo 供数为 Phase 1 已验收口径；本包历史端点与既有端点行为经独立探针证实一致（PROBE:space-variant-consistency-with-phase1）。隔离模型 L3「space 来自会话」待真实接入（OPEN-03）阶段实施会话系统后落地，冻结验收 HIST-005 仅要求 space=real 不返回演示数据（503 满足，45 组合独立复现）。",
+      "evidence": "evidence/raw/http-probe.out.json"
+    },
+    {
+      "id": "OBS-03",
+      "summary": "本机 5173 端口遗留 vite 进程（PID 19100）在审计执行时仍存活（与实施报告 §7-6 一致）；审计改用 5174 完成，未处置。",
+      "evidence": "端口检查记录（3100 FREE / 5173 OCCUPIED by PID 19100 / 5174 FREE）"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-10-13T17:01:22.001Z",
+  "bedsPath": "server/data/demo-beds.json",
+  "sha256Before": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64",
+  "sha256After": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64",
+  "byteRestored": true,
+  "restored": true,
+  "emptyCopyShown": true,
+  "searchCopyAbsent": true,
+  "selectedRows": 0,
+  "error": null,
+  "textHead": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 01:01:21 护 演示护士 登出 床位列表 0 / 0 床 全部 有告警 0 无数据 0 暂无床位数据 有观察 无数据 离线 告警 空床 未选中床位 请从左侧床位列表中选择床位以进入对象观察工作区 供数服务：正常 | 路径：护士台 Phase 1（NA-001~003 只读） | 数据空间：演示（SIM） 系统时间 2026-10-14 01:01:21 · 刷新不重置选中上下文"
+}

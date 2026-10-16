@@ -1,0 +1,72 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-DEVICE-AUDIT-001.md",
+  "specPath": "docs/spec/hall-device-perspective.md",
+  "specVersion": "DASH-HALL-DEVICE-2026-01-15-v1.0",
+  "implementationSession": "gemini-3.8-flash-20261013-132100",
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/inputs.json",
+  "report": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-HALL-DEVICE-001",
+      "result": "open",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-A.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-B.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-001.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/scenario-empty.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-A.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-002.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-A.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-003.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-A.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-004.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-B.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-005b.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-005.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-005-stopped.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-006",
+      "result": "open",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-A.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/raw/browser-B.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/device-006.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-143326-glm-5.3-flash-independent-audit/evidence/screenshots/ops-real-not-connected.png"
+      ]
+    }
+  ]
+}

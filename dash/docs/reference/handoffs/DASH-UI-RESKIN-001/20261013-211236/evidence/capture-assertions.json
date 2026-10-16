@@ -1,0 +1,353 @@
+{
+  "capturedAt": "2026-10-13T15:59:54.801Z",
+  "viewportBase": "1920x1080",
+  "pass": 69,
+  "fail": 0,
+  "assertions": [
+    {
+      "label": "ops: 标题「机构运营概览」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 演示模式徽标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: KPI 总床位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 入住率 60.0%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 床位构成面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 趋势占位面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 照护服务面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 来源口径面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 验证场景按钮保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "ops: 令牌命中 --dk-bg #070D1C",
+      "ok": true,
+      "detail": "selector=.hall-stage backgroundColor expected=rgb(7, 13, 28) actual=rgb(7, 13, 28)"
+    },
+    {
+      "label": "ops: 令牌命中 --dk-brand #38E1FF",
+      "ok": true,
+      "detail": "selector=.kpi-value.is-brand color expected=rgb(56, 225, 255) actual=rgb(56, 225, 255)"
+    },
+    {
+      "label": "device: 标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 覆盖率 90.0%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 在线率 83.3%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 当日采样 324",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 生命周期面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 新枚举 gifted 已赠送",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 新枚举 pending_install 待安装",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 新枚举 installed_unverified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 新枚举 verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 新枚举 sampling",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: suspended 弱化区",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: decommissioned 弱化区",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 合计台账 13",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 运行质量面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 告警处置面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 处置闭环率环形",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 健康速览面板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "device: 界面无旧命名（planned/registered/paused/unbound/retired）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "label": "device: 令牌命中 --dk-bg",
+      "ok": true,
+      "detail": "selector=.hall-stage backgroundColor expected=rgb(7, 13, 28) actual=rgb(7, 13, 28)"
+    },
+    {
+      "label": "device: 生命周期面板特写已截取",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 弹层标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 目标维度与密码提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 不预取提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 剩余尝试展示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 密码槽 >= 6",
+      "ok": true,
+      "detail": "selector=.slot count=6 min=6"
+    },
+    {
+      "label": "switch: 虚拟键盘 12 键（0-9+清除+删除）",
+      "ok": true,
+      "detail": "selector=.keypad .key count=12 min=12"
+    },
+    {
+      "label": "switch: 限流规则脚注",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "switch: 403 密码错误态文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 顶栏标题「护士台」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 演示模式徽标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 床位列表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 观察卡标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 工作流动作行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: Phase2 预告卡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "nurse: 床位列表 >= 20 行",
+      "ok": true,
+      "detail": "selector=.bed-row count=21 min=20"
+    },
+    {
+      "label": "nurse: 观察四卡",
+      "ok": true,
+      "detail": "selector=.vital-card count=4 min=4"
+    },
+    {
+      "label": "nurse: 令牌命中 --lt-bg #EEF2F7",
+      "ok": true,
+      "detail": "selector=.nurse-station-viewport backgroundColor expected=rgb(238, 242, 247) actual=rgb(238, 242, 247)"
+    },
+    {
+      "label": "nurse: 令牌命中 --lt-ok #16A34A",
+      "ok": true,
+      "detail": "selector=.dot-ok backgroundColor expected=rgb(22, 163, 74) actual=rgb(22, 163, 74)"
+    },
+    {
+      "label": "states: loading 骨架态文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: loading 骨架条",
+      "ok": true,
+      "detail": "selector=.skeleton i count=3 min=3"
+    },
+    {
+      "label": "states: empty 空态横幅",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: invalid-data 面板标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: expired 过期角标",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: not-connected 不兜底提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: device error 不回退提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: 小样本保护占位卡文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: 小样本锁形图标（形状+颜色+文字同现）",
+      "ok": true,
+      "detail": "selector=.small-sample-icon svg count=1 min=1"
+    },
+    {
+      "label": "states: nurse loading 骨架条",
+      "ok": true,
+      "detail": "selector=.list-skeleton i count=3 min=3"
+    },
+    {
+      "label": "states: 空床入住登记占位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: nurse 观察过期标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: nurse 503 排障提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "states: nurse real 未接入横幅",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "F-02: ?bed=999 不静默选中其他床位",
+      "ok": true,
+      "detail": "is-selected 行数=0"
+    },
+    {
+      "label": "720p: ops 舞台等比缩放（§6.3 transform scale ≈ 2/3）",
+      "ok": true,
+      "detail": "transform=scale(0.666667)"
+    },
+    {
+      "label": "720p: ops 关键标签可读（标题）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "720p: ops 关键数字可读（60.0%）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "720p: device 关键标签可读",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "720p: device 关键数字可读（90.0%）",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

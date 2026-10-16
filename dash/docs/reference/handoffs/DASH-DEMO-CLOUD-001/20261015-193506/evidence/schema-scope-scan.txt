@@ -1,0 +1,14 @@
+﻿=== DASH-DEMO-CLOUD-003 隔离不变量机械扫描（2026-10-15 终稿·云侧执行后） ===
+dry-run.sql 写语句总数（含 2 条 sim_ 建表）: 7465
+其他/无 schema 限定写语句（应为 0）: 0
+  => 全部写语句 schema 限定 `api_health_track_demo`.
+真实库 api_health_track 写语句（应为 0）: 0
+  => 零越权 schema；云侧实证演示库写入账号读真实库即 ER_TABLEACCESS_DENIED（见 verify-real-isolation.txt）
+
+=== 行内标识（grep 可验） ===
+SIM-NH-001 命中: 2
+SIM-STAFF-01 命中: 2
+SIM-DEMO- 命中: 7431
+nursing_home_id=900001 命中: 54
+
+结论：写语句零越权 schema（全部 `api_health_track_demo`. 限定，含 CREATE TABLE 两张 sim_ 演示表）、行内 SIM-/900001 标识可 grep、真实库零写意图且有云侧不可达实证。

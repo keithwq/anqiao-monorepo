@@ -1,0 +1,24 @@
+命令: npm test (vitest run)
+执行时间: 2026-10-14 09:30:24 +08:00
+结论: 60 passed (60) / 0 failed，退出码 0 —— 实现后全绿（含既有行为回归与 TC-OCC-01~05 锚点）
+
+--- 原始输出 ---
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (23 tests) 14ms
+ ✓ tests/hall-device.test.ts (11 tests) 87ms
+ ✓ tests/nurse-station.test.ts (11 tests) 60ms
+ ✓ tests/hall-api-feed.test.ts (15 tests) 413ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  09:30:24
+   Duration  630ms (tests 69%, import 21%, transform 8%, worker 3%)
+
+
+--- 退出码: 0 ---

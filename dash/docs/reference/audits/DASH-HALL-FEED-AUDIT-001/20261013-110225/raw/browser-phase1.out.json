@@ -1,0 +1,155 @@
+{
+  "phase": "normal-mode",
+  "runAt": "2026-10-13T03:09:09.746Z",
+  "assertions": [
+    {
+      "id": "BROWSER-1920-DEMO",
+      "description": "1920x1080 demo: 40/24/12/4 + 60.0% + ready",
+      "passed": true,
+      "detail": {
+        "title": "机构运营概览 - 大厅驾驶舱",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "clientWidth": 1920,
+        "clientHeight": 1080
+      }
+    },
+    {
+      "id": "BROWSER-1920-REAL",
+      "description": "1920x1080 switch real: cleared cards + not-connected panel",
+      "passed": true,
+      "detail": {
+        "title": "机构运营概览 - 大厅驾驶舱",
+        "institution": "机构：未连接机构",
+        "sourceBadge": "真实来源 (未接入)",
+        "statusBadge": "未接入",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "真实数据未接入",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "clientWidth": 1920,
+        "clientHeight": 1080
+      }
+    },
+    {
+      "id": "BROWSER-1920-DEMO-RESTORED",
+      "description": "1920x1080 demo restored after real switch",
+      "passed": true,
+      "detail": {
+        "title": "机构运营概览 - 大厅驾驶舱",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "scrollWidth": 1920,
+        "scrollHeight": 1080,
+        "clientWidth": 1920,
+        "clientHeight": 1080
+      }
+    },
+    {
+      "id": "BROWSER-1280-DEMO",
+      "description": "1280x720 demo: 40/24/12/4 + 60.0% + ready",
+      "passed": true,
+      "detail": {
+        "title": "机构运营概览 - 大厅驾驶舱",
+        "institution": "机构：示例养老机构",
+        "sourceBadge": "演示来源 (合成)",
+        "statusBadge": "正常供数",
+        "cardValues": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "occupancyRate": "60.0%",
+        "panelTitle": null,
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "scrollWidth": 1280,
+        "scrollHeight": 720,
+        "clientWidth": 1280,
+        "clientHeight": 720
+      }
+    },
+    {
+      "id": "BROWSER-1280-REAL",
+      "description": "1280x720 switch real: cleared cards + not-connected panel",
+      "passed": true,
+      "detail": {
+        "title": "机构运营概览 - 大厅驾驶舱",
+        "institution": "机构：未连接机构",
+        "sourceBadge": "真实来源 (未接入)",
+        "statusBadge": "未接入",
+        "cardValues": [],
+        "occupancyRate": null,
+        "panelTitle": "真实数据未接入",
+        "expiredBanner": null,
+        "emptyBanner": null,
+        "scrollWidth": 1280,
+        "scrollHeight": 720,
+        "clientWidth": 1280,
+        "clientHeight": 720
+      }
+    }
+  ],
+  "networkEvents": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+      "status": 503
+    }
+  ],
+  "errors": [
+    "console.error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "console.error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "console.error: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "total": 5,
+  "failures": 0
+}

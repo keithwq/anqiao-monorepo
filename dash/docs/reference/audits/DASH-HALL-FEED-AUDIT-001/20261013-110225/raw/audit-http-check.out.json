@@ -1,0 +1,522 @@
+{
+  "base": "http://127.0.0.1:3100",
+  "proxy": "http://localhost:5173",
+  "runAt": "2026-10-13T03:07:18.501Z",
+  "total": 27,
+  "failures": 0,
+  "results": [
+    {
+      "name": "direct demo 200 snapshot",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "kind": "snapshot",
+          "snapshot": {
+            "schemaVersion": "hall-ops/1",
+            "space": "demo",
+            "institutionLabel": "示例养老机构",
+            "snapshotId": "SIM-SNAPSHOT-a73a781c-7565-48a4-919a-d62703e777a0",
+            "generatedAt": "2026-10-13T03:07:18.461Z",
+            "validUntil": "2026-10-13T03:12:18.461Z",
+            "beds": {
+              "totalBeds": 40,
+              "occupied": 24,
+              "vacant": 12,
+              "reserved": 4
+            }
+          }
+        },
+        "checks": {
+          "status200": true,
+          "kindSnapshot": true,
+          "schemaVersion": true,
+          "spaceDemo": true,
+          "institutionLabel": true,
+          "beds": true,
+          "sumInvariant": true,
+          "snapshotIdPrefix": true,
+          "uuidFormat": true,
+          "cacheNoStore": true,
+          "utf8Json": true,
+          "tzIso": true,
+          "validUntilGE": true,
+          "fiveMinWindow": true
+        }
+      }
+    },
+    {
+      "name": "proxied demo 200 snapshot",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "kind": "snapshot",
+          "snapshot": {
+            "schemaVersion": "hall-ops/1",
+            "space": "demo",
+            "institutionLabel": "示例养老机构",
+            "snapshotId": "SIM-SNAPSHOT-13aacda8-c68d-4c2f-9b66-e6e3ddd51f52",
+            "generatedAt": "2026-10-13T03:07:18.481Z",
+            "validUntil": "2026-10-13T03:12:18.481Z",
+            "beds": {
+              "totalBeds": 40,
+              "occupied": 24,
+              "vacant": 12,
+              "reserved": 4
+            }
+          }
+        },
+        "checks": {
+          "status200": true,
+          "kindSnapshot": true,
+          "schemaVersion": true,
+          "spaceDemo": true,
+          "institutionLabel": true,
+          "beds": true,
+          "sumInvariant": true,
+          "snapshotIdPrefix": true,
+          "uuidFormat": true,
+          "cacheNoStore": true,
+          "utf8Json": true,
+          "tzIso": true,
+          "validUntilGE": true,
+          "fiveMinWindow": true
+        }
+      }
+    },
+    {
+      "name": "direct real 503 not-connected",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED"
+        },
+        "checks": {
+          "status503": true,
+          "kindNotConnected": true,
+          "codeRealSource": true,
+          "noSnapshot": true,
+          "noBedsNumbers": true,
+          "cacheNoStore": true
+        }
+      }
+    },
+    {
+      "name": "proxied real 503 not-connected",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED"
+        },
+        "checks": {
+          "status503": true,
+          "kindNotConnected": true,
+          "codeRealSource": true,
+          "noSnapshot": true,
+          "noBedsNumbers": true,
+          "cacheNoStore": true
+        }
+      }
+    },
+    {
+      "name": "missing space -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "empty space -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "illegal space=prod -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "duplicate space=demo&demo -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "duplicate space=demo&real -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "unknown tenantId -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "unknown institutionId -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "unknown deviceId -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "real + tenantId -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "method POST -> 405 METHOD_NOT_ALLOWED",
+      "ok": true,
+      "detail": {
+        "status": 405,
+        "allow": "GET",
+        "body": {
+          "kind": "error",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true,
+          "allowGET": true
+        }
+      }
+    },
+    {
+      "name": "method PUT -> 405 METHOD_NOT_ALLOWED",
+      "ok": true,
+      "detail": {
+        "status": 405,
+        "allow": "GET",
+        "body": {
+          "kind": "error",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true,
+          "allowGET": true
+        }
+      }
+    },
+    {
+      "name": "method DELETE -> 405 METHOD_NOT_ALLOWED",
+      "ok": true,
+      "detail": {
+        "status": 405,
+        "allow": "GET",
+        "body": {
+          "kind": "error",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true,
+          "allowGET": true
+        }
+      }
+    },
+    {
+      "name": "method PATCH -> 405 METHOD_NOT_ALLOWED",
+      "ok": true,
+      "detail": {
+        "status": 405,
+        "allow": "GET",
+        "body": {
+          "kind": "error",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true,
+          "allowGET": true
+        }
+      }
+    },
+    {
+      "name": "unknown path -> 404 NOT_FOUND",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "NOT_FOUND"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "unknown sub-path -> 404 NOT_FOUND",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "NOT_FOUND"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "unknown /health -> 404 NOT_FOUND",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "NOT_FOUND"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "scenario=standard disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "scenario=empty disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "scenario=expired disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "scenario=invalid disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "scenario=error disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "real + scenario disabled -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    },
+    {
+      "name": "enableDemoScenarios=true query -> 400 INVALID_REQUEST",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "allow": null,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST"
+        },
+        "checks": {
+          "status": true,
+          "code": true,
+          "noSnapshot": true
+        }
+      }
+    }
+  ]
+}

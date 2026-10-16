@@ -1,0 +1,22 @@
+{
+  "name": "patient-unknown-404",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/patient/DEMO-NOT-EXIST?space=demo",
+    "startedAt": "2026-10-13T08:07:29.518Z"
+  },
+  "response": {
+    "status": 404,
+    "statusText": "Not Found",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "kind": "error",
+      "code": "PATIENT_NOT_FOUND",
+      "message": "未找到对象: DEMO-NOT-EXIST",
+      "requestId": "1addf55c-e381-44a6-85b0-2729b236f25b"
+    },
+    "rawTextLength": 128,
+    "parseError": null
+  }
+}

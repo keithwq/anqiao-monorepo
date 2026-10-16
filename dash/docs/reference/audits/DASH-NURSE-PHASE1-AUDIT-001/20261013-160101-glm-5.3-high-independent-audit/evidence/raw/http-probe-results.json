@@ -1,0 +1,286 @@
+{
+  "probe": "independent-http-audit",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "executedAt": "2026-10-13T08:07:29.529Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "total": 40,
+  "passed": 40,
+  "failed": 0,
+  "results": [
+    {
+      "assertion": "001: bed-list demo 返回 HTTP 200",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "assertion": "001: beds 为数组",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "001: 床位数量 >= 20",
+      "pass": true,
+      "detail": 21
+    },
+    {
+      "assertion": "001: 在住+有观察 >= 10",
+      "pass": true,
+      "detail": {
+        "occupiedObs": 12
+      }
+    },
+    {
+      "assertion": "001: 告警床位 >= 3",
+      "pass": true,
+      "detail": {
+        "alerts": 3
+      }
+    },
+    {
+      "assertion": "001: 无数据床位 >= 2",
+      "pass": true,
+      "detail": {
+        "noData": 2
+      }
+    },
+    {
+      "assertion": "001: 离线床位 >= 1",
+      "pass": true,
+      "detail": {
+        "offline": 1
+      }
+    },
+    {
+      "assertion": "001: 空床 >= 2",
+      "pass": true,
+      "detail": {
+        "vacant": 2
+      }
+    },
+    {
+      "assertion": "001: 全部床位 isDemo=true（演示空间隔离）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "001: 床位号字段齐全且唯一",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "001: 在住床位姓名脱敏（XX 结尾）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "001: 空床无对象 ID",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "002: 对象详情 HTTP 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "002: patientId=DEMO-P001",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "002: 详情含姓名/性别/年龄/入住日期/护理等级/床位号",
+      "pass": true,
+      "detail": {
+        "schemaVersion": "nurse/1",
+        "space": "demo",
+        "patientId": "DEMO-P001",
+        "patientName": "李XX",
+        "gender": "女",
+        "age": 78,
+        "admissionDate": "2024-03-15",
+        "nursingLevel": "二级",
+        "bedNumber": "201",
+        "deviceId": "DEV-DEMO-001",
+        "isDemo": true
+      }
+    },
+    {
+      "assertion": "003: 观察 HTTP 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "003: 四项指标字段存在",
+      "pass": true,
+      "detail": {
+        "schemaVersion": "nurse/1",
+        "space": "demo",
+        "patientId": "DEMO-P001",
+        "bound": true,
+        "deviceId": "DEV-DEMO-001",
+        "deviceSIM": "SIM-DEMO-001",
+        "heartRate": 72,
+        "bloodOxygen": 98,
+        "temperature": 36.5,
+        "bloodPressure": "120/80",
+        "dataQuality": "normal",
+        "deviceStatus": "sampling",
+        "minutesAgo": 2,
+        "isExpired": false,
+        "isDemo": true,
+        "observationTime": "2026-10-13T08:05:29.509Z"
+      }
+    },
+    {
+      "assertion": "003: 设备 SIM 以 SIM-DEMO- 开头",
+      "pass": true,
+      "detail": "SIM-DEMO-001"
+    },
+    {
+      "assertion": "003: 采样时间存在且为 ISO 时间",
+      "pass": true,
+      "detail": "2026-10-13T08:05:29.509Z"
+    },
+    {
+      "assertion": "003: deviceStatus=sampling",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "003: 异常演示对象 DEMO-P004 心率 105",
+      "pass": true,
+      "detail": 105
+    },
+    {
+      "assertion": "003: 异常演示对象 DEMO-P005 血氧 93",
+      "pass": true,
+      "detail": 93
+    },
+    {
+      "assertion": "004: DEMO-P002 HTTP 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "004: bound=false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "004: 不伪造观察值（heartRate/bloodOxygen/temperature 均为 null）",
+      "pass": true,
+      "detail": {
+        "schemaVersion": "nurse/1",
+        "space": "demo",
+        "patientId": "DEMO-P002",
+        "bound": false,
+        "deviceId": null,
+        "deviceSIM": null,
+        "heartRate": null,
+        "bloodOxygen": null,
+        "temperature": null,
+        "bloodPressure": null,
+        "dataQuality": null,
+        "deviceStatus": null,
+        "message": "该对象暂未绑定健康守护仪",
+        "minutesAgo": null,
+        "isExpired": false,
+        "isDemo": true,
+        "observationTime": null
+      }
+    },
+    {
+      "assertion": "004: 提示语为\"该对象暂未绑定健康守护仪\"",
+      "pass": true,
+      "detail": "该对象暂未绑定健康守护仪"
+    },
+    {
+      "assertion": "005: DEMO-P003 HTTP 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "005: isExpired=true",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "005: 采样时间距今 >= 30 分钟",
+      "pass": true,
+      "detail": "2026-10-13T07:22:29.513Z"
+    },
+    {
+      "assertion": "006: scenario=error 时 bed-list 返回 503",
+      "pass": true,
+      "detail": 503
+    },
+    {
+      "assertion": "006: 错误码 SERVICE_UNAVAILABLE",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "006: 提示语\"数据加载失败\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "006: observations scenario=error 同样 503",
+      "pass": true,
+      "detail": 503
+    },
+    {
+      "assertion": "007: space=real 返回 503",
+      "pass": true,
+      "detail": 503
+    },
+    {
+      "assertion": "007: 错误码 REAL_SOURCE_NOT_CONNECTED",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "007: 真实空间不返回任何演示床位",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "007: 演示空间床位全部 isDemo=true，无真实床位混入",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "008: 空床 210 无 patientId（床位台账侧）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "008: 不存在的对象返回 404 PATIENT_NOT_FOUND",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "assertion": "补充: DEMO-P020 离线设备无观察值且提示\"设备离线或数据缺失\"",
+      "pass": true,
+      "detail": {
+        "schemaVersion": "nurse/1",
+        "space": "demo",
+        "patientId": "DEMO-P020",
+        "bound": true,
+        "deviceId": "DEV-DEMO-020",
+        "deviceSIM": "SIM-DEMO-020",
+        "heartRate": null,
+        "bloodOxygen": null,
+        "temperature": null,
+        "bloodPressure": null,
+        "dataQuality": "missing",
+        "deviceStatus": "offline",
+        "minutesAgo": 120,
+        "message": "设备离线或数据缺失",
+        "isExpired": true,
+        "isDemo": true,
+        "observationTime": "2026-10-13T06:07:29.520Z"
+      }
+    }
+  ]
+}

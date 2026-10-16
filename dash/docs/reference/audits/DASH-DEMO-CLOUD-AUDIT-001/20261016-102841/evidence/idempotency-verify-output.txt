@@ -1,0 +1,34 @@
+== 1) 同参两次生成等值（本地重跑） ==
+  [PASS] 行集深等值
+  [PASS] SQL 文本等值
+  [PASS] 交付 dry-run.sql 头部 seed/nowMs/days 与本重跑一致
+  [PASS] 交付 dry-run.sql 语句主体与本地同参重跑逐字节等值
+== 2) 无重复键 ==
+  [PASS] devices.device_id 唯一
+  [PASS] map.hardware_sn 唯一
+  [PASS] users.account 唯一
+  [PASS] sim_vitals(device_id,sample_time) 唯一
+  [PASS] beds(floor_name,room_name,bed_name) 唯一
+  [PASS] monitor(device_id,received_at) 唯一
+  [PASS] health(device_id,record_date) 唯一
+== 3) dry-run.sql delete 条件 ==
+  [PASS] delete 表数=9（7 真实形表+2 sim_） :: len=9
+  [PASS] monitor_health received_at>=窗口起点 :: `device_id` LIKE 'SIM-DEMO-%' AND `received_at` >= '2026-10-12 21:28:07'
+  [PASS] health_data record_date>=窗口起点 :: `device_id` LIKE 'SIM-DEMO-%' AND `record_date` >= '2026-10-12 21:28:07'
+  [PASS] sim_vitals sample_time>=窗口起点 :: `device_id` LIKE 'SIM-DEMO-%' AND `sample_time` >= '2026-10-12 21:28:07'
+  [PASS] devices/map device_id LIKE SIM-DEMO-%
+  [PASS] users SIM-P%/SIM-STAFF-% :: (`account` LIKE 'SIM-P%' OR `account` LIKE 'SIM-STAFF-%')
+  [PASS] beds nursing_home_id=900001 :: `nursing_home_id` = 900001
+  [PASS] alarm_logs device_id LIKE SIM-DEMO-%
+  [PASS] sim_institution sim_tag=SIM-NH-001 :: `sim_tag` = 'SIM-NH-001'
+== 4) purge.sql 语句集合独立复核 ==
+  [PASS] purge DELETE 覆盖 7 张真实形表 :: beds,users,devices,health_monitor_device_map,health_monitor_data,health_data,alarm_logs
+  [PASS] purge DROP 恰好 2 张 sim_ 表 :: sim_vitals,sim_institution
+  [PASS] purge 不 DROP 任何真实形表
+  [PASS] purge 无 CREATE/DROP DATABASE
+  [PASS] purge 全语句 schema 限定
+  [PASS] purge delete 不带窗口边界（清全部演示行）
+  [PASS] 本地 serializePurgeSql 与交付 purge.sql 逐字节等值
+
+RESULT: ok=27 fail=0
+

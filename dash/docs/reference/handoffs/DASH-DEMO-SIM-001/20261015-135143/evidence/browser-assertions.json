@@ -1,0 +1,102 @@
+{
+  "runAt": "2026-10-15T07:21:39.452Z",
+  "results": [
+    {
+      "name": "API: bed-list 40 床 24/12/4",
+      "ok": true,
+      "detail": {
+        "total": 40,
+        "occ": 24,
+        "vac": 12,
+        "res": 4
+      }
+    },
+    {
+      "name": "API: 全部 isDemo/2F/东区",
+      "ok": true,
+      "detail": {}
+    },
+    {
+      "name": "API: 当前观察与最新历史点一致",
+      "ok": true,
+      "detail": {
+        "obsHr": 74,
+        "latestHr": 74,
+        "minutesAgo": 16,
+        "obsTime": "2026-10-15T07:05:00.000Z",
+        "latestTime": "2026-10-15T07:05:00.000Z"
+      }
+    },
+    {
+      "name": "API: 24h 昼夜形态（夜间<晨间−3）",
+      "ok": true,
+      "detail": {
+        "nightMean": 67.66666666666667,
+        "morningMean": 78,
+        "nightN": 6,
+        "morningN": 4
+      }
+    },
+    {
+      "name": "DOM: 床位列表恰 40 项",
+      "ok": true,
+      "detail": {
+        "bedCount": 40,
+        "bedBadge": "40 / 40 床",
+        "firstLast": [
+          "201李XX有观察",
+          "240无数据"
+        ]
+      }
+    },
+    {
+      "name": "DOM: 观察卡心率与 API 当前观察一致",
+      "ok": true,
+      "detail": {
+        "hrCard": "74bpm",
+        "apiHr": 74,
+        "vitals": [
+          {
+            "name": "心率",
+            "value": "74bpm"
+          },
+          {
+            "name": "血氧饱和度",
+            "value": "97%"
+          },
+          {
+            "name": "体温",
+            "value": "36.6°C"
+          },
+          {
+            "name": "血压",
+            "value": "120/75mmHg"
+          }
+        ]
+      }
+    },
+    {
+      "name": "DOM: 历史 24h 恰 48 行且含 5 张趋势图（3 体征+2 血压）",
+      "ok": true,
+      "detail": {
+        "rowCount": 48,
+        "chartCount": 5,
+        "linePathLengths": [
+          561,
+          456,
+          546,
+          534,
+          508
+        ]
+      }
+    },
+    {
+      "name": "DOM: 列表最新点心率与观察卡一致",
+      "ok": true,
+      "detail": {
+        "latestRowHr": "74",
+        "apiHr": 74
+      }
+    }
+  ]
+}

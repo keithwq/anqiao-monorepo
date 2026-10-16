@@ -1,0 +1,34 @@
+{
+  "kind": "independent-supplementary-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "startedAt": "2026-10-15T00:01:05.792Z",
+  "endedAt": "2026-10-15T00:01:08.803Z",
+  "results": [
+    {
+      "name": "SUP-1: KPI cards have no sparkline/trend SVGs (device-trends: no KPI mini-trend)",
+      "pass": true,
+      "detail": "svgInKpi=0"
+    },
+    {
+      "name": "SUP-2: KPI cards carry no 环比/预测 tokens",
+      "pass": true,
+      "detail": "设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n"
+    },
+    {
+      "name": "SUP-3: 2-device fleet onlineRate numeric (no small-sample), trend D-0 matches runtime",
+      "pass": true,
+      "detail": "rate=100.0%"
+    },
+    {
+      "name": "SUP-4: no chart library dependency (SVG hand-drawn)",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "SUP-5: demo payload has no individual identifiers/bed-ids (fresh fetch)",
+      "pass": true,
+      "detail": "no-leak"
+    }
+  ]
+}

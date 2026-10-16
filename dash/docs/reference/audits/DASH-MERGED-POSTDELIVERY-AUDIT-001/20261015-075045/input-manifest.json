@@ -1,0 +1,92 @@
+{
+  "kind": "audit-input-manifest",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "generatedAt": "2026-10-15T08:10:00+08:00",
+  "generatedBy": "independent audit session (execution model: kimi-k3 via DeepSeek Harness, delegated subagent)",
+  "note": "Hashes measured with PowerShell Get-FileHash -Algorithm SHA256 against the current worktree at audit time. Frozen-input hashes are compared against the dispatch-time manifests (DASH-HALL-DEVICE-TREND-001.inputs.json / DASH-HALL-ADMISSION-001.inputs.json). Impl-report hashes are cited only as cross-reference (被审输入对照), never as conclusion basis.",
+  "frozenContracts": {
+    "deviceTrends": {
+      "taskPackage": "docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.md",
+      "taskPackageVersion": "DASH-HALL-DEVICE-TREND-2026-10-15-v1.0",
+      "specPath": "docs/spec/device-trends.md",
+      "specVersion": "DASH-DEVICE-TRENDS-2026-10-15-v1.0",
+      "acceptanceIds": ["DASH-HALL-DEVICE-TREND-001", "DASH-HALL-DEVICE-TREND-002", "DASH-HALL-DEVICE-TREND-003", "DASH-HALL-DEVICE-TREND-004"]
+    },
+    "admission": {
+      "taskPackage": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "taskPackageVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+      "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+      "acceptanceIds": ["DASH-HALL-ADMISSION-001", "DASH-HALL-ADMISSION-002", "DASH-HALL-ADMISSION-003"]
+    },
+    "uiLayoutFix": {
+      "taskPackage": "docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md",
+      "taskPackageVersion": "DASH-UI-LAYOUT-FIX-2026-10-15-v1.0",
+      "specPath": "docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md",
+      "type": "defect-fix (findings-level checks; no progress acceptance number per audit instruction)"
+    }
+  },
+  "frozenInputHashes": {
+    "docs/spec/device-trends.md": "E5797B4590E2EF6A484D6E6EE4CD0397EBC7D301C58190810BBF66BFDE49B362",
+    "docs/spec/hall-device-perspective.md": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+    "docs/spec/device-lifecycle.md": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "docs/spec/ui-design-language.md": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+    "docs/spec/hall-operations-overview.md": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+    "docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "docs/engineering/task-packages/DASH-SAAS-MAP-001.md": "81060FC9AA2854CE10FD186D9D7359BED0091D06B100CE78FD7A8C220765E8EC",
+    "docs/reference/handoffs/DASH-SAAS-MAP-001/20261014-231451/mapping.json": "5E5762556D16D6891231BB5B12AC65E7C7A0690CB8849EE1BBC134471D43B236",
+    "docs/reference/handoffs/DASH-SAAS-MAP-001/20261014-231451/report.md": "0EC0A3BF7A656085EAFF5968BF6D7D3F133FC85F689581348AA944D59F3B8EA2",
+    "AGENTS.md": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283"
+  },
+  "frozenInputVerification": {
+    "deviceTrendsContract": {
+      "manifest": "docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.inputs.json",
+      "manifestHash": "9E5D7016E54E720D54FA8E42B62E5A396B08E7FAA16DE8458ACD9D96EB819888",
+      "match": "8/8 frozen inputs match dispatch manifest (incl. AGENTS.md BCD2B9E8...)"
+    },
+    "admissionContract": {
+      "manifest": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.inputs.json",
+      "manifestHash": "7DFCC3B734E8D809D93711E886808CEFAF25BB235D4DFB1CD4F7A87197780950",
+      "match": "8/9 frozen inputs match; AGENTS.md differs (manifest 1A4EEA58... vs current BCD2B9E8...) — governance-doc drift after dispatch, recorded as finding F-02 (non-blocking)"
+    }
+  },
+  "implementationWorktreeHashes": {
+    "server/routes/device-perspective.mjs": "1C98FA08F41F90DCD91793F040C9A61A3609DAFF45C31992119C834EBB98A7CC",
+    "server/hall-api.mjs": "99D3FF64DFFD1A66A37448219BAC9391C3B0C4BC5FBA4EEEBACD041E663B6E5D",
+    "src/views/HallDevicePerspective.vue": "4FAFFC3899F9C25C7CCB8918FD3D7A3FD7636B0CFC5BC3EA1270F8318D2784F1",
+    "tests/hall-device.test.ts": "22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1",
+    "src/features/hall-overview/project-saas-room-state.ts": "ECD28152BBBA29A104A5575BD19D75BF1C85A4C6F2ACCFA0B7931C3C6744FC74",
+    "src/features/hall-overview/index.ts": "C70CB1CFB6227243C95B6B305FF4F11D6215FC7DC9489DB53A51CFD40B211F05",
+    "tests/hall-admission-projection.test.ts": "9BB22C71AC2BEC48F4C52C1793B01965811C8BE9E47A20846263325694E4703C",
+    "src/styles/base.css": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+    "src/views/HallOperationsPerspective.vue": "039BD68B3254A2DD2AD16263499D542BBDD5588E55D89429639F077B97C7B880"
+  },
+  "implementationHashNotes": [
+    "DEVICE-TREND impl report (run 20261015-021001) hash for src/views/HallDevicePerspective.vue was C5DBB6FE...; current worktree 4FAFFC38... differs because the later UI-LAYOUT-FIX-001 run (20261015-020819, same-file allowed edit scope) modified fitStage in this file. All other DEVICE-TREND implementation hashes match the report exactly.",
+    "ADMISSION impl report (run 20261014-233015) hashes for the three edited files all match the current worktree. server/hall-api.mjs FA545594... reported then differs from current 99D3FF64... because the later DEVICE-TREND run (allowed scope) edited hall-api.mjs.",
+    "No file outside the three task packages' allowed edit scopes was touched between the implementation runs; protected files (SPEC, ADR, progress.json) unchanged at audit time."
+  ],
+  "protectedFilesUnchanged": {
+    "docs/traceability/progress.json": "33F905AA2A0F592E944F09D6BE9BFAC619165543DE3A2D2077AF90C965A8804B",
+    "docs/spec/device-trends.md": "E5797B4590E2EF6A484D6E6EE4CD0397EBC7D301C58190810BBF66BFDE49B362",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "AGENTS.md": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+    "package.json": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388"
+  },
+  "environment": {
+    "os": "Windows",
+    "node": "v24.13.1",
+    "npm": "11.13.0",
+    "vitest": "5.0.4",
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "puppeteer-core": "25.13.0 (devDependency)",
+    "apiServerPort": 3188,
+    "previewServerPort": 5188,
+    "servedFrom": "npm run preview (vite preview) of freshly built dist/"
+  }
+}

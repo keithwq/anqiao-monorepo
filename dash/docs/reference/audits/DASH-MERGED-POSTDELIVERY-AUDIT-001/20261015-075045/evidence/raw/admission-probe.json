@@ -1,0 +1,94 @@
+{
+  "kind": "independent-admission-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "startedAt": "2026-10-14T23:57:09.149Z",
+  "endedAt": "2026-10-14T23:57:09.157Z",
+  "results": [
+    {
+      "name": "ADMISSION-001: 3/1/1/1 -> hall-ops/1 demo snapshot, conservation holds",
+      "pass": true,
+      "detail": "{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":3,\"occupied\":1,\"vacant\":1,\"reserved\":1}}"
+    },
+    {
+      "name": "ADMISSION-001: no occupancyRate/floors/bed/profile/name leakage",
+      "pass": true,
+      "detail": "no-leak"
+    },
+    {
+      "name": "ADMISSION-002: 4/1/2/1 -> controller small-sample (occupancyRate null, protected)",
+      "pass": true,
+      "detail": "status=ready rate=null protected=true"
+    },
+    {
+      "name": "ADMISSION-002: 0/0/0/0 -> controller empty, occupancyRate null",
+      "pass": true,
+      "detail": "status=empty"
+    },
+    {
+      "name": "ADMISSION-003: missing field rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: negative value rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: non-integer rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: conservation broken rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: data.isDemo rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: top.isDemo rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: data.space rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: saas error envelope rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: beds detail array rejected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: REAL_SOURCE_NOT_CONNECTED envelope not projected",
+      "pass": true,
+      "detail": "ok:false, no snapshot"
+    },
+    {
+      "name": "ADMISSION-003: demo 40/24/12/4 snapshot not replaced",
+      "pass": true,
+      "detail": "{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "name": "ADMISSION-003: real provider still not-connected",
+      "pass": true,
+      "detail": "{\"kind\":\"not-connected\"}"
+    },
+    {
+      "name": "ADMISSION-003: projection is pure (no fetch in call path)",
+      "pass": true,
+      "detail": "call completed with no network dependency observed"
+    }
+  ]
+}

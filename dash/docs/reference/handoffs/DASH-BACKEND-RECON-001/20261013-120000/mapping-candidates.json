@@ -1,0 +1,112 @@
+{
+ "recon": "api_health_track",
+ "connection": {
+  "host": "1.94.51.126",
+  "port": 3306,
+  "database": "api_health_track"
+ },
+ "visibleDatabases": [
+  "information_schema",
+  "api_health_track"
+ ],
+ "candidates": [
+  {
+   "table": "fall_projects",
+   "semantic": "institution/project candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "no dedicated institution table; project vs nursing home relationship unfrozen"
+  },
+  {
+   "table": "users",
+   "semantic": "staff/identity base",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "only ADMIN/INDIVIDUAL roles observed; no scope/permission tables"
+  },
+  {
+   "table": "beds",
+   "semantic": "current bed-occupant-device binding",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "no admission/checkout history, reservation, or validFrom/validUntil"
+  },
+  {
+   "table": "devices",
+   "semantic": "device registry (thin)",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "no device lifecycle status enum columns"
+  },
+  {
+   "table": "health_monitor_device_map",
+   "semantic": "hardware SN <-> business device id",
+   "confidence": "high",
+   "evidence": "schema-metadata.json",
+   "gap": "no bind validity window"
+  },
+  {
+   "table": "health_monitor_data",
+   "semantic": "observation/sampling candidate",
+   "confidence": "high",
+   "evidence": "schema-metadata.json",
+   "gap": "no sampling-status/quality-threshold fields; raw payload exists but not copied"
+  },
+  {
+   "table": "health_data",
+   "semantic": "daily sleep/health summary candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "business date vs receive time semantics need confirmation"
+  },
+  {
+   "table": "daily_sleep_stats",
+   "semantic": "daily aggregation candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "aggregation window/definition not frozen"
+  },
+  {
+   "table": "hardware_data",
+   "semantic": "raw hardware data (largest table)",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "no data-quality markers for valid-sampling denominator"
+  },
+  {
+   "table": "alarm_logs",
+   "semantic": "alert/alarm candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "partial status observed (handled/connected); full state machine not frozen"
+  },
+  {
+   "table": "abnormal_records",
+   "semantic": "abnormal event candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "no handling/处置 facts"
+  },
+  {
+   "table": "fall_alarm_records",
+   "semantic": "fall alarm history candidate",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "not yet structurally reviewed beyond metadata"
+  },
+  {
+   "table": "user_alarm_config",
+   "semantic": "alert threshold config",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "values not part of public evidence"
+  },
+  {
+   "table": "clients",
+   "semantic": "API client/app credential holder",
+   "confidence": "medium",
+   "evidence": "schema-metadata.json",
+   "gap": "client_secret_hash exists; auth flow not in dash scope yet"
+  }
+ ]
+}

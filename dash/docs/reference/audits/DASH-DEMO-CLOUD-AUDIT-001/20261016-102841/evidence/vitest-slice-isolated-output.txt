@@ -1,0 +1,82 @@
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-001 结构核验 > introspect 对 7 张真实形表逐一 SHOW CREATE TABLE：全存在、列名/类型与附录一致，快照无数据行
+{
+  "mode": "introspect",
+  "probe": "ok",
+  "tables": [
+    "beds",
+    "users",
+    "devices",
+    "health_monitor_device_map",
+    "health_monitor_data",
+    "health_data",
+    "alarm_logs"
+  ]
+}
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-003 隔离不变量 > apply 模式产物：事务包裹、delete 反序先行、insert 正序在后
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-004 幂等与清理 > --purge 产物仅清演示行并 DROP 两张 sim_ 表（不 DROP 预建结构、不建库不删库）
+{
+  "mode": "purge",
+  "purgeFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-UXLPQo\\purge.sql"
+}
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > 无凭据 --dry-run 正常生成 SQL 文件（不连库）
+{
+  "mode": "dry-run",
+  "seed": "AQ-DEMO-2026",
+  "days": 3,
+  "rows": {
+    "users": 27,
+    "devices": 23,
+    "beds": 24,
+    "map": 23,
+    "monitorData": 2448,
+    "healthData": 2448,
+    "alarmLogs": 11,
+    "simVitals": 2448,
+    "institution": 1
+  },
+  "sqlFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-VXMGTp\\dry-run.sql"
+}
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > mock 连接捕获 SQL 文本：apply 发送 delete+insert 且 schema 限定（不真实连库）
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+ ✓ tests/demo-cloud-writer.test.ts (24 tests) 401ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  11:00:19
+   Duration  651ms (tests 77%, import 18%, transform 4%, worker 1%)
+

@@ -1,0 +1,370 @@
+{
+  "packageId": "DASH-PREP-REAUDIT-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-12",
+  "executor": "Kimi Code",
+  "dispatchStatus": "ready-to-send",
+  "root": "D:/Project/中科安樵/dash",
+  "revisionRunId": "20261012-212200",
+  "addendumRunId": "20261012-214250",
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.md",
+      "sha256": "90358FF649A131087EB8B88E4AC03E79A3A360E4D35E1260ECE77FC2F77DFF36"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.inputs.json",
+      "sha256": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-AUDIT-001.md",
+      "sha256": "D21BB84DFF48D25068FD44F3EC60C2C7BD719AA04820ACE48BD1B1D0B6850488"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-AUDIT-001.inputs.json",
+      "sha256": "5520264BEB6202E3DC6E46A9CEA2BBA0C006613BCD66F5C209934414314E6E97"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REVISE-001.md",
+      "sha256": "EC1B213C2BB101749E855A8A47A2B8F923E2E1A065D68EB860DF653CA2E8CA38"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REVISE-001.inputs.json",
+      "sha256": "3047A99870AEB072BE20B64C41E01B6091648C86592BAC60B3A3F1AA0C58B42B"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-AUDIT-ADDENDUM-001.md",
+      "sha256": "64CD28E2E376A1B75462A4A398082C9A4674B2395A13AF535BE95723602FBAB8"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-AUDIT-ADDENDUM-001.inputs.json",
+      "sha256": "9569ACCFCA9DAB7FC7BCE356C66755E6A9BFAA38ECFEEFD1BB0D8539FAD409C2"
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-PREP-001-revision-received.md",
+      "sha256": "8A17F5F6D5FEF5A9F1E1F12528FB8D815559D8AC0A4255866D179BB66DAA6FEE"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REAUDIT-001.md",
+      "sha256": "09E1C6D7E081186FE9E5F0C04802863A15104501C0B6E72E28BB78CF633C09E6"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/evidence.json",
+      "sha256": "7A3BBCD2D82A3BE4266FE653FC76763C0FF29CC537BC6DFD176415FEA85953BF"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/mapping.json",
+      "sha256": "0314B0963220567BB6F18629296F4E2BE48DCDE49EA1044AF5DC1CC375FA45D0"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/receipt.md",
+      "sha256": "D2209671ECC88690E7701145155B3E793DD2E6857AB6B0E83C32EF34BB455211"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/report.md",
+      "sha256": "7816DF2360BD3E1B2310FB4613AB3E2A0E342F1134EBEF4224009A6348E71966"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/evidence.json",
+      "sha256": "DC62B46729EA8C1294E8D7B883BA53E6C9F3F561607DF40C331E8BB0A7264B2C"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/mapping.json",
+      "sha256": "130ADA0BF06869820BE6306237CC14E1CB8F44FCEFC61EEBAB70B2A43FC4E964"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/receipt.md",
+      "sha256": "525778716D873C3D6AA6D31EF318930D2F62B759F0502E102E8778D318C4F0EA"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/report.md",
+      "sha256": "21924B45DEAA4ABAD884AEC8CD2698CDD28D1742D4EFDF196F7CCA1CCD8596C9"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/revision-response.json",
+      "sha256": "77EA13100909B8E0C91E2935AA83420852ABBDB8CB0A9B9C70D4669814A21936"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-205820/audit-evidence.json",
+      "sha256": "3946306D77E177BDEFB9605D01ACC2C2AC44DA0CF7B20E35CC1FFBEB64EA6821"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-205820/audit-report.md",
+      "sha256": "6DE22D9A0E966900EA977F80007F1F377A705F62080509350D1FFC7FF14C481F"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-205820/findings.json",
+      "sha256": "0FE22EB29654DEED2AAD935C02400C683A175EC07C1E987548932D763390B8C3"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-205820/reconciliation.json",
+      "sha256": "722F2ED66802F83D482774739083065E0274BD1D4B02FF17A6CE14434B6A217C"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/addendum.md",
+      "sha256": "AE0516201CEC832E65BD24AD66F30471FB3D3A6B682FD0728C8AA19D90143E5E"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/audit-evidence.json",
+      "sha256": "A1C1C25F71FFEB95F6E76997ACE4E25DA2E1454C4506AF09F5396AA9B98CDA9A"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/findings.json",
+      "sha256": "5A23D457F320B5C6F6127D9EC7F74169FF605832BF141DEB37A31EE77044B7D0"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/reconciliation.json",
+      "sha256": "14FBA4EE489A33DCF71A0074C3DBCEB7BA7223EC073E9746B7C30EB60A10E592"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "evidenceId": "EVID-SAAS-ENTRY",
+      "repository": "saas",
+      "path": "server/index.js",
+      "reportedSha256": "5CF0DDA3D397E9A40C6E0DD0B77BFED3DF93C2349A38DC56081AC39344B3FF85",
+      "currentSha256": "5CF0DDA3D397E9A40C6E0DD0B77BFED3DF93C2349A38DC56081AC39344B3FF85",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-APP",
+      "repository": "saas",
+      "path": "server/app.js",
+      "reportedSha256": "D0D71C347D442AF3AE172FBF7C43DD93CD7D89437BCC135AFC80C4C5E81407FD",
+      "currentSha256": "D0D71C347D442AF3AE172FBF7C43DD93CD7D89437BCC135AFC80C4C5E81407FD",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-HTTP",
+      "repository": "saas",
+      "path": "server/platform/http.js",
+      "reportedSha256": "B7981888D225A80319DD42BA16DE6C183DD5F90501511181FA3742D1E128D163",
+      "currentSha256": "B7981888D225A80319DD42BA16DE6C183DD5F90501511181FA3742D1E128D163",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-STORAGE",
+      "repository": "saas",
+      "path": "server/platform/storage.js",
+      "reportedSha256": "6D5330C8094A31DF189067B036E911D119B7FA3564A0276A5ED8DC865F8EB6BB",
+      "currentSha256": "6D5330C8094A31DF189067B036E911D119B7FA3564A0276A5ED8DC865F8EB6BB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-CANONICAL-SCHEMA",
+      "repository": "saas",
+      "path": "server/platform/schema.js",
+      "reportedSha256": "40BF180A8255031F7895E32B2E454B1522556CEA4C7C013ABA412B052FE99FD8",
+      "currentSha256": "40BF180A8255031F7895E32B2E454B1522556CEA4C7C013ABA412B052FE99FD8",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-ACCOUNT-DISPATCHER",
+      "repository": "saas",
+      "path": "server/modules/account/internal/account-http-dispatcher.js",
+      "reportedSha256": "7DE202E881B2D55F08C4C01C265766D7832D659CED6E7B87401870BD9C223889",
+      "currentSha256": "7DE202E881B2D55F08C4C01C265766D7832D659CED6E7B87401870BD9C223889",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-ACCOUNT-SCHEMA",
+      "repository": "saas",
+      "path": "server/modules/account/internal/schema.js",
+      "reportedSha256": "16A840AFC1053A20F14BAB7B9FD0D2E032A42CDBEB5E6A368289541F46EEF578",
+      "currentSha256": "16A840AFC1053A20F14BAB7B9FD0D2E032A42CDBEB5E6A368289541F46EEF578",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-ADMISSION-ROUTES",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-routes.js",
+      "reportedSha256": "2B705024C411C000E6B6AE3EF7F56B6524149FE034659178155877A6CE1D3BC6",
+      "currentSha256": "84BD18506C24BC9249BF1F46F631085A81035E7186DFF97E796C914F6C4F66EA",
+      "driftAtDispatch": true
+    },
+    {
+      "evidenceId": "EVID-SAAS-ADMISSION-SCHEMA",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/schema.js",
+      "reportedSha256": "A6416E5452D0AEC7BD05967854535300597911FB328AAE54FA2B21FA85A5739D",
+      "currentSha256": "A6416E5452D0AEC7BD05967854535300597911FB328AAE54FA2B21FA85A5739D",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-ROOM-STATE",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/room-state-service.js",
+      "reportedSha256": "DA736909C27DF821DF1A195A172E27794D6770ACCC9E409A84BB1C2E6A990CA7",
+      "currentSha256": "DA736909C27DF821DF1A195A172E27794D6770ACCC9E409A84BB1C2E6A990CA7",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-BILLING-MODULE",
+      "repository": "saas",
+      "path": "server/modules/billing/index.js",
+      "reportedSha256": "BC4A49FD1D5093B0CE7C4EE5B518CF47DE41BB6A025C48C8B312532540587B90",
+      "currentSha256": "BC4A49FD1D5093B0CE7C4EE5B518CF47DE41BB6A025C48C8B312532540587B90",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-CARE-EMPTY",
+      "repository": "saas",
+      "path": "server/modules/care/.gitkeep",
+      "reportedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "currentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-ALERT-EMPTY",
+      "repository": "saas",
+      "path": "server/modules/alert/.gitkeep",
+      "reportedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "currentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-SAAS-DEVICE-EMPTY",
+      "repository": "saas",
+      "path": "server/modules/device-integration/.gitkeep",
+      "reportedSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "currentSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-ENTRY-ROUTER",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-TENANT-SWITCH",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-USER-ADMIN",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-USER-DELETE",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-KIOSK-AUTH",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-ALERTS-FLOW",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-MODES",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-SCHEMAS-SQLITE",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-SCHEMAS-MYSQL",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-DEVICE-REGISTRY",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-DB-FALLBACK-LOG",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "reportedSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "currentSha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-HW-PROXY",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-HW-CLIENT",
+      "repository": "anqiao-console",
+      "path": "server/hw.js",
+      "reportedSha256": "9B477D8C43EC7E54948EA1D8AAE3628F7BEDFB8206AEACBD47AF7557242C854F",
+      "currentSha256": "9B477D8C43EC7E54948EA1D8AAE3628F7BEDFB8206AEACBD47AF7557242C854F",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-SIM-TELEMETRY",
+      "repository": "anqiao-console",
+      "path": "server/sim-telemetry.js",
+      "reportedSha256": "79286ADC816A179B35968B770F10A3E485F5C708901F9E2340E1E204A027B733",
+      "currentSha256": "79286ADC816A179B35968B770F10A3E485F5C708901F9E2340E1E204A027B733",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-SHARED-TERMINAL-FSM",
+      "repository": "anqiao-console",
+      "path": "server/shared-terminal-fsm.js",
+      "reportedSha256": "621C3D69B33CDE62DF90D2E5A97823739C4384B8989E903B37AB9F39F3725E02",
+      "currentSha256": "621C3D69B33CDE62DF90D2E5A97823739C4384B8989E903B37AB9F39F3725E02",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-LTC-ROUTES",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "reportedSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "currentSha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "driftAtDispatch": false
+    },
+    {
+      "evidenceId": "EVID-CONSOLE-LTC-ACTION",
+      "repository": "anqiao-console",
+      "path": "server/ltc.js",
+      "reportedSha256": "CEAC843222C3BCB17325F87D3023356D278D56EBE5C01F9C98572767C6367B87",
+      "currentSha256": "CEAC843222C3BCB17325F87D3023356D278D56EBE5C01F9C98572767C6367B87",
+      "driftAtDispatch": false
+    }
+  ]
+}

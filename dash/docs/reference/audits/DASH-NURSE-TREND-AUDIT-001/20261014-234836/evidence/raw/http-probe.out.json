@@ -1,0 +1,232 @@
+{
+  "ranAt": "2026-10-14T15:54:04.760Z",
+  "base": "http://127.0.0.1:3114",
+  "passed": 11,
+  "failed": [],
+  "checks": [
+    {
+      "id": "TREND-001",
+      "assertion": "DEMO-P001 24h 返回 48 点、倒序、无 null 采样",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 48,
+        "bound": true,
+        "range": "24h",
+        "schemaVersion": "nurse-history/1",
+        "descending": true,
+        "first": "2026-10-14T15:52:04.735Z",
+        "last": "2026-10-13T16:22:04.735Z",
+        "nullCounts": {
+          "heartRate": 0,
+          "bloodOxygen": 0,
+          "temperature": 0
+        }
+      }
+    },
+    {
+      "id": "TREND-002",
+      "assertion": "6h/24h/72h 点数为 12/48/144",
+      "pass": true,
+      "detail": {
+        "6h": {
+          "status": 200,
+          "count": 12,
+          "bound": true,
+          "range": "6h",
+          "schemaVersion": "nurse-history/1",
+          "descending": true,
+          "first": "2026-10-14T15:52:04.725Z",
+          "last": "2026-10-14T10:22:04.725Z",
+          "nullCounts": {
+            "heartRate": 0,
+            "bloodOxygen": 0,
+            "temperature": 0
+          }
+        },
+        "24h": {
+          "status": 200,
+          "count": 48,
+          "bound": true,
+          "range": "24h",
+          "schemaVersion": "nurse-history/1",
+          "descending": true,
+          "first": "2026-10-14T15:52:04.735Z",
+          "last": "2026-10-13T16:22:04.735Z",
+          "nullCounts": {
+            "heartRate": 0,
+            "bloodOxygen": 0,
+            "temperature": 0
+          }
+        },
+        "72h": {
+          "status": 200,
+          "count": 144,
+          "bound": true,
+          "range": "72h",
+          "schemaVersion": "nurse-history/1",
+          "descending": true,
+          "first": "2026-10-14T15:52:04.738Z",
+          "last": "2026-10-11T16:22:04.738Z",
+          "nullCounts": {
+            "heartRate": 0,
+            "bloodOxygen": 0,
+            "temperature": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "HIST-001",
+      "assertion": "默认缺省 range 亦为 24h/48 点倒序",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "range": "24h",
+        "count": 48,
+        "first": {
+          "observationTime": "2026-10-14T15:52:04.742Z",
+          "heartRate": 68,
+          "bloodOxygen": 97,
+          "temperature": 36.3,
+          "bloodPressure": "116/77",
+          "dataQuality": "normal"
+        },
+        "hasQuality": "normal",
+        "fields": [
+          "observationTime",
+          "heartRate",
+          "bloodOxygen",
+          "temperature",
+          "bloodPressure",
+          "dataQuality"
+        ]
+      }
+    },
+    {
+      "id": "HIST-003-unbound",
+      "assertion": "P002 未绑定 bound=false 且 points 为空",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bound": false,
+        "count": 0,
+        "message": "该对象暂未绑定健康守护仪"
+      }
+    },
+    {
+      "id": "HIST-003-no-samples",
+      "assertion": "P003 已绑定但 6h/24h/72h 点数均为 0",
+      "pass": true,
+      "detail": {
+        "6h": {
+          "status": 200,
+          "bound": true,
+          "count": 0,
+          "message": null
+        },
+        "24h": {
+          "status": 200,
+          "bound": true,
+          "count": 0,
+          "message": null
+        },
+        "72h": {
+          "status": 200,
+          "bound": true,
+          "count": 0,
+          "message": null
+        }
+      }
+    },
+    {
+      "id": "HIST-002-invalid-range",
+      "assertion": "非法 range=1h 返回 400 INVALID_REQUEST",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST",
+          "message": "时间范围参数非法",
+          "requestId": "4184b873-69da-4da7-aa94-0dce31809159"
+        }
+      }
+    },
+    {
+      "id": "HIST-004-scenario-error",
+      "assertion": "scenario=error 返回 503 且不含 points",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "error",
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "数据加载失败",
+          "requestId": "d728dffa-2348-4985-ac51-cb92bf7869e8"
+        }
+      }
+    },
+    {
+      "id": "HIST-004-real",
+      "assertion": "space=real 历史返回 503 REAL_SOURCE_NOT_CONNECTED",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED",
+          "message": "真实数据来源未接入",
+          "requestId": "dd3c1454-1462-4a3d-94f4-43b17062f5c5"
+        }
+      }
+    },
+    {
+      "id": "HIST-005-real-beds",
+      "assertion": "space=real 床位列表 503 且不含演示对象",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED",
+          "message": "真实数据来源未接入",
+          "requestId": "2ea6080a-a2c6-4dbc-9a23-a03c3ad14fbe"
+        }
+      }
+    },
+    {
+      "id": "HIST-005-demo-beds",
+      "assertion": "演示床位含 P001~P004 且不混入 real 成功载荷",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "bedCount": 21,
+        "map": {
+          "DEMO-P001": "201",
+          "DEMO-P002": "202",
+          "DEMO-P003": "203",
+          "DEMO-P004": "204"
+        }
+      }
+    },
+    {
+      "id": "TREND-001-p004",
+      "assertion": "P004 24h 48 点且心率全部落在 NA-003 异常侧",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 48,
+        "hrAbnormal": 48,
+        "sample": {
+          "observationTime": "2026-10-14T15:51:04.760Z",
+          "heartRate": 104,
+          "bloodOxygen": 98,
+          "temperature": 36.7,
+          "bloodPressure": "129/84",
+          "dataQuality": "normal"
+        }
+      }
+    }
+  ]
+}

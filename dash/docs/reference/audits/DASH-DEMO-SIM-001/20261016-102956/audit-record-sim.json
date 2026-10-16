@@ -1,0 +1,67 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-DEMO-SIM-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-DEMO-SIM-001.md",
+  "specVersion": "DASH-DEMO-SIM-2026-10-15-v1.0",
+  "implementationSession": "qwen3.8-max-0902 实施会话 20261015-135143",
+  "auditSession": "deepseek-v4.1-flash（goai 路由，DSH harness 独立审计子代理会话；parent session-155acb95-97e2-4188-83ac-5a10115c2bf1）",
+  "inputManifest": "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/input-manifest.json",
+  "report": "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-DEMO-SIM-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-1.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-1.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/input-manifest.json"
+      ]
+    },
+    {
+      "id": "DASH-DEMO-SIM-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-1.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-1.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/input-manifest.json"
+      ]
+    },
+    {
+      "id": "DASH-DEMO-SIM-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-2.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-2.log"
+      ]
+    },
+    {
+      "id": "DASH-DEMO-SIM-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-2.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-2.log"
+      ]
+    },
+    {
+      "id": "DASH-DEMO-SIM-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-2.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-2.log"
+      ]
+    },
+    {
+      "id": "DASH-DEMO-SIM-006",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/scripts/replay-sim-2.mjs",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/replay-sim-2.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/vitest-nurse-demo-sim.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/npm-test-full.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/npm-lint.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/npm-build.log",
+        "docs/reference/audits/DASH-DEMO-SIM-001/20261016-102956/evidence/raw/progress-no-open.log"
+      ]
+    }
+  ]
+}

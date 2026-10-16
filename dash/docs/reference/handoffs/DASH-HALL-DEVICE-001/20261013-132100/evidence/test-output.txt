@@ -1,0 +1,16 @@
+
+> test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.4 [39m[90mD:/Project/中科安樵/dash[39m
+
+ [32m✓[39m tests/hall-overview.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m tests/hall-device.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m tests/hall-api-feed.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m32 passed[39m[22m[90m (32)[39m
+[2m   Start at [22m 13:23:41
+[2m   Duration [22m 511ms[2m (tests 79%, import 12%, transform 5%, worker 3%)[22m
+

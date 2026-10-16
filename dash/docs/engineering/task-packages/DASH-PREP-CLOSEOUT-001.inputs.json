@@ -1,0 +1,108 @@
+{
+  "packageId": "DASH-PREP-CLOSEOUT-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-12",
+  "executor": "Gemini 3.8 Flash",
+  "dispatchStatus": "ready-to-send",
+  "root": "D:/Project/中科安樵/dash",
+  "revisionRunId": "20261012-212200",
+  "reauditRunId": "20261012-225603",
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.md",
+      "sha256": "90358FF649A131087EB8B88E4AC03E79A3A360E4D35E1260ECE77FC2F77DFF36"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.inputs.json",
+      "sha256": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REVISE-001.md",
+      "sha256": "EC1B213C2BB101749E855A8A47A2B8F923E2E1A065D68EB860DF653CA2E8CA38"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REAUDIT-001.md",
+      "sha256": "09E1C6D7E081186FE9E5F0C04802863A15104501C0B6E72E28BB78CF633C09E6"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-REAUDIT-001.inputs.json",
+      "sha256": "880002C172A33F9EA1F27A94BD8649FAFFA927934C1B6A202BA3D1E5577FABEB"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-CLOSEOUT-001.md",
+      "sha256": "615A00C0A406589180378B865AA2C6B5F7AF26B965556DA8274C1527C35B6C4E"
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-PREP-001-reaudit-disposition.md",
+      "sha256": "3A38C0696990176D9D2545AB38F358BD36F3FB8C37A15EA9852E17D765AF3C26"
+    },
+    {
+      "path": "docs/engineering/open-decisions.md",
+      "sha256": "9D6C84C3AB5D7E1251953BC0BB5996E72EE26B8C671205950CB7D581593BE0BF"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/evidence.json",
+      "sha256": "DC62B46729EA8C1294E8D7B883BA53E6C9F3F561607DF40C331E8BB0A7264B2C"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/mapping.json",
+      "sha256": "130ADA0BF06869820BE6306237CC14E1CB8F44FCEFC61EEBAB70B2A43FC4E964"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/receipt.md",
+      "sha256": "525778716D873C3D6AA6D31EF318930D2F62B759F0502E102E8778D318C4F0EA"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/report.md",
+      "sha256": "21924B45DEAA4ABAD884AEC8CD2698CDD28D1742D4EFDF196F7CCA1CCD8596C9"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-212200/revision-response.json",
+      "sha256": "77EA13100909B8E0C91E2935AA83420852ABBDB8CB0A9B9C70D4669814A21936"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-REAUDIT-001/20261012-225603/audit-evidence.json",
+      "sha256": "B222509B23C43125A7F26BAF407771F196EAC40DC109AFC51F755C5847E7EF72"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-REAUDIT-001/20261012-225603/audit-report.md",
+      "sha256": "F8A4182CDF7C0AC542E5795A34CBA91D765148C06C313768AC6720A4B2E33554"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-REAUDIT-001/20261012-225603/findings.json",
+      "sha256": "10C11E650C1E6C9F4C36D703DD2062530B98EFAFA1A281D5C1A70D5D8867AE15"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-REAUDIT-001/20261012-225603/reconciliation.json",
+      "sha256": "E5180B001A7C59E357FD837F8443C47CE732DF90E0D77D554F07761C0DCCEF0A"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/addendum.md",
+      "sha256": "AE0516201CEC832E65BD24AD66F30471FB3D3A6B682FD0728C8AA19D90143E5E"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/audit-evidence.json",
+      "sha256": "A1C1C25F71FFEB95F6E76997ACE4E25DA2E1454C4506AF09F5396AA9B98CDA9A"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/findings.json",
+      "sha256": "5A23D457F320B5C6F6127D9EC7F74169FF605832BF141DEB37A31EE77044B7D0"
+    },
+    {
+      "path": "docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/reconciliation.json",
+      "sha256": "14FBA4EE489A33DCF71A0074C3DBCEB7BA7223EC073E9746B7C30EB60A10E592"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-routes.js",
+      "sha256": "84BD18506C24BC9249BF1F46F631085A81035E7186DFF97E796C914F6C4F66EA"
+    },
+    {
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "sha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB"
+    }
+  ]
+}

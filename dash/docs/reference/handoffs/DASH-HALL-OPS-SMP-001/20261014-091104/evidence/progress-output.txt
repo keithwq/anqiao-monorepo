@@ -1,0 +1,21 @@
+命令: node scripts/progress.mjs --no-open
+执行时间: 2026-10-14 09:31:06 +08:00
+结论: 退出码 0 —— 进度总览刷新成功
+
+--- 原始输出 ---
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 58,
+    "implemented": 30,
+    "accepted": 24,
+    "production": 0,
+    "open": 8,
+    "closed": 8,
+    "docs": 106
+  },
+  "scopeFrozen": false
+}
+
+--- 退出码: 0 ---

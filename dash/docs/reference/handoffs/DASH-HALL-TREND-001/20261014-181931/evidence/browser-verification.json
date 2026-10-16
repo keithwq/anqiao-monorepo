@@ -1,0 +1,370 @@
+{
+  "meta": {
+    "command": "node evidence/verify-trend-browser.mjs（前置：dev:api --demo-scenarios @3101 + vite @5174）",
+    "executedAt": "2026-10-14T10:40:57.265Z",
+    "viewport": "1920x1080",
+    "url": "http://localhost:5174/",
+    "summary": "23/23 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5174/api/dash/hall-overview?space=demo",
+    "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=small-sample",
+    "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=expired",
+    "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=trend-protected"
+  ],
+  "assertions": [
+    {
+      "id": "STD-TREND-WINDOW-LABEL",
+      "description": "趋势面板含窗口标签「近 7 日」",
+      "passed": true,
+      "details": {
+        "title": "近 7 日入住趋势 窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）"
+      }
+    },
+    {
+      "id": "STD-TREND-7-POINTS",
+      "description": "折线恰 7 个点 + 7 个日期标签",
+      "passed": true,
+      "details": {
+        "dotCount": 7,
+        "dates": [
+          "10-08",
+          "10-09",
+          "10-10",
+          "10-11",
+          "10-12",
+          "10-13",
+          "10-14"
+        ]
+      }
+    },
+    {
+      "id": "STD-TREND-RATES",
+      "description": "D-0 及序列入住率标签真实渲染（含 60.0%/57.5%/50.0%）",
+      "passed": true,
+      "details": {
+        "labels": [
+          "57.5%",
+          "62.5%",
+          "50.0%",
+          "55.0%",
+          "60.0%",
+          "65.0%",
+          "60.0%"
+        ]
+      }
+    },
+    {
+      "id": "STD-TREND-LINE-ALL-VALID",
+      "description": "全部有效点连成折线（7 坐标）",
+      "passed": true,
+      "details": {
+        "linePath": "M46.0,102.5 L202.0,92.8 L358.0,117.0 L514.0,107.3 L670.0,97.6 L826.0,87.9 L982.0,97.6"
+      }
+    },
+    {
+      "id": "STD-TREND-NO-MASKED",
+      "description": "标准场景无脱敏点、无小样本提示",
+      "passed": true,
+      "details": {
+        "maskedCount": 0,
+        "hint": null
+      }
+    },
+    {
+      "id": "TREND-T4-NO-SPARKLINE",
+      "description": "T4：KPI 卡无迷你趋势线（无 svg、无 sparkline 元素）",
+      "passed": true,
+      "details": {
+        "kpiSvgCount": 0,
+        "sparklineEls": 0
+      }
+    },
+    {
+      "id": "TREND-T4-NO-MOM-VALUE",
+      "description": "T4：页面无任何环比数值（「— 无环比口径」为既有占位声明，非数值）",
+      "passed": true,
+      "details": {
+        "momValueMatch": false
+      }
+    },
+    {
+      "id": "STD-RATE-60-REGRESSION",
+      "description": "回归：入住率 60.0% 不回退",
+      "passed": true,
+      "details": {
+        "ringValue": "60.0%"
+      }
+    },
+    {
+      "id": "SMP-BTN-CLICK",
+      "description": "页脚「小样本保护」按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "SMP-TREND-MASKED-DASH",
+      "description": "在住 3 人日（D-2、D-0）显示 \"—\"（恰 2 个脱敏点）",
+      "passed": true,
+      "details": {
+        "maskedCount": 2,
+        "labels": [
+          "57.5%",
+          "62.5%",
+          "0.0%",
+          "55.0%",
+          "—",
+          "65.0%",
+          "—"
+        ]
+      }
+    },
+    {
+      "id": "SMP-TREND-HINT",
+      "description": "带小样本提示「人数不足 5 人，暂不公开展示」",
+      "passed": true,
+      "details": {
+        "hint": "人数不足 5 人，暂不公开展示"
+      }
+    },
+    {
+      "id": "SMP-TREND-ZERO-DAY",
+      "description": "在住 0 人完整日显示 0.0%（字典 §1.4.2）",
+      "passed": true,
+      "details": {
+        "labels": [
+          "57.5%",
+          "62.5%",
+          "0.0%",
+          "55.0%",
+          "—",
+          "65.0%",
+          "—"
+        ]
+      }
+    },
+    {
+      "id": "SMP-TREND-LINE-SKIPS-MASKED",
+      "description": "折线跳过脱敏点（5 个有效点连接）",
+      "passed": true,
+      "details": {
+        "linePath": "M46.0,102.5 L202.0,92.8 L358.0,214.0 L514.0,107.3 L826.0,87.9"
+      }
+    },
+    {
+      "id": "SMP-TREND-NO-LEAK",
+      "description": "无 7.5% 或 \"3人\" 泄露（脱敏彻底）",
+      "passed": true,
+      "details": {
+        "has75": false,
+        "has3persons": false
+      }
+    },
+    {
+      "id": "SMP-NETWORK-SCENARIO",
+      "description": "页面实际请求携带 scenario=small-sample",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/dash/hall-overview?space=demo",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=small-sample",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=expired",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=trend-protected"
+      ]
+    },
+    {
+      "id": "EXP-BTN-CLICK",
+      "description": "页脚「过期快照」按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "EXP-TREND-BANNER",
+      "description": "显著标注「快照已过期」警示横幅",
+      "passed": true,
+      "details": {
+        "expiredBanner": "注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。"
+      }
+    },
+    {
+      "id": "EXP-TREND-STATUS",
+      "description": "状态徽章显示「快照已过期」",
+      "passed": true,
+      "details": {
+        "statusBadge": "快照已过期"
+      }
+    },
+    {
+      "id": "EXP-TREND-KEPT",
+      "description": "过期后保留已读趋势数据（7 点折线仍在，不静默清空）",
+      "passed": true,
+      "details": {
+        "dotCount": 7,
+        "labels": [
+          "57.5%",
+          "62.5%",
+          "50.0%",
+          "55.0%",
+          "60.0%",
+          "65.0%",
+          "60.0%"
+        ]
+      }
+    },
+    {
+      "id": "TP-BTN-CLICK",
+      "description": "页脚新增「7 日趋势全保护」验证按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "TP-TREND-EMPTY",
+      "description": "整条序列无有效点 → 占位「暂无趋势数据」",
+      "passed": true,
+      "details": {
+        "emptyText": "暂无趋势数据"
+      }
+    },
+    {
+      "id": "TP-TREND-NO-LINE",
+      "description": "全保护序列不渲染折线与数据点",
+      "passed": true,
+      "details": {
+        "linePath": null,
+        "dotCount": 0
+      }
+    },
+    {
+      "id": "TP-NETWORK-SCENARIO",
+      "description": "页面实际请求携带 scenario=trend-protected",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/dash/hall-overview?space=demo",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=small-sample",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=expired",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=trend-protected"
+      ]
+    }
+  ],
+  "dom": {
+    "standard": {
+      "title": "近 7 日入住趋势 窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "windowTag": "窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "dotCount": 7,
+      "maskedCount": 0,
+      "linePath": "M46.0,102.5 L202.0,92.8 L358.0,117.0 L514.0,107.3 L670.0,97.6 L826.0,87.9 L982.0,97.6",
+      "hint": null,
+      "emptyText": null,
+      "caption": "单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）",
+      "labels": [
+        "57.5%",
+        "62.5%",
+        "50.0%",
+        "55.0%",
+        "60.0%",
+        "65.0%",
+        "60.0%"
+      ],
+      "dates": [
+        "10-08",
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14"
+      ],
+      "statusBadge": "正常供数",
+      "expiredBanner": null,
+      "ringValue": "60.0%",
+      "kpiSvgCount": 0,
+      "sparklineEls": 0,
+      "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 18:40:58\n有效期至 18:45:58\n演示数据\n真实数据\n当前：机构运营\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n24人\n占床位 60.0%\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n12张\n可安排入住\n接待可用\n预约保留\n已验收切片\n4张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 18:40:58\n· 口径 hall-ops/1\n60.0%\n入住率\n在住\n24\n60.0%\n空闲\n12\n30.0%\n预约保留\n4\n10.0%\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n0%\n25%\n50%\n75%\n100%\n57.5%\n10-08\n62.5%\n10-09\n50.0%\n10-10\n55.0%\n10-11\n60.0%\n10-12\n65.0%\n10-13\n60.0%\n10-14\n单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-c013832a-aaed-4d99-815d-9f39d75a05a2\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误\n7 日趋势全保护"
+    },
+    "smallSample": {
+      "title": "近 7 日入住趋势 窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "windowTag": "窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "dotCount": 7,
+      "maskedCount": 2,
+      "linePath": "M46.0,102.5 L202.0,92.8 L358.0,214.0 L514.0,107.3 L826.0,87.9",
+      "hint": "人数不足 5 人，暂不公开展示",
+      "emptyText": null,
+      "caption": "单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）",
+      "labels": [
+        "57.5%",
+        "62.5%",
+        "0.0%",
+        "55.0%",
+        "—",
+        "65.0%",
+        "—"
+      ],
+      "dates": [
+        "10-08",
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14"
+      ],
+      "statusBadge": "正常供数",
+      "expiredBanner": null,
+      "ringValue": "—",
+      "kpiSvgCount": 0,
+      "sparklineEls": 0,
+      "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 18:40:59\n有效期至 18:45:59\n演示数据\n真实数据\n当前：机构运营\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n—人\n人数不足 5 人，暂不公开展示\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n35张\n可安排入住\n接待可用\n预约保留\n已验收切片\n—张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 18:40:59\n· 口径 hall-ops/1\n—\n入住率\n人数不足 5 人，暂不公开展示\n在住\n—\n—\n空闲\n35\n87.5%\n预约保留\n—\n—\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n小样本保护 · 构成明细暂不公开展示\n近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n0%\n25%\n50%\n75%\n100%\n57.5%\n10-08\n62.5%\n10-09\n0.0%\n10-10\n55.0%\n10-11\n—\n10-12\n65.0%\n10-13\n—\n10-14\n人数不足 5 人，暂不公开展示\n单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-ee65f4db-ffc0-441b-ba7a-8b2d402ff2f2\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误\n7 日趋势全保护"
+    },
+    "expired": {
+      "title": "近 7 日入住趋势 窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "windowTag": "窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "dotCount": 7,
+      "maskedCount": 0,
+      "linePath": "M46.0,102.5 L202.0,92.8 L358.0,117.0 L514.0,107.3 L670.0,97.6 L826.0,87.9 L982.0,97.6",
+      "hint": null,
+      "emptyText": null,
+      "caption": "单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）",
+      "labels": [
+        "57.5%",
+        "62.5%",
+        "50.0%",
+        "55.0%",
+        "60.0%",
+        "65.0%",
+        "60.0%"
+      ],
+      "dates": [
+        "10-08",
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14"
+      ],
+      "statusBadge": "快照已过期",
+      "expiredBanner": "注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。",
+      "ringValue": "60.0%",
+      "kpiSvgCount": 0,
+      "sparklineEls": 0,
+      "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n快照已过期\n快照时间 2026-10-14 18:31:00\n已过期\n演示数据\n真实数据\n当前：机构运营\n注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n24人\n占床位 60.0%\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n12张\n可安排入住\n接待可用\n预约保留\n已验收切片\n4张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 18:31:00\n· 口径 hall-ops/1\n60.0%\n入住率\n在住\n24\n60.0%\n空闲\n12\n30.0%\n预约保留\n4\n10.0%\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n0%\n25%\n50%\n75%\n100%\n57.5%\n10-08\n62.5%\n10-09\n50.0%\n10-10\n55.0%\n10-11\n60.0%\n10-12\n65.0%\n10-13\n60.0%\n10-14\n单位：入住率（%）· 在住人数按日聚合 · 窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切，终点为快照日）· 演示确定性合成供数（operations-trends v1.0；T2 不回溯改写历史点，T5 真实投影待 OPEN-02/03）\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-647e81d8-d62f-489e-aa40-5ffc7d01ccef\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误\n7 日趋势全保护"
+    },
+    "trendProtected": {
+      "title": "近 7 日入住趋势 窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "windowTag": "窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）",
+      "dotCount": 0,
+      "maskedCount": 0,
+      "linePath": null,
+      "hint": null,
+      "emptyText": "暂无趋势数据",
+      "caption": null,
+      "labels": [],
+      "dates": [],
+      "statusBadge": "正常供数",
+      "expiredBanner": null,
+      "ringValue": "—",
+      "kpiSvgCount": 0,
+      "sparklineEls": 0,
+      "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 18:41:00\n有效期至 18:46:00\n演示数据\n真实数据\n当前：机构运营\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n—人\n人数不足 5 人，暂不公开展示\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n35张\n可安排入住\n接待可用\n预约保留\n已验收切片\n—张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 18:41:00\n· 口径 hall-ops/1\n—\n入住率\n人数不足 5 人，暂不公开展示\n在住\n—\n—\n空闲\n35\n87.5%\n预约保留\n—\n—\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n小样本保护 · 构成明细暂不公开展示\n近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n暂无趋势数据\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-93f6a067-a942-44a3-bf8f-2b64a2f34847\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误\n7 日趋势全保护"
+    }
+  }
+}

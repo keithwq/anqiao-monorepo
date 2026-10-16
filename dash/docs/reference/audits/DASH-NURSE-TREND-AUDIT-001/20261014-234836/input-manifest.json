@@ -1,0 +1,57 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-TREND-AUDIT-001.md",
+  "packageVersion": "DASH-NURSE-TREND-AUDIT-2026-10-14-v1.0",
+  "specPath": "docs/engineering/task-packages/DASH-NURSE-TREND-001.md",
+  "specVersion": "DASH-NURSE-TREND-2026-10-14-v1.0",
+  "auditedHandoff": "docs/reference/handoffs/DASH-NURSE-TREND-001/20261014-214029/",
+  "auditedRunId": "20261014-214029",
+  "auditRunId": "20261014-234836",
+  "generatedAt": "2026-10-14T23:51:22+08:00",
+  "generatedBy": "independent audit session DASH-NURSE-TREND-AUDIT-001 / 20261014-234836",
+  "method": "PowerShell Get-FileHash -Algorithm SHA256，审计会话独立重算；未执行被审报告附带脚本",
+  "frozenInputsExpected": {
+    "source": "docs/engineering/task-packages/DASH-NURSE-TREND-001.inputs.json 与实施交付 inputs.json frozenInputs",
+    "docs/spec/nurse-vital-trend.md": "B1327B777BBA30BE7CC9B19992E79F94E29B7BE2EED1E9F7B7F6FD3106C4343A",
+    "docs/spec/nurse-station-phase2.md": "F802DB8D786BFA026F630B3256C5C5C3A129258DD9D9579C8E1475806D463955",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "AGENTS.md": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6"
+  },
+  "frozenInputsObserved": {
+    "docs/spec/nurse-vital-trend.md": "B1327B777BBA30BE7CC9B19992E79F94E29B7BE2EED1E9F7B7F6FD3106C4343A",
+    "docs/spec/nurse-station-phase2.md": "F802DB8D786BFA026F630B3256C5C5C3A129258DD9D9579C8E1475806D463955",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "AGENTS.md": "1A4EEA587D2ABE128C9D731F41D9976EA7FD15BDB80477844B23F029175CC7E6"
+  },
+  "frozenInputsResult": "5/6 与派发清单及实施交付 inputs.json 一致。AGENTS.md 不一致已按审计包「输入漂移披露」记录：实施记录 99A5D3FC…，当前 1A4EEA58…，披露为治理更新（切片最小与进展可见条款），不涉及本切片验收语义，不据此判失败。",
+  "baselineWorktree": {
+    "src/components/nurse/HistoryPanel.vue": {
+      "preImplementationBaseline": "7D678528F57F53FBC97B96B46DCF4F668F194F71F370C80F046E23EE6B6BEB41",
+      "implementationClaimedPostHash": "BA35EAFDD3FF07C4AF34C4D2ECBBDE5EAB83B6C777837D46C2735478CA848DD4",
+      "observed": "BA35EAFDD3FF07C4AF34C4D2ECBBDE5EAB83B6C777837D46C2735478CA848DD4",
+      "matchImplementationClaim": true
+    }
+  },
+  "implementationDeliverable": {
+    "tests/nurse-trend.test.ts": {
+      "implementationClaimed": "332CEB2382CE8E4B4313695ACE1E280F0E172F314E0E3C61ADEB2EB7388A818A",
+      "observed": "332CEB2382CE8E4B4313695ACE1E280F0E172F314E0E3C61ADEB2EB7388A818A",
+      "match": true
+    }
+  },
+  "handoffArtifactsSha256": {
+    "docs/reference/handoffs/DASH-NURSE-TREND-001/20261014-214029/inputs.json": "CCAC8539211DF395B4ED86A1958EC162DB4F4BB556C9E237AA0D40B25F0B2981",
+    "docs/reference/handoffs/DASH-NURSE-TREND-001/20261014-214029/report.md": "B086B6606BF07ED34594F6C0B72693BECE921EDAAB5C72088DCDD4AC13FBE7EC",
+    "docs/reference/handoffs/DASH-NURSE-TREND-001/20261014-214029/receipt.md": "37EB4CB44FC250E511A3A9B30DD9A882F71078044BD832BA90D9F14EBB716002"
+  },
+  "relatedDocumentsSha256": {
+    "docs/engineering/task-packages/DASH-NURSE-TREND-001.md": "A3587D2E5A8CD2CE5396A976E4BD1ED1C121B2C55743293EEC17B31E079917E1",
+    "docs/engineering/task-packages/DASH-NURSE-TREND-001.inputs.json": "E677CE7045FF5D0BE9DD8B9E7C5F952FDC5E24AF37608AB34E98D056AD9E8088",
+    "docs/engineering/task-packages/DASH-NURSE-TREND-AUDIT-001.md": "B678949FE81FF8C3296C662DA13412B431DC78B914A22D9C0D427903D986F6DB",
+    "docs/spec/delivery-evidence.md": "98718F70B7799D0A29CCDE7629D81C6F9FA3B99DF95CBC7B8F0EA36F070753FD"
+  }
+}

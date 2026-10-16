@@ -1,0 +1,19 @@
+# DASH-UI-DEBT-004 门禁：node scripts/progress.mjs --no-open
+命令：node scripts/progress.mjs --no-open
+执行时间：2026-10-16 22:22:38 (Asia/Shanghai)
+
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 127,
+    "implemented": 105,
+    "accepted": 70,
+    "production": 0,
+    "open": 9,
+    "closed": 9,
+    "docs": 217
+  },
+  "scopeFrozen": false
+}
+exit code: 0

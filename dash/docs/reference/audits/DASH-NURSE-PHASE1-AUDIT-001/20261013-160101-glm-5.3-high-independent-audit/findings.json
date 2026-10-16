@@ -1,0 +1,28 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "minor",
+      "check": "DASH-NURSE-001",
+      "summary": "空数据反例（演示床位台账置为空数组）不崩溃，但空态文案为\"无匹配的床位记录\"，与 SPEC《nurse-station-phase1.md》实现约束-错误处理规定的\"暂无床位数据\"不一致。",
+      "evidence": "evidence/raw/counterexample-results.json（CE-1 空数据：空态文案）；evidence/raw/http-bed-list.json（正常路径对照）",
+      "recommendation": "由架构方裁定：将 BedList.vue 空态文案对齐 SPEC 的\"暂无床位数据\"，或修订 SPEC 文案以匹配实现（搜索无结果场景仍可保留\"无匹配的床位记录\"）。"
+    },
+    {
+      "id": "F-02",
+      "severity": "minor",
+      "check": "DASH-NURSE-002",
+      "summary": "访问不存在床位 ?bed=999 时不显示审计任务包期望的\"床位不存在\"提示，而是静默回退选中第一张床位（201），URL 中 bed=999 保持不变。页面不崩溃、不影响既有验收路径。",
+      "evidence": "evidence/raw/counterexample-results.json（CE-4 非法 bed 参数）",
+      "recommendation": "由架构方裁定非法 bed 参数的预期行为：显示\"床位不存在\"空态，或维持当前回退行为并写入 SPEC。冻结 SPEC 本身未定义该路径，仅审计任务包反例清单有此期望。"
+    },
+    {
+      "id": "F-03",
+      "severity": "minor",
+      "check": "DASH-NURSE-003",
+      "summary": "观察指标边界反例：心率 0、血氧 0、体温 0、血压 0/0 时页面不崩溃且心率/血氧 0 值正常渲染并黄色异常标识；但体温 0 因 ObservationCard.vue 使用 falsy 判断（observation.temperature ? ... : '-'）渲染为\"-\"而非 0。血压 0/0 同样因非空字符串正常解析并黄色标识。",
+      "evidence": "evidence/raw/counterexample-results.json（CE-5 观察指标边界）",
+      "recommendation": "将 ObservationCard.vue 体温渲染改为 null/undefined 判断（如 `typeof temperature === 'number'`），避免数值 0 被误显示为缺失。属边界渲染瑕疵，不影响八项验收。"
+    }
+  ]
+}

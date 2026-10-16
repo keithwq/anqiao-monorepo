@@ -1,0 +1,132 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-OPS-SMP-AUDIT-001.md",
+  "taskPackageVersion": "v1.3",
+  "taskPackageSha256": "4A4D0E91A8540127AC9FED11D1D4B938246DCA7581959E74B1300DF7452785B5",
+  "auditRunId": "20261014-234840",
+  "auditSession": "20261014-234840-grok-4.7-independent-audit",
+  "recomputedAt": "2026-10-14T23:50:00+08:00",
+  "method": "PowerShell Get-FileHash -Algorithm SHA256 in this audit session. Implementation handoff scripts were not executed.",
+  "smpDeliveryInputs": "docs/reference/handoffs/DASH-HALL-OPS-SMP-001/20261014-091104/inputs.json",
+  "trendDeliveryInputs": "docs/reference/handoffs/DASH-HALL-TREND-001/20261014-181931/inputs.json",
+  "files": [
+    {
+      "path": "docs/spec/operations-metrics-dictionary.md",
+      "sha256": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "smpExpected": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "trendExpected": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "match": true
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "sha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "smpExpected": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "trendExpected": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "match": true
+    },
+    {
+      "path": "docs/spec/hall-api-feed.md",
+      "sha256": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "smpExpected": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "match": true
+    },
+    {
+      "path": "docs/spec/institution-boards.md",
+      "sha256": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+      "smpExpected": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+      "trendExpected": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+      "match": true
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "sha256": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "smpExpected": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+      "trendExpected": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "match": "disclosed-drift",
+      "note": "SMP delivery recorded 88E6AA40…. Current hash matches the TREND delivery and the audit package disclosure: registry rows SERVICE_UNAVAILABLE and PATIENT_NOT_FOUND were appended. Not an acceptance failure."
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-UI-RESKIN-001-quality-check.md",
+      "sha256": "4496580B204D94AA75D2D244F2991C3171B8B8E0804804C1B471B3EB98EDB4DC",
+      "smpExpected": "4496580B204D94AA75D2D244F2991C3171B8B8E0804804C1B471B3EB98EDB4DC",
+      "match": true
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "1A4EEA587D2ABE128C9D731F41D9976EA7FD15BDB80477844B23F029175CC7E6",
+      "smpExpected": "750B25CD1064CBBFD38BDF5F35D82390326339353043F304691E06FC2C0200C2",
+      "trendExpected": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6",
+      "match": "disclosed-drift",
+      "note": "Current hash differs from both deliveries, as disclosed in the audit package: governance updates only. Not an acceptance failure."
+    },
+    {
+      "path": "docs/spec/operations-trends.md",
+      "sha256": "AFC051C8E6923BB2FD1979D770671EC19E5DCE2A8B58B1D0C1C1B4E50DDF2FA1",
+      "trendExpected": "AFC051C8E6923BB2FD1979D770671EC19E5DCE2A8B58B1D0C1C1B4E50DDF2FA1",
+      "match": true
+    },
+    {
+      "path": "docs/spec/data-isolation-model.md",
+      "sha256": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "trendExpected": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "match": true
+    },
+    {
+      "path": "docs/spec/ui-design-language.md",
+      "sha256": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "trendExpected": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "match": true
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-OPS-SMP-001.md",
+      "sha256": "868B80A67FCDDDD7F5096393726DA4EBF251050F09BE2A2DA4EEC6DC2AE51B37",
+      "smpPackageSelfHash": "868B80A67FCDDDD7F5096393726DA4EBF251050F09BE2A2DA4EEC6DC2AE51B37",
+      "match": true
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-TREND-001.md",
+      "sha256": "E5038BE65ED3F5B71748587A91E70C27074E8CA0E5F4B1E06D279458A98EC3F9",
+      "note": "TREND delivery inputs.json does not record a package self-hash. Current hash recorded for recoverability."
+    },
+    {
+      "path": "docs/spec/delivery-evidence.md",
+      "sha256": "98718F70B7799D0A29CCDE7629D81C6F9FA3B99DF95CBC7B8F0EA36F070753FD"
+    }
+  ],
+  "currentTree": [
+    {
+      "path": "server/hall-api.mjs",
+      "sha256": "FA545594C28595115792C007CA6211B3C155B3F8F11438BD7D1EA2C241782DE8",
+      "trendPostImplementation": "FA545594C28595115792C007CA6211B3C155B3F8F11438BD7D1EA2C241782DE8",
+      "match": true
+    },
+    {
+      "path": "src/views/HallOperationsPerspective.vue",
+      "sha256": "A4A5C0E0BDEE4430DCB3014FD04BA952526B754AB8A5438408B92156D84EDAF7",
+      "trendPostImplementation": "A4A5C0E0BDEE4430DCB3014FD04BA952526B754AB8A5438408B92156D84EDAF7",
+      "match": true
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "sha256": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "trendPostImplementation": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "match": true
+    },
+    {
+      "path": "tests/hall-api-feed.test.ts",
+      "sha256": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "trendPostImplementation": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "match": true
+    },
+    {
+      "path": "src/features/hall-overview/index.ts",
+      "sha256": "C70CB1CFB6227243C95B6B305FF4F11D6215FC7DC9489DB53A51CFD40B211F05",
+      "trendPostImplementation": "7F2F0506B52CECD325DCD4A6E5374879F4FCA6DC675EE612E5C2521E581EB851",
+      "match": "later-slice-reexport",
+      "note": "Differs from the TREND post-implementation hash because DASH-HALL-ADMISSION-001 (run 20261014-233015) added a re-export of projectSaasRoomState. That later report states the controller body was not changed, and its recorded hash C70CB1CF… matches the current file. Audited behavior was exercised against this current tree."
+    }
+  ],
+  "disclosedDriftCount": 2,
+  "laterSliceDriftCount": 1,
+  "unexplainedMismatchCount": 0
+}

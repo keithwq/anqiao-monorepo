@@ -1,0 +1,19 @@
+command: node scripts/progress.mjs --no-open
+executedAt: 2026-10-14 14:57:55
+exitCode: 0
+conclusion: progress tool ok (total 58 / implemented 34 / accepted 24 / open 8)
+--- raw output below ---
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 58,
+    "implemented": 34,
+    "accepted": 24,
+    "production": 0,
+    "open": 8,
+    "closed": 8,
+    "docs": 110
+  },
+  "scopeFrozen": false
+}

@@ -1,0 +1,454 @@
+{
+  "base": "http://127.0.0.1:3191",
+  "generatedAt": "2026-10-13T17:00:39.750Z",
+  "summary": {
+    "total": 18,
+    "pass": 16,
+    "fail": 2
+  },
+  "checks": [
+    {
+      "id": "RESKIN-003.demo-status",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "RESKIN-003.statusBreakdown-keys",
+      "ok": true,
+      "detail": {
+        "keys": [
+          "gifted",
+          "pending_install",
+          "installed_unverified",
+          "verified",
+          "sampling",
+          "suspended",
+          "decommissioned"
+        ]
+      }
+    },
+    {
+      "id": "RESKIN-003.no-old-enum-keys",
+      "ok": true,
+      "detail": {
+        "oldHits": []
+      }
+    },
+    {
+      "id": "RESKIN-003.coverage-90",
+      "ok": true,
+      "detail": {
+        "expectedOnline": 12,
+        "activeBinding": 10,
+        "sampling": 9,
+        "coverageRate": 0.9,
+        "coverageRateFormatted": "90.0%"
+      }
+    },
+    {
+      "id": "RESKIN-003.online-83.3",
+      "ok": true,
+      "detail": {
+        "online": 10,
+        "offline": 2,
+        "onlineRate": 0.8333333333333334,
+        "onlineRateFormatted": "83.3%"
+      }
+    },
+    {
+      "id": "RESKIN-003.quality-324",
+      "ok": true,
+      "detail": {
+        "todaySamplingCount": 324,
+        "averageSamplingIntervalMinutes": 8.5,
+        "dataMissingCount": 1
+      }
+    },
+    {
+      "id": "RESKIN-003.breakdown-distribution",
+      "ok": true,
+      "detail": {
+        "gifted": 1,
+        "pending_install": 1,
+        "installed_unverified": 1,
+        "verified": 1,
+        "sampling": 9,
+        "suspended": 0,
+        "decommissioned": 0
+      }
+    },
+    {
+      "id": "RESKIN-003.alerts-5-3-2",
+      "ok": true,
+      "detail": {
+        "total": 5,
+        "resolved": 3,
+        "pending": 2
+      }
+    },
+    {
+      "id": "RESKIN-003.real-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    {
+      "id": "REGRESSION.device-unknown-space-400",
+      "ok": true,
+      "detail": {
+        "status": 400,
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "id": "REGRESSION.ops-demo-200",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "REGRESSION.ops-real-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    {
+      "id": "REGRESSION.nurse-beds-200",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "count": 21
+      }
+    },
+    {
+      "id": "REGRESSION.nurse-real-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    {
+      "id": "REGRESSION.nurse-scenario-error-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "code": "SERVICE_UNAVAILABLE"
+      }
+    },
+    {
+      "id": "REGRESSION.switch-200",
+      "ok": false,
+      "detail": {
+        "status": 429,
+        "body": {
+          "kind": "error",
+          "code": "RATE_LIMITED",
+          "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+          "retryAfterSeconds": 212,
+          "requestId": "761b9b15-6ae9-4451-a26e-284829fd4762"
+        }
+      }
+    },
+    {
+      "id": "REGRESSION.switch-403",
+      "ok": false,
+      "detail": {
+        "status": 429,
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "id": "REGRESSION.switch-429",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          429,
+          429,
+          429,
+          429,
+          429,
+          429
+        ]
+      }
+    }
+  ],
+  "log": [
+    {
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo",
+      "status": 200,
+      "ms": 27,
+      "body": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-6ac651c7-a303-422f-a216-e4902817e00b",
+        "generatedAt": "2026-10-13T17:00:39.727Z",
+        "validUntil": "2026-10-13T17:05:39.727Z",
+        "coverage": {
+          "expectedOnline": 12,
+          "activeBinding": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "gifted": 1,
+          "pending_install": 1,
+          "installed_unverified": 1,
+          "verified": 1,
+          "sampling": 9,
+          "suspended": 0,
+          "decommissioned": 0
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/device-perspective?space=real",
+      "status": 503,
+      "ms": 2,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "9c9939d8-5683-4e8b-bd4d-d756f78398f6"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/device-perspective?space=other",
+      "status": 400,
+      "ms": 2,
+      "body": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "INVALID_REQUEST:space参数必须是demo或real",
+        "requestId": "4cb5d9a3-82ac-458a-80c6-1603eb0303c3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "ms": 1,
+      "body": {
+        "statusKeys": [
+          "kind",
+          "snapshot"
+        ],
+        "occupied": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/dash/hall-overview?space=real",
+      "status": 503,
+      "ms": 1,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/nurse/bed-list?space=demo",
+      "status": 200,
+      "count": 21,
+      "sample": [
+        {
+          "bedNumber": "201",
+          "status": "occupied",
+          "patientId": "DEMO-P001"
+        },
+        {
+          "bedNumber": "202",
+          "status": "occupied",
+          "patientId": "DEMO-P002"
+        },
+        {
+          "bedNumber": "203",
+          "status": "occupied",
+          "patientId": "DEMO-P003"
+        },
+        {
+          "bedNumber": "204",
+          "status": "occupied",
+          "patientId": "DEMO-P004"
+        },
+        {
+          "bedNumber": "205",
+          "status": "occupied",
+          "patientId": "DEMO-P005"
+        },
+        {
+          "bedNumber": "206",
+          "status": "occupied",
+          "patientId": "DEMO-P006"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/nurse/bed-list?space=real",
+      "status": 503,
+      "ms": 1,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "360c2aef-4107-4a66-933d-fb352e80f117"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/nurse/bed-list?space=demo&scenario=error",
+      "status": 503,
+      "ms": 0,
+      "body": {
+        "kind": "error",
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "数据加载失败",
+        "requestId": "11073a99-dad4-4ff4-8166-d899496800bd"
+      }
+    },
+    {
+      "tag": "switch-ok",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 2,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "761b9b15-6ae9-4451-a26e-284829fd4762"
+      }
+    },
+    {
+      "tag": "switch-bad",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 1,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "9c8c7c70-813c-4f9f-ab96-4b784baf17ff"
+      }
+    },
+    {
+      "tag": "switch-limit-0",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 1,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "4855b3d4-f91d-4b58-b48e-ded62bbee37c"
+      }
+    },
+    {
+      "tag": "switch-limit-1",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 2,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "48f7a23b-bfd3-4e25-bc5d-e49b5372e68d"
+      }
+    },
+    {
+      "tag": "switch-limit-2",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 1,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "e3827eec-88f1-432b-849e-fa6adc7d34ac"
+      }
+    },
+    {
+      "tag": "switch-limit-3",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 1,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "c2aa6c65-fcb0-4d2b-93c6-e7808c62957d"
+      }
+    },
+    {
+      "tag": "switch-limit-4",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 0,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "98db4af1-511c-4a04-879e-0c27b15ff166"
+      }
+    },
+    {
+      "tag": "switch-limit-5",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 429,
+      "ms": 1,
+      "body": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 212,
+        "requestId": "3b811f2d-f0e0-4c4a-85d5-74a2bf0957da"
+      }
+    }
+  ]
+}

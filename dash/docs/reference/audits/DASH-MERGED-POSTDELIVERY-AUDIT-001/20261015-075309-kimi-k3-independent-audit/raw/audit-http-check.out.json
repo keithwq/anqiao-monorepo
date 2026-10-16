@@ -1,0 +1,363 @@
+{
+  "meta": {
+    "executedAt": "2026-10-15T00:00:46.472Z",
+    "baseUrl": "http://127.0.0.1:3117",
+    "summary": "15/15 通过"
+  },
+  "checks": [
+    {
+      "id": "ADM-http-demo-200",
+      "description": "hall-overview?space=demo → 200 且演示 40/24/12/4 不回退",
+      "passed": true,
+      "details": {
+        "totalBeds": 40,
+        "occupied": 24,
+        "vacant": 12,
+        "reserved": 4
+      }
+    },
+    {
+      "id": "ADM-http-demo-no-occupancyRate",
+      "description": "hall-overview demo 快照键不含 occupancyRate（百分比由 controller 计算）",
+      "passed": true,
+      "details": [
+        "schemaVersion",
+        "space",
+        "institutionLabel",
+        "snapshotId",
+        "generatedAt",
+        "validUntil",
+        "beds",
+        "trend"
+      ]
+    },
+    {
+      "id": "ADM-http-real-503",
+      "description": "hall-overview?space=real → 503 REAL_SOURCE_NOT_CONNECTED 且无 snapshot",
+      "passed": true,
+      "details": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    {
+      "id": "ADM-http-invalid-400",
+      "description": "hall-overview?space=bogus → 400 INVALID_REQUEST",
+      "passed": true,
+      "details": {
+        "kind": "error",
+        "code": "INVALID_REQUEST"
+      }
+    },
+    {
+      "id": "TREND-http-200-trend",
+      "description": "device-perspective?demo=true → 200 且携带 trend",
+      "passed": true,
+      "details": {
+        "window": "7d"
+      }
+    },
+    {
+      "id": "TREND-http-7points",
+      "description": "trend.points 恰 7 个且逐点键集 {date,onlineRate,samplingCount}",
+      "passed": true,
+      "details": [
+        {
+          "date": "2026-10-09",
+          "onlineRate": 0.75,
+          "samplingCount": 292
+        },
+        {
+          "date": "2026-10-10",
+          "onlineRate": 0.9166666666666666,
+          "samplingCount": 275
+        },
+        {
+          "date": "2026-10-11",
+          "onlineRate": 0.8333333333333334,
+          "samplingCount": 340
+        },
+        {
+          "date": "2026-10-12",
+          "onlineRate": 0.6666666666666666,
+          "samplingCount": 0
+        },
+        {
+          "date": "2026-10-13",
+          "onlineRate": 0.8333333333333334,
+          "samplingCount": 324
+        },
+        {
+          "date": "2026-10-14",
+          "onlineRate": 0.9166666666666666,
+          "samplingCount": 308
+        },
+        {
+          "date": "2026-10-15",
+          "onlineRate": 0.8333333333333334,
+          "samplingCount": 324
+        }
+      ]
+    },
+    {
+      "id": "TREND-http-dates",
+      "description": "日期升序逐日连续且 D-0=快照所在 Asia/Shanghai 自然日",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2026-10-09",
+          "2026-10-10",
+          "2026-10-11",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15"
+        ],
+        "d0Snapshot": "2026-10-15"
+      }
+    },
+    {
+      "id": "TREND-http-validity-300s",
+      "description": "快照与趋势各自 validUntil-generatedAt=300s 且趋势 generatedAt 与快照一致",
+      "passed": true,
+      "details": {
+        "snapshotValidity": 300000,
+        "trendValidity": 300000
+      }
+    },
+    {
+      "id": "TREND-http-dt2-dt3",
+      "description": "DT2/DT3 公式正确（在线率序列与采样量序列匹配冻结表，D-0 与当日 KPI 对齐）",
+      "passed": true,
+      "details": {
+        "rates": [
+          0.75,
+          0.9166666666666666,
+          0.8333333333333334,
+          0.6666666666666666,
+          0.8333333333333334,
+          0.9166666666666666,
+          0.8333333333333334
+        ],
+        "counts": [
+          292,
+          275,
+          340,
+          0,
+          324,
+          308,
+          324
+        ]
+      }
+    },
+    {
+      "id": "TREND-http-no-leak",
+      "description": "演示快照与趋势不泄漏个体/床号/姓名/财务字段",
+      "passed": true,
+      "details": []
+    },
+    {
+      "id": "TREND-http-real-503",
+      "description": "device-perspective?space=real → 503 REAL_SOURCE_NOT_CONNECTED 且无趋势",
+      "passed": true,
+      "details": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "39326f34-689f-4ff5-ae01-f4bcc36ccfd5"
+      }
+    },
+    {
+      "id": "TREND-http-error-503",
+      "description": "供数故障 → 503 SERVICE_UNAVAILABLE 且无趋势",
+      "passed": true,
+      "details": {
+        "kind": "error",
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "数据加载失败",
+        "requestId": "52ce2e21-d98a-477c-b201-1fe3c3bf1446"
+      }
+    },
+    {
+      "id": "TREND-http-expired",
+      "description": "过期快照：validUntil 在过去、趋势保留 7 点",
+      "passed": true,
+      "details": {
+        "validUntil": "2026-10-14T23:55:46.532Z",
+        "point6": {
+          "date": "2026-10-15",
+          "onlineRate": 0.8333333333333334,
+          "samplingCount": 324
+        }
+      }
+    },
+    {
+      "id": "TREND-http-empty",
+      "description": "空系集 → 200 且 7 点全部 onlineRate/samplingCount 为 null",
+      "passed": true,
+      "details": [
+        {
+          "date": "2026-10-09",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-10",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-11",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-12",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-13",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-14",
+          "onlineRate": null,
+          "samplingCount": null
+        },
+        {
+          "date": "2026-10-15",
+          "onlineRate": null,
+          "samplingCount": null
+        }
+      ]
+    },
+    {
+      "id": "TREND-http-invalid-400",
+      "description": "非法 space → 400 INVALID_REQUEST（沿用 error-protocol 语义）",
+      "passed": true,
+      "details": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "INVALID_REQUEST:space参数必须是demo或real",
+        "requestId": "322ed9d0-90a6-484e-8b47-a653d10ebcbc"
+      }
+    }
+  ],
+  "http": {
+    "hallDemo": {
+      "status": 200,
+      "snapshotKeys": [
+        "schemaVersion",
+        "space",
+        "institutionLabel",
+        "snapshotId",
+        "generatedAt",
+        "validUntil",
+        "beds",
+        "trend"
+      ],
+      "beds": {
+        "totalBeds": 40,
+        "occupied": 24,
+        "vacant": 12,
+        "reserved": 4
+      }
+    },
+    "hallReal": {
+      "status": 503,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    },
+    "deviceDemo": {
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-9d89f87e-5443-4df3-a9bb-b49461919878",
+        "generatedAt": "2026-10-15T00:00:46.526Z",
+        "validUntil": "2026-10-15T00:05:46.526Z",
+        "coverage": {
+          "expectedOnline": 12,
+          "activeBinding": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "gifted": 1,
+          "pending_install": 1,
+          "installed_unverified": 1,
+          "verified": 1,
+          "sampling": 9,
+          "suspended": 0,
+          "decommissioned": 0
+        },
+        "trend": {
+          "window": "7d",
+          "points": [
+            {
+              "date": "2026-10-09",
+              "onlineRate": 0.75,
+              "samplingCount": 292
+            },
+            {
+              "date": "2026-10-10",
+              "onlineRate": 0.9166666666666666,
+              "samplingCount": 275
+            },
+            {
+              "date": "2026-10-11",
+              "onlineRate": 0.8333333333333334,
+              "samplingCount": 340
+            },
+            {
+              "date": "2026-10-12",
+              "onlineRate": 0.6666666666666666,
+              "samplingCount": 0
+            },
+            {
+              "date": "2026-10-13",
+              "onlineRate": 0.8333333333333334,
+              "samplingCount": 324
+            },
+            {
+              "date": "2026-10-14",
+              "onlineRate": 0.9166666666666666,
+              "samplingCount": 308
+            },
+            {
+              "date": "2026-10-15",
+              "onlineRate": 0.8333333333333334,
+              "samplingCount": 324
+            }
+          ],
+          "generatedAt": "2026-10-15T00:00:46.526Z",
+          "validUntil": "2026-10-15T00:05:46.526Z"
+        }
+      }
+    }
+  }
+}

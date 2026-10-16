@@ -1,0 +1,65 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/dispatch.md",
+  "specPath": "docs/spec/hall-operations-overview.md",
+  "specVersion": "DASH-HALL-OPS-2026-10-12-v1.0",
+  "implementationSession": "20261012-233925",
+  "auditSession": "20261016-overview-audit-grok47",
+  "inputManifest": "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/inputs.json",
+  "report": "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/audit-report.md",
+  "verdict": "conditional-pass",
+  "checks": [
+    {
+      "id": "DASH-HALL-OVERVIEW-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-1920-demo.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/test-output.txt"
+      ]
+    },
+    {
+      "id": "DASH-HALL-OVERVIEW-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/test-output.txt",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-empty.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-invalid.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-OVERVIEW-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-real-not-connected.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/race-probe.mjs",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/test-output.txt"
+      ]
+    },
+    {
+      "id": "DASH-HALL-OVERVIEW-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-empty.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-expired.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-error.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-OVERVIEW-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/test-output.txt",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/race-probe.mjs"
+      ]
+    },
+    {
+      "id": "DASH-HALL-OVERVIEW-006",
+      "result": "open",
+      "evidence": [
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/measure-layout.mjs",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-1920-demo.png",
+        "docs/reference/handoffs/DASH-HALL-OVERVIEW-AUDIT/20261016-overview-audit-grok47/evidence/browser-1280-demo.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+﻿=== 云侧隔离实证（2026-10-15，演示库写入账号经隧道直连） ===
+真实库 api_health_track 访问：SHOW CREATE TABLE `api_health_track`.`beds` → ER_TABLEACCESS_DENIED_ERROR（账号作用域隔离，物理不可达；与冻结事实 demo-cloud-runtime-2026-10-15.md 一致）
+演示库 api_health_track_demo：information_schema 表数 = 45（43 张预建空结构克隆 + sim_vitals/sim_institution 两张演示表）
+写入后演示库 users 行数 = 27（24 名住户 + 3 名演示工作人员）
+写入前后行数证据见 apply-rowcounts-20261015214456.json（before 7 表全 0 → after 9 表：beds 24/users 27/devices 23/map 23/monitor 2448/health 2448/alarm 12/sim_vitals 2448/sim_institution 1）

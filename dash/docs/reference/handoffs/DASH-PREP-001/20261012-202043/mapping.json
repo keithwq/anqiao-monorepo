@@ -1,0 +1,249 @@
+[
+  {
+    "domain": "org/tenant",
+    "repository": "saas",
+    "publicEntry": null,
+    "authPath": "server/modules/account/internal/account-http-dispatcher.js",
+    "applicationPath": "server/platform/schema.js",
+    "storagePath": "SQLite tables: tenants, facilities, floors",
+    "sourceMode": "sqlite",
+    "evidenceIds": [
+      "EVID-SAAS-STORAGE",
+      "EVID-SAAS-CANONICAL-SCHEMA",
+      "EVID-SAAS-ACCOUNT-DISPATCHER"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "org/tenant",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/tenants, POST /v1/admin/tenants, POST /v1/auth/switch-tenant",
+    "authPath": "server/index.js",
+    "applicationPath": "server/index.js",
+    "storagePath": "In-memory TENANT_CONFIGS; partial saas_users/perm_groups in MySQL/SQLite",
+    "sourceMode": "seed-in-memory",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-DB-MODES"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "bed/occupancy",
+    "repository": "saas",
+    "publicEntry": "GET /api/v1/admission/room-state, GET /api/v1/admission/beds, GET /api/v1/admission/reservations, POST /api/v1/admission/reservations, POST /api/v1/admission/checkins, GET /api/v1/admission/admissions/{id}",
+    "authPath": "server/modules/admission-checkin/internal/admission-http-dispatcher.js",
+    "applicationPath": "server/modules/admission-checkin/internal/checkin-service.js",
+    "storagePath": "SQLite tables: beds, elder_profiles, admissions, bed_assignments, admission_reservations",
+    "sourceMode": "sqlite",
+    "evidenceIds": [
+      "EVID-SAAS-ADMISSION-ROUTES",
+      "EVID-SAAS-ADMISSION-SCHEMA",
+      "EVID-SAAS-ROOM-STATE"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "bed/occupancy",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/floors, GET /v1/wards, GET /v1/beds, GET /v1/patients, GET /v1/patients/{id}",
+    "authPath": "server/index.js",
+    "applicationPath": "server/seed.js",
+    "storagePath": "In-memory seed arrays; tenant_vitals payload in SQLite/MySQL",
+    "sourceMode": "seed-in-memory",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-KIOSK-AUTH",
+      "EVID-CONSOLE-DB-SCHEMAS"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "care/fulfillment",
+    "repository": "saas",
+    "publicEntry": null,
+    "authPath": null,
+    "applicationPath": null,
+    "storagePath": null,
+    "sourceMode": "none",
+    "evidenceIds": [
+      "EVID-SAAS-CARE-EMPTY"
+    ],
+    "verification": "document-only",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "care/fulfillment",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/ltc/work-orders, POST /v1/ltc/work-orders/{id}/action, GET /v1/ltc/service-plans",
+    "authPath": "server/ltc.js",
+    "applicationPath": "server/ltc.js; server/shared-terminal-fsm.js (unmounted HTTP)",
+    "storagePath": "ltc_state JSON blob in MySQL/SQLite (id=1, payload MEDIUMTEXT)",
+    "sourceMode": "mysql",
+    "evidenceIds": [
+      "EVID-CONSOLE-LTC-ROUTES",
+      "EVID-CONSOLE-SHARED-TERMINAL-FSM",
+      "EVID-CONSOLE-DB-SCHEMAS"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "event/alert",
+    "repository": "saas",
+    "publicEntry": null,
+    "authPath": null,
+    "applicationPath": "server/modules/admission-checkin/internal/residence-event-service.js",
+    "storagePath": "SQLite tables: residence_events, audit_events",
+    "sourceMode": "sqlite",
+    "evidenceIds": [
+      "EVID-SAAS-ADMISSION-SCHEMA",
+      "EVID-SAAS-ALERT-EMPTY"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "event/alert",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/alerts, POST /v1/alerts/{id}/claim, POST /v1/alerts/{id}/handle, GET /v1/hardware/alarms, WS /v1/ws",
+    "authPath": "server/index.js",
+    "applicationPath": "server/index.js; server/sim-telemetry.js",
+    "storagePath": "tenant_alerts JSON blob in MySQL/SQLite (tenant_id, payload MEDIUMTEXT)",
+    "sourceMode": "mysql",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-ALERTS-FLOW",
+      "EVID-CONSOLE-DB-SCHEMAS",
+      "EVID-CONSOLE-HW-PROXY"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "device/observation",
+    "repository": "saas",
+    "publicEntry": null,
+    "authPath": null,
+    "applicationPath": null,
+    "storagePath": null,
+    "sourceMode": "none",
+    "evidenceIds": [
+      "EVID-SAAS-DEVICE-EMPTY"
+    ],
+    "verification": "document-only",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "device/observation",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/devices, POST /v1/devices, GET /v1/device-assignments, POST /v1/device-assignments, GET /v1/hardware/latest, GET /v1/hardware/daily, GET /v1/hardware/today, GET /v1/hardware/sleep, GET /v1/hardware/report-dates",
+    "authPath": "server/index.js",
+    "applicationPath": "server/index.js; server/hw.js; server/sim-telemetry.js",
+    "storagePath": "device_registry JSON blob in MySQL (id=1, assets MEDIUMTEXT); in-memory DEVICE_ASSETS",
+    "sourceMode": "hardware-proxy",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-HW-PROXY",
+      "EVID-CONSOLE-HW-CLIENT",
+      "EVID-CONSOLE-SIM-TELEMETRY",
+      "EVID-CONSOLE-DB-SCHEMAS"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "metrics/summary",
+    "repository": "saas",
+    "publicEntry": "GET /api/v1/admission/room-state",
+    "authPath": "server/modules/admission-checkin/internal/admission-http-dispatcher.js",
+    "applicationPath": "server/modules/admission-checkin/internal/room-state-service.js; server/modules/billing/internal/summary-service.js",
+    "storagePath": "SQLite tables: beds, admissions, bills",
+    "sourceMode": "sqlite",
+    "evidenceIds": [
+      "EVID-SAAS-ADMISSION-ROUTES",
+      "EVID-SAAS-ROOM-STATE",
+      "EVID-SAAS-BILLING-MODULE"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "metrics/summary",
+    "repository": "anqiao-console",
+    "publicEntry": "GET /v1/overview, GET /v1/stats/demographics, GET /v1/stats/rankings, GET /v1/geo/cities, GET /v1/geo/devices, GET /v1/shift",
+    "authPath": "server/index.js",
+    "applicationPath": "server/seed.js",
+    "storagePath": "In-memory seed data calculation",
+    "sourceMode": "seed-in-memory",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-KIOSK-AUTH"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "perspective/control",
+    "repository": "saas",
+    "publicEntry": null,
+    "authPath": null,
+    "applicationPath": null,
+    "storagePath": null,
+    "sourceMode": "none",
+    "evidenceIds": [
+      "EVID-SAAS-ACCOUNT-DISPATCHER"
+    ],
+    "verification": "not-found",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "perspective/control",
+    "repository": "anqiao-console",
+    "publicEntry": null,
+    "authPath": null,
+    "applicationPath": null,
+    "storagePath": null,
+    "sourceMode": "none",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER"
+    ],
+    "verification": "not-found",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "session/revocation",
+    "repository": "saas",
+    "publicEntry": "POST /api/v1/account/logout, POST /api/v1/account/accounts/{accountId}/disable",
+    "authPath": "server/modules/account/internal/session-store.js",
+    "applicationPath": "server/modules/account/internal/account-disable-handler.js",
+    "storagePath": "SQLite tables: sessions, accounts",
+    "sourceMode": "sqlite",
+    "evidenceIds": [
+      "EVID-SAAS-ACCOUNT-DISPATCHER",
+      "EVID-SAAS-ACCOUNT-SCHEMA"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  },
+  {
+    "domain": "session/revocation",
+    "repository": "anqiao-console",
+    "publicEntry": "POST /v1/org/users/{username}",
+    "authPath": "server/index.js (verifyToken, stateless JWT)",
+    "applicationPath": "server/index.js",
+    "storagePath": "MySQL/SQLite table: accounts",
+    "sourceMode": "mysql",
+    "evidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-KIOSK-AUTH",
+      "EVID-CONSOLE-DB-SCHEMAS"
+    ],
+    "verification": "source-located",
+    "runtimeVerification": "runtime-unverified"
+  }
+]

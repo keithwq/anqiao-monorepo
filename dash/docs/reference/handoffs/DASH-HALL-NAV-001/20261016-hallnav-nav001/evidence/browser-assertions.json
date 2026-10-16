@@ -1,0 +1,371 @@
+{
+  "runId": "20261016-hallnav-nav001",
+  "baseUrl": "http://localhost:5173",
+  "dwellMs": 1000,
+  "total": 60,
+  "passed": 60,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "id": "OPS-001a",
+      "name": "底部导航栏常驻且恰 4 项，标签与顺序符合冻结序列",
+      "ok": true,
+      "detail": "labels=[\"全局\",\"房间\",\"位置\",\"画像\"]"
+    },
+    {
+      "id": "OPS-001b",
+      "name": "导航项页位 ID 与冻结序列一致",
+      "ok": true,
+      "detail": "pages=[\"hall-ops-overview\",\"hall-rooms\",\"hall-plan\",\"hall-profile\"]"
+    },
+    {
+      "id": "OPS-001c",
+      "name": "aria-current=\"page\" 有且仅一项，且等于当前巡航页位",
+      "ok": true,
+      "detail": "current=[\"hall-rooms\"] cruise=hall-rooms"
+    },
+    {
+      "id": "OPS-001d",
+      "name": "无上一页/下一页步进控件、无倒计时/剩余时长/暂停时长读数",
+      "ok": true,
+      "detail": "steps=0"
+    },
+    {
+      "id": "OPS-001e",
+      "name": "巡航开关 role=\"switch\"、aria-checked=\"true\"、文字「巡航 开」",
+      "ok": true,
+      "detail": "switch/true/巡航 开"
+    },
+    {
+      "id": "OPS-002a",
+      "name": "巡航开：满一个停留时隙自动前进一页",
+      "ok": true,
+      "detail": "hall-rooms -> hall-profile"
+    },
+    {
+      "id": "OPS-002b",
+      "name": "自动前进后 aria-current 高亮同步到新页",
+      "ok": true,
+      "detail": "current=[\"hall-profile\"]"
+    },
+    {
+      "id": "OPS-002c",
+      "name": "点开关转关：aria-checked=\"false\"、文字「巡航 关」",
+      "ok": true,
+      "detail": "false/巡航 关"
+    },
+    {
+      "id": "OPS-002d",
+      "name": "关状态推进 ≥3 个时隙页位不变",
+      "ok": true,
+      "detail": "hall-profile -> hall-profile"
+    },
+    {
+      "id": "OPS-002e",
+      "name": "转开后开关回到 aria-checked=\"true\"、文字「巡航 开」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "OPS-002f",
+      "name": "转开后未满一个时隙仍停当前页（重新计时）",
+      "ok": true,
+      "detail": "hall-profile -> hall-profile"
+    },
+    {
+      "id": "OPS-002g",
+      "name": "转开后满一个时隙前进到序列下一页",
+      "ok": true,
+      "detail": "hall-profile -> hall-ops-overview"
+    },
+    {
+      "id": "OPS-003a",
+      "name": "点「画像」立即显示该页且巡航转关",
+      "ok": true,
+      "detail": "page=hall-profile switch=false"
+    },
+    {
+      "id": "OPS-003b",
+      "name": "点选后 aria-current 唯一且为被选页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "OPS-003c",
+      "name": "连续点选「房间」生效且巡航保持关",
+      "ok": true,
+      "detail": "page=hall-rooms"
+    },
+    {
+      "id": "OPS-003d",
+      "name": "点当前项：页不变、巡航保持关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "OPS-004a",
+      "name": "localStorage/sessionStorage 无新增键",
+      "ok": true,
+      "detail": "ls=[] ss=[]"
+    },
+    {
+      "id": "OPS-004b",
+      "name": "URL 仅含既有 ?perspective=/?cruiseDwell= 语义",
+      "ok": true,
+      "detail": "search=?perspective=operations&cruiseDwell=1000"
+    },
+    {
+      "id": "OPS-004c",
+      "name": "导航与开关未产生任何 /api 写请求（无 POST/PUT/PATCH/DELETE）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "OPS-004d",
+      "name": "点选导航项与开关后静默窗口内 /api 请求增量为 0（导航/开关自身不发数据请求）",
+      "ok": true,
+      "detail": "before=6 afterClicks=7 after1500ms=7"
+    },
+    {
+      "id": "OPS-003e",
+      "name": "连续自动前进 3 次，每次高亮与页位一致",
+      "ok": true,
+      "detail": "[{\"page\":\"hall-profile\",\"current\":\"hall-profile\"},{\"page\":\"hall-ops-overview\",\"current\":\"hall-ops-overview\"},{\"page\":\"hall-plan\",\"current\":\"hall-plan\"}]"
+    },
+    {
+      "id": "OPS-005a",
+      "name": "导航栏与页脚只读声明/验证场景按钮/演示标识/快照元/维度切换入口互不相交",
+      "ok": true,
+      "detail": "clash=[]"
+    },
+    {
+      "id": "OPS-005b",
+      "name": "全部 4 个导航项与开关可点击命中（不被页面层遮挡）",
+      "ok": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "OPS-005c",
+      "name": "1920×1080 舞台无溢出（document 滚动尺寸不超视口）",
+      "ok": true,
+      "detail": "doc=1920x1080 viewport=1920x1080"
+    },
+    {
+      "id": "OPS-005d",
+      "name": "导航栏无持续动画（无 infinite 动画）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "OPS-005e",
+      "name": "导航栏为可点击覆盖层（position/pointer-events 恢复）",
+      "ok": true,
+      "detail": "{\"position\":\"absolute\",\"pointerEvents\":\"auto\",\"zIndex\":\"3\"}"
+    },
+    {
+      "id": "OPS-005f",
+      "name": "1280×720：导航栏完整可见（包围盒在视口内）",
+      "ok": true,
+      "detail": "{\"x\":26.666667938232422,\"y\":674.6666870117188,\"right\":1253.3334159851074,\"bottom\":705.3333740234375,\"w\":1226.666748046875,\"h\":30.66668701171875}"
+    },
+    {
+      "id": "OPS-005g",
+      "name": "1280×720：导航项与开关仍可点击命中",
+      "ok": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "OPS-005h",
+      "name": "1280×720：无溢出",
+      "ok": true,
+      "detail": "doc=1280x720"
+    },
+    {
+      "id": "NAV-001f",
+      "name": "护士台（?perspective=nurse）无巡航导航栏",
+      "ok": true,
+      "detail": "{\"navbar\":false,\"navItems\":0,\"hasNurse\":true,\"path\":\"?perspective=nurse&bed=201\"}"
+    },
+    {
+      "id": "DEV-001a",
+      "name": "底部导航栏常驻且恰 4 项，标签与顺序符合冻结序列",
+      "ok": true,
+      "detail": "labels=[\"全局\",\"房间\",\"设备\",\"画像\"]"
+    },
+    {
+      "id": "DEV-001b",
+      "name": "导航项页位 ID 与冻结序列一致",
+      "ok": true,
+      "detail": "pages=[\"hall-device-overview\",\"hall-rooms\",\"hall-device-plan\",\"hall-profile\"]"
+    },
+    {
+      "id": "DEV-001c",
+      "name": "aria-current=\"page\" 有且仅一项，且等于当前巡航页位",
+      "ok": true,
+      "detail": "current=[\"hall-rooms\"] cruise=hall-rooms"
+    },
+    {
+      "id": "DEV-001d",
+      "name": "无上一页/下一页步进控件、无倒计时/剩余时长/暂停时长读数",
+      "ok": true,
+      "detail": "steps=0"
+    },
+    {
+      "id": "DEV-001e",
+      "name": "巡航开关 role=\"switch\"、aria-checked=\"true\"、文字「巡航 开」",
+      "ok": true,
+      "detail": "switch/true/巡航 开"
+    },
+    {
+      "id": "DEV-002a",
+      "name": "巡航开：满一个停留时隙自动前进一页",
+      "ok": true,
+      "detail": "hall-rooms -> hall-profile"
+    },
+    {
+      "id": "DEV-002b",
+      "name": "自动前进后 aria-current 高亮同步到新页",
+      "ok": true,
+      "detail": "current=[\"hall-profile\"]"
+    },
+    {
+      "id": "DEV-002c",
+      "name": "点开关转关：aria-checked=\"false\"、文字「巡航 关」",
+      "ok": true,
+      "detail": "false/巡航 关"
+    },
+    {
+      "id": "DEV-002d",
+      "name": "关状态推进 ≥3 个时隙页位不变",
+      "ok": true,
+      "detail": "hall-profile -> hall-profile"
+    },
+    {
+      "id": "DEV-002e",
+      "name": "转开后开关回到 aria-checked=\"true\"、文字「巡航 开」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "DEV-002f",
+      "name": "转开后未满一个时隙仍停当前页（重新计时）",
+      "ok": true,
+      "detail": "hall-profile -> hall-profile"
+    },
+    {
+      "id": "DEV-002g",
+      "name": "转开后满一个时隙前进到序列下一页",
+      "ok": true,
+      "detail": "hall-profile -> hall-device-overview"
+    },
+    {
+      "id": "DEV-003a",
+      "name": "点「画像」立即显示该页且巡航转关",
+      "ok": true,
+      "detail": "page=hall-profile switch=false"
+    },
+    {
+      "id": "DEV-003b",
+      "name": "点选后 aria-current 唯一且为被选页",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "DEV-003c",
+      "name": "连续点选「房间」生效且巡航保持关",
+      "ok": true,
+      "detail": "page=hall-rooms"
+    },
+    {
+      "id": "DEV-003d",
+      "name": "点当前项：页不变、巡航保持关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "DEV-004a",
+      "name": "localStorage/sessionStorage 无新增键",
+      "ok": true,
+      "detail": "ls=[] ss=[]"
+    },
+    {
+      "id": "DEV-004b",
+      "name": "URL 仅含既有 ?perspective=/?cruiseDwell= 语义",
+      "ok": true,
+      "detail": "search=?perspective=device&cruiseDwell=1000"
+    },
+    {
+      "id": "DEV-004c",
+      "name": "导航与开关未产生任何 /api 写请求（无 POST/PUT/PATCH/DELETE）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "DEV-004d",
+      "name": "点选导航项与开关后静默窗口内 /api 请求增量为 0（导航/开关自身不发数据请求）",
+      "ok": true,
+      "detail": "before=7 afterClicks=8 after1500ms=8"
+    },
+    {
+      "id": "DEV-003e",
+      "name": "连续自动前进 3 次，每次高亮与页位一致",
+      "ok": true,
+      "detail": "[{\"page\":\"hall-profile\",\"current\":\"hall-profile\"},{\"page\":\"hall-device-overview\",\"current\":\"hall-device-overview\"},{\"page\":\"hall-device-plan\",\"current\":\"hall-device-plan\"}]"
+    },
+    {
+      "id": "DEV-005a",
+      "name": "导航栏与页脚只读声明/验证场景按钮/演示标识/快照元/维度切换入口互不相交",
+      "ok": true,
+      "detail": "clash=[]"
+    },
+    {
+      "id": "DEV-005b",
+      "name": "全部 4 个导航项与开关可点击命中（不被页面层遮挡）",
+      "ok": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "DEV-005c",
+      "name": "1920×1080 舞台无溢出（document 滚动尺寸不超视口）",
+      "ok": true,
+      "detail": "doc=1920x1080 viewport=1920x1080"
+    },
+    {
+      "id": "DEV-005d",
+      "name": "导航栏无持续动画（无 infinite 动画）",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "DEV-005e",
+      "name": "导航栏为可点击覆盖层（position/pointer-events 恢复）",
+      "ok": true,
+      "detail": "{\"position\":\"absolute\",\"pointerEvents\":\"auto\",\"zIndex\":\"3\"}"
+    },
+    {
+      "id": "DEV-005f",
+      "name": "1280×720：导航栏完整可见（包围盒在视口内）",
+      "ok": true,
+      "detail": "{\"x\":26.666667938232422,\"y\":674.6666870117188,\"right\":1253.3334159851074,\"bottom\":705.3333740234375,\"w\":1226.666748046875,\"h\":30.66668701171875}"
+    },
+    {
+      "id": "DEV-005g",
+      "name": "1280×720：导航项与开关仍可点击命中",
+      "ok": true,
+      "detail": "[true,true,true,true]"
+    },
+    {
+      "id": "DEV-005h",
+      "name": "1280×720：无溢出",
+      "ok": true,
+      "detail": "doc=1280x720"
+    },
+    {
+      "id": "NAV-001f",
+      "name": "护士台（?perspective=nurse）无巡航导航栏",
+      "ok": true,
+      "detail": "{\"navbar\":false,\"navItems\":0,\"hasNurse\":true,\"path\":\"?perspective=nurse&bed=201\"}"
+    }
+  ]
+}

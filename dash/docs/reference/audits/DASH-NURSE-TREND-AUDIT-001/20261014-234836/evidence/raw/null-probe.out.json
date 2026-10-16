@@ -1,0 +1,219 @@
+{
+  "ranAt": "2026-10-14T15:54:27.477Z",
+  "geometry": {
+    "width": 360,
+    "height": 110,
+    "paddingX": 8,
+    "paddingY": 12
+  },
+  "caseCount": 8,
+  "passed": 8,
+  "failed": [],
+  "results": [
+    {
+      "id": "N1-single-gap-no-bridge",
+      "pass": true,
+      "detail": {
+        "path": "M8,98M352,12",
+        "segmentCount": 0,
+        "moves": 2,
+        "lines": 0,
+        "gapX": 180,
+        "gapXInPath": false,
+        "minValue": 72,
+        "maxValue": 88,
+        "ys": [
+          98,
+          null,
+          12
+        ]
+      }
+    },
+    {
+      "id": "N2-reverse-input-still-breaks",
+      "pass": true,
+      "detail": {
+        "times": [
+          "2026-10-14T10:00:00+08:00",
+          "2026-10-14T10:30:00+08:00",
+          "2026-10-14T11:00:00+08:00",
+          "2026-10-14T11:30:00+08:00",
+          "2026-10-14T12:00:00+08:00"
+        ],
+        "gapIndex": 2,
+        "path": "M8,98L94,83.67M266,33.5L352,12",
+        "segmentCount": 2,
+        "moves": 2,
+        "lines": 2,
+        "xs": [
+          8,
+          94,
+          180,
+          266,
+          352
+        ]
+      }
+    },
+    {
+      "id": "N3-null-runs",
+      "pass": true,
+      "detail": {
+        "leading": {
+          "path": "M237.33,98L352,12",
+          "segmentCount": 1
+        },
+        "trailing": {
+          "path": "M8,98L122.67,12",
+          "segmentCount": 1
+        },
+        "allNull": {
+          "path": "",
+          "segmentCount": 0,
+          "min": 0,
+          "max": 0
+        },
+        "doubleGap": {
+          "path": "M8,98L76.8,92.63M283.2,17.38L352,12",
+          "segmentCount": 2
+        }
+      }
+    },
+    {
+      "id": "N4-degenerate",
+      "pass": true,
+      "detail": {
+        "single": {
+          "path": "M180,55",
+          "x": 180,
+          "y": 55,
+          "segmentCount": 0
+        },
+        "flat": {
+          "path": "M8,55L180,55L352,55",
+          "ys": [
+            55,
+            55,
+            55
+          ],
+          "segmentCount": 1
+        },
+        "tie": {
+          "path": "M8,98M352,12",
+          "xs": [
+            8,
+            180,
+            352
+          ],
+          "segmentCount": 0,
+          "note": "相同时间戳 sort 不稳定，但 null 仍断开两侧"
+        }
+      }
+    },
+    {
+      "id": "N5-nan-is-not-a-gap",
+      "pass": true,
+      "detail": {
+        "findingCandidate": true,
+        "valueTypes": [
+          "number",
+          "number",
+          "number"
+        ],
+        "values": [
+          70,
+          null,
+          90
+        ],
+        "ys": [
+          null,
+          null,
+          null
+        ],
+        "path": "M8,NaNL180,NaNL352,NaN",
+        "segmentCount": 1,
+        "minValue": null,
+        "maxValue": null,
+        "note": "Number.NaN 的 typeof 是 number，被当作有效点进入路径；y 为 NaN，min/max 被 NaN 污染。契约只冻结 null 跳点，未冻结 NaN。demo 采样为 JSON number|null，不产生 NaN。记为观察，不单独构成验收失败，除非页面路径会注入 NaN。"
+      }
+    },
+    {
+      "id": "N6-abnormal-and-list-same-source",
+      "pass": true,
+      "detail": {
+        "flags": [
+          {
+            "key": "heartRate",
+            "abnormal": [
+              true,
+              false,
+              true
+            ],
+            "path": "M8,98M352,12"
+          },
+          {
+            "key": "bloodOxygen",
+            "abnormal": [
+              true,
+              false,
+              false
+            ],
+            "path": "M8,98L180,29.2L352,12"
+          },
+          {
+            "key": "temperature",
+            "abnormal": [
+              true,
+              false,
+              true
+            ],
+            "path": "M8,98L180,63.6L352,12"
+          }
+        ],
+        "listHeart": [
+          50,
+          null,
+          110
+        ],
+        "seriesHeart": [
+          50,
+          null,
+          110
+        ]
+      }
+    },
+    {
+      "id": "N7-empty-points",
+      "pass": true,
+      "detail": {
+        "keys": [
+          "heartRate",
+          "bloodOxygen",
+          "temperature"
+        ],
+        "paths": [
+          "",
+          "",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "N8-invalid-timestamp-does-not-throw",
+      "pass": true,
+      "detail": {
+        "threw": false,
+        "times": [
+          "not-a-date",
+          "2026-10-14T12:00:00+08:00"
+        ],
+        "path": "M8,98L352,12",
+        "segmentCount": 1,
+        "xs": [
+          8,
+          352
+        ],
+        "note": "契约要求 observationTime 可解析。非法时间戳 Date.parse 为 NaN，sort 比较为 NaN，顺序未定义但不抛错。demo 路径时间戳由服务端 Date 生成。"
+      }
+    }
+  ]
+}

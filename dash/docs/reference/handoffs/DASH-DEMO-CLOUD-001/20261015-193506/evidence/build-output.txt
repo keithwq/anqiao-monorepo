@@ -1,0 +1,14 @@
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.51 kB
+dist/assets/index-rISpirtm.css   74.32 kB │ gzip: 11.41 kB
+dist/assets/index-BovtgUwF.js   164.30 kB │ gzip: 53.33 kB
+
+✓ built in 283ms

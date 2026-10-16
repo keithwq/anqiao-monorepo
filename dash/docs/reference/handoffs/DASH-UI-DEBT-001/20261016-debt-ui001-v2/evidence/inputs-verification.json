@@ -1,0 +1,683 @@
+{
+  "kind": "task-package-inputs-verification",
+  "taskPackage": "docs/engineering/task-packages/DASH-UI-DEBT-001.md",
+  "packageVersion": "DASH-UI-DEBT-2026-10-16-v1.0",
+  "executedAt": "2026-10-16T14:21:00.527Z",
+  "executor": "DeepSeek Harness (deepseek-flash), single session, no model switch",
+  "method": "Node crypto SHA-256 over each path in DASH-UI-DEBT-001.inputs.json frozenInputs + baselineWorktree; compared against the frozen expected value and against the architect-regenerated baseline in the -v2 run directory.",
+  "summary": {
+    "total": 68,
+    "matchedToFrozen": 58,
+    "mismatched": 10,
+    "missing": 0,
+    "startStateMismatchCount": 8,
+    "startStateMismatchesAllMatchArchitectV2": true,
+    "decision": "PROCEED — the 8 mismatches observed before any edit are stale frozen-input values (post-cruise-chain / pre-NAV-001 baseline); each one matches the architect-regenerated -v2 baseline exactly. The remaining 2 differences are files this package was explicitly allowed to edit."
+  },
+  "startStateMismatches": [
+    {
+      "path": "AGENTS.md",
+      "frozenExpected": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+      "actualBeforeEdit": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3"
+    },
+    {
+      "path": "src/styles/base.css",
+      "frozenExpected": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+      "actualBeforeEdit": "EFB261C3149AD66DCFE6F0BEA2B43CCF7483E91C6C8EAB7D112B1E53E11A6B7E",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": true,
+      "finalValue": "F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67"
+    },
+    {
+      "path": "src/views/HallOperationsPerspective.vue",
+      "frozenExpected": "92CC89F84E513D91C14DA502B3E3DD341BBB5EFA59463A3B0AB860C8189846B1",
+      "actualBeforeEdit": "368F63FEDCD3A21ACF61CF9D2B1E638275A348C74A65D7A44B68B057568357A1",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": true,
+      "finalValue": "964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93"
+    },
+    {
+      "path": "src/views/HallDevicePerspective.vue",
+      "frozenExpected": "3963502EDAFC1277470053388555D1B86C6EC81629636FDBDE0BA972E3A6E7AE",
+      "actualBeforeEdit": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C"
+    },
+    {
+      "path": "src/features/hall-cruise/controller.ts",
+      "frozenExpected": "CB6A9C8D34E4F05150ED3E486A4B31B2022846DADFA473559A1AB6C9C7FEEDD4",
+      "actualBeforeEdit": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0"
+    },
+    {
+      "path": "src/features/hall-cruise/HallCruiseContainer.vue",
+      "frozenExpected": "11DF9A692B8B11AA993C73D9966805D9B0F3B00F830C65533AEAA888B8FE2522",
+      "actualBeforeEdit": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94"
+    },
+    {
+      "path": "src/features/hall-cruise/index.ts",
+      "frozenExpected": "F69A5988B0664D751D8E12AEFD1D2BE227503214E64112F2511A4E16EABD35F9",
+      "actualBeforeEdit": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49"
+    },
+    {
+      "path": "tests/hall-cruise.test.ts",
+      "frozenExpected": "1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43",
+      "actualBeforeEdit": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27",
+      "matchesArchitectV2Baseline": true,
+      "editedByThisPackage": false,
+      "finalValue": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27"
+    }
+  ],
+  "editedByThisPackage": [
+    {
+      "path": "src/styles/base.css",
+      "frozenExpected": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+      "verdict": "STALE_THEN_EDITED_BY_PACKAGE",
+      "final": "F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67"
+    },
+    {
+      "path": "src/views/HallOperationsPerspective.vue",
+      "frozenExpected": "92CC89F84E513D91C14DA502B3E3DD341BBB5EFA59463A3B0AB860C8189846B1",
+      "verdict": "STALE_THEN_EDITED_BY_PACKAGE",
+      "final": "964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93"
+    },
+    {
+      "path": "server/routes/nurse-api.d.mts",
+      "frozenExpected": "3EC841624ACE9843634A114A412A5B40E24DE3CCEA22496F084AAE79CF15FBA5",
+      "verdict": "EDITED_BY_THIS_PACKAGE",
+      "final": "2BB18CAA775871F165463A5E1D5C40F810F00870506FB39FB363ECD40372FA15"
+    },
+    {
+      "path": "src/features/hall-cruise/HallCruisePlaceholderPage.vue",
+      "frozenExpected": "E0DF2E153DC976576FF9ADB3DF82F135C7C5153A5E540C09A4930C1ADA743F11",
+      "verdict": "EDITED_BY_THIS_PACKAGE",
+      "final": "A31D9F5D14559906899A837B2D5B33C5AECBEBC4F24200BB26CA16320F4496A0"
+    }
+  ],
+  "entries": [
+    {
+      "group": "frozenInputs",
+      "path": "docs/spec/ui-design-language.md",
+      "expected": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C",
+      "actual": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": true
+    },
+    {
+      "group": "frozenInputs",
+      "path": "docs/spec/institution-boards.md",
+      "expected": "CBC8C2E90DA1E1B8174647221578263B60739AC3B5D257B39B39F7324833E2F4",
+      "actual": "CBC8C2E90DA1E1B8174647221578263B60739AC3B5D257B39B39F7324833E2F4",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "frozenInputs",
+      "path": "docs/spec/error-protocol.md",
+      "expected": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "actual": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "frozenInputs",
+      "path": "docs/spec/data-isolation-model.md",
+      "expected": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "actual": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "frozenInputs",
+      "path": "docs/spec/demo-institution-simulation.md",
+      "expected": "187DFAF4EB7E520471E7FB5F9EF740CA2450A80A7FBE5E698A055320F51A058F",
+      "actual": "187DFAF4EB7E520471E7FB5F9EF740CA2450A80A7FBE5E698A055320F51A058F",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "frozenInputs",
+      "path": "AGENTS.md",
+      "expected": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+      "actual": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/styles/base.css",
+      "expected": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+      "actual": "F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67",
+      "verdict": "STALE_THEN_EDITED_BY_PACKAGE",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "EFB261C3149AD66DCFE6F0BEA2B43CCF7483E91C6C8EAB7D112B1E53E11A6B7E"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/App.vue",
+      "expected": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "actual": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": true
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/views/HallOperationsPerspective.vue",
+      "expected": "92CC89F84E513D91C14DA502B3E3DD341BBB5EFA59463A3B0AB860C8189846B1",
+      "actual": "964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93",
+      "verdict": "STALE_THEN_EDITED_BY_PACKAGE",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "368F63FEDCD3A21ACF61CF9D2B1E638275A348C74A65D7A44B68B057568357A1"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/views/HallDevicePerspective.vue",
+      "expected": "3963502EDAFC1277470053388555D1B86C6EC81629636FDBDE0BA972E3A6E7AE",
+      "actual": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/nurse-api.d.mts",
+      "expected": "3EC841624ACE9843634A114A412A5B40E24DE3CCEA22496F084AAE79CF15FBA5",
+      "actual": "2BB18CAA775871F165463A5E1D5C40F810F00870506FB39FB363ECD40372FA15",
+      "verdict": "EDITED_BY_THIS_PACKAGE",
+      "matchesArchitectV2Baseline": false
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/HallCruisePlaceholderPage.vue",
+      "expected": "E0DF2E153DC976576FF9ADB3DF82F135C7C5153A5E540C09A4930C1ADA743F11",
+      "actual": "A31D9F5D14559906899A837B2D5B33C5AECBEBC4F24200BB26CA16320F4496A0",
+      "verdict": "EDITED_BY_THIS_PACKAGE",
+      "matchesArchitectV2Baseline": false
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/nurse-api.mjs",
+      "expected": "FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B",
+      "actual": "FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": true
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/hall-api.mjs",
+      "expected": "A484C99DAC05FC31BEC4726CA48CC05F60BE8C2793B7E5F9370CF1D312990C74",
+      "actual": "A484C99DAC05FC31BEC4726CA48CC05F60BE8C2793B7E5F9370CF1D312990C74",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/hall-api.d.mts",
+      "expected": "649DFBE63EC0E9DB81C85417238E66AD01C13ED53623E2E56A7652460DC8ED79",
+      "actual": "649DFBE63EC0E9DB81C85417238E66AD01C13ED53623E2E56A7652460DC8ED79",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/hall-profile.mjs",
+      "expected": "0321BA1D4330D83005A5C2823ED4B57D68880B8BDA0C95AB65AFA8AD559682CC",
+      "actual": "0321BA1D4330D83005A5C2823ED4B57D68880B8BDA0C95AB65AFA8AD559682CC",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/hall-profile.d.mts",
+      "expected": "4C4AFD676BABDBDC68D665A383EC708CBF6559C0197553EA8EA28776E402A32B",
+      "actual": "4C4AFD676BABDBDC68D665A383EC708CBF6559C0197553EA8EA28776E402A32B",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/hall-rooms.mjs",
+      "expected": "4B37484E947F830963A5521D59E3F5E2A586713C535DD69E3A765103F493FFB2",
+      "actual": "4B37484E947F830963A5521D59E3F5E2A586713C535DD69E3A765103F493FFB2",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/hall-rooms.d.mts",
+      "expected": "49395637139E8CB16C2786F45B985519B13292395AC39A0EC2E0E80B04FDFD3D",
+      "actual": "49395637139E8CB16C2786F45B985519B13292395AC39A0EC2E0E80B04FDFD3D",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/device-perspective.mjs",
+      "expected": "1C98FA08F41F90DCD91793F040C9A61A3609DAFF45C31992119C834EBB98A7CC",
+      "actual": "1C98FA08F41F90DCD91793F040C9A61A3609DAFF45C31992119C834EBB98A7CC",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/switch-perspective.mjs",
+      "expected": "2BA373DDB6C8929675497A2659A9D5DC2FEBCF797F25545260DE55F3D483B7BB",
+      "actual": "2BA373DDB6C8929675497A2659A9D5DC2FEBCF797F25545260DE55F3D483B7BB",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/routes/hall-plan.mjs",
+      "expected": "582657C1578420FCE8ADA597CC2FBDBC297FB41819D6AB1C7DEAB4D4C4EA4890",
+      "actual": "582657C1578420FCE8ADA597CC2FBDBC297FB41819D6AB1C7DEAB4D4C4EA4890",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/vitals.mjs",
+      "expected": "9416E48C27888439D839D50866B03AF7140BD529ABC49E14821BE8BE7EE8B346",
+      "actual": "9416E48C27888439D839D50866B03AF7140BD529ABC49E14821BE8BE7EE8B346",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/series.mjs",
+      "expected": "51E0A7242FA9E06EEF9CFE76B1A27ECA278B258BF80E5219BE71CC3A94F2555E",
+      "actual": "51E0A7242FA9E06EEF9CFE76B1A27ECA278B258BF80E5219BE71CC3A94F2555E",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/profiles.mjs",
+      "expected": "D1D417CA42763045E567697451B4F3D2E5551997EB8480CE032B5148540DCFE2",
+      "actual": "D1D417CA42763045E567697451B4F3D2E5551997EB8480CE032B5148540DCFE2",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/episodes.mjs",
+      "expected": "ECB60C7822636013C3E1933A8A0F7FA6250D49927FC327844925FF48D5B87F28",
+      "actual": "ECB60C7822636013C3E1933A8A0F7FA6250D49927FC327844925FF48D5B87F28",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/serialize.mjs",
+      "expected": "03EC83AFE30E5563124D0E4C365F9B569CB36DE64135087B184E03EBE6586B28",
+      "actual": "03EC83AFE30E5563124D0E4C365F9B569CB36DE64135087B184E03EBE6586B28",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/rng.mjs",
+      "expected": "B682917F82FEEB66DA43269B8CC43386699BF03030FFCD46AC5EA2F51E1D7F18",
+      "actual": "B682917F82FEEB66DA43269B8CC43386699BF03030FFCD46AC5EA2F51E1D7F18",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/sim/time.mjs",
+      "expected": "C9F70E97718D30FF771A4676053A796D83096EDB805F44B911F313FB25EE9D91",
+      "actual": "C9F70E97718D30FF771A4676053A796D83096EDB805F44B911F313FB25EE9D91",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-beds.json",
+      "expected": "1283C1B22F1F49B314C3CA03891C69C7E2C46CDE17FE994E8BAAC075D550DC39",
+      "actual": "1283C1B22F1F49B314C3CA03891C69C7E2C46CDE17FE994E8BAAC075D550DC39",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-patients.json",
+      "expected": "B643D59D7F95E583A4312EBB75277886F3278D9DE35D4DC73F98C01C69F5C116",
+      "actual": "B643D59D7F95E583A4312EBB75277886F3278D9DE35D4DC73F98C01C69F5C116",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-devices.json",
+      "expected": "6BA2581CC58BBD3B241A6B169B7A42350B73319C85F5A9600E463AA6E4A7E4C4",
+      "actual": "6BA2581CC58BBD3B241A6B169B7A42350B73319C85F5A9600E463AA6E4A7E4C4",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-floor-plan.json",
+      "expected": "5D665531A00CA9E7E4F4D16F7EB25B02998527FB4CDF459830940EB185239E0F",
+      "actual": "5D665531A00CA9E7E4F4D16F7EB25B02998527FB4CDF459830940EB185239E0F",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-observations.json",
+      "expected": "94283C64F37EA538C1A0D802781615E0C7192E48C5513F23F7D939B1338EE5C5",
+      "actual": "94283C64F37EA538C1A0D802781615E0C7192E48C5513F23F7D939B1338EE5C5",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "server/data/demo-observation-history.json",
+      "expected": "12B7DECB196292981C0E663A1295EDB1B22B42FB1AF1D917753A0926687B1FFB",
+      "actual": "12B7DECB196292981C0E663A1295EDB1B22B42FB1AF1D917753A0926687B1FFB",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/views/NurseStation.vue",
+      "expected": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+      "actual": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/components/PerspectiveSwitcher.vue",
+      "expected": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "actual": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/constants.ts",
+      "expected": "F8A0FCAA42CF81B1E4D62ACF06EF183A07E3E892927D0B7A677764F80AE7AAA7",
+      "actual": "F8A0FCAA42CF81B1E4D62ACF06EF183A07E3E892927D0B7A677764F80AE7AAA7",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/controller.ts",
+      "expected": "CB6A9C8D34E4F05150ED3E486A4B31B2022846DADFA473559A1AB6C9C7FEEDD4",
+      "actual": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/HallCruiseContainer.vue",
+      "expected": "11DF9A692B8B11AA993C73D9966805D9B0F3B00F830C65533AEAA888B8FE2522",
+      "actual": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/index.ts",
+      "expected": "F69A5988B0664D751D8E12AEFD1D2BE227503214E64112F2511A4E16EABD35F9",
+      "actual": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-cruise/registry.ts",
+      "expected": "F24D09EB2792680EB7E0007C24AAA57B45291AA910710F12F86D7A4CC9716A15",
+      "actual": "F24D09EB2792680EB7E0007C24AAA57B45291AA910710F12F86D7A4CC9716A15",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-rooms/index.ts",
+      "expected": "C8183A3A50F52248777923F69D6EDEC0681C5D812B15A6E19994B8801A75C86D",
+      "actual": "C8183A3A50F52248777923F69D6EDEC0681C5D812B15A6E19994B8801A75C86D",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-rooms/HallRoomsPage.vue",
+      "expected": "4E42B3DD86BB36FF71CF33CB412B1353DC085986B4D599E85F3B7B2902DF470B",
+      "actual": "4E42B3DD86BB36FF71CF33CB412B1353DC085986B4D599E85F3B7B2902DF470B",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-plan/index.ts",
+      "expected": "68473F5B004279E647E96430375E64BD55F9281F1843D981FEC1471EF7BDE69D",
+      "actual": "68473F5B004279E647E96430375E64BD55F9281F1843D981FEC1471EF7BDE69D",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-plan/HallPlanPage.vue",
+      "expected": "90BF1494A3D200792E0D66FD87DFF389DAE76559A3167CB004343424ABF49EAA",
+      "actual": "90BF1494A3D200792E0D66FD87DFF389DAE76559A3167CB004343424ABF49EAA",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-profile/index.ts",
+      "expected": "09492209401878017B4EE07E3F90AC1D9D8356CC585B0AC4D602B67F87537C41",
+      "actual": "09492209401878017B4EE07E3F90AC1D9D8356CC585B0AC4D602B67F87537C41",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "src/features/hall-profile/HallProfilePage.vue",
+      "expected": "A038C9465D5147EDCF696E48394340D661AA467506506A379FDD44100BE9A03F",
+      "actual": "A038C9465D5147EDCF696E48394340D661AA467506506A379FDD44100BE9A03F",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "docs/design/tokens.css",
+      "expected": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "actual": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "package.json",
+      "expected": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+      "actual": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": true
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "scripts/progress.mjs",
+      "expected": "304482CF965C2814F9A7D3BCB8ECB1F8BAF1EA117523FC92B36977CA96AFEDED",
+      "actual": "304482CF965C2814F9A7D3BCB8ECB1F8BAF1EA117523FC92B36977CA96AFEDED",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "scripts/audit-evidence.mjs",
+      "expected": "3D2A2519762CFFC50AF2E83F4667DC707C7F9DFCB0FD8277C58B613F2EC141A8",
+      "actual": "3D2A2519762CFFC50AF2E83F4667DC707C7F9DFCB0FD8277C58B613F2EC141A8",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-cruise.test.ts",
+      "expected": "1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43",
+      "actual": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27",
+      "verdict": "STALE_FROZEN_INPUT",
+      "matchesArchitectV2Baseline": true,
+      "preEditActual": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27"
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-rooms.test.ts",
+      "expected": "84E7CBCBC7E8816C6B382219A34ACA877BCE3BCD1FD3E1A986EAE0924C8C50D3",
+      "actual": "84E7CBCBC7E8816C6B382219A34ACA877BCE3BCD1FD3E1A986EAE0924C8C50D3",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-plan.test.ts",
+      "expected": "82F4E22DB5A887E4D0A1932BA562AD815C43DDD4AC09D62F6259FF3054F95DB9",
+      "actual": "82F4E22DB5A887E4D0A1932BA562AD815C43DDD4AC09D62F6259FF3054F95DB9",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-profile.test.ts",
+      "expected": "0CDDCA7C83C7A30BEC1E68E7C8E228A4CA6A5BE623AAB4259DFE1A63DB748307",
+      "actual": "0CDDCA7C83C7A30BEC1E68E7C8E228A4CA6A5BE623AAB4259DFE1A63DB748307",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-signal-rail.test.ts",
+      "expected": "308F20B1506078FCADE7196AB48587AF38033C3E0DFC164A1D511D4CA9A8653F",
+      "actual": "308F20B1506078FCADE7196AB48587AF38033C3E0DFC164A1D511D4CA9A8653F",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-overview.test.ts",
+      "expected": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "actual": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-admission-projection.test.ts",
+      "expected": "9BB22C71AC2BEC48F4C52C1793B01965811C8BE9E47A20846263325694E4703C",
+      "actual": "9BB22C71AC2BEC48F4C52C1793B01965811C8BE9E47A20846263325694E4703C",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-api-feed.test.ts",
+      "expected": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "actual": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/hall-device.test.ts",
+      "expected": "22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1",
+      "actual": "22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/nurse-demo-sim.test.ts",
+      "expected": "FCDB748A4E01023D4855B67C5BDADE789CF9E25F64D8963C27F3052F51F69C50",
+      "actual": "FCDB748A4E01023D4855B67C5BDADE789CF9E25F64D8963C27F3052F51F69C50",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/nurse-history.test.ts",
+      "expected": "561E658AF286FDE330260719702141FCEAB0F6F73E0203470704EB34E601E716",
+      "actual": "561E658AF286FDE330260719702141FCEAB0F6F73E0203470704EB34E601E716",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/nurse-station.test.ts",
+      "expected": "668B8AE97865163D30073557E9983A4F76CA93CEE37EA761E0644078B80AE386",
+      "actual": "668B8AE97865163D30073557E9983A4F76CA93CEE37EA761E0644078B80AE386",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/nurse-bp-trend.test.ts",
+      "expected": "AA1D3A46B92090D552E2F9675C8B3E59DD96ADCAF31EF1EB49C1AFD83E39DD91",
+      "actual": "AA1D3A46B92090D552E2F9675C8B3E59DD96ADCAF31EF1EB49C1AFD83E39DD91",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/nurse-trend.test.ts",
+      "expected": "8ACA491C78FCAB203B172CF2F61E12294184B44654167EF7B37837C68A336EFA",
+      "actual": "8ACA491C78FCAB203B172CF2F61E12294184B44654167EF7B37837C68A336EFA",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/demo-cloud-writer.test.ts",
+      "expected": "171EAE324765730D081476CC1ED69FAFF753AAAFCB54C3DC64C84F6D58C7EA97",
+      "actual": "171EAE324765730D081476CC1ED69FAFF753AAAFCB54C3DC64C84F6D58C7EA97",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    },
+    {
+      "group": "baselineWorktree",
+      "path": "tests/demo-bprem.test.ts",
+      "expected": "E57BFFBB118AF7943B447D65BE7CCC76A807FDE336F75BE9C061FC2C541F9EE2",
+      "actual": "E57BFFBB118AF7943B447D65BE7CCC76A807FDE336F75BE9C061FC2C541F9EE2",
+      "verdict": "MATCH_FROZEN",
+      "matchesArchitectV2Baseline": null
+    }
+  ],
+  "finalAnchors": {
+    "server/routes/nurse-api.mjs": "FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B",
+    "server/routes/nurse-api.d.mts": "2BB18CAA775871F165463A5E1D5C40F810F00870506FB39FB363ECD40372FA15",
+    "src/styles/base.css": "F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67",
+    "src/App.vue": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+    "src/views/HallOperationsPerspective.vue": "964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93",
+    "src/views/HallDevicePerspective.vue": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C",
+    "src/features/hall-cruise/HallCruisePlaceholderPage.vue": "A31D9F5D14559906899A837B2D5B33C5AECBEBC4F24200BB26CA16320F4496A0",
+    "src/features/hall-cruise/HallCruiseContainer.vue": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94",
+    "src/features/hall-cruise/controller.ts": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0",
+    "src/features/hall-cruise/index.ts": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49",
+    "src/features/hall-cruise/nav.ts": "2B9422CF0F34E9A2AC9F4C3890D1D6C5AAA6CF042C137EA62184BC2EA7DD4159",
+    "src/features/hall-cruise/constants.ts": "F8A0FCAA42CF81B1E4D62ACF06EF183A07E3E892927D0B7A677764F80AE7AAA7",
+    "src/features/hall-cruise/registry.ts": "F24D09EB2792680EB7E0007C24AAA57B45291AA910710F12F86D7A4CC9716A15",
+    "tests/hall-cruise.test.ts": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27",
+    "tests/hall-nav.test.ts": "2C079E2C061351C3FC8B690D1E1C6F65FB60EF0DE60DE4656C799319F1E6A1A5",
+    "tests/ui-debt.test.ts": "C024AAF59A78611E6574D53F8E71C3400DDD9B585638ADA4A49534F71C21840A",
+    "package.json": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+    "docs/design/tokens.css": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809"
+  }
+}

@@ -1,0 +1,103 @@
+# test-output.txt
+command: npm test (full suite, post-implementation final)
+timestamp: 2026-10-16 11:00:28 +08:00
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (33 tests) 43ms
+ ✓ tests/hall-cruise.test.ts (30 tests) 25ms
+ ✓ tests/hall-admission-projection.test.ts (7 tests) 6ms
+ ✓ tests/hall-device.test.ts (19 tests) 140ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-001 结构核验 > introspect 对 7 张真实形表逐一 SHOW CREATE TABLE：全存在、列名/类型与附录一致，快照无数据行
+{
+  "mode": "introspect",
+  "probe": "ok",
+  "tables": [
+    "beds",
+    "users",
+    "devices",
+    "health_monitor_device_map",
+    "health_monitor_data",
+    "health_data",
+    "alarm_logs"
+  ]
+}
+
+ ✓ tests/hall-signal-rail.test.ts (24 tests) 13ms
+ ✓ tests/nurse-station.test.ts (11 tests) 96ms
+ ✓ tests/nurse-bp-trend.test.ts (17 tests) 180ms
+ ✓ tests/nurse-trend.test.ts (13 tests) 187ms
+ ✓ tests/nurse-history.test.ts (14 tests) 223ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-003 隔离不变量 > apply 模式产物：事务包裹、delete 反序先行、insert 正序在后
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+ ✓ tests/nurse-demo-sim.test.ts (22 tests) 377ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-004 幂等与清理 > --purge 产物仅清演示行并 DROP 两张 sim_ 表（不 DROP 预建结构、不建库不删库）
+{
+  "mode": "purge",
+  "purgeFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-W5LbC2\\purge.sql"
+}
+
+ ✓ tests/hall-api-feed.test.ts (22 tests) 537ms
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > 无凭据 --dry-run 正常生成 SQL 文件（不连库）
+{
+  "mode": "dry-run",
+  "seed": "AQ-DEMO-2026",
+  "days": 3,
+  "rows": {
+    "users": 27,
+    "devices": 23,
+    "beds": 24,
+    "map": 23,
+    "monitorData": 2448,
+    "healthData": 2448,
+    "alarmLogs": 11,
+    "simVitals": 2448,
+    "institution": 1
+  },
+  "sqlFile": "C:\\Users\\K\\AppData\\Local\\Temp\\demo-cloud-test-lCt3yb\\dry-run.sql"
+}
+
+stdout | tests/demo-cloud-writer.test.ts > DASH-DEMO-CLOUD-005 本地可测与无凭据阻断 > mock 连接捕获 SQL 文本：apply 发送 delete+insert 且 schema 限定（不真实连库）
+{
+  "mode": "apply",
+  "rows": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0,
+    "sim_vitals": 0,
+    "sim_institution": 0
+  }
+}
+
+ ✓ tests/demo-cloud-writer.test.ts (24 tests) 501ms
+
+ Test Files  12 passed (12)
+      Tests  236 passed (236)
+   Start at  11:00:29
+   Duration  1.12s (tests 60%, import 24%, transform 15%, worker 2%)
+
+
+exit-code: 0
+CONCLUSION: PASS (all suites green)

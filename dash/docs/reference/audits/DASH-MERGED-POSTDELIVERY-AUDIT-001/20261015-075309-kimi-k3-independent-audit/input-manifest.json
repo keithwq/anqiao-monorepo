@@ -1,0 +1,159 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "auditSession": "20261015-075309-kimi-k3-independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md",
+  "generatedAt": "2026-10-15T00:02:55.6066905Z",
+  "frozenInputs": {
+    "ADMISSION inputs": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.inputs.json",
+    "DEVICE-TREND inputs": "docs/engineering/task-packages/DASH-HALL-DEVICE-TREND-001.inputs.json",
+    "ADMISSION implementation": "docs/reference/handoffs/DASH-HALL-ADMISSION-001/20261014-233015",
+    "DEVICE-TREND implementation": "docs/reference/handoffs/DASH-HALL-DEVICE-TREND-001/20261015-021001"
+  },
+  "evidence": [
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.mjs",
+      "sha256": "8DF865AAF3AA63259EC3AC6B77C563FC71F2B484516D61435C18850528E679CD",
+      "bytes": 14988
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.out.json",
+      "sha256": "7A5908DF9A9EBB0E8ECB595534296CE4C0180E7E921AD09BACCD7AD3880EF7FE",
+      "bytes": 32542
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-browser.stderr.log",
+      "sha256": "41F4E85B44514AD4BFF1A4168257684A1906DCD072D7B84C564276F7403839FE",
+      "bytes": 4371
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.mjs",
+      "sha256": "6244133A39BA2C57AEA2D3F740ABE44B19864713313B46A6C0BAF9F55F1524E9",
+      "bytes": 7729
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json",
+      "sha256": "B9E883141ACFE6BA72278351F7850A9FAB84F7BEE5D93237BB9FFAB9A68CA5C4",
+      "bytes": 9535
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.stderr.log",
+      "sha256": "04548BF30252A9F97C465B0F0A5DC94962D79E0ACFB27F33DE2927ABC2FDFAC5",
+      "bytes": 1491
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-layout-390-probe.json",
+      "sha256": "2863519447BE58E8F040C239D747DD615A85F2BE7F997B81A7B32192F8A0E1F8",
+      "bytes": 466
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-layout-390-probe.mjs",
+      "sha256": "A218697D89ACEDBAB42E569D1ADB10552D7A0CD0D6BFF960994DC2E6334A0436",
+      "bytes": 3269
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-layout-390-probe.stderr.log",
+      "sha256": "F1CC16C355F0F4F2816566937A85DDF8A93170B74099616959B3EFF0F331AF1F",
+      "bytes": 452
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.mjs",
+      "sha256": "315850DC281F7C07910B3AEB67B3D2CB15E9270B5EC4275646B3440003DBDA3A",
+      "bytes": 7090
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.out.json",
+      "sha256": "CB4B912E6E3F15495314F71FD2F92A4ACAAF216B96CCB826D40450DCD5F4F8BA",
+      "bytes": 2976
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.stderr.log",
+      "sha256": "A4DB1C445C99A769BD223F59843F59FD295E9D1619CB47FA6AC49E5FC917AC6C",
+      "bytes": 790
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/build-output.txt",
+      "sha256": "547D49FB20D4B1227BAD90E6973A957973A6FD0D63A3FBCC4F501FD5E7F6505B",
+      "bytes": 405
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/lint-output.txt",
+      "sha256": "3CF57CB103493E9A7F4795BFED5B896F419642F362689F1F4AB94F4669543804",
+      "bytes": 44
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/progress-output.txt",
+      "sha256": "0B5AD179404B421E9B594685CC2BC11E8E2F58D7D9B9A2BA15D8CC82FB942D0F",
+      "bytes": 281
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-empty-1920x1080.png",
+      "sha256": "B724045DF9194D51DF7D013E184308E70594F7A00D6FC0AAD360EDDFEDA8F404",
+      "bytes": 506481
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-error-1920x1080.png",
+      "sha256": "14A29DA89693734120313E051E1CDD8B5F698F8F52F9CA671FBE8D5DEC7919A9",
+      "bytes": 185647
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-expired-1920x1080.png",
+      "sha256": "8A32DF1EB56D36812E4A4E8E5AC7D06659A55D116B8B33532F72355F75EB183F",
+      "bytes": 585682
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-real-1920x1080.png",
+      "sha256": "7B2747A66BD88DFBB174C80471562036D13E7F3BC8D50F0365124984786B59BD",
+      "bytes": 185282
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-today-1920x1080.png",
+      "sha256": "D1EB697AB10ECCFBE058B5D6658013D71FD0637227022A2E3E4A98DE6BEE96F3",
+      "bytes": 562797
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-device-trend-7d-1920x1080.png",
+      "sha256": "E01A29C58CC76C1715D388631521FDC60BD117CEEE473A0B5FF8E6608958800E",
+      "bytes": 579359
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-1280x720.png",
+      "sha256": "82363C66EF5721C579BE7936BAFCF10F80341D718CC6750B9BDB513F815BFE5D",
+      "bytes": 107399
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-1366x768.png",
+      "sha256": "B6D772E82DC526EFDE24CBBBA7108A2F8F4A45FF517ECA63BBD1770850D7A89A",
+      "bytes": 123296
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-1536x864.png",
+      "sha256": "8755A4C2E6363DA92061E31BB58702FB417950B36FD10A8104FED488240C0FB6",
+      "bytes": 134150
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-1920x1080.png",
+      "sha256": "7B2747A66BD88DFBB174C80471562036D13E7F3BC8D50F0365124984786B59BD",
+      "bytes": 185282
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-2560x1440.png",
+      "sha256": "3AE5E4BEE84B068844E31AFBEF9B1360C39A96E13E316954B74B1258F9785501",
+      "bytes": 199721
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-390x844.png",
+      "sha256": "813A812C0CB723DBC9F91428C23A65BAE28A7891F96C0D06205B0ADB03165ADD",
+      "bytes": 96449
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/screenshot-layout-800x600.png",
+      "sha256": "83A8C7F94A2843AEA3EEF38ED152DCF490B0C23A82AE9BAB9AAC11E08010C18B",
+      "bytes": 51060
+    },
+    {
+      "path": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/test-output.txt",
+      "sha256": "4E170FAAD72ACF6AB5C12E5C42F2E9FAD470D0982F7772AA90465DC3265F7644",
+      "bytes": 588
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "ranAt": "2026-10-13T06:17:46.927Z",
+  "assertions": [
+    {
+      "name": "P1-error-shown",
+      "ok": true,
+      "detail": "数据加载失败 shown with API down"
+    },
+    {
+      "name": "P1-no-stale-numbers",
+      "ok": true,
+      "detail": "no stale snapshot numbers"
+    },
+    {
+      "name": "P1-dimension-kept",
+      "ok": true,
+      "detail": "dimension stays device (no ops fallback)"
+    },
+    {
+      "name": "P2-ops-error",
+      "ok": true,
+      "detail": "ops error state with API down"
+    }
+  ],
+  "apiRequests": [
+    "http://localhost:5173/api/dash/hall-overview?space=demo",
+    "http://localhost:5173/api/device-perspective?demo=true",
+    "http://localhost:5173/api/dash/hall-overview?space=demo"
+  ],
+  "failedRequests": [
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 502
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 502
+    }
+  ]
+}

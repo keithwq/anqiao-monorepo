@@ -1,0 +1,59 @@
+# DASH-HALL-CONSOLIDATED-AUDIT-001 核心哈希抽检（独立复算）
+# 命令: Get-FileHash -Algorithm SHA256 <path>
+# 时间: 2026-10-16 22:33:46 +08:00
+# 复核: 独立审计会话（未参与任何实施会话）
+
+## 抽检项 1（审计包 §3.1 指定）: nurse-api.mjs —— DEBT-001 禁改锚点（必须字节不变）
+server/routes/nurse-api.mjs
+  DEBT inputs.json 冻结值 : FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B
+  实测                    : FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B
+  结论                    : 一致 ✅（DEBT-002 声明的「.mjs 行为零改动」成立）
+
+## 抽检项 2（审计包 §3.1 指定）: 跨包共享锚点（任选 ≥3）
+server/hall-api.mjs
+  多包冻结值(DEBT/NAV)    : A484C99DAC05FC31BEC4726CA48CC05F60BE8C2793B7E5F9370CF1D312990C74
+  实测                    : A484C99DAC05FC31BEC4726CA48CC05F60BE8C2793B7E5F9370CF1D312990C74
+  结论                    : 一致 ✅
+package.json
+  多包冻结值(CRUISE/DEBT) : 8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C
+  实测                    : 8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C
+  结论                    : 一致 ✅（零新依赖）
+docs/design/tokens.css
+  多包冻结值(DEBT/NAV)    : 79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809
+  实测                    : 79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809
+  结论                    : 一致 ✅（唯一视觉令牌源未被绕过）
+src/features/hall-cruise/registry.ts
+  冻结值(CRUISE/GEO/NAV)  : F24D09EB2792680EB7E0007C24AAA57B45291AA910710F12F86D7A4CC9716A15
+  实测                    : F24D09EB2792680EB7E0007C24AAA57B45291AA910710F12F86D7A4CC9716A15
+  结论                    : 一致 ✅（GEO「registry 未改接受」属实）
+
+## 抽检项 3（审计包 §3.1 指定）: 新增文件（任选 ≥2）
+src/features/hall-cruise/HallCruiseNavBar.vue
+  NAV report 交付值       : 11253D32…C14472
+  实测                    : 11253D32221476D1F137F91EB71F8317743A00B08B9C09C7D39C16C474C14472
+  结论                    : 前缀一致 ✅
+tests/ui-debt.test.ts
+  DEBT 报告（18 用例）    : 实测 C024AAF59A78611E6574D53F8E71C3400DDD9B585638ADA4A49534F71C21840A
+  结论                    : 存在且非空 ✅（当前套件中 18/18 通过）
+tests/hall-cruise.test.ts（NAV 允许的两处断言改动）
+  派发基线(NAV inputs)    : 1D271C0968CA71AF7B1AA4B7858A674B749F84E59A3DC025FB96443A69BFFA43
+  NAV 交付后(报告)        : 2854461E…CECF27
+  实测                    : 2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27
+  结论                    : 与 NAV 交付后值一致 ✅
+
+## 判定：3 项审计包指定抽检类别 + registry 补充项 = 6 项全部一致。
+## 漂移项（非本轮抽检范围，登记备查；均属架构方授权的后续切片演进，非实施越权）：
+src/styles/base.css
+  CRUISE/DEBT inputs 冻结值: 22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602
+  实测                     : F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67
+  归因                     : DASH-UI-DEBT-001（授权编辑面内）的 ≤700px 根因修复；与 DEBT 报告声明的最终值逐字节一致
+src/views/HallOperationsPerspective.vue
+  NAV 交付后(NAV inputs 实际): 368F63FE…8357A1
+  实测                        : 964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93
+  归因                        : DASH-UI-DEBT-003（授权编辑面内）reduced-motion 归零块扩展；与 DEBT 报告声明的最终值逐字节一致
+src/views/HallDevicePerspective.vue
+  实测: 589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C
+  归因: NAV 改后值，DEBT 声明未改 —— 实测与 DEBT 报告声明一致 ✅
+docs/traceability/progress.json
+  实测: 000AF747421BD994EEBE7E7F63232B354D2D940BDFD7C73A2D14917BFA4BA14B
+  归因: 架构方维护（非实施者可改）；见 findings F-07

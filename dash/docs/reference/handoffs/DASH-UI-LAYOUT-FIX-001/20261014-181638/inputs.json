@@ -1,0 +1,17 @@
+{
+  "kind": "task-package-inputs-recheck",
+  "taskPackage": "docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md",
+  "taskPackageVersion": "DASH-UI-LAYOUT-FIX-2026-10-15-v1.0",
+  "runId": "20261014-181638",
+  "executor": "kimi-k3",
+  "recheckedAt": "2026-10-14T18:16:38Z",
+  "frozenInputs": [
+    {"path":"docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md","sha256AtRun":"DEF7173D8326DEA7BFE62D3FB9981FFE98DC4AF1BC4EA3E66606D1204807464E","status":"match"},
+    {"path":"src/styles/base.css","sha256AtRun":"22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602","status":"changed-in-implementation"},
+    {"path":"src/views/HallOperationsPerspective.vue","sha256AtRun":"90E1EA1EEFAB6BA6949475205BCD2FEEFB20A64BE9D74A47A5346F4DC1491EDF","status":"changed-in-implementation"},
+    {"path":"src/views/HallDevicePerspective.vue","sha256AtRun":"E03C0B5E040F9F4A7A10B3445223F81304D53EC648BCCCDE933CA31D5387ECAD","status":"changed-in-implementation"}
+  ],
+  "diagnostic": {"path":"evidence/diagnostic-run.json","sha256":"47625C69DC3E9FE1441D981F0381822CB91EED636FA45927B1DE1146D3AF45C9","pass":true},
+  "protectedPaths": ["docs/spec/", "docs/adr/", "docs/engineering/progress.json"],
+  "note": "No SPEC, ADR, or progress.json was modified. Browser evidence was generated with Chrome via the authorized .tmp_verify harness. This is implementation evidence only; no independent audit or acceptance signature is asserted."
+}

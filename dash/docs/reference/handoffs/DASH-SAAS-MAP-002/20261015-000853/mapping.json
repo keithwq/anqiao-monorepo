@@ -1,0 +1,67 @@
+{
+  "kind": "read-only-mapping",
+  "taskPackage": "DASH-SAAS-MAP-002",
+  "packageVersion": "DASH-SAAS-MAP-2026-10-14-v2.0",
+  "runId": "20261015-000853",
+  "executionModel": "grok-4.7",
+  "probeError": false,
+  "scope": "local 127.0.0.1 :memory: GET only; not a production integration",
+  "rows": [
+    {
+      "id": "period-summary",
+      "label": "账期汇总",
+      "verdict": "amounts-present-not-hall-projection",
+      "evidence": ["evidence/A.json", "evidence/probes.log"],
+      "finding": "GET /api/v1/billing/summary 200。顶层含 totalReceivableMinor、totalReceivedMinor、totalOutstandingMinor、totalRefundedMinor、netReceivedMinor、depositReceivableMinor、depositReceivedMinor、depositRefundableMinor=null、depositRefundableLabel=待结算。这是金额，不是不含姓名的退住计数。"
+    },
+    {
+      "id": "bill-records",
+      "label": "账单明细",
+      "verdict": "not-hall-safe",
+      "evidence": ["evidence/A.json"],
+      "finding": "records[0] 含 billId、admissionId、profileId、paymentRefs，以及 receivableAmountMinor、paidAmountMinor、outstandingAmountMinor、depositReceivableMinor、depositReceivedMinor、refundedMinor。整包不可作大厅响应。"
+    },
+    {
+      "id": "discharge-financial",
+      "label": "退住财务",
+      "verdict": "case-financial-present-not-hall-projection",
+      "evidence": ["evidence/B.json"],
+      "finding": "GET financial-status 200。含 admissionId、operatorId、notes 与 financialStatus 七项金额。这是单笔个案财务，不是本月退住人数。"
+    },
+    {
+      "id": "monthly-discharge-count",
+      "label": "月退住计数",
+      "verdict": "not-equivalent",
+      "evidence": ["evidence/A.json", "evidence/B.json", "evidence/D.json", "evidence/probes.log"],
+      "finding": "两个成功响应都没有「本月退住人数、不含姓名与金额」的聚合。计数键命中 0。未用明细自行加总，也不补计数接口。"
+    },
+    {
+      "id": "hall-projection",
+      "label": "大厅投影",
+      "verdict": "not-equivalent",
+      "evidence": ["evidence/A.json", "evidence/B.json"],
+      "finding": "两个成功响应都含财务金额；summary.records[] 还含档案标识与逐单金额；financial-status 含 admissionId、operatorId、notes。对照 institution-boards 禁止字段，不能进入大厅响应。大厅允许的不含姓名退住计数不在这两个响应里。"
+    },
+    {
+      "id": "unauthenticated",
+      "label": "未授权",
+      "verdict": "rejected-without-amounts",
+      "evidence": ["evidence/C.json"],
+      "finding": "两个 GET 都不带 anqiao_session：均为 401 UNAUTHENTICATED。响应体无金额键、无档案标识。"
+    },
+    {
+      "id": "error-envelope",
+      "label": "错误信封",
+      "verdict": "shape-differs-codes-not-unified",
+      "evidence": ["evidence/C.json", "evidence/errors.json"],
+      "finding": "已观察 401/400/404。saas 为 {ok:false,error:{code,message,requestId}}，无顶层 kind。401 code=UNAUTHENTICATED 与 dash 同名但位置不同。400 code=VALIDATION_FAILED，dash 注册 INVALID_REQUEST。404 code=RESOURCE_NOT_FOUND，dash 路径不存在注册 NOT_FOUND；未知入住也是 404，dash 跨租户/越权要求 403。403 本探针未强制构造。不统一错误码。"
+    },
+    {
+      "id": "space-isolation",
+      "label": "空间隔离",
+      "verdict": "tenant-isolation-is-not-real-demo-isolation",
+      "evidence": ["evidence/D.json"],
+      "finding": "A 与 B 成功响应检索 isDemo、space、姓名、床号均为 0 命中。租户隔离不等于真实/演示隔离。"
+    }
+  ]
+}

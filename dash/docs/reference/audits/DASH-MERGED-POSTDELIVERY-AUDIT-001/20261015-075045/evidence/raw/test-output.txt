@@ -1,0 +1,24 @@
+COMMAND: npm test
+START: 2026-10-15T07:51:01.992+08:00
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (33 tests) 59ms
+ ✓ tests/hall-admission-projection.test.ts (7 tests) 14ms
+ ✓ tests/hall-device.test.ts (19 tests) 153ms
+ ✓ tests/nurse-station.test.ts (11 tests) 99ms
+ ✓ tests/nurse-trend.test.ts (13 tests) 211ms
+ ✓ tests/nurse-history.test.ts (14 tests) 270ms
+ ✓ tests/hall-api-feed.test.ts (22 tests) 650ms
+
+ Test Files  7 passed (7)
+      Tests  119 passed (119)
+   Start at  07:51:03
+   Duration  977ms (tests 63%, import 23%, transform 11%, worker 3%)
+
+EXIT: 0
+END: 2026-10-15T07:51:04.358+08:00

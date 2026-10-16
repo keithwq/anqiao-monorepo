@@ -1,0 +1,17 @@
+cmd: node scripts/progress.mjs --no-open | started: 2026-10-16 15:46:11
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 121,
+    "implemented": 90,
+    "accepted": 70,
+    "production": 0,
+    "open": 9,
+    "closed": 9,
+    "docs": 199
+  },
+  "scopeFrozen": false
+}
+exit: 0
+conclusion: progress PASS

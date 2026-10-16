@@ -1,0 +1,29 @@
+{
+  "name": "patient-detail-DEMO-P001",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/patient/DEMO-P001?space=demo",
+    "startedAt": "2026-10-13T08:07:29.506Z"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "schemaVersion": "nurse/1",
+      "space": "demo",
+      "patientId": "DEMO-P001",
+      "patientName": "李XX",
+      "gender": "女",
+      "age": 78,
+      "admissionDate": "2024-03-15",
+      "nursingLevel": "二级",
+      "bedNumber": "201",
+      "deviceId": "DEV-DEMO-001",
+      "isDemo": true
+    },
+    "rawTextLength": 215,
+    "parseError": null
+  }
+}

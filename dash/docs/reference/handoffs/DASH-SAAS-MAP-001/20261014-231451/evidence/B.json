@@ -1,0 +1,122 @@
+{
+  "scenario": "B disabled bed excluded from totalBeds/occupied/vacant/reserved",
+  "controlWhenDisabledBedSetVacant": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "02ad149f-168c-47d2-a1e4-10e70c9a26f7",
+    "body": {
+      "ok": true,
+      "data": {
+        "totalBeds": 4,
+        "occupied": 1,
+        "vacant": 2,
+        "reserved": 1,
+        "occupancyRate": 0.25,
+        "floors": [
+          {
+            "floorId": "floor-1",
+            "totalBeds": 4,
+            "occupied": 1,
+            "vacant": 2,
+            "reserved": 1,
+            "occupancyRate": 0.25
+          }
+        ]
+      }
+    }
+  },
+  "roomState": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "b080d159-c1e0-4fab-a354-2c9fc16478fd",
+    "body": {
+      "ok": true,
+      "data": {
+        "totalBeds": 3,
+        "occupied": 1,
+        "vacant": 1,
+        "reserved": 1,
+        "occupancyRate": 0.3333333333333333,
+        "floors": [
+          {
+            "floorId": "floor-1",
+            "totalBeds": 3,
+            "occupied": 1,
+            "vacant": 1,
+            "reserved": 1,
+            "occupancyRate": 0.3333333333333333
+          }
+        ]
+      }
+    }
+  },
+  "beds": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "7bb61d67-1244-4dc4-966b-319f2e541810",
+    "body": {
+      "ok": true,
+      "data": [
+        {
+          "bedId": "bed-dis",
+          "floorId": "floor-1",
+          "displayNumber": "04",
+          "availability": "disabled",
+          "reservedByReservationId": null,
+          "occupiedByAdmissionId": null,
+          "occupiedByProfileId": null
+        },
+        {
+          "bedId": "bed-occ",
+          "floorId": "floor-1",
+          "displayNumber": "01",
+          "availability": "occupied",
+          "reservedByReservationId": null,
+          "occupiedByAdmissionId": "adm-map-001",
+          "occupiedByProfileId": "5215e686-6d78-4301-99e2-8d9bfead9a57"
+        },
+        {
+          "bedId": "bed-res",
+          "floorId": "floor-1",
+          "displayNumber": "03",
+          "availability": "reserved",
+          "reservedByReservationId": "res-map-001",
+          "occupiedByAdmissionId": null,
+          "occupiedByProfileId": null
+        },
+        {
+          "bedId": "bed-vac",
+          "floorId": "floor-1",
+          "displayNumber": "02",
+          "availability": "vacant",
+          "reservedByReservationId": null,
+          "occupiedByAdmissionId": null,
+          "occupiedByProfileId": null
+        }
+      ]
+    }
+  },
+  "admissions": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "1dee8d40-d23e-44a0-b16c-a21637a2317e",
+    "body": {
+      "ok": true,
+      "data": [
+        {
+          "admissionId": "adm-map-001",
+          "profileId": "5215e686-6d78-4301-99e2-8d9bfead9a57",
+          "displayName": "探针长者甲",
+          "status": "active"
+        }
+      ]
+    }
+  },
+  "bedAvailabilityCounts": {
+    "disabled": 1,
+    "occupied": 1,
+    "reserved": 1,
+    "vacant": 1
+  },
+  "activeAdmissionCount": 1
+}

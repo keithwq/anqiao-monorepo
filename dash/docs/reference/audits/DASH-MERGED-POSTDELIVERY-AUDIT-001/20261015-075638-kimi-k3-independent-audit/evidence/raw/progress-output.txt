@@ -1,0 +1,23 @@
+COMMAND: npm run progress -- --no-open
+START: 2026-10-15T07:58:42+08:00
+
+> progress
+> node scripts/progress.mjs --no-open
+
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 73,
+    "implemented": 55,
+    "accepted": 42,
+    "production": 0,
+    "open": 7,
+    "closed": 8,
+    "docs": 144
+  },
+  "scopeFrozen": false
+}
+
+EXIT: 0
+END: 2026-10-15T07:58:43+08:00

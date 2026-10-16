@@ -1,0 +1,24 @@
+{
+  "kind": "audit-input-manifest",
+  "auditSession": "20261013-154735-glm-5.3-high-independent-audit",
+  "implementationSession": "gemini-3.8-flash-20261013-140000",
+  "generatedAt": "2026-10-13T15:47:49+08:00",
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-AUDIT-001.md",
+      "sha256": "C4C0B6B8FB3F73C1D523F5CEEA989CDEA94D9D7CA7902842E58FED4E19E21414"
+    },
+    {
+      "path": "docs/spec/nurse-station-phase1.md",
+      "sha256": "9FC2CC39558A9BB18D8DAE6AC3B8E2E195E9E3BAD81ED1F2C2032FDD4436839F"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.md",
+      "sha256": "AF69F7460056ACFC846B1553198DED0A1A14D3283DA230398C546B560B72F583"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-NURSE-PHASE1-001/20261013-140000/report.md",
+      "sha256": "23F6FD0B87D2B51AF8E84EA9214FB5BA4FD614151081707AF8CECCF2355D333D"
+    }
+  ]
+}

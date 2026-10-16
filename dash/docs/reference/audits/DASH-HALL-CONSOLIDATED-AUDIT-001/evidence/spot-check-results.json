@@ -1,0 +1,203 @@
+{
+  "auditId": "DASH-HALL-CONSOLIDATED-AUDIT-001",
+  "generatedAt": "2026-10-16T14:33:20.695Z",
+  "fixedNowMs": 1792123200000,
+  "seed": "AQ-DEMO-2026",
+  "total": 32,
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "id": "ROOMS-001",
+      "name": "楼层数恰为 1",
+      "ok": true,
+      "detail": "floors=1"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "房间数恰为 10",
+      "ok": true,
+      "detail": "rooms=10"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "床数恰为 40",
+      "ok": true,
+      "detail": "beds=40"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "床号全局唯一",
+      "ok": true,
+      "detail": "unique=40"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "每房恰 4 床且床号连续 201-240",
+      "ok": true,
+      "detail": "first=201 last=240"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "层 totals == 各房 occupancy 求和且 == 40/24/12/4",
+      "ok": true,
+      "detail": "totals={\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4} sum={\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "id": "ROOMS-001",
+      "name": "响应全文脱敏零命中",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "id": "ROOMS-002",
+      "name": "sensing=sampling 的床位 presence ∈ {in-bed,out-of-bed}",
+      "ok": true,
+      "detail": "sampling=20"
+    },
+    {
+      "id": "ROOMS-002",
+      "name": "其余在住床位 presence=null",
+      "ok": true,
+      "detail": "n=4"
+    },
+    {
+      "id": "ROOMS-002",
+      "name": "空床/预留无 presence",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "ROOMS-002",
+      "name": "同（seed,固定时刻）重复请求逐字节一致",
+      "ok": true,
+      "detail": "byte-identical"
+    },
+    {
+      "id": "GEO-001",
+      "name": "operations 变体房间数 10",
+      "ok": true,
+      "detail": "n=10"
+    },
+    {
+      "id": "GEO-001",
+      "name": "device 变体共享同一几何",
+      "ok": true,
+      "detail": "geometry equal"
+    },
+    {
+      "id": "GEO-001",
+      "name": "device 变体恰 13 个设备点位",
+      "ok": true,
+      "detail": "n=13"
+    },
+    {
+      "id": "GEO-001",
+      "name": "两变体响应脱敏零命中",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "id": "GEO-002",
+      "name": "operations 变体房间计数与 hall-rooms 逐项相等且 24/12/4",
+      "ok": true,
+      "detail": "{\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "id": "GEO-002",
+      "name": "设备点位数与 13 台台账一致",
+      "ok": true,
+      "detail": "n=13"
+    },
+    {
+      "id": "GEO-002",
+      "name": "设备点位状态分布（记录实测）",
+      "ok": true,
+      "detail": "online=10 statuses=[\"gifted\",\"pending_install\",\"installed_unverified\",\"verified\",\"sampling\",\"sampling\",\"sampling\",\"sampling\",\"sampling\",\"sampling\",\"sampling\",\"sampling\",\"sampling\"]"
+    },
+    {
+      "id": "PROFILE-001",
+      "name": "subject 字段恰为 displayLabel/bedNumber/floor",
+      "ok": true,
+      "detail": "keys=displayLabel,bedNumber,floor"
+    },
+    {
+      "id": "PROFILE-001",
+      "name": "displayLabel 不含脱敏姓名",
+      "ok": true,
+      "detail": "label=211 床 · 在住长者"
+    },
+    {
+      "id": "PROFILE-001",
+      "name": "响应全文 PII 零命中",
+      "ok": true,
+      "detail": "hits=[]"
+    },
+    {
+      "id": "PROFILE-001",
+      "name": "7 名特征夹具床位不出现",
+      "ok": true,
+      "detail": "bed=211"
+    },
+    {
+      "id": "PROFILE-001",
+      "name": "trend 存在且含 48 点结构",
+      "ok": true,
+      "detail": "trendKeys=window,points"
+    },
+    {
+      "id": "PROFILE-001/BPREM-001",
+      "name": "vitals 四指标存在且 bloodPressure/bloodOxygen 恒 null",
+      "ok": true,
+      "detail": "{\"heartRate\":73,\"bloodOxygen\":null,\"temperature\":36.5,\"bloodPressure\":null}"
+    },
+    {
+      "id": "PROFILE-004",
+      "name": "同槽重复构建逐字节一致（无残留全局态）",
+      "ok": true,
+      "detail": "byte-identical"
+    },
+    {
+      "id": "PROFILE-002",
+      "name": "枚举 48 槽全部命中候选集合",
+      "ok": true,
+      "detail": "distinct=17"
+    },
+    {
+      "id": "PROFILE-002",
+      "name": "48 槽夹具零命中",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "PROFILE-002",
+      "name": "相邻槽对象不同（轮转）",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "BPREM-001",
+      "name": "事件类型恰为三类且不含血氧偏低",
+      "ok": true,
+      "detail": "EVENT_TYPES=[\"心率偏高\",\"心率偏低\",\"体温偏高\"]"
+    },
+    {
+      "id": "BPREM-001",
+      "name": "引擎对象 bloodPressure/bloodOxygen 恒 null",
+      "ok": true,
+      "detail": "{\"bp\":null,\"spo2\":null,\"hr\":73,\"temp\":36.5}"
+    },
+    {
+      "id": "BPREM-001",
+      "name": "P001 心率仍在 [62,92] 且体温一位小数（不变量保持）",
+      "ok": true,
+      "detail": "hr=73 temp=36.5"
+    },
+    {
+      "id": "BPREM-003",
+      "name": "护士台前端模块可定位（记录实测）",
+      "ok": true,
+      "detail": "src exports=0"
+    }
+  ]
+}

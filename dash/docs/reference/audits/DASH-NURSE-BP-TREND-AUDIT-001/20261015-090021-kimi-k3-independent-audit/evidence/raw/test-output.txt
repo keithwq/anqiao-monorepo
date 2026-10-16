@@ -1,0 +1,23 @@
+===== test START 2026-10-15T09:00:54.5294226+08:00 =====
+
+> test
+> vitest run
+
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ tests/hall-overview.test.ts (33 tests) 42ms
+ ✓ tests/hall-admission-projection.test.ts (7 tests) 8ms
+ ✓ tests/hall-device.test.ts (19 tests) 135ms
+ ✓ tests/nurse-station.test.ts (11 tests) 73ms
+ ✓ tests/nurse-bp-trend.test.ts (17 tests) 170ms
+ ✓ tests/nurse-trend.test.ts (13 tests) 173ms
+ ✓ tests/nurse-history.test.ts (14 tests) 210ms
+ ✓ tests/hall-api-feed.test.ts (22 tests) 452ms
+
+ Test Files  8 passed (8)
+      Tests  136 passed (136)
+   Start at  09:00:55
+   Duration  818ms (tests 60%, import 26%, transform 11%, worker 3%)
+
+===== test END exit=0 2026-10-15T09:00:56.1528985+08:00 =====

@@ -1,0 +1,180 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "ranAt": "2026-10-13T06:14:36.434Z",
+  "assertions": [
+    {
+      "name": "001-title",
+      "ok": true,
+      "detail": "title check"
+    },
+    {
+      "name": "001-demo-badge",
+      "ok": true,
+      "detail": "demo badge"
+    },
+    {
+      "name": "001-snapshot-time",
+      "ok": true,
+      "detail": "snapshot time"
+    },
+    {
+      "name": "001-coverage-card",
+      "ok": true,
+      "detail": "coverage card"
+    },
+    {
+      "name": "001-runtime-card",
+      "ok": true,
+      "detail": "runtime card"
+    },
+    {
+      "name": "001-quality-card",
+      "ok": true,
+      "detail": "quality card"
+    },
+    {
+      "name": "001-alert-card",
+      "ok": true,
+      "detail": "alert card"
+    },
+    {
+      "name": "001-status7",
+      "ok": true,
+      "detail": "7 statuses"
+    },
+    {
+      "name": "001-values",
+      "ok": true,
+      "detail": "aggregate values"
+    },
+    {
+      "name": "002-start-ops",
+      "ok": true,
+      "detail": "ops page loaded"
+    },
+    {
+      "name": "002-url-device",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=device"
+    },
+    {
+      "name": "002-device-shown",
+      "ok": true,
+      "detail": "device dashboard shown"
+    },
+    {
+      "name": "003-url-ops",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=operations"
+    },
+    {
+      "name": "003-ops-shown",
+      "ok": true,
+      "detail": "ops dashboard shown"
+    },
+    {
+      "name": "004-url-unchanged",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=operations"
+    },
+    {
+      "name": "004-ops-still-shown",
+      "ok": true,
+      "detail": "ops still shown"
+    },
+    {
+      "name": "004-error-alert",
+      "ok": true,
+      "detail": "error alert"
+    },
+    {
+      "name": "004-cancel-modal-closed",
+      "ok": true,
+      "detail": "modal closed after cancel"
+    },
+    {
+      "name": "004-cancel-dimension-same",
+      "ok": true,
+      "detail": "ops after cancel"
+    },
+    {
+      "name": "B-URL-ignore-foo",
+      "ok": true,
+      "detail": "foo=bar ignored, device shown"
+    },
+    {
+      "name": "B-URL-invalid-perspective",
+      "ok": true,
+      "detail": "invalid perspective falls back to operations"
+    },
+    {
+      "name": "006-url-space-real",
+      "ok": true,
+      "detail": "http://localhost:5173/?perspective=device&space=real"
+    },
+    {
+      "name": "006-real-not-connected-shown",
+      "ok": false,
+      "detail": "真实数据未接入 display"
+    },
+    {
+      "name": "006-demo-visible-instead",
+      "ok": true,
+      "detail": "demo dashboard shown instead"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/switch-perspective",
+      "method": "POST"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "method": "GET"
+    },
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "method": "GET"
+    }
+  ]
+}

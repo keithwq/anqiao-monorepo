@@ -1,0 +1,57 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "note": "原始完整日志见 audit-http-check.out.json；本文件为审计包必交文件名对齐汇总（设备维度供数请求/响应）",
+  "requests": [
+    {
+      "id": "HTTP-001",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo",
+      "status": 200,
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "coverage": { "registered": 12, "bound": 10, "sampling": 9, "coverageRate": 0.9, "coverageRateFormatted": "90.0%" },
+        "runtime": { "online": 10, "offline": 2, "onlineRate": 0.8333333333333334, "onlineRateFormatted": "83.3%" },
+        "quality": { "todaySamplingCount": 324, "averageSamplingIntervalMinutes": 8.5, "dataMissingCount": 1 },
+        "alerts": { "total": 5, "resolved": 3, "pending": 2 },
+        "statusBreakdown": { "planned": 1, "registered": 2, "bound": 1, "sampling": 9, "paused": 0, "unbound": 0, "retired": 0 }
+      },
+      "assertions": ["001-status-200", "001-kind-snapshot", "001-coverage-right", "001-runtime-right", "001-quality-fields", "001-alerts-right", "001-statusBreakdown", "001-cache-no-store"]
+    },
+    {
+      "id": "HTTP-006-real",
+      "method": "GET",
+      "path": "/api/device-perspective?space=real",
+      "status": 503,
+      "response": { "kind": "not-connected", "code": "REAL_SOURCE_NOT_CONNECTED", "message": "真实数据来源未接入" },
+      "assertions": ["006-real-503", "006-real-kind-code", "006-real-no-snapshot"]
+    },
+    {
+      "id": "HTTP-005",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo&scenario=error",
+      "status": 503,
+      "response": { "kind": "error", "code": "SERVICE_UNAVAILABLE", "message": "数据加载失败" },
+      "assertions": ["005-scenario-error-503", "005-scenario-code", "005-scenario-not-snapshot"]
+    },
+    {
+      "id": "HTTP-B1",
+      "method": "GET",
+      "path": "/api/device-perspective?space=other",
+      "status": 200,
+      "note": "F-01: space 未校验，非法值静默返回演示快照（应为 400）",
+      "assertion": "B1-unknown-space-400 FAIL"
+    },
+    {
+      "id": "HTTP-B2",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo&foo=bar",
+      "status": 200,
+      "note": "未知查询参数被忽略（与前端 URL 参数污染边界一致）",
+      "assertion": "B2-unknown-param-observed PASS"
+    }
+  ]
+}

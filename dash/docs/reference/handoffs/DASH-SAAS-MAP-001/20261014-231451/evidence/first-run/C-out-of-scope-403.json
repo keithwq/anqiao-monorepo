@@ -1,0 +1,50 @@
+{
+  "scenario": "C zero beds: totalBeds=0 occupancyRate=null conservation holds",
+  "calls": {
+    "roomState": "/api/v1/admission/room-state?facilityId=fac-map-empty",
+    "beds": "/api/v1/admission/beds?facilityId=fac-map-empty",
+    "admissions": "/api/v1/admissions?facilityId=fac-map-empty"
+  },
+  "roomState": {
+    "status": 403,
+    "cacheControl": "no-store",
+    "requestId": "7d6e9f82-46bb-4e1d-826b-2f21a7820231",
+    "body": {
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "超出授权院区范围或缺失院区信息",
+        "retryable": false,
+        "requestId": "7d6e9f82-46bb-4e1d-826b-2f21a7820231"
+      }
+    }
+  },
+  "beds": {
+    "status": 403,
+    "cacheControl": "no-store",
+    "requestId": "4b38e5b1-1f6b-41f2-8916-6ba766b7c347",
+    "body": {
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "超出授权院区范围或缺失院区信息",
+        "retryable": false,
+        "requestId": "4b38e5b1-1f6b-41f2-8916-6ba766b7c347"
+      }
+    }
+  },
+  "admissions": {
+    "status": 403,
+    "cacheControl": "no-store",
+    "requestId": "11e3682c-696c-4944-ad75-292941f7c37e",
+    "body": {
+      "ok": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "超出授权院区范围或缺失院区信息",
+        "retryable": false,
+        "requestId": "11e3682c-696c-4944-ad75-292941f7c37e"
+      }
+    }
+  }
+}

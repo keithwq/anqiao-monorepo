@@ -1,0 +1,5 @@
+[PASS] triggered 分支真实可产出（探针 nowMs=1791828900000, 事件=体温偏高）
+  status 分布={"handled":9,"triggered":1}
+  示例 triggered 行：device=SIM-DEMO-021 type=体温偏高 trigger=2026-10-13 01:31:00 handle=null handled_by=null
+  triggered 行 handle_time=NULL 且 handled_by=NULL：true
+

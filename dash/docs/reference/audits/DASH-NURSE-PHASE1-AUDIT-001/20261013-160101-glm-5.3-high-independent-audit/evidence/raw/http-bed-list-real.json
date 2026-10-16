@@ -1,0 +1,22 @@
+{
+  "name": "bed-list-real",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/bed-list?space=real",
+    "startedAt": "2026-10-13T08:07:29.510Z"
+  },
+  "response": {
+    "status": 503,
+    "statusText": "Service Unavailable",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "kind": "not-connected",
+      "code": "REAL_SOURCE_NOT_CONNECTED",
+      "message": "真实数据来源未接入",
+      "requestId": "fa2fee76-2a78-4ba1-8a50-db81c99d911c"
+    },
+    "rawTextLength": 132,
+    "parseError": null
+  }
+}

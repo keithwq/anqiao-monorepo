@@ -1,0 +1,49 @@
+{
+  "baseline": "post DASH-HALL-FEED-001 independently-accepted (2026-10-16)",
+  "frozenInputs": {
+    "docs/spec/institution-boards.md": "CBC8C2E90DA1E1B8...33E2F4",
+    "vite.config.ts": "99AC2418B6F90835...4293A8",
+    "docs/traceability/progress.json": "68BCAB35EB22C6AC...E6C189",
+    "tsconfig.json": "A561C61A4CFCD0CF...3A2444",
+    "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.md": "AF69F7460056ACFC...72F583",
+    "docs/spec/device-lifecycle.md": "806B2C60027D547F...3A436A",
+    "server/start.mjs": "BA26D2F8A3374814...F0392F",
+    "package.json": "8A09B5E258B47EB8...77604C",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8...6CC9F4",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B0...F3F5F3",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E...E3ECC7"
+  },
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE1-001.md",
+  "prerequisites": [
+    {
+      "id": "DASH-HALL-FEED-001",
+      "status": "independently-accepted"
+    },
+    {
+      "id": "DASH-HALL-FEED-002",
+      "status": "independently-accepted"
+    },
+    {
+      "id": "DASH-HALL-FEED-003",
+      "status": "independently-accepted"
+    },
+    {
+      "id": "DASH-HALL-FEED-004",
+      "status": "independently-accepted"
+    }
+  ],
+  "runId": "20261016-nurse-phase1",
+  "dispatchTime": "2026-10-16 22:51",
+  "executionModel": "deepseek-v4.1-flash",
+  "taskPackageVersion": "v1.0",
+  "acceptanceCriteria": [
+    "DASH-NURSE-001",
+    "DASH-NURSE-002",
+    "DASH-NURSE-003",
+    "DASH-NURSE-004",
+    "DASH-NURSE-005",
+    "DASH-NURSE-006",
+    "DASH-NURSE-007",
+    "DASH-NURSE-008"
+  ]
+}

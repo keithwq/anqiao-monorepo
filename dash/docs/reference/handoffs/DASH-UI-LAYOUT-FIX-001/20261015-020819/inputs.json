@@ -1,0 +1,22 @@
+{
+  "packageId": "DASH-UI-LAYOUT-FIX-001",
+  "packageVersion": "DASH-UI-LAYOUT-FIX-2026-10-15-v1.0",
+  "date": "2026-10-15",
+  "executor": "kimi-k3",
+  "runId": "20261015-020819",
+  "status": "implemented",
+  "inputs": [
+    { "path": "AGENTS.md", "sha256": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283" },
+    { "path": "docs/engineering/agent-handoff.md", "sha256": "687AA8D9F2074E7177ABBEBAA5D9D93AEC731D3293C22DD81D91978B76E743A4" },
+    { "path": "docs/spec/ui-design-language.md", "sha256": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0" },
+    { "path": "docs/design/tokens.css", "sha256": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809" },
+    { "path": "docs/engineering/task-packages/DASH-UI-LAYOUT-FIX-001.md", "sha256": "DEF7173D8326DEA7BFE62D3FB9981FFE98DC4AF1BC4EA3E66606D1204807464E" }
+  ],
+  "finalEditedFiles": [
+    { "path": "src/styles/base.css", "sha256": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602" },
+    { "path": "src/views/HallOperationsPerspective.vue", "sha256": "039BD68B3254A2DD2AD16263499D542BBDD5588E55D89429639F077B97C7B880" },
+    { "path": "src/views/HallDevicePerspective.vue", "sha256": "4FAFFC3899F9C25C7CCB8918FD3D7A3FD7636B0CFC5BC3EA1270F8318D2784F1" }
+  ],
+  "progressJsonSha256After": "AF6D9B63B9EE1F252350AB0D0443EEE462AF1D75F6C7EC1614EBC8F78402359B",
+  "scopeNote": "仅修改任务包允许范围内的三个业务文件；新增/修改证据文件位于本 run handoff 目录。未修改 SPEC、ADR、docs/traceability/progress.json。"
+}

@@ -1,0 +1,65 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "note": "原始完整日志见 audit-http-check.out.json 与 audit-rate-limit.out.json；本文件为审计包必交文件名对齐汇总（密码切换请求/响应）",
+  "requests": [
+    {
+      "id": "HTTP-002",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": { "password": "demo123", "targetPerspective": "device" },
+      "status": 200,
+      "response": { "kind": "success", "targetPerspective": "device", "token": "SWITCH-CTX-<uuid>", "expiresInSeconds": 7200 },
+      "assertions": ["002-switch-device-200", "002-kind-success", "002-token-issued", "002-expiresIn"]
+    },
+    {
+      "id": "HTTP-003",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": { "password": "demo123", "targetPerspective": "operations" },
+      "status": 200,
+      "response": { "kind": "success", "targetPerspective": "operations", "token": "SWITCH-CTX-<uuid>", "expiresInSeconds": 7200 },
+      "assertion": "003-switch-ops-200"
+    },
+    {
+      "id": "HTTP-004-wrong-1..5",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": { "password": "wrong-pass", "targetPerspective": "device" },
+      "status": 403,
+      "response": { "kind": "error", "code": "SWITCH_PASSWORD_INVALID", "message": "切换密码错误" },
+      "assertions": ["004-wrong-1..4-403", "004-wrong-5-403", "004-wrong-*-no-password-leak"]
+    },
+    {
+      "id": "HTTP-004-locked",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": { "password": "demo123", "targetPerspective": "device" },
+      "status": 429,
+      "response": { "kind": "error", "code": "RATE_LIMITED", "retryAfterSeconds": 300 },
+      "assertions": ["004-locked-429", "004-429-code", "004-429-retryAfter"]
+    },
+    {
+      "id": "HTTP-B3/B4/B5",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "status": 400,
+      "response": { "kind": "error", "code": "INVALID_REQUEST" },
+      "assertions": ["B3-invalid-target-400", "B4-missing-target-400", "B5-missing-password-400"]
+    },
+    {
+      "id": "RATE-CANCEL-A",
+      "note": "4 次错误 + 取消 + 第 5 次错误仍 403（取消未计数），第 6 次 429",
+      "assertions": ["A-5th-wrong-403", "A-6th-429"]
+    },
+    {
+      "id": "RATE-CANCEL-B",
+      "note": "2 次错误 + 2 次取消 + 3 次错误 = 5 次有效错误，第 6 次 429",
+      "assertion": "B-6th-429"
+    },
+    {
+      "id": "RATE-CANCEL-C",
+      "note": "1 次错误 + 取消后第 2 次错误仍 403",
+      "assertion": "C-2nd-wrong-403"
+    }
+  ]
+}

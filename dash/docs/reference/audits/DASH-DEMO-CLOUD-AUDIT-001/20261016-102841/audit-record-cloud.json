@@ -1,0 +1,102 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-DEMO-CLOUD-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-DEMO-CLOUD-001.md",
+  "specVersion": "DASH-DEMO-CLOUD-2026-10-15-v1.1",
+  "implementationSession": "qwen3.8-max-0902 实施会话 20261015-193506",
+  "auditSession": "deepseek-v4.1-flash（goai 路由，DSH harness 独立审计子代理会话，parent session-155acb95-97e2-4188-83ac-5a10115c2bf1）",
+  "auditRunId": "20261016-102841",
+  "inputManifest": "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/input-manifest.json",
+  "report": "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-DEMO-CLOUD-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/schema-snapshot.json",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/verify-snapshot-counterexample.mjs",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/verify-snapshot-counterexample-output.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/mechanical-verify-output.txt",
+        "server/sim/serialize.mjs"
+      ],
+      "note": "schema-snapshot.json 含 7 张真实形表 DDL 与列清单（无数据行值）；列名/类型与冻结附录全等（含 health_monitor_data.heart_rate/respiratory_rate/hrv 数值列、health_data.temperature float、beds.user_name NOT NULL）；verifySchemaSnapshot 缺列/类型不符实测抛 probe_error 阻塞。"
+    },
+    {
+      "id": "DASH-DEMO-CLOUD-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/dry-run.sql",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/replay-reconcile.mjs",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/replay-reconcile-output.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/alarm-verify.mjs",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/alarm-verify-output.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/idempotency-verify-output.txt",
+        "server/sim/series.mjs"
+      ],
+      "note": "dry-run.sql 7465 条写语句（7454 INSERT/9 DELETE/2 CREATE）；3 名住户×144 点 engine 同参重放抽查 10 点 monitor.heart_rate、sim_vitals(血氧/血压/quality)、health_data.temperature 逐行等值；外键写入顺序 devices→users→beds→map→monitor/health→alarm_logs 一致；sim_ 表 CREATE TABLE IF NOT EXISTS（MySQL 5.7 语法）；alarm_logs 12 行与 buildAlarmRows 重放逐字段等值、handled 行 handle_time>trigger_time 且处置人为工作人员。"
+    },
+    {
+      "id": "DASH-DEMO-CLOUD-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/schema-scope-scan.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/credential-scan.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/verify-real-isolation.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/apply-rowcounts-20261015214456.json",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/mechanical-verify-output.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/hash-recompute-40.txt"
+      ],
+      "note": "独立复算 7465/7465 写语句全部 `api_health_track_demo`. 限定、真实库写语句 0、无 CREATE DATABASE；行内标识 SIM-NH-001×2/SIM-STAFF-01×2/SIM-DEMO-×7431/900001×54；19 文件凭据形态独立扫描 0 命中（含 password 字面 0）；verify-real-isolation（真实库 ER_TABLEACCESS_DENIED、演示库 45 表、users 27 行）与 apply-rowcounts 行数自洽。"
+    },
+    {
+      "id": "DASH-DEMO-CLOUD-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/idempotency-verify.mjs",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/idempotency-verify-output.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/dry-run.sql",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/purge.sql",
+        "server/sim/serialize.mjs"
+      ],
+      "note": "同参两次 buildDemoRowSet 行集/SQL 文本深等值、且本地重跑与交付 dry-run.sql 语句主体逐字节等值；7 类无重复键全部成立；delete 条件带 SIM 标识/窗口边界（received_at/record_date/sample_time>=2026-10-12 21:28:07）；purge.sql 仅清 7 张真实形表演示行+DROP 2 张 sim_ 表、不 DROP 预建结构、不建库不删库、全语句 schema 限定，本地 serializePurgeSql 与交付 purge.sql 逐字节等值。"
+    },
+    {
+      "id": "DASH-DEMO-CLOUD-005",
+      "result": "closed",
+      "evidence": [
+        "tests/demo-cloud-writer.test.ts",
+        "scripts/demo-cloud-writer.mjs",
+        "server/sim/serialize.mjs",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/vitest-slice-isolated-output.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/test-output.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/probe-error-apply.log",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/probe-error-introspect.log"
+      ],
+      "note": "隔离运行 tests/demo-cloud-writer.test.ts 24/24 通过（exit 0）；测试全部经 mock mysql2 捕获 SQL 文本断言；无凭据 --apply/--introspect 实测抛出 DASH_DB_ 缺失错误且 probe-error 日志落盘非空（命令+时间戳+结论行），无 schema-snapshot.json 伪造；--dry-run/--purge 无凭据正常产出；writer 源码凭据缺失分支为硬性 block，不存在假装连接成功路径。"
+    },
+    {
+      "id": "DASH-DEMO-CLOUD-006",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/hash-recompute-40.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/vitest-isolated-11files-output.txt",
+        "docs/reference/audits/DASH-DEMO-CLOUD-AUDIT-001/20261016-102841/evidence/audit-progress-run.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/lint-output.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/build-output.txt",
+        "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/evidence/test-output.txt"
+      ],
+      "note": "哈希 40/40 一致（含 server/sim 12 引擎文件，SIM-001 基线零回退）；server/ 运行路径实施窗口后仅新增 serialize.mjs/.d.mts（时间戳核验），routes/data/hall-api 零改动；隔离回归 10 既有测试+demo-cloud-writer 206/206（exit 0），与交付 test-output 同值；progress exit 0。全量 test/lint/build 失败点经复跑确认全部属于在途 DASH-HALL-CRUISE-001 切片新文件（tests/hall-cruise.test.ts、src/features/hall-cruise/HallCruiseContainer.vue），与本包无关。"
+    }
+  ],
+  "overall": {
+    "closedCount": 6,
+    "openCount": 0,
+    "probeErrorCount": 0,
+    "recommendation": "建议架构方接收 CLOUD-001~006 升级 independently-accepted（附：全量门禁当前被在途 hall-cruise 切片阻断，属并发噪声，不构成该包 open）"
+  },
+  "questionsForArchitect": [
+    "1) 交付 dry-run.sql 的 alarm_logs 12 行全部为 handled（无 triggered）：实为窗口时刻无进行中事件所致，非实现缺陷（探针证实 triggered 分支可产出且语义正确）。请架构方知悉：CLOUD-002 产物在恰逢无活动事件的时刻会只有 handled 行，验收语义不受影响。",
+    "2) 全量 npm test/lint/build 当前退出码非 0，失败点全部位于在途 DASH-HALL-CRUISE-001 切片（tests/hall-cruise.test.ts 6 项、HallCruiseContainer.vue TS2322/TS6133/TS7053）。本包 CLOUD-006 以隔离 206/206+交付同树全绿日志交叉佐证闭合；建议架构方在该在途切片收敛后统一复跑全量门禁作为验收附注。",
+    "3) schema-snapshot.json 中 health_monitor_data AUTO_INCREMENT=140350/health_data=360 等值来自演示库克隆表（冻结附录已注明 AUTO_INCREMENT 不具业务含义），无数据行值，不构成问题，仅存档说明。"
+  ]
+}

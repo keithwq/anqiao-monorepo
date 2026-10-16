@@ -1,0 +1,26 @@
+{
+  "mode": "apply",
+  "schema": "api_health_track_demo",
+  "timestamp": "2026-10-15T21:36:10+08:00",
+  "command": "node scripts/demo-cloud-writer.mjs --apply --days 3 --out D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-DEMO-CLOUD-001\\20261015-193506\\evidence",
+  "before": {
+    "beds": 0,
+    "users": 0,
+    "devices": 0,
+    "health_monitor_device_map": 0,
+    "health_monitor_data": 0,
+    "health_data": 0,
+    "alarm_logs": 0
+  },
+  "after": {
+    "beds": 24,
+    "users": 27,
+    "devices": 23,
+    "health_monitor_device_map": 23,
+    "health_monitor_data": 2448,
+    "health_data": 2448,
+    "alarm_logs": 12,
+    "sim_vitals": 2448,
+    "sim_institution": 1
+  }
+}

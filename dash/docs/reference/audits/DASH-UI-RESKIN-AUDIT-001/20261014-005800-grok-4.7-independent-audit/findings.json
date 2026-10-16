@@ -1,0 +1,44 @@
+{
+  "taskPackage": "docs/engineering/task-packages/DASH-UI-RESKIN-AUDIT-001.md",
+  "auditSession": "20261014-005800-grok-4.7-independent-audit",
+  "summary": { "total": 2, "blocking": 0, "major": 0, "minor": 2 },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "minor",
+      "title": "体温 0 已渲染为数值，但观察卡仍标异常提示",
+      "acceptanceItem": "DASH-UI-RESKIN-005",
+      "blocksSignOff": false,
+      "steps": [
+        "打开 /?board=nurse&bed=201",
+        "将观察接口响应的 temperature、heartRate、bloodOxygen 改为 0，bloodPressure 改为 0/0",
+        "查看当前健康守护仪观察卡"
+      ],
+      "observed": "体温显示 0.0°C，心率 0 bpm，血氧 0 %，血压 0/0 mmHg，没有被渲染成「-」。四张卡同时带橙色「异常提示」标记。",
+      "impact": "F-03 要求的 0 值渲染成立。合法数值 0 被同一套异常色标覆盖，护士可能把零值误读为告警。本切片未冻结 0 是否算异常，故不升为阻断。",
+      "evidence": [
+        "docs/reference/audits/DASH-UI-RESKIN-AUDIT-001/20261014-005800-grok-4.7-independent-audit/evidence/raw/temperature-zero.json",
+        "docs/reference/audits/DASH-UI-RESKIN-AUDIT-001/20261014-005800-grok-4.7-independent-audit/evidence/screenshots/screenshot-26-f03-temperature-zero.png"
+      ],
+      "recommendation": "架构方裁定 0 与参考区间的关系；若 0 只是有效边界值，异常色标应只在越出冻结参考区间时出现。"
+    },
+    {
+      "id": "F-02",
+      "severity": "minor",
+      "title": "审计任务正文中的两个 URL 与实现路由不一致",
+      "acceptanceItem": "DASH-UI-RESKIN-003",
+      "blocksSignOff": false,
+      "steps": [
+        "请求 /api/hall/device-perspective?space=demo",
+        "请求 /api/nurse/beds?space=demo",
+        "再请求 /api/device-perspective?space=demo 与 /api/nurse/bed-list?space=demo"
+      ],
+      "observed": "任务包写法返回 404 NOT_FOUND。源码与既有测试使用的 /api/device-perspective、/api/nurse/bed-list 返回 200，且命名与算例断言通过。",
+      "impact": "不改变已复现的行为结论。后续审计若只按任务包 URL 字面执行，会把路由不存在误记为命名对齐失败。",
+      "evidence": [
+        "docs/reference/audits/DASH-UI-RESKIN-AUDIT-001/20261014-005800-grok-4.7-independent-audit/evidence/raw/http-probe.json"
+      ],
+      "recommendation": "架构方在后续任务包中改用源码真实路由。本审计不改任务包。"
+    }
+  ]
+}

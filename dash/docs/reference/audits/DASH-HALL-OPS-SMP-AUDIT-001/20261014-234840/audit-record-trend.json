@@ -1,0 +1,68 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-OPS-SMP-AUDIT-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-HALL-TREND-001.md",
+  "specVersion": "DASH-HALL-TREND-2026-10-14-v1.0",
+  "implementationSession": "kimi-for-coding; DASH-HALL-TREND-001 run 20261014-181931",
+  "auditSession": "20261014-234840-grok-4.7-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/input-manifest.json",
+  "report": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/audit-report.md",
+  "checks": [
+    {
+      "id": "DASH-HALL-TREND-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/controller-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/standard-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-TREND-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/controller-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/small-sample-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/trend-protected-1920x1080.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-TREND-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/controller-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/real-not-connected-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/expired-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/error-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/findings.json"
+      ]
+    },
+    {
+      "id": "DASH-HALL-TREND-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/test.log",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/lint.log",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/build.log",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/progress.log",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/controller-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json"
+      ]
+    },
+    {
+      "id": "A1-TREND",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/browser-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/small-sample-1920x1080.png",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/http-probe.json",
+        "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/findings.json"
+      ]
+    }
+  ]
+}

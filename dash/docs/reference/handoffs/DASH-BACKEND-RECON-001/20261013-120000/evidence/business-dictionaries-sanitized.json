@@ -1,0 +1,75 @@
+{
+ "users.role": [
+  "ADMIN",
+  "INDIVIDUAL"
+ ],
+ "users.account_type": [
+  "email",
+  "phone"
+ ],
+ "beds.status": [
+  "�봲",
+  "�ڴ�"
+ ],
+ "alarm_logs.status": [
+  "handled",
+  "connected"
+ ],
+ "alarm_logs.alert_type": [
+  "tp",
+  "hr",
+  "br",
+  "fall"
+ ],
+ "abnormal_records.abnormal_type": [
+  "����Ƶ��ƫ��",
+  "���ʹ���",
+  "����Ƶ��ƫ��"
+ ],
+ "fall_projects.count": 2,
+ "fall_homes": {
+  "structure": [
+   "id",
+   "home_name",
+   "inst_district",
+   "project_id"
+  ],
+  "sampleRowsKept": 0,
+  "note": "row values contain resident/address info; not included in public evidence"
+ },
+ "fall_products": {
+  "structure": [
+   "id",
+   "product_id",
+   "product_name",
+   "product_model",
+   "created_at"
+  ],
+  "models": [
+   "4Gˤ��������(R1)"
+  ]
+ },
+ "user_alarm_config": {
+  "structure": [
+   "id",
+   "user_id",
+   "device_id",
+   "is_phone_alert_enabled",
+   "is_hr_enabled",
+   "hr_max",
+   "hr_min",
+   "is_br_enabled",
+   "br_max",
+   "br_min",
+   "is_tp_enabled",
+   "tp_max",
+   "tp_min",
+   "is_off_bed_enabled",
+   "off_bed_duration",
+   "is_fall_alert_enabled",
+   "updated_at"
+  ],
+  "sampleValuesKept": 0,
+  "note": "threshold config fields exist; values not included"
+ }
+}

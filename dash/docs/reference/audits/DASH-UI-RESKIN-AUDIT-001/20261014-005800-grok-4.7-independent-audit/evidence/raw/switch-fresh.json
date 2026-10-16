@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-10-13T17:01:18.850Z",
+  "note": "Run after API restart so the in-memory 5-minute lock from the 429 probe does not mask 200/403.",
+  "ok": {
+    "status": 200,
+    "code": null,
+    "kind": "success",
+    "target": "device"
+  },
+  "bad": {
+    "status": 403,
+    "code": "SWITCH_PASSWORD_INVALID",
+    "kind": "error",
+    "target": null
+  },
+  "pass200": true,
+  "pass403": true
+}

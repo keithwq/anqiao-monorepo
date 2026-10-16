@@ -1,0 +1,53 @@
+{
+  "phase": "backend-stopped",
+  "runAt": "2026-10-13T03:13:43.519Z",
+  "assertions": [
+    {
+      "id": "BROWSER-1920-BACKEND-STOPPED-ERROR",
+      "description": "1920x1080 stopped API: error + cleared numbers",
+      "passed": true,
+      "detail": {
+        "status": "请求异常",
+        "cards": [],
+        "rate": null,
+        "panel": "快照获取异常 (error)",
+        "source": "演示来源 (合成)",
+        "scrollWidth": 1920,
+        "clientWidth": 1920,
+        "scrollHeight": 1080,
+        "clientHeight": 1080
+      }
+    },
+    {
+      "id": "BROWSER-1280-BACKEND-STOPPED-ERROR",
+      "description": "1280x720 stopped API: error + cleared numbers",
+      "passed": true,
+      "detail": {
+        "status": "请求异常",
+        "cards": [],
+        "rate": null,
+        "panel": "快照获取异常 (error)",
+        "source": "演示来源 (合成)",
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 720,
+        "clientHeight": 720
+      }
+    }
+  ],
+  "networkEvents": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 502
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 502
+    }
+  ],
+  "errors": [],
+  "total": 2,
+  "failures": 0
+}

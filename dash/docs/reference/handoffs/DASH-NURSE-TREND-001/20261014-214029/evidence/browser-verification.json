@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "command": "node evidence/verify-nurse-trend-browser.mjs（前置：dev:api 3100 + vite 5174）",
+    "executedAt": "2026-10-14T13:49:40.635Z",
+    "viewport": "1920x1080",
+    "url": "http://localhost:5174/nurse",
+    "summary": "15/15 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=72h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=6h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h"
+  ],
+  "assertions": [
+    {
+      "id": "TREND001-THREE-CHARTS",
+      "description": "三图渲染：心率/血氧/体温三个独立 SVG 小图",
+      "passed": true,
+      "details": [
+        "心率",
+        "血氧",
+        "体温"
+      ]
+    },
+    {
+      "id": "TREND001-POINTS-48",
+      "description": "默认 24h 各图 48 点（折线 47 段）",
+      "passed": true,
+      "details": [
+        47,
+        47,
+        47
+      ]
+    },
+    {
+      "id": "TREND001-AXIS-OLD-TO-NEW",
+      "description": "时间轴左旧右新：轴起点时间 ≤ 终点时间（跨午夜按真值比较），与列表倒序互补",
+      "passed": true,
+      "details": [
+        "22:17->21:47",
+        "22:17->21:47",
+        "22:17->21:47"
+      ]
+    },
+    {
+      "id": "TREND001-DOMAIN-LABEL",
+      "description": "各图含自身值域标注（min ~ max）",
+      "passed": true,
+      "details": [
+        "68 ~ 76",
+        "97 ~ 99",
+        "36.3 ~ 36.7"
+      ]
+    },
+    {
+      "id": "TREND001-ABNORMAL-DOTS",
+      "description": "P004 异常点醒目圆点标记：心率图 48 个异常点，其余两图 0",
+      "passed": true,
+      "details": [
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "TREND003-TAB-KEPT-ON-BED-SWITCH",
+      "description": "切换床位后历史页签保持（趋势图随新对象重载）",
+      "passed": true,
+      "details": {
+        "activeTab": "历史观察NA-008"
+      }
+    },
+    {
+      "id": "TREND002-RANGE-72H",
+      "description": "切换 72h：三图同步 144 点（143 段），无残留旧序列",
+      "passed": true,
+      "details": [
+        143,
+        143,
+        143
+      ]
+    },
+    {
+      "id": "TREND002-RANGE-6H",
+      "description": "切换 6h：三图同步 12 点（11 段）",
+      "passed": true,
+      "details": [
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "id": "TREND002-RANGE-SEMANTICS-UNCHANGED",
+      "description": "范围选择器语义与文案零变化（6h/24h/72h）",
+      "passed": true,
+      "details": [
+        "6h",
+        "24h",
+        "72h"
+      ]
+    },
+    {
+      "id": "TREND003-UNBOUND-NO-CHART",
+      "description": "未绑定对象：不渲染趋势图，空态文案「该对象暂未绑定健康守护仪」不变",
+      "passed": true,
+      "details": {
+        "text": "该对象暂未绑定健康守护仪",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "TREND003-NOSAMPLES-NO-CHART",
+      "description": "范围内无采样对象：不渲染趋势图，空态文案「该时间范围内暂无历史观察」不变",
+      "passed": true,
+      "details": {
+        "text": "该时间范围内暂无历史观察",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "TREND003-ERROR-CLEARED",
+      "description": "供数故障：趋势图与列表一并清空（0 图 0 行），不以旧缓存冒充",
+      "passed": true,
+      "details": {
+        "text": "数据加载失败",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "TREND003-EXPIRED-KEPT",
+      "description": "快照过期：图表与列表一并保留（3 图各 48 点）＋「快照已过期」标注",
+      "passed": true,
+      "details": {
+        "banner": "快照已过期（2026-10-14 21:48:43），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+        "rows": 48,
+        "charts": 3,
+        "chartSegs": [
+          47,
+          47,
+          47
+        ]
+      }
+    },
+    {
+      "id": "HIST-REGRESSION-ROWS",
+      "description": "回归：列表 48 行倒序（首行晚于末行，精确到秒）＋ 趋势图并存",
+      "passed": true,
+      "details": {
+        "rowCount": 48,
+        "firstTime": "2026-10-14 21:47:43",
+        "lastTime": "2026-10-13 22:17:43",
+        "charts": 3
+      }
+    },
+    {
+      "id": "TREND-ISOLATION-DEMO",
+      "description": "页面全部历史请求 space=demo（真实空间由接口测试证明 503）",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=72h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=6h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h"
+      ]
+    }
+  ],
+  "dom": {
+    "trendDefault24h": [
+      {
+        "label": "心率",
+        "unit": "bpm",
+        "domain": "68 ~ 76",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "22:17",
+        "axisEnd": "21:47",
+        "axisStartMs": 1791901062431,
+        "axisEndMs": 1791985662431
+      },
+      {
+        "label": "血氧",
+        "unit": "%",
+        "domain": "97 ~ 99",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "22:17",
+        "axisEnd": "21:47",
+        "axisStartMs": 1791901062431,
+        "axisEndMs": 1791985662431
+      },
+      {
+        "label": "体温",
+        "unit": "°C",
+        "domain": "36.3 ~ 36.7",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "22:17",
+        "axisEnd": "21:47",
+        "axisStartMs": 1791901062431,
+        "axisEndMs": 1791985662431
+      }
+    ],
+    "trendAbnormalP004": [
+      {
+        "label": "心率",
+        "unit": "bpm",
+        "domain": "101 ~ 109",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 48,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791901002869,
+        "axisEndMs": 1791985602869
+      },
+      {
+        "label": "血氧",
+        "unit": "%",
+        "domain": "96 ~ 98",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791901002869,
+        "axisEndMs": 1791985602869
+      },
+      {
+        "label": "体温",
+        "unit": "°C",
+        "domain": "36.6 ~ 37",
+        "pathPresent": true,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791901002869,
+        "axisEndMs": 1791985602869
+      }
+    ],
+    "trend72h": [
+      {
+        "label": "心率",
+        "unit": "bpm",
+        "domain": "101 ~ 109",
+        "pathPresent": true,
+        "lineSegments": 143,
+        "abnormalDots": 144,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791728203019,
+        "axisEndMs": 1791985603019
+      },
+      {
+        "label": "血氧",
+        "unit": "%",
+        "domain": "96 ~ 98",
+        "pathPresent": true,
+        "lineSegments": 143,
+        "abnormalDots": 0,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791728203019,
+        "axisEndMs": 1791985603019
+      },
+      {
+        "label": "体温",
+        "unit": "°C",
+        "domain": "36.6 ~ 37",
+        "pathPresent": true,
+        "lineSegments": 143,
+        "abnormalDots": 0,
+        "axisStart": "22:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791728203019,
+        "axisEndMs": 1791985603019
+      }
+    ],
+    "trend6h": [
+      {
+        "label": "心率",
+        "unit": "bpm",
+        "domain": "101 ~ 109",
+        "pathPresent": true,
+        "lineSegments": 11,
+        "abnormalDots": 12,
+        "axisStart": "16:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791965803237,
+        "axisEndMs": 1791985603237
+      },
+      {
+        "label": "血氧",
+        "unit": "%",
+        "domain": "96 ~ 98",
+        "pathPresent": true,
+        "lineSegments": 11,
+        "abnormalDots": 0,
+        "axisStart": "16:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791965803237,
+        "axisEndMs": 1791985603237
+      },
+      {
+        "label": "体温",
+        "unit": "°C",
+        "domain": "36.6 ~ 37",
+        "pathPresent": true,
+        "lineSegments": 11,
+        "abnormalDots": 0,
+        "axisStart": "16:16",
+        "axisEnd": "21:46",
+        "axisStartMs": 1791965803237,
+        "axisEndMs": 1791985603237
+      }
+    ],
+    "unbound": {
+      "text": "该对象暂未绑定健康守护仪",
+      "charts": 0,
+      "rows": 0
+    },
+    "noSamples": {
+      "text": "该时间范围内暂无历史观察",
+      "charts": 0,
+      "rows": 0
+    },
+    "errorState": {
+      "text": "数据加载失败",
+      "charts": 0,
+      "rows": 0
+    },
+    "expired": {
+      "banner": "快照已过期（2026-10-14 21:48:43），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+      "rows": 48,
+      "charts": 3,
+      "chartSegs": [
+        47,
+        47,
+        47
+      ]
+    },
+    "listRegression": {
+      "rowCount": 48,
+      "firstTime": "2026-10-14 21:47:43",
+      "lastTime": "2026-10-13 22:17:43",
+      "charts": 3
+    }
+  }
+}

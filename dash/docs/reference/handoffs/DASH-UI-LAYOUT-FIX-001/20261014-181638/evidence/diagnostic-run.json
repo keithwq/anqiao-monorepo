@@ -1,0 +1,665 @@
+{
+  "tag": "run",
+  "generatedAt": "2026-10-14T18:17:55.917Z",
+  "viewports": [
+    {
+      "viewport": "1920x1080",
+      "perspective": "operations",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "docScrollWidth": 1920,
+      "docClientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "bodyClientWidth": 1920,
+      "visualCenter": {
+        "x": 960,
+        "y": 540
+      },
+      "viewportCenter": {
+        "x": 960,
+        "y": 540
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1920x1080-operations.png"
+    },
+    {
+      "viewport": "1920x1080",
+      "perspective": "device",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "docScrollWidth": 1920,
+      "docClientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "bodyClientWidth": 1920,
+      "visualCenter": {
+        "x": 960,
+        "y": 540
+      },
+      "viewportCenter": {
+        "x": 960,
+        "y": 540
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1920x1080-device.png"
+    },
+    {
+      "viewport": "1280x720",
+      "perspective": "operations",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+      "innerWidth": 1280,
+      "innerHeight": 720,
+      "docScrollWidth": 1280,
+      "docClientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "bodyClientWidth": 1280,
+      "visualCenter": {
+        "x": 640,
+        "y": 360
+      },
+      "viewportCenter": {
+        "x": 640,
+        "y": 360
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1280x720-operations.png"
+    },
+    {
+      "viewport": "1280x720",
+      "perspective": "device",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720
+      },
+      "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+      "innerWidth": 1280,
+      "innerHeight": 720,
+      "docScrollWidth": 1280,
+      "docClientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "bodyClientWidth": 1280,
+      "visualCenter": {
+        "x": 640,
+        "y": 360
+      },
+      "viewportCenter": {
+        "x": 640,
+        "y": 360
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1280x720-device.png"
+    },
+    {
+      "viewport": "1536x864",
+      "perspective": "operations",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 864
+      },
+      "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+      "innerWidth": 1536,
+      "innerHeight": 864,
+      "docScrollWidth": 1536,
+      "docClientWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "bodyClientWidth": 1536,
+      "visualCenter": {
+        "x": 768,
+        "y": 432
+      },
+      "viewportCenter": {
+        "x": 768,
+        "y": 432
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1536x864-operations.png"
+    },
+    {
+      "viewport": "1536x864",
+      "perspective": "device",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 864
+      },
+      "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+      "innerWidth": 1536,
+      "innerHeight": 864,
+      "docScrollWidth": 1536,
+      "docClientWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "bodyClientWidth": 1536,
+      "visualCenter": {
+        "x": 768,
+        "y": 432
+      },
+      "viewportCenter": {
+        "x": 768,
+        "y": 432
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1536x864-device.png"
+    },
+    {
+      "viewport": "1366x768",
+      "perspective": "operations",
+      "rect": {
+        "x": 0.33331298828125,
+        "y": 0,
+        "width": 1365.33349609375,
+        "height": 768
+      },
+      "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "docScrollWidth": 1366,
+      "docClientWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "bodyClientWidth": 1366,
+      "visualCenter": {
+        "x": 683.0000610351562,
+        "y": 384
+      },
+      "viewportCenter": {
+        "x": 683,
+        "y": 384
+      },
+      "deviation": {
+        "dx": 0.00006103515625,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1366x768-operations.png"
+    },
+    {
+      "viewport": "1366x768",
+      "perspective": "device",
+      "rect": {
+        "x": 0.33331298828125,
+        "y": 0,
+        "width": 1365.33349609375,
+        "height": 768
+      },
+      "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+      "innerWidth": 1366,
+      "innerHeight": 768,
+      "docScrollWidth": 1366,
+      "docClientWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "bodyClientWidth": 1366,
+      "visualCenter": {
+        "x": 683.0000610351562,
+        "y": 384
+      },
+      "viewportCenter": {
+        "x": 683,
+        "y": 384
+      },
+      "deviation": {
+        "dx": 0.00006103515625,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-1366x768-device.png"
+    },
+    {
+      "viewport": "800x600",
+      "perspective": "operations",
+      "rect": {
+        "x": 0,
+        "y": 75,
+        "width": 800,
+        "height": 450
+      },
+      "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+      "innerWidth": 800,
+      "innerHeight": 600,
+      "docScrollWidth": 800,
+      "docClientWidth": 800,
+      "bodyScrollWidth": 800,
+      "bodyClientWidth": 800,
+      "visualCenter": {
+        "x": 400,
+        "y": 300
+      },
+      "viewportCenter": {
+        "x": 400,
+        "y": 300
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-800x600-operations.png"
+    },
+    {
+      "viewport": "800x600",
+      "perspective": "device",
+      "rect": {
+        "x": 0,
+        "y": 75,
+        "width": 800,
+        "height": 450
+      },
+      "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+      "innerWidth": 800,
+      "innerHeight": 600,
+      "docScrollWidth": 800,
+      "docClientWidth": 800,
+      "bodyScrollWidth": 800,
+      "bodyClientWidth": 800,
+      "visualCenter": {
+        "x": 400,
+        "y": 300
+      },
+      "viewportCenter": {
+        "x": 400,
+        "y": 300
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-800x600-device.png"
+    },
+    {
+      "viewport": "390x844",
+      "perspective": "operations",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 2586.5625
+      },
+      "transform": "none",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "bodyScrollWidth": 390,
+      "bodyClientWidth": 390,
+      "visualCenter": {
+        "x": 195,
+        "y": 1293.28125
+      },
+      "viewportCenter": {
+        "x": 195,
+        "y": 422
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 871.28125
+      },
+      "mode": "mobile-natural-flow",
+      "checks": {
+        "noHorizontalClip": true,
+        "insideViewportX": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-390x844-operations.png"
+    },
+    {
+      "viewport": "390x844",
+      "perspective": "device",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1249
+      },
+      "transform": "none",
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "bodyScrollWidth": 390,
+      "bodyClientWidth": 390,
+      "visualCenter": {
+        "x": 195,
+        "y": 624.5
+      },
+      "viewportCenter": {
+        "x": 195,
+        "y": 422
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 202.5
+      },
+      "mode": "mobile-natural-flow",
+      "checks": {
+        "noHorizontalClip": true,
+        "insideViewportX": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-390x844-device.png"
+    },
+    {
+      "viewport": "2560x1440",
+      "perspective": "operations",
+      "rect": {
+        "x": 320,
+        "y": 180,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 2560,
+      "innerHeight": 1440,
+      "docScrollWidth": 2560,
+      "docClientWidth": 2560,
+      "bodyScrollWidth": 2560,
+      "bodyClientWidth": 2560,
+      "visualCenter": {
+        "x": 1280,
+        "y": 720
+      },
+      "viewportCenter": {
+        "x": 1280,
+        "y": 720
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-2560x1440-operations.png"
+    },
+    {
+      "viewport": "2560x1440",
+      "perspective": "device",
+      "rect": {
+        "x": 320,
+        "y": 180,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 2560,
+      "innerHeight": 1440,
+      "docScrollWidth": 2560,
+      "docClientWidth": 2560,
+      "bodyScrollWidth": 2560,
+      "bodyClientWidth": 2560,
+      "visualCenter": {
+        "x": 1280,
+        "y": 720
+      },
+      "viewportCenter": {
+        "x": 1280,
+        "y": 720
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-2560x1440-device.png"
+    },
+    {
+      "viewport": "3840x2160",
+      "perspective": "operations",
+      "rect": {
+        "x": 960,
+        "y": 540,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 3840,
+      "innerHeight": 2160,
+      "docScrollWidth": 3840,
+      "docClientWidth": 3840,
+      "bodyScrollWidth": 3840,
+      "bodyClientWidth": 3840,
+      "visualCenter": {
+        "x": 1920,
+        "y": 1080
+      },
+      "viewportCenter": {
+        "x": 1920,
+        "y": 1080
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-3840x2160-operations.png"
+    },
+    {
+      "viewport": "3840x2160",
+      "perspective": "device",
+      "rect": {
+        "x": 960,
+        "y": 540,
+        "width": 1920,
+        "height": 1080
+      },
+      "transform": "matrix(1, 0, 0, 1, -960, -540)",
+      "innerWidth": 3840,
+      "innerHeight": 2160,
+      "docScrollWidth": 3840,
+      "docClientWidth": 3840,
+      "bodyScrollWidth": 3840,
+      "bodyClientWidth": 3840,
+      "visualCenter": {
+        "x": 1920,
+        "y": 1080
+      },
+      "viewportCenter": {
+        "x": 1920,
+        "y": 1080
+      },
+      "deviation": {
+        "dx": 0,
+        "dy": 0
+      },
+      "mode": "scaled-stage",
+      "checks": {
+        "centerDeviation": true,
+        "fullyVisible": true
+      },
+      "pass": true,
+      "screenshot": "D:\\Project\\中科安樵\\dash\\.tmp_verify\\DASH-UI-LAYOUT-FIX-001\\shot-run-3840x2160-device.png"
+    }
+  ],
+  "verdicts": [
+    {
+      "viewport": "1920x1080",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "1920x1080",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "1280x720",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "1536x864",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "1536x864",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "1366x768",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "1366x768",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "800x600",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "800x600",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "2560x1440",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "2560x1440",
+      "perspective": "device",
+      "pass": true
+    },
+    {
+      "viewport": "3840x2160",
+      "perspective": "operations",
+      "pass": true
+    },
+    {
+      "viewport": "3840x2160",
+      "perspective": "device",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

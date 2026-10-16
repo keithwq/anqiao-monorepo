@@ -1,0 +1,485 @@
+{
+  "meta": {
+    "command": "node evidence/verify-nurse-bp-trend-browser.mjs（前置：dev:api 3100 + vite 5174）",
+    "executedAt": "2026-10-15T00:43:57.988Z",
+    "viewport": "1920x1080",
+    "url": "http://localhost:5174/nurse",
+    "summary": "20/20 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=72h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=6h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+    "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h"
+  ],
+  "assertions": [
+    {
+      "id": "BP001-TWO-SERIES",
+      "description": "血压双图渲染：收缩压/舒张压两张独立 SVG 卡片，单位 mmHg",
+      "passed": true,
+      "details": [
+        "收缩压/mmHg",
+        "舒张压/mmHg"
+      ]
+    },
+    {
+      "id": "BP001-POINTS-48",
+      "description": "默认 24h 两图各 48 点（折线 47 段、单段）",
+      "passed": true,
+      "details": [
+        47,
+        47
+      ]
+    },
+    {
+      "id": "BP001-INDEPENDENT-DOMAIN",
+      "description": "两图各自独立值域标注（min ~ max，区间不同）",
+      "passed": true,
+      "details": [
+        "116 ~ 124",
+        "77 ~ 83"
+      ]
+    },
+    {
+      "id": "BP001-AXIS-OLD-TO-NEW",
+      "description": "时间轴左旧右新：轴起点时间 ≤ 终点时间（按 ISO 真值比较）",
+      "passed": true,
+      "details": [
+        "09:11->08:41",
+        "09:11->08:41"
+      ]
+    },
+    {
+      "id": "BP001-THREE-PLUS-TWO",
+      "description": "既有三指标图与血压两图并存（3+2=5 图），三图 47 段不回退",
+      "passed": true,
+      "details": [
+        {
+          "label": "心率",
+          "lineSegments": 47
+        },
+        {
+          "label": "血氧",
+          "lineSegments": 47
+        },
+        {
+          "label": "体温",
+          "lineSegments": 47
+        }
+      ]
+    },
+    {
+      "id": "BP002-RANGE-72H",
+      "description": "切换 72h：两图同步 144 点（143 段），无残留旧序列",
+      "passed": true,
+      "details": [
+        143,
+        143
+      ]
+    },
+    {
+      "id": "BP002-RANGE-6H",
+      "description": "切换 6h：两图同步 12 点（11 段）",
+      "passed": true,
+      "details": [
+        11,
+        11
+      ]
+    },
+    {
+      "id": "BP002-RANGE-SEMANTICS-UNCHANGED",
+      "description": "范围选择器语义与文案零变化（6h/24h/72h）",
+      "passed": true,
+      "details": [
+        "6h",
+        "24h",
+        "72h"
+      ]
+    },
+    {
+      "id": "BP003-ILLEGAL-JUMP",
+      "description": "非法/缺失血压值跳点：两图各断为两段（2 个 M），折线段数由 47 降至 41（正序 23~27 无值不连线）",
+      "passed": true,
+      "details": [
+        "2M/41L",
+        "2M/41L"
+      ]
+    },
+    {
+      "id": "BP003-ILLEGAL-VITAL-UNAFFECTED",
+      "description": "非法血压值不影响既有三指标图（仍 47 段）",
+      "passed": true,
+      "details": [
+        {
+          "label": "心率",
+          "lineSegments": 47
+        },
+        {
+          "label": "血氧",
+          "lineSegments": 47
+        },
+        {
+          "label": "体温",
+          "lineSegments": 47
+        }
+      ]
+    },
+    {
+      "id": "BP003-LIST-RAW-UNCHANGED",
+      "description": "列表原值不改（倒序位置 20~24 保留原始字符串/null）",
+      "passed": true,
+      "details": [
+        "",
+        "120",
+        "150/x",
+        "120.5/80",
+        "-"
+      ]
+    },
+    {
+      "id": "BP003-ABNORMAL-PER-SERIES",
+      "description": "异常标记分序列独立判定：收缩压图 24 个异常点（150>140）、舒张压图 24 个异常点（95>90），互不串扰",
+      "passed": true,
+      "details": [
+        24,
+        24
+      ]
+    },
+    {
+      "id": "BP003-ABNORMAL-ALL-48",
+      "description": "全异常载荷：两图各 48 个醒目异常圆点",
+      "passed": true,
+      "details": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "BP003-UNBOUND-NO-CHART",
+      "description": "未绑定对象：不渲染趋势图（0 图），空态文案「该对象暂未绑定健康守护仪」不变",
+      "passed": true,
+      "details": {
+        "text": "该对象暂未绑定健康守护仪",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "BP003-NOSAMPLES-NO-CHART",
+      "description": "范围内无采样对象：不渲染趋势图，空态文案「该时间范围内暂无历史观察」不变",
+      "passed": true,
+      "details": {
+        "text": "该时间范围内暂无历史观察",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "BP003-ERROR-CLEARED",
+      "description": "供数故障：血压图与列表一并清空（0 图 0 行），不以旧缓存冒充",
+      "passed": true,
+      "details": {
+        "text": "数据加载失败",
+        "charts": 0,
+        "rows": 0
+      }
+    },
+    {
+      "id": "BP003-EXPIRED-KEPT",
+      "description": "快照过期：血压图与列表一并保留（2 图各 48 点）＋「快照已过期」标注，不清空",
+      "passed": true,
+      "details": {
+        "banner": "快照已过期（2026-10-15 08:43:01），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+        "rows": 48,
+        "charts": 5,
+        "bpSegs": [
+          47,
+          47
+        ]
+      }
+    },
+    {
+      "id": "BP003-BED-SWITCH-KEPT",
+      "description": "切换床位后历史页签保持，血压图随新对象重载（2 图）",
+      "passed": true,
+      "details": {
+        "activeTab": "历史观察NA-008",
+        "bpCharts": 2,
+        "bpLabels": [
+          "收缩压",
+          "舒张压"
+        ],
+        "rows": 48
+      }
+    },
+    {
+      "id": "HIST-REGRESSION-ROWS",
+      "description": "回归：列表 48 行倒序（首行晚于末行，精确到秒）＋ 5 图并存（3 体征＋2 血压）",
+      "passed": true,
+      "details": {
+        "rowCount": 48,
+        "firstTime": "2026-10-15 08:42:02",
+        "lastTime": "2026-10-14 09:12:02",
+        "charts": 5,
+        "bpCharts": 2
+      }
+    },
+    {
+      "id": "BP-ISOLATION-DEMO",
+      "description": "页面全部历史请求 space=demo（真实空间由接口测试证明 503）",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=72h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=6h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P002/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P003/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h",
+        "http://localhost:5174/api/nurse/patient/DEMO-P001/observation-history?space=demo&range=24h"
+      ]
+    }
+  ],
+  "dom": {
+    "bpDefault24h": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "116 ~ 124",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "09:11",
+        "axisEnd": "08:41",
+        "axisStartMs": 1791940319665,
+        "axisEndMs": 1792024919665
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "77 ~ 83",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 0,
+        "axisStart": "09:11",
+        "axisEnd": "08:41",
+        "axisStartMs": 1791940319665,
+        "axisEndMs": 1792024919665
+      }
+    ],
+    "vitalDefault24h": [
+      {
+        "label": "心率",
+        "lineSegments": 47
+      },
+      {
+        "label": "血氧",
+        "lineSegments": 47
+      },
+      {
+        "label": "体温",
+        "lineSegments": 47
+      }
+    ],
+    "bp72h": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "116 ~ 124",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 143,
+        "abnormalDots": 0,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791767520119,
+        "axisEndMs": 1792024920119
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "77 ~ 83",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 143,
+        "abnormalDots": 0,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791767520119,
+        "axisEndMs": 1792024920119
+      }
+    ],
+    "bp6h": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "116 ~ 124",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 11,
+        "abnormalDots": 0,
+        "axisStart": "03:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1792005120249,
+        "axisEndMs": 1792024920249
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "77 ~ 83",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 11,
+        "abnormalDots": 0,
+        "axisStart": "03:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1792005120249,
+        "axisEndMs": 1792024920249
+      }
+    ],
+    "bpIllegal": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "116 ~ 124",
+        "pathPresent": true,
+        "mCount": 2,
+        "lineSegments": 41,
+        "abnormalDots": 0,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "77 ~ 83",
+        "pathPresent": true,
+        "mCount": 2,
+        "lineSegments": 41,
+        "abnormalDots": 0,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      }
+    ],
+    "bpMixed": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "120 ~ 150",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 24,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "80 ~ 95",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 24,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      }
+    ],
+    "bpAllAbn": [
+      {
+        "label": "收缩压",
+        "unit": "mmHg",
+        "domain": "150 ~ 150",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 48,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      },
+      {
+        "label": "舒张压",
+        "unit": "mmHg",
+        "domain": "95 ~ 95",
+        "pathPresent": true,
+        "mCount": 1,
+        "lineSegments": 47,
+        "abnormalDots": 48,
+        "axisStart": "09:12",
+        "axisEnd": "08:42",
+        "axisStartMs": 1791940320288,
+        "axisEndMs": 1792024920288
+      }
+    ],
+    "unbound": {
+      "text": "该对象暂未绑定健康守护仪",
+      "charts": 0,
+      "rows": 0
+    },
+    "noSamples": {
+      "text": "该时间范围内暂无历史观察",
+      "charts": 0,
+      "rows": 0
+    },
+    "errorState": {
+      "text": "数据加载失败",
+      "charts": 0,
+      "rows": 0
+    },
+    "expired": {
+      "banner": "快照已过期（2026-10-15 08:43:01），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动刷新获取新快照。",
+      "rows": 48,
+      "charts": 5,
+      "bpSegs": [
+        47,
+        47
+      ]
+    },
+    "afterBedSwitch": {
+      "activeTab": "历史观察NA-008",
+      "bpCharts": 2,
+      "bpLabels": [
+        "收缩压",
+        "舒张压"
+      ],
+      "rows": 48
+    },
+    "listRegression": {
+      "rowCount": 48,
+      "firstTime": "2026-10-15 08:42:02",
+      "lastTime": "2026-10-14 09:12:02",
+      "charts": 5,
+      "bpCharts": 2
+    }
+  }
+}

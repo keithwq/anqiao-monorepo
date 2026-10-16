@@ -1,0 +1,49 @@
+{
+  "probe": "independent-browser-audit",
+  "mode": "outage",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "executedAt": "2026-10-13T08:14:51.590Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 502 (Bad Gateway)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "results": [
+    {
+      "check": "006",
+      "assertion": "显示\"数据加载失败\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "006",
+      "assertion": "标注 SERVICE_UNAVAILABLE",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "006",
+      "assertion": "存在\"重试连接\"按钮",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "006",
+      "assertion": "状态栏标注供数服务异常",
+      "pass": true,
+      "detail": "供数服务：异常中断"
+    },
+    {
+      "check": "006",
+      "assertion": "未回退到演示数据（无床位列表渲染）",
+      "pass": true,
+      "detail": 0
+    }
+  ]
+}

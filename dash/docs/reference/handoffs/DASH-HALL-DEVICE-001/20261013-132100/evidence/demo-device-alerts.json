@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ALT-001",
+    "deviceId": "DEV-006",
+    "deviceName": "AI健康守护仪-006",
+    "alertType": "HEARTBEAT_TIMEOUT",
+    "title": "设备心跳间歇性延迟",
+    "status": "resolved",
+    "severity": "warning",
+    "occurredAt": "2026-10-13T09:15:00.000Z",
+    "resolvedAt": "2026-10-13T09:25:00.000Z"
+  },
+  {
+    "id": "ALT-002",
+    "deviceId": "DEV-007",
+    "deviceName": "AI健康守护仪-007",
+    "alertType": "SAMPLING_GAP",
+    "title": "雷达波微弱，采样信号波动",
+    "status": "resolved",
+    "severity": "info",
+    "occurredAt": "2026-10-13T10:02:00.000Z",
+    "resolvedAt": "2026-10-13T10:18:00.000Z"
+  },
+  {
+    "id": "ALT-003",
+    "deviceId": "DEV-009",
+    "deviceName": "AI健康守护仪-009",
+    "alertType": "POSITION_SHIFT",
+    "title": "探测角度轻微偏转",
+    "status": "resolved",
+    "severity": "warning",
+    "occurredAt": "2026-10-13T11:20:00.000Z",
+    "resolvedAt": "2026-10-13T11:45:00.000Z"
+  },
+  {
+    "id": "ALT-004",
+    "deviceId": "DEV-013",
+    "deviceName": "AI健康守护仪-013",
+    "alertType": "SAMPLING_TIMEOUT",
+    "title": "超过30分钟未收到有效生理体征采样",
+    "status": "confirmed",
+    "severity": "warning",
+    "occurredAt": "2026-10-13T12:50:00.000Z",
+    "resolvedAt": null
+  },
+  {
+    "id": "ALT-005",
+    "deviceId": "DEV-013",
+    "deviceName": "AI健康守护仪-013",
+    "alertType": "DEVICE_OFFLINE",
+    "title": "设备离线：心跳丢失已超过15分钟",
+    "status": "pending",
+    "severity": "critical",
+    "occurredAt": "2026-10-13T13:00:00.000Z",
+    "resolvedAt": null
+  }
+]

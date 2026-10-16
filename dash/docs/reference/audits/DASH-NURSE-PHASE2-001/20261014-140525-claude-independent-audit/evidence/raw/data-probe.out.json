@@ -1,0 +1,348 @@
+{
+  "ranAt": "2026-10-14T06:13:43.128Z",
+  "checks": {
+    "keySetExact": true,
+    "allKeysDemoPrefixed": true,
+    "noRealPrefixedKeys": true,
+    "deterministicFormulaHolds": true,
+    "p004AllHrAbove100": true,
+    "p005AllBoBelow95": true,
+    "other13AllInNormalRange": true,
+    "staleAllBeyond72h": true,
+    "p002UnboundEmpty": true,
+    "allDataQualityNormal": true,
+    "allMinutesAgoNonNegative": true,
+    "recentPointAlignsPhase1": false
+  },
+  "stats": {
+    "observedIdsFromBeds": [
+      "DEMO-P001",
+      "DEMO-P004",
+      "DEMO-P005",
+      "DEMO-P006",
+      "DEMO-P007",
+      "DEMO-P008",
+      "DEMO-P009",
+      "DEMO-P011",
+      "DEMO-P012",
+      "DEMO-P013",
+      "DEMO-P014",
+      "DEMO-P015",
+      "DEMO-P016",
+      "DEMO-P017",
+      "DEMO-P018"
+    ],
+    "observedCount": 15,
+    "historyKeys": [
+      "DEMO-P001",
+      "DEMO-P004",
+      "DEMO-P005",
+      "DEMO-P006",
+      "DEMO-P007",
+      "DEMO-P008",
+      "DEMO-P009",
+      "DEMO-P011",
+      "DEMO-P012",
+      "DEMO-P013",
+      "DEMO-P014",
+      "DEMO-P015",
+      "DEMO-P016",
+      "DEMO-P017",
+      "DEMO-P018",
+      "DEMO-P002",
+      "DEMO-P003",
+      "DEMO-P019",
+      "DEMO-P020"
+    ],
+    "historyKeyCount": 19,
+    "totalPoints": 2168,
+    "formulaChecked": 2160,
+    "formulaMatch": 2160,
+    "formulaMismatchCount": 0,
+    "formulaMismatchesSample": [],
+    "p004HrRange": [
+      101,
+      109
+    ],
+    "p005BoRange": [
+      92,
+      94
+    ],
+    "normalRangeViolations": 0,
+    "normalRangeViolationsSample": [],
+    "staleObjects": {
+      "DEMO-P003": {
+        "count": 3,
+        "min": 4455,
+        "max": 4515,
+        "allBeyond72h": true
+      },
+      "DEMO-P019": {
+        "count": 2,
+        "min": 4360,
+        "max": 4390,
+        "allBeyond72h": true
+      },
+      "DEMO-P020": {
+        "count": 3,
+        "min": 4350,
+        "max": 4410,
+        "allBeyond72h": true
+      }
+    },
+    "stalePointTotal": 8,
+    "dataQualityViolations": 0,
+    "recentAlignDetails": [
+      {
+        "id": "DEMO-P001",
+        "minutesAgo": 2,
+        "phase1": {
+          "hr": 72,
+          "bo": 98,
+          "t": 36.5,
+          "bp": "120/80"
+        },
+        "historyFirst": {
+          "hr": 68,
+          "bo": 97,
+          "t": 36.3,
+          "bp": "116/77"
+        }
+      },
+      {
+        "id": "DEMO-P004",
+        "minutesAgo": 3,
+        "phase1": {
+          "hr": 105,
+          "bo": 97,
+          "t": 36.8,
+          "bp": "130/85"
+        },
+        "historyFirst": {
+          "hr": 104,
+          "bo": 98,
+          "t": 36.7,
+          "bp": "129/84"
+        }
+      },
+      {
+        "id": "DEMO-P005",
+        "minutesAgo": 4,
+        "phase1": {
+          "hr": 80,
+          "bo": 93,
+          "t": 36.7,
+          "bp": "125/80"
+        },
+        "historyFirst": {
+          "hr": 82,
+          "bo": 93,
+          "t": 36.7,
+          "bp": "127/81"
+        }
+      },
+      {
+        "id": "DEMO-P006",
+        "minutesAgo": 1,
+        "phase1": {
+          "hr": 68,
+          "bo": 99,
+          "t": 36.4,
+          "bp": "118/76"
+        },
+        "historyFirst": {
+          "hr": 64,
+          "bo": 98,
+          "t": 36.5,
+          "bp": "114/79"
+        }
+      },
+      {
+        "id": "DEMO-P007",
+        "minutesAgo": 3,
+        "phase1": {
+          "hr": 76,
+          "bo": 96,
+          "t": 36.6,
+          "bp": "124/82"
+        },
+        "historyFirst": {
+          "hr": 75,
+          "bo": 97,
+          "t": 36.8,
+          "bp": "123/80"
+        }
+      },
+      {
+        "id": "DEMO-P008",
+        "minutesAgo": 2,
+        "phase1": {
+          "hr": 64,
+          "bo": 98,
+          "t": 36.3,
+          "bp": "115/75"
+        },
+        "historyFirst": {
+          "hr": 66,
+          "bo": 98,
+          "t": 36.1,
+          "bp": "117/75"
+        }
+      },
+      {
+        "id": "DEMO-P009",
+        "minutesAgo": 4,
+        "phase1": {
+          "hr": 82,
+          "bo": 97,
+          "t": 36.8,
+          "bp": "128/84"
+        },
+        "historyFirst": {
+          "hr": 78,
+          "bo": 96,
+          "t": 36.7,
+          "bp": "124/86"
+        }
+      },
+      {
+        "id": "DEMO-P011",
+        "minutesAgo": 1,
+        "phase1": {
+          "hr": 70,
+          "bo": 98,
+          "t": 36.5,
+          "bp": "120/78"
+        },
+        "historyFirst": {
+          "hr": 69,
+          "bo": 99,
+          "t": 36.5,
+          "bp": "119/75"
+        }
+      },
+      {
+        "id": "DEMO-P012",
+        "minutesAgo": 2,
+        "phase1": {
+          "hr": 74,
+          "bo": 96,
+          "t": 36.6,
+          "bp": "122/80"
+        },
+        "historyFirst": {
+          "hr": 76,
+          "bo": 96,
+          "t": 36.7,
+          "bp": "124/79"
+        }
+      },
+      {
+        "id": "DEMO-P013",
+        "minutesAgo": 3,
+        "phase1": {
+          "hr": 88,
+          "bo": 97,
+          "t": 36.9,
+          "bp": "132/86"
+        },
+        "historyFirst": {
+          "hr": 84,
+          "bo": 96,
+          "t": 37.1,
+          "bp": "128/87"
+        }
+      },
+      {
+        "id": "DEMO-P014",
+        "minutesAgo": 4,
+        "phase1": {
+          "hr": 66,
+          "bo": 99,
+          "t": 36.4,
+          "bp": "116/74"
+        },
+        "historyFirst": {
+          "hr": 65,
+          "bo": 99,
+          "t": 36.2,
+          "bp": "115/77"
+        }
+      },
+      {
+        "id": "DEMO-P015",
+        "minutesAgo": 2,
+        "phase1": {
+          "hr": 78,
+          "bo": 96,
+          "t": 36.7,
+          "bp": "126/82"
+        },
+        "historyFirst": {
+          "hr": 80,
+          "bo": 96,
+          "t": 36.6,
+          "bp": "128/80"
+        }
+      },
+      {
+        "id": "DEMO-P016",
+        "minutesAgo": 1,
+        "phase1": {
+          "hr": 85,
+          "bo": 97,
+          "t": 36.8,
+          "bp": "130/84"
+        },
+        "historyFirst": {
+          "hr": 81,
+          "bo": 96,
+          "t": 36.8,
+          "bp": "126/84"
+        }
+      },
+      {
+        "id": "DEMO-P017",
+        "minutesAgo": 3,
+        "phase1": {
+          "hr": 71,
+          "bo": 98,
+          "t": 36.5,
+          "bp": "120/78"
+        },
+        "historyFirst": {
+          "hr": 70,
+          "bo": 99,
+          "t": 36.6,
+          "bp": "119/80"
+        }
+      },
+      {
+        "id": "DEMO-P018",
+        "minutesAgo": 2,
+        "phase1": {
+          "hr": 92,
+          "bo": 96,
+          "t": 37.1,
+          "bp": "136/88"
+        },
+        "historyFirst": {
+          "hr": 94,
+          "bo": 96,
+          "t": 37.3,
+          "bp": "138/85"
+        }
+      }
+    ],
+    "recentAlignMismatchCount": 15,
+    "meta": {
+      "kind": "demo-observation-history",
+      "note": "确定性固定公式生成（无随机漂移），生成规则见 DASH-NURSE-PHASE2-001 实施报告",
+      "samplingIntervalMinutes": 30,
+      "windowHours": 72,
+      "pointsPerObservedPatient": 144,
+      "isDemo": true
+    }
+  },
+  "mismatches": []
+}

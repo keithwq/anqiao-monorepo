@@ -1,0 +1,2 @@
+AUDIT-PROBE states=7 passed=7; layoutFail=0; animation=see results
+[{"state":"ready@1920x1080","railAnimationName":"none","railAnimationIteration":"1","railTransition":"border-color 0.2s ease-out","railBelowChromeAboveMain":true,"railHeight":34,"gapToChrome":10,"label":"CARE OS / LIVE SNAPSHOT","code":"SNAP://SIM-SNAPSHOT-2a0d206c-ff9b-462f-8349-4ccc66ae01fd"}]

@@ -1,0 +1,23 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-SAAS-MAP-001.md",
+  "generatedAt": "2026-10-14",
+  "generatedBy": "architect (dispatch-time frozen inputs)",
+  "saasGitHead": "bb22b6b",
+  "saasWorktreeNote": "相对 bb22b6b，下列 saas 文件有未提交改动或未跟踪；以本清单 SHA-256 为冻结内容，不以 HEAD 代替。",
+  "frozenInputs": {
+    "dash/docs/spec/hall-operations-overview.md": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+    "dash/docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "dash/docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "dash/docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "dash/docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "dash/docs/spec/backend-integration-contract.md": "A5B0A88B40336E48D9C057A47870B88AB3C35546BED5C2D140930B99178FA8A3",
+    "dash/docs/engineering/open-decisions.md": "EDA37DB50B56FFBCF5DB636ABAB1B12F48FE39D01260769F14A80231A2FEC7A6",
+    "dash/AGENTS.md": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6",
+    "saas/server/app.js": "C361279EE91AFFA7A737E2067FB2FAA3AA64EA6496134E0B072911A4657483E8",
+    "saas/server/modules/admission-checkin/internal/admission-http-routes.js": "06BCCCEC946C9D3A4BF2775D94373B48ED0AC4F80ED15B491A00B1E142F4ADCB",
+    "saas/server/modules/admission-checkin/internal/room-state-service.js": "B4BA5EA41EF4619015F96E6E1EF0127902F5A20D17D869B1614F595EE985DD36",
+    "saas/docs/reference/domain-coverage.md": "AB81A9F58AF0F5F05519DFA390DBB645C49204CED1C28DDE2DE69CAF9EA9ECB9",
+    "saas/docs/adr/0054-v3-http-session-and-change-contract.md": "B21CCA4E0BD86955EA68A906EF9E886FE46D8BE10634EE8BB8B8EBDBEAF1737E"
+  }
+}

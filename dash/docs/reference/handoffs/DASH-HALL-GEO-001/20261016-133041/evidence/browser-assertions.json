@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-10-16T06:19:10.704Z",
+  "dwellTestMs": 1300,
+  "viteUrl": "http://localhost:5176",
+  "apiBaseUrl": "http://127.0.0.1:3111",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "name": "isolated api (::GEO_API_URL) hall-plan route present",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "isolated api demo-scenarios enabled (scenario=error → 503)",
+      "ok": true,
+      "detail": "status=503"
+    },
+    {
+      "name": "device-perspective endpoint reachable (对账口径源)",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "cruise reaches hall-plan slot (operations)",
+      "ok": true,
+      "detail": "{\"page\":\"hall-plan\",\"index\":2,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "运营变体：SVG 平面 + 10 房间矩形 + 40 床锚点（ready）",
+      "ok": true,
+      "detail": "{\"rooms\":10,\"beds\":40}"
+    },
+    {
+      "name": "运营变体：床锚点三态语义色（occupied/vacant/reserved 均在屏）",
+      "ok": true,
+      "detail": "{\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "name": "运营变体：页面请求 /api/dash/hall-plan?perspective=operations（进入即拉取）",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "运营变体：快照元常驻（快照时间 + 演示标识 + 状态标签）",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 2026/10/16 14:18:54\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "离开 hall-plan 页位：平面页组件卸载（组件数据清理）",
+      "ok": true,
+      "detail": "{\"page\":\"hall-profile\",\"index\":3,\"perspective\":\"operations\"}"
+    },
+    {
+      "name": "cruise reaches hall-device-plan slot (device)",
+      "ok": true,
+      "detail": "{\"page\":\"hall-device-plan\",\"index\":2,\"perspective\":\"device\"}"
+    },
+    {
+      "name": "设备变体：SVG 同一几何（10 房间矩形）＋13 设备点位（ready）",
+      "ok": true,
+      "detail": "{\"rooms\":10,\"devices\":13}"
+    },
+    {
+      "name": "设备变体：点位在线/离线着色同在（is-online 与 is-offline 均有）",
+      "ok": true,
+      "detail": "{\"online\":10,\"offline\":3}"
+    },
+    {
+      "name": "设备变体：图例在线/离线计数与钉死口径一致（在线 10 · 离线 2 · 共 13）",
+      "ok": true,
+      "detail": "{\"legend\":\"在线 10离线 2共 13\"}"
+    },
+    {
+      "name": "设备变体：页面请求 /api/dash/hall-plan?perspective=device（进入即拉取）",
+      "ok": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "scenario=error → 503 SERVICE_UNAVAILABLE → 数据加载失败态（无房间/床/点位业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"error\",\"rooms\":0,\"beds\":0}"
+    },
+    {
+      "name": "error 态快照元常驻（快照时间/演示标识仍显示）",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 —\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "space=real → 503 REAL_SOURCE_NOT_CONNECTED → 真实未接入态且不回退演示（无业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"not-connected\",\"label\":\"真实未接入\"}"
+    },
+    {
+      "name": "not-connected 态快照元常驻 + 演示标识",
+      "ok": true,
+      "detail": "{\"clock\":\"快照时间 —\",\"demo\":\"【演示模式】\"}"
+    },
+    {
+      "name": "非法平面（运营）→ invalid-data 清数值（无房间卡/床锚点/业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"invalid-data\",\"rooms\":0,\"beds\":0}"
+    },
+    {
+      "name": "invalid-data（运营）态快照元常驻",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "非法平面（设备）→ invalid-data 清数值（无设备点位/业务数字）",
+      "ok": true,
+      "detail": "{\"status\":\"invalid-data\",\"devices\":0}"
+    }
+  ]
+}

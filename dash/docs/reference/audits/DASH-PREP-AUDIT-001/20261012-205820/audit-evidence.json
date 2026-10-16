@@ -1,0 +1,252 @@
+{
+  "auditPackage": "DASH-PREP-AUDIT-001",
+  "auditRunId": "20261012-205820",
+  "observer": "Kimi Code (kimi-k3), independent session",
+  "observedWindow": "2026-10-12T20:53:00+08:00 ~ 2026-10-12T20:58:20+08:00",
+  "method": "本地静态只读；bash sha256sum/rg/grep 与 Read 工具；未运行业务服务、未访问数据库/设备/生产、未读取 .env*/密钥/数据库文件/台账/个人数据",
+  "objectHashesBefore": {
+    "docs/engineering/task-packages/DASH-PREP-AUDIT-001.inputs.json": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE (仅引用，未复算，审计包自身)",
+    "docs/reference/handoffs/DASH-PREP-001/20261012-202043/report.md": "7816DF2360BD3E1B2310FB4613AB3E2A0E342F1134EBEF4224009A6348E71966",
+    "docs/reference/handoffs/DASH-PREP-001/20261012-202043/mapping.json": "0314B0963220567BB6F18629296F4E2BE48DCDE49EA1044AF5DC1CC375FA45D0",
+    "docs/reference/handoffs/DASH-PREP-001/20261012-202043/evidence.json": "7A3BBCD2D82A3BE4266FE653FC76763C0FF29CC537BC6DFD176415FEA85953BF",
+    "docs/reference/handoffs/DASH-PREP-001/20261012-202043/receipt.md": "D2209671ECC88690E7701145155B3E793DD2E6857AB6B0E83C32EF34BB455211"
+  },
+  "objectHashesAfter": {
+    "report.md": "7816DF2360BD3E1B2310FB4613AB3E2A0E342F1134EBEF4224009A6348E71966",
+    "mapping.json": "0314B0963220567BB6F18629296F4E2BE48DCDE49EA1044AF5DC1CC375FA45D0",
+    "evidence.json": "7A3BBCD2D82A3BE4266FE653FC76763C0FF29CC537BC6DFD176415FEA85953BF",
+    "receipt.md": "D2209671ECC88690E7701145155B3E793DD2E6857AB6B0E83C32EF34BB455211",
+    "DASH-PREP-001.md": "90358FF649A131087EB8B88E4AC03E79A3A360E4D35E1260ECE77FC2F77DFF36",
+    "DASH-PREP-001.inputs.json": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE",
+    "DASH-PREP-AUDIT-001.md": "D21BB84DFF48D25068FD44F3EC60C2C7BD719AA04820ACE48BD1B1D0B6850488"
+  },
+  "objectDrift": "none (前后哈希一致)",
+  "worktreeSummary": {
+    "gitRoot": "D:/Project/中科安樵",
+    "statusEntries": 20,
+    "detail": "anqiao-console 12 个修改文件 + 6 个未跟踪文件；dash 根目录整体未跟踪；saas 整体未跟踪；与收据记录的'执行前状态'逐项一致"
+  },
+  "records": [
+    {
+      "id": "AE-01",
+      "subject": "审计快照 7 文件哈希绑定",
+      "file": "docs/engineering/task-packages/DASH-PREP-AUDIT-001.inputs.json",
+      "sha256": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE",
+      "command": "sha256sum docs/engineering/task-packages/DASH-PREP-001.md DASH-PREP-001.inputs.json DASH-PREP-AUDIT-001.md docs/reference/handoffs/DASH-PREP-001/20261012-202043/{report,mapping,evidence,receipt}.md",
+      "exitCode": 0,
+      "note": "7 项哈希与审计包清单逐一相等；SHA-256 均为 64 位十六进制"
+    },
+    {
+      "id": "AE-02",
+      "subject": "冻结输入 11 项哈希复算",
+      "file": "dash/AGENTS.md、docs/spec/*、docs/adr/0001/0002、open-decisions.md、agent-handoff.md、local-evidence.md、DASH-PREP-001.md、D:/Project/AGENTS.md",
+      "sha256": "open-decisions.md=9D6C84C3AB5D7E1251953BC0BB5996E72EE26B8C671205950CB7D581593BE0BF；D:/Project/AGENTS.md=D968235E06FC6EBC8C9917BD6072385BE5ACAAAED1987937C902F1631EF5B186；其余 9 项与 inputs.json 一致",
+      "command": "sha256sum AGENTS.md docs/spec/... docs/adr/... docs/engineering/open-decisions.md ... ../../AGENTS.md",
+      "exitCode": 0,
+      "note": "首次尝试 ../AGENTS.md 报 No such file（路径为 中科安樵/AGENTS.md 不存在）；../../AGENTS.md=D:/Project/AGENTS.md 匹配清单；确认无规范漂移"
+    },
+    {
+      "id": "AE-03",
+      "subject": "git 根与工作树",
+      "file": "D:/Project/中科安樵",
+      "command": "git rev-parse --show-toplevel; git status --short -- . ../saas ../anqiao-console",
+      "exitCode": 0,
+      "note": "git 根 = D:/Project/中科安樵；20 条状态记录与收据一致；dash/saas 均整体未跟踪"
+    },
+    {
+      "id": "AE-04",
+      "subject": "saas 入口/装配/HTTP/存储",
+      "file": "saas/server/index.js(36 行)、app.js(123 行)、platform/http.js(102 行)、platform/storage.js(50 行)",
+      "sha256": "5CF0DDA3…、D0D71C34…、B7981888…、6D5330C8…（与 evidence.json 一致）",
+      "command": "Read 全文 + sha256sum",
+      "exitCode": 0,
+      "note": "端口 3000、DATABASE_PATH 默认 .local/care-cloud.sqlite；仅 accountDispatcher 与 [{prefix:'/api/v1/admission'}]；http.js 前缀分发 + /health + 静态；storage.js node:sqlite + PRAGMA foreign_keys=ON + engine:'sqlite'"
+    },
+    {
+      "id": "AE-05",
+      "subject": "saas 规范 schema",
+      "file": "saas/server/platform/schema.js L40-200",
+      "sha256": "40BF180A8255031F7895E32B2E454B1522556CEA4C7C013ABA412B052FE99FD8",
+      "command": "Read L40-200",
+      "exitCode": 0,
+      "note": "tenants(tenant_id,name,status,created_at) L59-64、facilities L66-72、floors L74-81、beds L83-94、elders/elder_profiles L96-117、admissions L119-143、bed_assignments L145-157、audit_events L159-170、bills L172-190"
+    },
+    {
+      "id": "AE-06",
+      "subject": "saas 账号体系与撤权",
+      "file": "saas/server/modules/account/internal/schema.js(142 行)、account-http-dispatcher.js(248 行)、session-store.js",
+      "sha256": "16A840AF…、7DE202E8…（与 evidence.json 一致）",
+      "command": "Read 全文 + grep session-store tenant_id/auth_version/revoked_at/revoke",
+      "exitCode": 0,
+      "note": "sessions(secret_hash,csrf_token,auth_version,revoked_at) L121-133；verifyAndTouchSession L157、auth_version 失配阻断 L209、revokeSession L245；dispatcher：login/activate/logout/session/management/invitations/permission-groups/disable L110-229、CSRF L150-164、Cookie 会话 L118-145"
+    },
+    {
+      "id": "AE-07",
+      "subject": "saas 入住路由与授权链",
+      "file": "saas/server/modules/admission-checkin/internal/admission-http-routes.js(351 行)、admission-http-dispatcher.js(233 行)",
+      "sha256": "2B705024…（routes，与 evidence.json 一致）",
+      "command": "Read 全文",
+      "exitCode": 0,
+      "note": "room-state L38、reservations L51/78、beds L65、expire-overdue L113、reservations/{id} L140、cancel L155、reserve-bed L175、release-bed L202、checkins L222、admissions/{id} L284；authorize('admission:read|reserve|checkin',{facilityId,objectId})；dispatcher：Host/同源/会话/CSRF/authorizeAccess L53-175"
+    },
+    {
+      "id": "AE-08",
+      "subject": "saas 入住 schema 与住居事件",
+      "file": "saas/server/modules/admission-checkin/internal/schema.js(317 行)、residence-event-service.js(11820 字节)",
+      "sha256": "schema A6416E5452D0AEC7BD05967854535300597911FB328AAE54FA2B21FA85A5739D",
+      "command": "Read L1-120 + ls + grep 'residence' admission-http-routes.js/admission-http-dispatcher.js",
+      "exitCode": 0,
+      "note": "residence_events L18-31、admission_reservations L33-48、care_levels L50-61、meal_plans L63-74、admission_contracts L76-87；5 项唯一部分索引 L100-112；residence 无 HTTP 路由（grep 无命中）"
+    },
+    {
+      "id": "AE-09",
+      "subject": "saas 房态与计费",
+      "file": "saas/server/modules/admission-checkin/internal/room-state-service.js L1-100、modules/billing/index.js(30 行)、billing/internal 目录",
+      "sha256": "room-state DA736909…、billing BC4A49FD…（与 evidence.json 一致）",
+      "command": "Read + ls billing/internal",
+      "exitCode": 0,
+      "note": "handleGetRoomStateSummary SQL 聚合 L21-82；createBillingModule L26-30 无 HTTP；summary-service.js 存在（内部）；admission/internal 目录含 checkin-service/checkin-execution-service/assessment-precondition-service 等（报告应用层列名与之一致）"
+    },
+    {
+      "id": "AE-10",
+      "subject": "saas 空模块目录",
+      "file": "saas/server/modules/care|alert|device-integration|vitals|work-order/.gitkeep",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855（空文件）",
+      "command": "ls -la 五目录 + sha256sum",
+      "exitCode": 0,
+      "note": "五目录均仅空 .gitkeep，无任何代码/路由/DDL"
+    },
+    {
+      "id": "AE-11",
+      "subject": "console 公屏 kiosk 段",
+      "file": "anqiao-console/server/index.js L1494-1613",
+      "sha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "command": "Read L1494-1613",
+      "exitCode": 0,
+      "note": "SCREEN_GET_EXACT L1496-1506（overview/floors/wards/beds/shift/project/config/patients/alerts/devices）；PREFIX L1507；DETAIL L1508-1511；X-Screen-Tenant 仅用于身份口味 L1513-1523；screenViewerAuth L1525-1553；isScreenPublicGet L1555-1571（/v1/ltc//hardware//admin//auth//partner//sales//tenants 不放行）；handleScreenAuth 签发 kiosk token L1577-1591；WS 握手需 token L1593-1606"
+    },
+    {
+      "id": "AE-12",
+      "subject": "console 告警状态机",
+      "file": "anqiao-console/server/index.js L670-727",
+      "sha256": "8C9D91DD…",
+      "command": "Read L670-727",
+      "exitCode": 0,
+      "note": "claim 要求 triggered L684-686；handle 要求 note 非空 L707-709、triggered/handled/missed 拦截 L711-716、handling→handled L718-722；persist+broadcast L723-725"
+    },
+    {
+      "id": "AE-13",
+      "subject": "console 主路由派发段",
+      "file": "anqiao-console/server/index.js L1720-2397",
+      "sha256": "8C9D91DD…",
+      "command": "Read L1720-1839/L2020-2051/L2130-2397 + grep",
+      "exitCode": 0,
+      "note": "login L1728；/v1/auth/screen L1731-1733；鉴权门 L1759-1770（isScreenPublicGet 注入）；switch 路由为 POST /v1/auth/switch L1772（非 switch-tenant）；org/users GET L1810；admin/users GET/POST L1968/1982、PATCH|DELETE L2014-2050（仅 su）；tenants GET L2131-2139（admin/su）；admin/tenants POST L2140-2262（su；沙箱注册 SIM 进 DEVICE_ASSETS L2205-2221）；devices PATCH/DELETE L2263-2303、device-assignments L2282、lifecycle L2303；hardware 代理 L2344-2345；floors/wards/beds L2352-2368；stats L2370-2379；ws L2380-2382；ltc 门禁 L2383-2387（kiosk/screen_viewer 403）"
+    },
+    {
+      "id": "AE-14",
+      "subject": "console 硬件代理",
+      "file": "anqiao-console/server/index.js L938-1049",
+      "sha256": "8C9D91DD…",
+      "command": "Read L938-1060",
+      "exitCode": 0,
+      "note": "screenAllowedDeviceIds L938-942；screenMayReadHardware L944-948（SCREEN_HARDWARE_READONLY+在册列表）；handleHardwareProxy L955：screen 只读集合 L958、device:read L962、SIM 短路 L986/997/1006/1015-1017/1026/1038-1040、非 SIM 转发 L987 等、502 包装 L1046-1047"
+    },
+    {
+      "id": "AE-15",
+      "subject": "console hw.js 客户端",
+      "file": "anqiao-console/server/hw.js(76 行)",
+      "sha256": "9B477D8C43EC7E54948EA1D8AAE3628F7BEDFB8206AEACBD47AF7557242C854F",
+      "command": "Read 全文",
+      "exitCode": 0,
+      "note": "上游 https://api.health-track.anqiaokj.com L9；hardwarePost L11；getDeviceList L32(2.5.1)；getLatestData L37(2.8.2)；getDailyData L42(2.8.3)；getTodayData L50(2.8.4)；getSleepStats L55(2.8.5)；getReportDates L63(2.8.6)；getAlarms L71(2.7.4)"
+    },
+    {
+      "id": "AE-16",
+      "subject": "console sim-telemetry",
+      "file": "anqiao-console/server/sim-telemetry.js L1-80",
+      "sha256": "79286ADC816A179B35968B770F10A3E485F5C708901F9E2340E1E204A027B733",
+      "command": "Read L1-80",
+      "exitCode": 0,
+      "note": "fnv1a L28-35、mulberry32 L37-46、seedOf(sn,date)=fnv1a(sn)^fnv1a(date) L49-51、MEDICAL_RANGES L54-63（hr 60-100/50-70、br 12-20、tp 36.0-37.2、bodyMovement 0-2、硬边界）"
+    },
+    {
+      "id": "AE-17",
+      "subject": "console 共享终端 FSM",
+      "file": "anqiao-console/server/shared-terminal-fsm.js(100 行)",
+      "sha256": "621C3D69B33CDE62DF90D2E5A97823739C4384B8989E903B37AB9F39F3725E02",
+      "command": "Read 全文 + grep 引用",
+      "exitCode": 0,
+      "note": "switchOperator L31-39、30 秒 tick 自动清退 L48-57、createDualSignedAction L59-71、triggerEmergency L73-79、resolveEmergency L81-89；全库仅 test-shared-terminal-fsm.mjs 引用，无 HTTP 挂载"
+    },
+    {
+      "id": "AE-18",
+      "subject": "console LTC 路由与授权",
+      "file": "anqiao-console/server/index.js L1129-1266、ltc.js L160-200/L4160-4215",
+      "sha256": "index.js 8C9D91DD…；ltc.js（grep 定位，未对 ltc.js 全文件哈希）",
+      "command": "Read index.js L1129-1178；Read ltc.js L160-204/L4160-4215；grep 'assertPerm\\(ctx' 与 'work_order'",
+      "exitCode": 0,
+      "note": "routeLtc 起 L1129；workbench/* L1144-1152、assessed-persons L1156、work-orders GET L1161、action POST L1164-1167（actionWorkOrder）；service-plans L1255、service-visits L1258；assertPerm L177-182；actionWorkOrder L4168 assertPerm(ctx,'supervision:operate') L4169；全库无 'work_order:action' 能力串；'work_order.action' 为 audit 事件串 L4211"
+    },
+    {
+      "id": "AE-19",
+      "subject": "console db.js 模式与建表",
+      "file": "anqiao-console/server/db.js(767 行)",
+      "sha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "command": "grep DATA_LAYER/MEDIUMTEXT/CREATE TABLE/device_registry/seed + Read L380-575",
+      "exitCode": 0,
+      "note": "模式选择 L14-17（缺省 seed）；SQLite DDL L84-138（payload TEXT；tenant_alerts L88-91、ltc_state L98-101、tenant_vitals L103-108、saas_users L110-125、public_leads L127-130、perm_groups L132-138；无 device_registry）；MySQL DDL L174-240（MEDIUMTEXT；device_registry L205-209 仅 MySQL）；saveDeviceRegistry L403-416/loadDeviceRegistry L418-428 仅 mysql；loadAllTenantAlerts 失败回退 L544/L562（有 console.error 日志）；deleteSaaSUser 置 is_active=0 L387-401"
+    },
+    {
+      "id": "AE-20",
+      "subject": "console 令牌机制",
+      "file": "anqiao-console/server/index.js L359-409",
+      "sha256": "8C9D91DD…",
+      "command": "Read L359-409",
+      "exitCode": 0,
+      "note": "TOKEN_TTL_SECONDS=8h L359；verifyToken HMAC-SHA256 JWT L384-409：exp 校验 L401、liveAccount 合并颗粒 L404-408；账号删除后旧令牌到期前仍可验签（不检查账号存在性）——'console 撤权受 TTL/无状态限制'成立"
+    },
+    {
+      "id": "AE-21",
+      "subject": "OPEN 对齐",
+      "file": "docs/engineering/open-decisions.md(29 行，v0.4)",
+      "sha256": "9D6C84C3AB5D7E1251953BC0BB5996E72EE26B8C671205950CB7D581593BE0BF",
+      "command": "Read 全文",
+      "exitCode": 0,
+      "note": "OPEN-01=两维度必备指标与护士台动作；OPEN-02=MySQL schema 与公共接口映射；OPEN-03=实际后台与身份宿主归属；OPEN-04=演示/真实隔离实现；OPEN-05=护士台岗位范围与大厅可公开投影；OPEN-06=两类终端与视觉目标；OPEN-07=指标语义与可靠性预算；OPEN-08=技术栈与工程脚本；OPEN-09=商业交付与运行条件；OPEN-12=初始维度与恢复策略；OPEN-13=机构专用密码管理与访问策略；OPEN-10/11 已关闭（2026-10-12）"
+    },
+    {
+      "id": "AE-22",
+      "subject": "mapping/evidence JSON 结构校验",
+      "file": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/mapping.json、evidence.json",
+      "sha256": "0314B096…、7A3BBCD2…",
+      "command": "node -e 脚本（rows/唯一性/引用/字段/verification）",
+      "exitCode": 0,
+      "note": "16 mapping（无重复域）、24 evidence（ID 唯一）；所有 evidenceIds 引用存在；字段齐全；verification 合法；runtime 统一 runtime-unverified；orphan evidence = EVID-SAAS-ENTRY/EVID-SAAS-HTTP/EVID-SAAS-APP（后两者中 APP 在报告 L67 被引用，另两条未引用）"
+    },
+    {
+      "id": "AE-23",
+      "subject": "saas 无 MySQL 引用",
+      "file": "saas/server 与 saas/package.json",
+      "command": "rg -n -i 'mysql2|createPool|createConnection|DATABASE_URL|MYSQL'",
+      "exitCode": 0,
+      "note": "无命中——saas 无任何 MySQL 驱动/池/方言代码，报告断言成立"
+    },
+    {
+      "id": "AE-24",
+      "subject": "维度切换密码缺失复查",
+      "file": "saas/server、anqiao-console/server",
+      "command": "rg -n '维度|perspective|switch.*password|password.*switch|视角|大厅'（大小写不敏感）",
+      "exitCode": 0,
+      "note": "命中项均为无关语义（设备维度告警/评估得分维度等）；无大厅维度切换密码存储/校验/配置逻辑——'not-found' 成立"
+    },
+    {
+      "id": "AE-25",
+      "subject": "结束复查（对象漂移）",
+      "file": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/*、docs/engineering/task-packages/DASH-PREP-001*.json/md、DASH-PREP-AUDIT-001.md",
+      "command": "sha256sum 七份 + git status --short -- . ../saas ../anqiao-console",
+      "exitCode": 0,
+      "note": "前后哈希一致；工作树 20 条与开始时一致；无外部同步变动可观测"
+    }
+  ]
+}

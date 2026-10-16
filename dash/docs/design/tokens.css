@@ -1,0 +1,89 @@
+/* ============================================================
+   DASH 设计令牌 — docs/spec/ui-design-language.md §2 的机器可读源
+   版本 DASH-UI-DESIGN-2026-01-15-v1.0（frozen，用户 2026-01-15 视觉确认）
+   品牌替换：只改 :root 中的品牌家族变量，不改组件。
+   ============================================================ */
+
+:root {
+  /* 品牌家族（可替换位） */
+  --brand-cyan: #38e1ff;
+  --brand-blue: #2e7cf6;
+  --brand-teal: #2ee6a8;
+
+  /* 大厅 · 深色体系 */
+  --dk-bg: #070d1c;
+  --dk-bg-2: #0b1426;
+  --dk-panel: #101b31;
+  --dk-panel-2: #14233f;
+  --dk-line: #223355;
+  --dk-ink: #eaf2ff;
+  --dk-ink-2: #93a7c4;
+  --dk-ink-3: #5f728f;
+  --dk-brand: var(--brand-cyan);
+  --dk-brand-deep: var(--brand-blue);
+  --dk-ok: #2ee6a8;
+  --dk-warn: #ffb454;
+  --dk-danger: #ff5c74;
+  --dk-violet: #9b8cff;
+  --dk-demo: #ffb454;
+  --dk-glow: 0 0 24px rgba(56, 225, 255, 0.14);
+  --dk-radius: 12px;
+  --dk-radius-sm: 6px;
+
+  /* 护士台 · 浅色作业体系 */
+  --lt-bg: #eef2f7;
+  --lt-panel: #ffffff;
+  --lt-line: #d8e1ee;
+  --lt-ink: #13233b;
+  --lt-ink-2: #4e617d;
+  --lt-ink-3: #8ba0bd;
+  --lt-primary: #2f6fed;
+  --lt-primary-soft: #eaf1fe;
+  --lt-teal: #0891b2;
+  --lt-ok: #16a34a;
+  --lt-ok-soft: #e8f7ee;
+  --lt-warn: #d97706;
+  --lt-warn-soft: #fef3e2;
+  --lt-danger: #dc2626;
+  --lt-danger-soft: #fdecec;
+  --lt-gray: #94a3b8;
+  --lt-topbar: #12315e;
+  --lt-radius: 8px;
+
+  /* 共享字阶（px） */
+  --fs-hero: 96;
+  --fs-display: 64;
+  --fs-kpi: 48;
+  --fs-h1: 40;
+  --fs-h2: 32;
+  --fs-panel-title: 20;
+  --fs-label: 18;
+  --fs-body: 16;
+  --fs-note: 14;
+  --fs-caption: 13;
+  --fs-micro: 12;
+
+  /* 间距（4pt 网格） */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* 动效预算 */
+  --motion-fast: 200ms ease-out;
+  --motion-value: 400ms cubic-bezier(0.2, 0.6, 0.2, 1);
+
+  /* 字体栈（离线可用，不依赖网络字体） */
+  --font-stack: "Inter", "PingFang SC", "HarmonyOS Sans SC",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+.dash-num,
+.dash-num * {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}

@@ -1,0 +1,51 @@
+{
+  "scenario": "C zero beds: totalBeds=0 occupancyRate=null conservation holds",
+  "calls": {
+    "roomState": "/api/v1/admission/room-state?facilityId=fac-map-empty",
+    "beds": "/api/v1/admission/beds?facilityId=fac-map-empty",
+    "admissions": "/api/v1/admissions?facilityId=fac-map-empty"
+  },
+  "roomState": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "35d3bb94-f3e5-4420-8bc9-482bb87c5127",
+    "body": {
+      "ok": true,
+      "data": {
+        "totalBeds": 0,
+        "occupied": 0,
+        "vacant": 0,
+        "reserved": 0,
+        "occupancyRate": null,
+        "floors": [
+          {
+            "floorId": "floor-empty",
+            "totalBeds": 0,
+            "occupied": 0,
+            "vacant": 0,
+            "reserved": 0,
+            "occupancyRate": null
+          }
+        ]
+      }
+    }
+  },
+  "beds": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "fe049f78-6b9f-46aa-8b86-06e16f3520cf",
+    "body": {
+      "ok": true,
+      "data": []
+    }
+  },
+  "admissions": {
+    "status": 200,
+    "cacheControl": "no-store",
+    "requestId": "c853214a-a59d-404e-a37d-a8f8bb97f8f3",
+    "body": {
+      "ok": true,
+      "data": []
+    }
+  }
+}

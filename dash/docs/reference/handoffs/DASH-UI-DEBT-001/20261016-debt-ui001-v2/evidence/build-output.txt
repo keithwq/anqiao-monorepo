@@ -1,0 +1,19 @@
+# DASH-UI-DEBT-004 门禁：npm run build
+命令：npm run build
+执行时间：2026-10-16 22:22:38 (Asia/Shanghai)
+
+
+> build
+> vue-tsc --noEmit && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 67 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.70 kB │ gzip:  0.51 kB
+dist/assets/index-5AqrPmIW.css  104.22 kB │ gzip: 14.39 kB
+dist/assets/index-B00vxsPb.js   226.04 kB │ gzip: 66.61 kB
+
+✓ built in 325ms
+exit code: 0

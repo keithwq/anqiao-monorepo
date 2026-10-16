@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "executedAt": "2026-10-15T00:02:22.602Z"
+  },
+  "info": {
+    "bodyScrollHeight": 3012,
+    "bodyClientHeight": 844,
+    "docScrollHeight": 844,
+    "docClientHeight": 844,
+    "docOverflowX": 0,
+    "bodyOverflowX": 0,
+    "bodyOverflowY": "auto",
+    "htmlOverflowY": "auto",
+    "viewportOverflow": "auto",
+    "stageBottom": 3012.46875,
+    "innerHeight": 844,
+    "afterScroll": {
+      "bodyScrollTop": 2168,
+      "winScrollY": 0
+    }
+  }
+}

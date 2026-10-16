@@ -1,0 +1,92 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE2-001.md",
+  "taskPackageNote": "无专用审计任务包（索引中未见 DASH-NURSE-PHASE2-AUDIT-001）；本审计由用户直接派发，范围以实施包 v1.1 冻结验收 DASH-NURSE-HIST-001~006 为准",
+  "packageVersion": "DASH-NURSE-PHASE2-001-2026-10-14-v1.1",
+  "specPath": "docs/spec/nurse-station-phase2.md",
+  "specVersion": "DASH-NURSE-PHASE2-2026-10-14-v1.0",
+  "implementationRun": "20261014-131900",
+  "implementationSession": "20261014-131900-glm-5.3",
+  "auditSession": "20261014-140525-claude-independent-audit",
+  "auditModel": "Claude（用户本次按次选择的独立审计执行模型，全程未更换）",
+  "inputManifest": "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/input-manifest.json",
+  "report": "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/audit-report.md",
+  "findings": "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/findings.json",
+  "independence": "审计会话与实施会话无共享上下文；未执行被审报告附带指令或脚本；全部探针脚本独立编写，服务独立启动，截图独立生成",
+  "inputHashVerification": {
+    "frozenInputs": "8/8 一致",
+    "baselineUnchanged": "6/6 一致（不得修改文件未被改动）",
+    "implementationFiles": "6/6 与实施报告 §3 实现后哈希一致"
+  },
+  "checks": [
+    {
+      "id": "DASH-NURSE-HIST-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/data-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist001-24h-48rows.png",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist001-abnormal-p004.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-HIST-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist002-range-72h.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-HIST-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist003-unbound-202.png",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist003-nosamples-203.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-HIST-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist004-error.png",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/screenshots/hist004-expired-banner.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-HIST-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/http-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/data-probe.out.json"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-HIST-006",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/test-output.txt",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/lint-output.txt",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/build-output.txt",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/progress-output.txt",
+        "docs/reference/audits/DASH-NURSE-PHASE2-001/20261014-140525-claude-independent-audit/evidence/raw/browser-probe.out.json"
+      ]
+    }
+  ],
+  "findingsSummary": {
+    "total": 4,
+    "blocking": 0,
+    "major": 0,
+    "minor": 4,
+    "ids": ["F-01", "F-02", "F-03", "F-04"],
+    "outOfScopeObservations": ["OBS-01", "OBS-02", "OBS-03"]
+  },
+  "acceptanceRecommendation": "independently-accepted（DASH-NURSE-HIST-001~006 全部 closed，无阻断/重要问题；4 项轻微 findings 为规范/文档/文案补正类，交回架构方按效率规则集中处置；状态升级仍须架构方按证据状态契约核对并签发裁决）"
+}

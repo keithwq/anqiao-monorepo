@@ -1,0 +1,28 @@
+{
+  "packageId": "DASH-UI-SIGNAL-RAIL-001",
+  "packageVersion": "DASH-UI-SIGNAL-RAIL-2026-10-15-v1.0",
+  "runId": "20261015-213904",
+  "date": "2026-10-15",
+  "executor": "GLM-5.3",
+  "status": "implemented",
+  "verifiedAt": "2026-10-15T22:20:00+08:00",
+  "purpose": "执行时输入哈希复核（任务包执行要求 §1：以 SHA-256 核对同级 inputs.json，不一致即停止报阻塞）＋输出侧 manifest（证据状态契约：输入与输出快照/manifest）",
+  "frozenInputsPath": "docs/engineering/task-packages/DASH-UI-SIGNAL-RAIL-001.inputs.json",
+  "inputs": [
+    { "path": "AGENTS.md", "sha256Frozen": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283", "sha256AtExecution": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283", "match": true },
+    { "path": "docs/engineering/agent-handoff.md", "sha256Frozen": "687AA8D9F2074E7177ABBEBAA5D9D93AEC731D3293C22DD81D91978B76E743A4", "sha256AtExecution": "687AA8D9F2074E7177ABBEBAA5D9D93AEC731D3293C22DD81D91978B76E743A4", "match": true },
+    { "path": "docs/spec/ui-design-language.md", "sha256Frozen": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C", "sha256AtExecution": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C", "match": true },
+    { "path": "docs/spec/hall-operations-overview.md", "sha256Frozen": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF", "sha256AtExecution": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF", "match": true },
+    { "path": "docs/design/tokens.css", "sha256Frozen": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809", "sha256AtExecution": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809", "match": true },
+    { "path": "docs/engineering/task-packages/DASH-UI-SIGNAL-RAIL-001.md", "sha256Frozen": "35EFC15C7396B7956C9D9D5A355AF2CF7A93C75BDE3C6E68E643EB1086865A14", "sha256AtExecution": "35EFC15C7396B7956C9D9D5A355AF2CF7A93C75BDE3C6E68E643EB1086865A14", "match": true },
+    { "path": ".artifacts/drift/HallOperationsPerspective.20261014-post-audit-drift.vue", "sha256Frozen": "F30A3640C1FC0C921B0AAF3AE4A3F7DE5C6302BA0D35ED86A9A37944DAE78B2E", "sha256AtExecution": "F30A3640C1FC0C921B0AAF3AE4A3F7DE5C6302BA0D35ED86A9A37944DAE78B2E", "match": true, "role": "仅版式参考；无条件状态文案与 signal-flow 动画未继承" },
+    { "path": "docs/reference/cockpit-comparison-2026.md", "sha256Frozen": "6550B395BF32C3404279AE6CE80140092D40B26A21BD67A89FE3A71B22AF5AF5", "sha256AtExecution": "6550B395BF32C3404279AE6CE80140092D40B26A21BD67A89FE3A71B22AF5AF5", "match": true, "role": "对标依据（P0/P1 缺口）" }
+  ],
+  "finalEditedFiles": [
+    { "path": "src/views/HallOperationsPerspective.vue", "sha256": "9A9C0A3DF679815679C5B8EC3A7127B150874F05165941B1079D9F1A1A8C841B", "role": "SignalRail 构件实现（普通 script 导出七态映射纯函数、模板插入、scoped 样式、清理 §6.3 三行残留 CSS、≤700px 滚动容器）" },
+    { "path": "tests/hall-signal-rail.test.ts", "sha256": "308F20B1506078FCADE7196AB48587AF38033C3E0DFC164A1D511D4CA9A8653F", "role": "新增测试文件（24 项：七态映射公共接口断言 + 源码机械扫描断言），测试先行 RED→GREEN" }
+  ],
+  "progressJsonSha256After": "4FE160E8F2CE23ADE87D7C6F3BCF50F19A8134A088583E119C5879F50E4D17A8",
+  "scopeNote": "仅修改任务包允许范围内的两个业务文件（上述 finalEditedFiles）＋本包 handoff 证据目录（docs/reference/handoffs/DASH-UI-SIGNAL-RAIL-001/20261015-213904/）。未修改 SPEC、ADR、docs/design/tokens.css、其他视图与组件、server/**、接口与业务口径、docs/traceability/progress.json（执行前后哈希一致，见 progress-output.txt）。",
+  "conclusion": "8/8 项冻结输入哈希与执行时一致（含执行结束时复验；tokens.css 未被修改）。未触发停止条件。输出侧仅 finalEditedFiles 两个业务文件，哈希已登记。"
+}

@@ -1,0 +1,266 @@
+{
+  "probe": "audit-controller-probe",
+  "writtenBy": "DASH-HALL-OPS-SMP-AUDIT-001 session 20261014-234840",
+  "base": "http://127.0.0.1:3188",
+  "runAt": "2026-10-14T15:53:23.207Z",
+  "failures": 0,
+  "checks": [
+    {
+      "id": "CTL-STANDARD",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": 0.6,
+        "isProtected": null,
+        "beds": {
+          "totalBeds": 40,
+          "occupied": 24,
+          "vacant": 12,
+          "reserved": 4
+        },
+        "points": [
+          {
+            "date": "2026-10-08",
+            "occupied": 23,
+            "occupancyRate": 0.575
+          },
+          {
+            "date": "2026-10-09",
+            "occupied": 25,
+            "occupancyRate": 0.625
+          },
+          {
+            "date": "2026-10-10",
+            "occupied": 20,
+            "occupancyRate": 0.5
+          },
+          {
+            "date": "2026-10-11",
+            "occupied": 22,
+            "occupancyRate": 0.55
+          },
+          {
+            "date": "2026-10-12",
+            "occupied": 24,
+            "occupancyRate": 0.6
+          },
+          {
+            "date": "2026-10-13",
+            "occupied": 26,
+            "occupancyRate": 0.65
+          },
+          {
+            "date": "2026-10-14",
+            "occupied": 24,
+            "occupancyRate": 0.6
+          }
+        ],
+        "validityMs": 300000
+      }
+    },
+    {
+      "id": "CTL-SMALL-SAMPLE",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": null,
+        "isProtected": true,
+        "protectionReason": "small-sample",
+        "beds": {
+          "totalBeds": 40,
+          "occupied": 3,
+          "vacant": 35,
+          "reserved": 2
+        },
+        "points": [
+          {
+            "date": "2026-10-08",
+            "occupied": 23,
+            "occupancyRate": 0.575
+          },
+          {
+            "date": "2026-10-09",
+            "occupied": 25,
+            "occupancyRate": 0.625
+          },
+          {
+            "date": "2026-10-10",
+            "occupied": 0,
+            "occupancyRate": 0
+          },
+          {
+            "date": "2026-10-11",
+            "occupied": 22,
+            "occupancyRate": 0.55
+          },
+          {
+            "date": "2026-10-12",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-13",
+            "occupied": 26,
+            "occupancyRate": 0.65
+          },
+          {
+            "date": "2026-10-14",
+            "occupied": 3,
+            "occupancyRate": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTL-EMPTY",
+      "ok": true,
+      "detail": {
+        "status": "empty",
+        "occupancyRate": null,
+        "beds": {
+          "totalBeds": 0,
+          "occupied": 0,
+          "vacant": 0,
+          "reserved": 0
+        }
+      }
+    },
+    {
+      "id": "CTL-EXPIRED",
+      "ok": true,
+      "detail": {
+        "status": "expired",
+        "occupancyRate": 0.6,
+        "isProtected": null,
+        "points": 7,
+        "beds": {
+          "totalBeds": 40,
+          "occupied": 24,
+          "vacant": 12,
+          "reserved": 4
+        }
+      }
+    },
+    {
+      "id": "CTL-INVALID",
+      "ok": true,
+      "detail": {
+        "space": "demo",
+        "status": "invalid-data",
+        "snapshot": null,
+        "occupancyRate": null
+      }
+    },
+    {
+      "id": "CTL-ERROR",
+      "ok": true,
+      "detail": {
+        "space": "demo",
+        "status": "error",
+        "snapshot": null,
+        "occupancyRate": null
+      }
+    },
+    {
+      "id": "CTL-REAL",
+      "ok": true,
+      "detail": {
+        "space": "real",
+        "status": "not-connected",
+        "snapshot": null,
+        "occupancyRate": null
+      }
+    },
+    {
+      "id": "CTL-TREND-PROTECTED",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": null,
+        "points": [
+          {
+            "date": "2026-10-08",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-09",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-10",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-11",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-12",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-13",
+            "occupied": 3,
+            "occupancyRate": null
+          },
+          {
+            "date": "2026-10-14",
+            "occupied": 3,
+            "occupancyRate": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTL-OCCUPIED-0",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": 0,
+        "isProtected": null
+      }
+    },
+    {
+      "id": "CTL-OCCUPIED-5",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": 0.125,
+        "isProtected": null
+      }
+    },
+    {
+      "id": "CTL-TC-OCC-02",
+      "ok": true,
+      "detail": {
+        "status": "ready",
+        "occupancyRate": 0.85
+      }
+    },
+    {
+      "id": "CTL-EXPIRED-SMALL-SAMPLE",
+      "ok": true,
+      "detail": {
+        "status": "expired",
+        "occupancyRate": null,
+        "isProtected": true,
+        "protectionReason": "small-sample"
+      }
+    },
+    {
+      "id": "CTL-FEED-THROW",
+      "ok": true,
+      "detail": {
+        "space": "demo",
+        "status": "error",
+        "snapshot": null,
+        "occupancyRate": null
+      }
+    }
+  ]
+}

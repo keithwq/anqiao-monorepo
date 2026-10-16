@@ -1,0 +1,13 @@
+
+> build
+> vue-tsc --noEmit && vite build
+
+tests/demo-bprem.test.ts(1,32): error TS6133: 'beforeAll' is declared but its value is never read.
+tests/demo-bprem.test.ts(1,43): error TS6133: 'afterAll' is declared but its value is never read.
+tests/demo-bprem.test.ts(14,24): error TS6133: 'resolveSeed' is declared but its value is never read.
+tests/demo-bprem.test.ts(23,3): error TS2305: Module '"../server/sim/serialize.mjs"' has no exported member 'SIM_TABLE_DDL'.
+tests/demo-bprem.test.ts(28,32): error TS2724: '"../server/routes/nurse-api.mjs"' has no exported member named 'loadDemoObservationHistory'. Did you mean 'loadDemoObservations'?
+tests/demo-bprem.test.ts(129,14): error TS18046: 'entry' is of type 'unknown'.
+tests/demo-bprem.test.ts(130,14): error TS18046: 'entry' is of type 'unknown'.
+tests/demo-bprem.test.ts(158,33): error TS18047: 'p.temperature' is possibly 'null'.
+tests/demo-bprem.test.ts(394,43): error TS7006: Parameter 'd' implicitly has an 'any' type.

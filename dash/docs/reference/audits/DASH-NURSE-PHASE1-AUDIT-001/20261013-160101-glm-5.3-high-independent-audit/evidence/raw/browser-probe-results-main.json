@@ -1,0 +1,288 @@
+{
+  "probe": "independent-browser-audit",
+  "mode": "main",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "executedAt": "2026-10-13T08:29:11.856Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "total": 43,
+  "passed": 43,
+  "failed": 0,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "results": [
+    {
+      "check": "001",
+      "assertion": "床位列表条目 >= 20",
+      "pass": true,
+      "detail": 21
+    },
+    {
+      "check": "001",
+      "assertion": "存在空床标签床位",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "check": "001",
+      "assertion": "存在绿点[有观察]床位",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "存在红点[告警]床位",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "存在黄点[无数据]床位",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "存在灰点[离线]床位",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "床位号非空且姓名脱敏",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "存在搜索框",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "001",
+      "assertion": "存在 3 个筛选标签（全部/有告警/无数据）",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "check": "001",
+      "assertion": "搜索\"205\"仅剩 1 条",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "check": "001",
+      "assertion": "筛选\"有告警\"剩 3 条",
+      "pass": true,
+      "detail": 3
+    },
+    {
+      "check": "002",
+      "assertion": "左侧列表高亮床位 201",
+      "pass": true,
+      "detail": "201"
+    },
+    {
+      "check": "002",
+      "assertion": "URL 更新为 ?bed=201",
+      "pass": true,
+      "detail": "http://localhost:5173/nurse?bed=201"
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示姓名（脱敏）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示床位号 201",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示性别",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示年龄",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示入住日期",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "002",
+      "assertion": "工作区展示护理等级",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示心率指标",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示血氧指标",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示体温指标",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示血压指标",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "标注采样时间（精确至秒）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示设备 SIM 卡号",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "展示设备状态",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "时效标签\"实时\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "003",
+      "assertion": "床位 204 心率 105 显示异常标识（黄色高亮）",
+      "pass": true,
+      "detail": {
+        "hrText": "心率\n异常提示\n105\nbpm\n参考范围 60-100 bpm",
+        "hrAbnormal": true,
+        "abnormalTag": true
+      }
+    },
+    {
+      "check": "003",
+      "assertion": "床位 205 血氧 93% 显示异常标识（黄色高亮）",
+      "pass": true,
+      "detail": {
+        "boText": "血氧饱和度\n异常提示\n93\n%\n参考范围 ≥95%",
+        "boAbnormal": true
+      }
+    },
+    {
+      "check": "004",
+      "assertion": "显示\"该对象暂未绑定健康守护仪\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "004",
+      "assertion": "未绑定对象不展示观察指标卡片",
+      "pass": true,
+      "detail": {
+        "hasMetrics": false,
+        "hasUnboundState": true
+      }
+    },
+    {
+      "check": "005",
+      "assertion": "显示\"数据过期（HH:MM）\"",
+      "pass": true,
+      "detail": "数据过期（15:44）"
+    },
+    {
+      "check": "005",
+      "assertion": "观察卡片背景变灰（is-expired 类）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "005",
+      "assertion": "标注数据质量受限",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "007",
+      "assertion": "显示\"数据加载失败\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "007",
+      "assertion": "显示\"真实数据来源未接入\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "007",
+      "assertion": "标注 REAL_SOURCE_NOT_CONNECTED",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "007",
+      "assertion": "未回退到演示床位列表",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "check": "008",
+      "assertion": "显示\"床位 210 当前空床\"",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "008",
+      "assertion": "空床不展示对象信息",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "008",
+      "assertion": "空床不展示观察数据",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "008",
+      "assertion": "左侧列表空床项高亮",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "check": "008",
+      "assertion": "入住登记按钮灰色禁用占位",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

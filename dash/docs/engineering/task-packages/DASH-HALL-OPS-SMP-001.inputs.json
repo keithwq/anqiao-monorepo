@@ -1,0 +1,28 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-OPS-SMP-001.md",
+  "generatedAt": "2026-10-14",
+  "generatedBy": "architect (dispatch-time frozen inputs)",
+  "rechecks": [
+    {
+      "date": "2026-10-14 派发前机械自检复核",
+      "result": "11/12 一致；AGENTS.md 哈希漂移已核对：变化内容为 2026-10-14 用户分工指定（GLM 实施 / Grok 审计）与进度命令记录，不改变本切片验收语义；全部规则源 SPEC 哈希一致。按交接协议规则 4 就地补正哈希，不构成业务失败。"
+    }
+  ],
+  "frozenInputs": {
+    "docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "docs/spec/hall-operations-overview.md": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+    "docs/spec/hall-api-feed.md": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+    "docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "docs/spec/error-protocol.md": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+    "docs/engineering/reviews/DASH-UI-RESKIN-001-quality-check.md": "4496580B204D94AA75D2D244F2991C3171B8B8E0804804C1B471B3EB98EDB4DC",
+    "AGENTS.md": "750B25CD1064CBBFD38BDF5F35D82390326339353043F304691E06FC2C0200C2"
+  },
+  "baselineWorktree": {
+    "src/features/hall-overview/index.ts": "C05F9998D4D089AF4E35FE6EFE5805DFF8B8A93D47AFC36C4337A382D04A3460",
+    "src/views/HallOperationsPerspective.vue": "1A58574051E8B1178F719D6E0405D09D20F4169F60A571BC9D73B86195726BB4",
+    "server/hall-api.mjs": "B7ACDFD06C2C94A80988B74B338185C44E5C132EF6983DA248CE570B31E5D474",
+    "tests/hall-overview.test.ts": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+    "tests/hall-api-feed.test.ts": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "observations-DEMO-P002",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/patient/DEMO-P002/observations?space=demo",
+    "startedAt": "2026-10-13T08:07:29.511Z"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "schemaVersion": "nurse/1",
+      "space": "demo",
+      "patientId": "DEMO-P002",
+      "bound": false,
+      "deviceId": null,
+      "deviceSIM": null,
+      "heartRate": null,
+      "bloodOxygen": null,
+      "temperature": null,
+      "bloodPressure": null,
+      "dataQuality": null,
+      "deviceStatus": null,
+      "message": "该对象暂未绑定健康守护仪",
+      "minutesAgo": null,
+      "isExpired": false,
+      "isDemo": true,
+      "observationTime": null
+    },
+    "rawTextLength": 326,
+    "parseError": null
+  }
+}

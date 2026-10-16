@@ -1,0 +1,36 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "ranAt": "2026-10-13T06:30:26.817Z",
+  "checks": [
+    {
+      "name": "A-5th-wrong-403",
+      "ok": true,
+      "detail": 403
+    },
+    {
+      "name": "A-6th-429",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "code": "RATE_LIMITED",
+        "retryAfter": 300
+      }
+    },
+    {
+      "name": "B-6th-429",
+      "ok": true,
+      "detail": {
+        "status": 429,
+        "code": "RATE_LIMITED"
+      }
+    },
+    {
+      "name": "C-2nd-wrong-403",
+      "ok": true,
+      "detail": {
+        "status": 403,
+        "code": "SWITCH_PASSWORD_INVALID"
+      }
+    }
+  ]
+}

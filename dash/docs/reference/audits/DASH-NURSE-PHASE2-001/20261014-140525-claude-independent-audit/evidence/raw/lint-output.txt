@@ -1,0 +1,9 @@
+command: npm run lint (vue-tsc --noEmit && eslint .)
+executedAt: 2026-10-14 14:57:55
+exitCode: 0
+conclusion: 0 errors, 0 warnings (vue-tsc + eslint clean)
+--- raw output below ---
+
+> lint
+> vue-tsc --noEmit && eslint .
+

@@ -1,0 +1,774 @@
+{
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "ranAt": "2026-10-13T06:47:18.961Z",
+  "requests": [
+    {
+      "id": "HTTP-001-api-direct",
+      "method": "GET",
+      "url": "http://127.0.0.1:3100/api/device-perspective?space=demo",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-6bf05ce2-d7bc-4b64-bbc1-5cff0c162a19",
+        "generatedAt": "2026-10-13T06:47:18.983Z",
+        "validUntil": "2026-10-13T06:52:18.983Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-006-real",
+      "method": "GET",
+      "url": "http://127.0.0.1:3100/api/device-perspective?space=real",
+      "status": 503,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "f3761115-e694-46a1-a158-32c1422a706f"
+      }
+    },
+    {
+      "id": "HTTP-002-switch-device",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "success",
+        "targetPerspective": "device",
+        "token": "SWITCH-CTX-0eaf37c8-8fdf-4610-9891-62c395179993",
+        "expiresInSeconds": 7200,
+        "requestId": "8553fa6a-5404-4416-af73-b1ff2a1dd7fd"
+      }
+    },
+    {
+      "id": "HTTP-003-switch-operations",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "success",
+        "targetPerspective": "operations",
+        "token": "SWITCH-CTX-5c0dbf2e-bec6-4c22-b4bc-ef19ce346a12",
+        "expiresInSeconds": 7200,
+        "requestId": "acf63105-5620-4b41-8ae8-9233273cb6a2"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "28a18562-ddf1-4b29-af8c-2ce0ccd13636"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-1",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "f5d5de0a-1b34-4fb4-bec9-1a1a7e1c5cbf"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-2",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "4b3866f0-1d53-4c22-bcd9-cd5407aab8aa"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-3",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:18 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "1f05c407-f840-4f24-ad5d-e42cc079c9bd"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-4",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "6a0126c9-2e02-4723-8532-09f790646cd0"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-err-5",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 403,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "8b096f83-dacb-4b33-a334-021f9291be90"
+      }
+    },
+    {
+      "id": "HTTP-004-rate-locked",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 429,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 300,
+        "requestId": "fbd8eb68-c27f-4524-bd6f-12977922a735"
+      }
+    },
+    {
+      "id": "HTTP-005-error",
+      "method": "GET",
+      "url": "http://127.0.0.1:3100/api/device-perspective?space=demo&scenario=error",
+      "status": 503,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "数据加载失败",
+        "requestId": "306199b6-5579-4b50-a5ac-dcfd6b02c11a"
+      }
+    },
+    {
+      "id": "HTTP-PROXY-device",
+      "method": "GET",
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-0d83ade2-36b8-43bd-9f19-63243fd16a62",
+        "generatedAt": "2026-10-13T06:47:19.022Z",
+        "validUntil": "2026-10-13T06:52:19.022Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-PROXY-real",
+      "method": "GET",
+      "url": "http://localhost:5173/api/device-perspective?space=real",
+      "status": 503,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "close",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "transfer-encoding": "chunked",
+        "vary": "Origin"
+      },
+      "response": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "c62c09b7-d45a-4d6d-adbc-f467652003ca"
+      }
+    },
+    {
+      "id": "HTTP-B-unknown-param",
+      "method": "GET",
+      "url": "http://127.0.0.1:3100/api/device-perspective?space=demo&foo=bar",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-c1fe21d7-412f-4beb-89c4-a0b8137e2fc5",
+        "generatedAt": "2026-10-13T06:47:19.030Z",
+        "validUntil": "2026-10-13T06:52:19.030Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-B-invalid-target",
+      "method": "POST",
+      "url": "http://127.0.0.1:3100/api/switch-perspective",
+      "status": 400,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:47:19 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "无效的目标维度 \"xxx\"",
+        "requestId": "02edfc72-126d-472d-b1f7-915b3cff107b"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "name": "001-status-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "001-kind-snapshot",
+      "ok": true,
+      "detail": "snapshot"
+    },
+    {
+      "name": "001-schemaVersion",
+      "ok": true,
+      "detail": "hall-device/1"
+    },
+    {
+      "name": "001-space-demo",
+      "ok": true,
+      "detail": "demo"
+    },
+    {
+      "name": "001-isDemo",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "001-coverage-registered-12",
+      "ok": true,
+      "detail": 12
+    },
+    {
+      "name": "001-coverage-bound-10",
+      "ok": true,
+      "detail": 10
+    },
+    {
+      "name": "001-coverage-sampling-9",
+      "ok": true,
+      "detail": 9
+    },
+    {
+      "name": "001-coverage-rate-90",
+      "ok": true,
+      "detail": "90.0%"
+    },
+    {
+      "name": "001-runtime-online-10",
+      "ok": true,
+      "detail": 10
+    },
+    {
+      "name": "001-runtime-offline-2",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "001-runtime-rate-83.3",
+      "ok": true,
+      "detail": "83.3%"
+    },
+    {
+      "name": "001-quality-samples-324",
+      "ok": true,
+      "detail": 324
+    },
+    {
+      "name": "001-quality-interval-8.5",
+      "ok": true,
+      "detail": 8.5
+    },
+    {
+      "name": "001-quality-missing-1",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "001-alerts-total-5",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "001-alerts-resolved-3",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "name": "001-alerts-pending-2",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "001-breakdown",
+      "ok": true,
+      "detail": {
+        "planned": 1,
+        "registered": 2,
+        "bound": 1,
+        "sampling": 9,
+        "paused": 0,
+        "unbound": 0,
+        "retired": 0
+      }
+    },
+    {
+      "name": "001-snapshotId-prefix",
+      "ok": true,
+      "detail": "SIM-SNAPSHOT-6bf05ce2-d7bc-4b64-bbc1-5cff0c162a19"
+    },
+    {
+      "name": "001-generatedAt-validUntil",
+      "ok": true,
+      "detail": [
+        "2026-10-13T06:47:18.983Z",
+        "2026-10-13T06:52:18.983Z"
+      ]
+    },
+    {
+      "name": "001-cache-no-store",
+      "ok": true,
+      "detail": "no-store"
+    },
+    {
+      "name": "001-institution-label",
+      "ok": true,
+      "detail": "凯健（苏州）养老院（演示）"
+    },
+    {
+      "name": "006-real-status-503",
+      "ok": true,
+      "detail": 503
+    },
+    {
+      "name": "006-real-kind-not-connected",
+      "ok": true,
+      "detail": "not-connected"
+    },
+    {
+      "name": "006-real-code",
+      "ok": true,
+      "detail": "REAL_SOURCE_NOT_CONNECTED"
+    },
+    {
+      "name": "006-real-no-snapshot",
+      "ok": true,
+      "detail": "no snapshot leaked"
+    },
+    {
+      "name": "002-status-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "002-kind-success",
+      "ok": true,
+      "detail": "success"
+    },
+    {
+      "name": "002-target-device",
+      "ok": true,
+      "detail": "device"
+    },
+    {
+      "name": "002-token-present",
+      "ok": true,
+      "detail": "SWITCH-CTX-0eaf37c8-8fdf-4610-9891-62c395179993"
+    },
+    {
+      "name": "002-expires-7200",
+      "ok": true,
+      "detail": 7200
+    },
+    {
+      "name": "003-status-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "003-target-operations",
+      "ok": true,
+      "detail": "operations"
+    },
+    {
+      "name": "004-status-403",
+      "ok": true,
+      "detail": 403
+    },
+    {
+      "name": "004-code-invalid",
+      "ok": true,
+      "detail": "SWITCH_PASSWORD_INVALID"
+    },
+    {
+      "name": "004-password-not-echoed",
+      "ok": true,
+      "detail": "password not echoed"
+    },
+    {
+      "name": "004-rate-err-1-403",
+      "ok": true,
+      "detail": "error 1 -> 403"
+    },
+    {
+      "name": "004-rate-err-2-403",
+      "ok": true,
+      "detail": "error 2 -> 403"
+    },
+    {
+      "name": "004-rate-err-3-403",
+      "ok": true,
+      "detail": "error 3 -> 403"
+    },
+    {
+      "name": "004-rate-err-4-403",
+      "ok": true,
+      "detail": "error 4 -> 403"
+    },
+    {
+      "name": "004-rate-err-5-403",
+      "ok": true,
+      "detail": "error 5 -> 403"
+    },
+    {
+      "name": "004-rate-6th-429",
+      "ok": true,
+      "detail": "6th request -> 429"
+    },
+    {
+      "name": "004-lock-code",
+      "ok": true,
+      "detail": "RATE_LIMITED"
+    },
+    {
+      "name": "004-lock-retry-300",
+      "ok": true,
+      "detail": 300
+    },
+    {
+      "name": "005-status-503",
+      "ok": true,
+      "detail": 503
+    },
+    {
+      "name": "005-code-unavailable",
+      "ok": true,
+      "detail": "SERVICE_UNAVAILABLE"
+    },
+    {
+      "name": "005-message",
+      "ok": true,
+      "detail": "数据加载失败"
+    },
+    {
+      "name": "005-no-snapshot",
+      "ok": true,
+      "detail": "no snapshot on failure"
+    },
+    {
+      "name": "PROXY-status-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "PROXY-coverage-90",
+      "ok": true,
+      "detail": "90.0%"
+    },
+    {
+      "name": "PROXY-real-503",
+      "ok": true,
+      "detail": [
+        503,
+        "REAL_SOURCE_NOT_CONNECTED"
+      ]
+    },
+    {
+      "name": "B-unknown-param-200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "B-invalid-target-400",
+      "ok": true,
+      "detail": [
+        400,
+        "INVALID_REQUEST"
+      ]
+    }
+  ]
+}

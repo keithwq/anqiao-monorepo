@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计稿 · 大厅 · 核心设备维度 · 1920×1080</title>
+<style>
+  :root{
+    --dk-bg:#070D1C; --dk-bg-2:#0B1426; --dk-panel:#101B31; --dk-panel-2:#14233F;
+    --dk-line:#223355; --dk-ink:#EAF2FF; --dk-ink-2:#93A7C4; --dk-ink-3:#5F728F;
+    --dk-brand:#38E1FF; --dk-brand-deep:#2E7CF6; --dk-ok:#2EE6A8; --dk-warn:#FFB454;
+    --dk-danger:#FF5C74; --dk-violet:#9B8CFF;
+    --font-zh:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-num:"Bahnschrift","DIN Alternate","Inter","PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#04070F;font-family:var(--font-zh);color:var(--dk-ink)}
+  .num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  #stage{width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;background:var(--dk-bg)}
+  #stage::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(1200px 420px at 50% -8%, rgba(56,225,255,.10), transparent 60%),
+    radial-gradient(900px 380px at 12% 108%, rgba(46,124,246,.08), transparent 60%);}
+  #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+    repeating-linear-gradient(0deg, rgba(56,225,255,.028) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(56,225,255,.028) 0 1px, transparent 1px 64px);}
+  .inner{position:absolute;inset:0;padding:0 40px;display:flex;flex-direction:column;z-index:1}
+
+  header{height:84px;display:flex;align-items:center;justify-content:space-between;position:relative}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+    background:linear-gradient(90deg,transparent,var(--dk-brand) 18%,var(--dk-brand-deep) 82%,transparent);opacity:.55}
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo{width:44px;height:44px;border-radius:10px;border:1px solid var(--dk-line);display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--dk-panel),var(--dk-panel-2))}
+  .brand .t1{font-size:34px;font-weight:800;letter-spacing:1px;
+    background:linear-gradient(90deg,#EAF2FF,var(--dk-brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand .t2{margin-top:2px;font-size:13px;color:var(--dk-ink-2);letter-spacing:2px}
+  .h-right{display:flex;align-items:center;gap:12px}
+  .chip{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--dk-line);
+    font-size:14px;background:rgba(16,27,49,.7)}
+  .chip.demo{color:var(--dk-warn);border-color:rgba(255,180,84,.45);background:rgba(255,180,84,.08)}
+  .chip.live{color:var(--dk-ok)}
+  .dot{width:8px;height:8px;border-radius:50%}
+  .dot.ok{background:var(--dk-ok);box-shadow:0 0 8px var(--dk-ok)}
+  .clock{text-align:right;line-height:1.35;margin-right:4px}
+  .clock .a{font-size:14px;color:var(--dk-ink-2)}
+  .clock .b{font-size:16px;color:var(--dk-ink)}
+  .switch-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;cursor:pointer;
+    border:1px solid rgba(56,225,255,.5);background:rgba(56,225,255,.10);color:var(--dk-brand);font-size:15px;font-weight:600}
+  .ghost-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;
+    border:1px solid var(--dk-line);background:rgba(16,27,49,.7);color:var(--dk-ink-2);cursor:pointer}
+
+  main{flex:1;display:flex;flex-direction:column;gap:24px;padding:24px 0 20px}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;height:192px}
+  .row-2{display:grid;grid-template-columns:7fr 5fr;gap:24px;height:344px}
+  .row-3{display:grid;grid-template-columns:8fr 4fr;gap:24px;height:268px}
+  footer{height:40px;display:flex;align-items:center;justify-content:space-between;color:var(--dk-ink-3);font-size:13px;
+    border-top:1px solid rgba(34,51,85,.6)}
+
+  .card{position:relative;background:linear-gradient(160deg,var(--dk-panel),#0C1526 130%);border:1px solid var(--dk-line);
+    border-radius:12px;padding:20px 24px;display:flex;flex-direction:column}
+  .card::before{content:"";position:absolute;top:20px;left:0;width:3px;height:26px;border-radius:0 3px 3px 0;background:var(--dk-brand);opacity:.9}
+  .kicker{display:flex;align-items:center;justify-content:space-between}
+  .kicker .zh{font-size:18px;font-weight:600;color:var(--dk-ink-2)}
+  .slicetag{font-size:11px;padding:3px 8px;border-radius:4px;border:1px solid var(--dk-line);color:var(--dk-ink-3);background:rgba(11,20,38,.6)}
+  .slicetag.warn{color:var(--dk-warn);border-color:rgba(255,180,84,.45)}
+  .pr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--dk-ink-3)}
+  .panel-title{font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+  .caption{font-size:13px;color:var(--dk-ink-3)}
+  .hr{height:1px;background:var(--dk-line);opacity:.7;margin:14px 0}
+
+  .kpi .value{margin-top:14px;font-size:64px;font-weight:700;line-height:1;letter-spacing:-1px}
+  .kpi .value small{font-size:22px;font-weight:500;color:var(--dk-ink-2);margin-left:6px}
+  .kpi .sub{margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+  .kpi .sub .s1{font-size:14px;color:var(--dk-ink-2)}
+  .kpi .sub .s2{font-size:14px}
+  .ok{color:var(--dk-ok)} .warn{color:var(--dk-warn)} .danger{color:var(--dk-danger)} .mut{color:var(--dk-ink-3)}
+
+  /* 生命周期阶段条 */
+  .funnel{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+  .frow{display:flex;align-items:center;gap:14px;height:36px}
+  .frow .lb{width:140px;font-size:15px;color:var(--dk-ink-2);display:flex;align-items:center;gap:8px}
+  .frow .track{flex:1;height:28px;background:var(--dk-panel-2);border-radius:6px;position:relative;overflow:hidden;border:1px solid var(--dk-line)}
+  .frow .track i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+  .frow .n{width:96px;text-align:right;font-size:20px;font-weight:700}
+  .decom{display:flex;gap:12px;margin-top:6px}
+  .decom .d{flex:1;border:1px dashed var(--dk-line);border-radius:8px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+  .decom .d .t{font-size:14px;color:var(--dk-ink-3)}
+  .decom .d .c{font-size:20px;font-weight:700;color:var(--dk-ink-3)}
+
+  .mrow{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(34,51,85,.7)}
+  .mrow:last-child{border-bottom:none}
+  .mrow .lb{font-size:16px;color:var(--dk-ink-2);width:168px}
+  .mrow .v{margin-left:auto;text-align:right;font-size:22px;font-weight:700}
+  .mrow .v small{font-size:13px;color:var(--dk-ink-3);font-weight:400}
+
+  .ring{position:relative;width:150px;height:150px}
+  .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring .v{font-size:34px;font-weight:700;line-height:1}
+  .ring .l{margin-top:4px;font-size:12px;color:var(--dk-ink-2)}
+</style>
+</head>
+<body>
+<div id="stage">
+<div class="inner">
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="#38E1FF" stroke-width="1.5"/>
+          <path d="M7.5 12h2.4l1.2-3 1.9 6 1.2-3h2.3" stroke="#2EE6A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="t1">核心设备维度</div>
+        <div class="t2">示例养老机构 · CORE DEVICE PERSPECTIVE</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <div class="chip demo">【演示模式】</div>
+      <div class="chip live"><span class="dot ok"></span>供数正常</div>
+      <div class="clock">
+        <div class="a">快照时间 <span class="num">2026-01-15 10:32:18</span></div>
+        <div class="b">有效期至 <span class="num">10:37:18</span></div>
+      </div>
+      <button class="switch-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 8h13l-3-3M20 16H7l3 3" stroke="#38E1FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        当前：核心设备
+      </button>
+      <button class="ghost-btn" aria-label="刷新">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5" stroke="#93A7C4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI 行：四类聚合（口径已冻结，分子分母见 hall-device-perspective） -->
+    <section class="kpi-row">
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">设备覆盖率</span><span class="slicetag">口径已冻结 · 已验收</span></div>
+        <div class="value num" style="color:var(--dk-brand)">90.0<small>%</small></div>
+        <div class="sub"><span class="s1">有效采样 9 / 已绑定 10</span><span class="s2 ok">分母=verified+sampling+suspended</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">设备在线率</span><span class="slicetag">口径已冻结</span></div>
+        <div class="value num" style="color:var(--dk-ok)">83.3<small>%</small></div>
+        <div class="sub"><span class="s1">在线 10 / 应在线 12</span><span class="s2 mut">5 分钟心跳窗口</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">当日采样</span><span class="slicetag">口径已冻结 · 已验收</span></div>
+        <div class="value num">324<small>次</small></div>
+        <div class="sub"><span class="s1">平均间隔 8.5 分钟</span><span class="s2 warn">数据缺失 1 台（&gt;30min）</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="kicker"><span class="zh">待处置告警</span><span class="slicetag">口径已冻结</span></div>
+        <div class="value num" style="color:var(--dk-warn)">2<small>起</small></div>
+        <div class="sub"><span class="s1">今日总 5 · 已处置 3</span><span class="s2 ok">处置闭环率 60%</span></div>
+      </div>
+    </section>
+
+    <!-- 行2：生命周期 + 运行/质量 -->
+    <section class="row-2">
+      <div class="card">
+        <div class="panel-title">设备生命周期状态
+          <span class="slicetag ok">口径已裁决 · OPEN-15 已决：device-lifecycle</span></div>
+        <div class="funnel">
+          <div class="frow"><span class="lb"><span style="width:10px;height:10px;border-radius:50%;background:#9B8CFF"></span>已赠送</span>
+            <span class="track"><i style="width:7.7%;background:#9B8CFF;opacity:.55"></i></span>
+            <span class="n num" style="color:#9B8CFF">1 <small style="font-size:13px;color:var(--dk-ink-3)">台</small></span></div>
+          <div class="frow"><span class="lb"><span style="width:10px;height:10px;border-radius:50%;background:#FFB454"></span>待安装</span>
+            <span class="track"><i style="width:7.7%;background:#FFB454;opacity:.55"></i></span>
+            <span class="n num" style="color:#FFB454">1 <small style="font-size:13px;color:var(--dk-ink-3)">台</small></span></div>
+          <div class="frow"><span class="lb"><span style="width:10px;height:10px;border-radius:50%;background:#FF8A5C"></span>已安装待核验</span>
+            <span class="track"><i style="width:7.7%;background:#FF8A5C;opacity:.55"></i></span>
+            <span class="n num" style="color:#FF8A5C">1 <small style="font-size:13px;color:var(--dk-ink-3)">台</small></span></div>
+          <div class="frow"><span class="lb"><span style="width:10px;height:10px;border-radius:50%;background:#5B8CFF"></span>已核验接入</span>
+            <span class="track"><i style="width:7.7%;background:#5B8CFF;opacity:.7"></i></span>
+            <span class="n num" style="color:#5B8CFF">1 <small style="font-size:13px;color:var(--dk-ink-3)">台</small></span></div>
+          <div class="frow"><span class="lb"><span style="width:10px;height:10px;border-radius:50%;background:#2EE6A8"></span>有效采样中</span>
+            <span class="track"><i style="width:69.2%;background:linear-gradient(90deg,#2EE6A8,#38E1FF);box-shadow:0 0 12px rgba(46,230,168,.35)"></i></span>
+            <span class="n num" style="color:var(--dk-ok)">9 <small style="font-size:13px;color:var(--dk-ink-3)">台</small></span></div>
+        </div>
+        <div class="decom">
+          <div class="d"><span class="t">暂停采集（suspended）</span><span class="c num">0 台</span></div>
+          <div class="d"><span class="t">已退役/调出（decommissioned）</span><span class="c num">0 台</span></div>
+          <div class="d"><span class="t">合计台账</span><span class="c num" style="color:var(--dk-ink-2)">13 台</span></div>
+        </div>
+        <div class="caption" style="margin-top:10px">仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据</div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">运行与数据质量
+          <span class="pr">窗口：当日（自然日）</span></div>
+        <div style="margin-top:6px">
+          <div class="mrow"><span class="lb">在线设备</span><span class="v num ok">10 <small>台</small></span></div>
+          <div class="mrow"><span class="lb">离线设备</span><span class="v num" style="color:#FF8A5C">2 <small>台</small></span></div>
+          <div class="mrow"><span class="lb">通信质量状态</span><span class="v num" style="font-size:16px;color:var(--dk-brand)">链路正常</span></div>
+          <div class="mrow"><span class="lb">当日采样总次数</span><span class="v num">324 <small>次</small></span></div>
+          <div class="mrow"><span class="lb">平均采样间隔</span><span class="v num">8.5 <small>分钟</small></span></div>
+          <div class="mrow"><span class="lb">数据缺失设备</span><span class="v num warn">1 <small>台 · &gt;30min</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 行3：告警趋势 + 状态条 -->
+    <section class="row-3">
+      <div class="card">
+        <div class="panel-title">今日告警与处置
+          <span class="slicetag">口径已冻结</span></div>
+        <div style="display:flex;gap:32px;align-items:center;flex:1">
+          <div class="ring" style="width:190px;height:190px">
+            <svg width="190" height="190" viewBox="0 0 190 190">
+              <circle cx="95" cy="95" r="78" fill="none" stroke="#14233F" stroke-width="14"/>
+              <circle cx="95" cy="95" r="78" fill="none" stroke="#2EE6A8" stroke-width="14" stroke-linecap="round"
+                stroke-dasharray="490.1" stroke-dashoffset="196" transform="rotate(-90 95 95)"
+                style="filter:drop-shadow(0 0 8px rgba(46,230,168,.4))"/>
+            </svg>
+            <div class="c">
+              <div class="v num" style="font-size:44px">60<small style="font-size:20px;color:var(--dk-ink-2)">%</small></div>
+              <div class="l">处置闭环率</div>
+            </div>
+          </div>
+          <div style="flex:1">
+            <svg width="100%" height="120" viewBox="0 0 560 120" preserveAspectRatio="none">
+              <g stroke="#1B2A45" stroke-dasharray="4 6"><line x1="0" y1="24" x2="560" y2="24"/><line x1="0" y1="64" x2="560" y2="64"/><line x1="0" y1="104" x2="560" y2="104"/></g>
+              <g>
+                <rect x="30" y="84" width="34" height="24" rx="3" fill="#FFB454" opacity=".9"/><rect x="74" y="96" width="34" height="12" rx="3" fill="#2EE6A8"/>
+                <rect x="150" y="64" width="34" height="44" rx="3" fill="#FFB454"/><rect x="194" y="84" width="34" height="24" rx="3" fill="#2EE6A8"/>
+                <rect x="270" y="74" width="34" height="34" rx="3" fill="#FFB454"/><rect x="314" y="90" width="34" height="18" rx="3" fill="#2EE6A8"/>
+                <rect x="390" y="94" width="34" height="14" rx="3" fill="#FFB454"/><rect x="434" y="100" width="34" height="8" rx="3" fill="#2EE6A8"/>
+              </g>
+              <g fill="#5F728F" font-size="12" font-family="Inter,sans-serif">
+                <text x="40" y="120">06-09时</text><text x="160" y="120">09-12时</text><text x="280" y="120">12-15时</text><text x="400" y="120">15时-现在</text></g>
+            </svg>
+            <div style="display:flex;gap:20px;margin-top:8px;font-size:13px;color:var(--dk-ink-2)">
+              <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#FFB454;margin-right:6px"></i>新告警</span>
+              <span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2EE6A8;margin-right:6px"></i>已处置</span>
+              <span style="margin-left:auto;color:var(--dk-ink-3)">时序为设计占位 · 待指标字典</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-title">设备健康速览
+          <span class="pr">按授权粒度</span></div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;flex:1">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#2EE6A8;box-shadow:0 0 6px #2EE6A8"></span><span style="font-size:15px">采样良好</span><span class="num" style="margin-left:auto;font-size:22px;font-weight:700;color:var(--dk-ok)">9 台</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#FFB454"></span><span style="font-size:15px">采样缺失 &gt;30min</span><span class="num" style="margin-left:auto;font-size:22px;font-weight:700;color:var(--dk-warn)">1 台</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#FF8A5C"></span><span style="font-size:15px">离线无心跳</span><span class="num" style="margin-left:auto;font-size:22px;font-weight:700;color:#FF8A5C">2 台</span></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#5F728F"></span><span style="font-size:15px;color:var(--dk-ink-2)">未接入链路</span><span class="num" style="margin-left:auto;font-size:22px;font-weight:700;color:var(--dk-ink-2)">1 台</span></div>
+          <div class="hr" style="margin:6px 0"></div>
+          <div class="caption">不展示个体体征与设备轨迹；体征族聚合人数 &lt; 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）</span>
+    <span class="num">快照与来源间相互校验 · v1.0 设计基线 © 品牌占位</span>
+  </footer>
+
+</div>
+</div>
+<script>
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');
+    st.style.transform='scale('+s+')';document.body.style.width=1920*s+'px';document.body.style.height=1080*s+'px';}
+  addEventListener('resize',fit);fit();
+  document.body.style.margin='0';document.body.style.overflow='hidden';
+</script>
+</body>
+</html>

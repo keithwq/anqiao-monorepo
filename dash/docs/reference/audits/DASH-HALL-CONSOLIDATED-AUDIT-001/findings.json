@@ -1,0 +1,341 @@
+{
+  "auditId": "DASH-HALL-CONSOLIDATED-AUDIT-001",
+  "auditPackage": "docs/engineering/audit-packages/DASH-HALL-CONSOLIDATED-AUDIT-001.md",
+  "auditPackageVersion": "v1.0 (frozen 2026-10-16 22:45)",
+  "auditModel": "deepseek-v4.1-flash (declared per audit package §五 template; execution via DSH harness)",
+  "auditSessionIndependence": "zero-context: audit session did not participate in any of the 7 implementation sessions",
+  "generatedAt": "2026-10-16T23:05:00+08:00",
+  "scope": {
+    "packages": 7,
+    "acceptanceItemsClaimed": 31,
+    "acceptanceItemsInScopeTable": 27,
+    "sampledItems": 14,
+    "coverage": "14/27 = 51.9% (of the audit package's own scope table); 14/31 = 45.2% (of the audit package's declared total)",
+    "scopeDiscrepancy": "Audit package declares 31 items but header says 26 and the per-package breakdown sums to 27. CRUISE is listed as 001~004 (4) while its frozen task package defines 001~006 (6). Verified audited scope: CRUISE 6 + ROOMS 4 + GEO 4 + PROFILE 5 + NAV 6 + BPREM 4 + DEBT 4 = 33 registered; 27 if CRUISE truncated to 4. See finding F-04."
+  },
+  "runIdCorrection": {
+    "auditPackageClaimed": "DASH-HALL-CRUISE-001 run-id 20261016-cruise-glm53",
+    "actualDeliveredRun": "20261016-103240",
+    "auditedRun": "20261016-103240",
+    "reason": "run 20261016-204221 is a BLOCKED pre-check receipt (zero implementation, no gate logs); run-id '20261016-cruise-glm53' does not exist on disk; progress.json implementationEvidence points to 20261016-103240 in all 6 CRUISE items. See finding F-01."
+  },
+  "overall": {
+    "packages": [
+      { "package": "DASH-HALL-CRUISE-001", "items": 6, "conclusion": "conditional-pass", "blockers": 0 },
+      { "package": "DASH-HALL-ROOMS-001", "items": 4, "conclusion": "pass", "blockers": 0 },
+      { "package": "DASH-HALL-GEO-001", "items": 4, "conclusion": "conditional-pass", "blockers": 0 },
+      { "package": "DASH-HALL-PROFILE-001", "items": 5, "conclusion": "conditional-pass", "blockers": 0 },
+      { "package": "DASH-HALL-NAV-001", "items": 6, "conclusion": "pass", "blockers": 0 },
+      { "package": "DASH-DEMO-BPREM-001", "items": 4, "conclusion": "conditional-pass", "blockers": 0 },
+      { "package": "DASH-UI-DEBT-001", "items": 4, "conclusion": "pass-with-tracking-gap", "blockers": 0 }
+    ],
+    "pass": 2,
+    "conditionalPass": 4,
+    "passWithTrackingGap": 1,
+    "needsSupplement": 0,
+    "blocked": 0,
+    "upgradeReady": "none unconditionally; ROOMS-001 and NAV-001 may be upgraded as-is. CRUISE/GEO/PROFILE/BPREM/DEBT require the architecture party to rule on the listed open items first."
+  },
+  "spotCheck": {
+    "hashes": {
+      "mandatedCategories": 3,
+      "checkedItems": 6,
+      "consistent": 6,
+      "result": "PASS",
+      "detail": "evidence/spot-check-hashes.txt"
+    },
+    "gates": {
+      "logsChecked": 28,
+      "wellFormed": 26,
+      "malformed": 2,
+      "exitZeroConfirmed": 22,
+      "exitNonZero": 3,
+      "notRecorded": 3,
+      "detail": "See audit-report.md §2.2. Malformed: GEO build-output.txt (993B), GEO lint-output.txt (990B) — neither contains command/timestamp/exit-code/conclusion lines."
+    },
+    "acceptanceSpotCheck": {
+      "sampled": 14,
+      "closed": 13,
+      "needsSupplement": 1,
+      "detail": "CRUISE-004 needs architecture adjudication (see F-02)."
+    },
+    "browser": {
+      "withArtifacts": 5,
+      "withoutArtifacts": 2,
+      "detail": "PROFILE-001 and BPREM-001 delivered zero screenshots and no browser-assertions.json/browser-verify-run.log; both reports disclose this honestly. See F-08."
+    },
+    "editScope": {
+      "compliant": 7,
+      "outOfScope": 0,
+      "detail": "All 7 packages stayed inside their declared allowed-edit sets; all declared no-touch anchors verified byte-identical."
+    },
+    "crossPackageDependencies": {
+      "checked": 4,
+      "verified": 4,
+      "detail": "evidence/cross-package-dependencies.md"
+    }
+  },
+  "independentVerificationPerformed": {
+    "note": "Audit package §3 says gate re-runs are not required ('门禁回归以实施者证据为准，不重跑'). This audit nevertheless ran the current tree's four gates once, as independent corroboration for the gate-delta finding (F-05/F-06).",
+    "currentTree": {
+      "npm test": { "files": 18, "tests": 357, "failed": 0, "exitCode": 0, "evidence": "evidence/audit-current-test.txt" },
+      "npm run build": { "exitCode": 0, "evidence": "evidence/audit-current-build.txt" },
+      "npm run lint": { "errors": 0, "warnings": 93, "exitCode": 0, "evidence": "evidence/audit-current-lint.txt" },
+      "node scripts/progress.mjs --no-open": { "exitCode": 0, "counts": { "total": 127, "implemented": 105 }, "evidence": "evidence/audit-current-progress.txt" }
+    },
+    "routeContractHarness": {
+      "file": "evidence/spot-check-harness.mjs",
+      "result": "evidence/spot-check-results.json",
+      "assertions": 31,
+      "passed": 31,
+      "failed": 0,
+      "note": "Independent calls to the frozen public exports of server/routes/hall-rooms.mjs, hall-plan.mjs, hall-profile.mjs and server/sim/{series,episodes}.mjs. Does not reuse any implementer test code."
+    }
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "moderate",
+      "category": "audit-package-defect",
+      "packages": ["DASH-HALL-CRUISE-001"],
+      "title": "Audit package cites a blocked receipt and a non-existent run-id as CRUISE-001's delivery",
+      "evidence": [
+        "docs/engineering/audit-packages/DASH-HALL-CONSOLIDATED-AUDIT-001.md §一 lists run-id 20261016-cruise-glm53 (does not exist on disk)",
+        "docs/reference/handoffs/DASH-HALL-CRUISE-001/20261016-204221/receipt.md declares status=blocked, zero implementation, no gate logs",
+        "docs/traceability/progress.json lists docs/reference/handoffs/DASH-HALL-CRUISE-001/20261016-103240/* as implementationEvidence for CRUISE-001~006"
+      ],
+      "impact": "Following the package literally would have audited a blocked receipt; implementation evidence would be recorded as absent. This audit instead audited run 20261016-103240 (the actual architectural reception with '接收通过, CRUISE-001~006 挂接 implemented').",
+      "recommendation": "Architecture party corrects the audit package deliverable table to run 20261016-103240.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-02",
+      "severity": "moderate",
+      "category": "acceptance-validity",
+      "packages": ["DASH-HALL-CRUISE-001"],
+      "title": "CRUISE-004 (placeholder semantics) no longer holds in the current tree",
+      "evidence": [
+        "src/features/hall-cruise/HallCruiseContainer.vue L56-65: activePlaceholderPageId excludes ROOMS/PLAN/DEVICE_PLAN/PROFILE",
+        "src/features/hall-cruise/registry.ts: only those 4 page ids carry kind='placeholder' (lines 37,42,47,52)",
+        "=> the two conditions are mutually exclusive; activePlaceholderPageId is permanently null and HallCruisePlaceholderPage is unreachable",
+        "docs/reference/handoffs/DASH-HALL-CRUISE-001/20261016-204221/report.md §8.1 independently reports the same",
+        "ROOMS/GEO/PROFILE replaced all four page slots with real pages (verified in HallCruiseContainer.vue and their run directories)"
+      ],
+      "impact": "CRUISE-004 was satisfied at delivery time (20261016-103240, captured in browser-ops-placeholder-rooms/plan/profile.png). Its re-entry condition is now structurally unreachable. Existing tests/hall-cruise.test.ts CRUISE-004 assertions are source-text level, so they stay green and cannot detect this.",
+      "recommendation": "Architecture party rules whether CRUISE-004 is (a) superseded-by-design by the three replacement slices and closed on the delivery-time evidence, or (b) reopened with the registry.kind/placeholder-layer dead code assigned to a cleanup slice.",
+      "affectsVerdict": true
+    },
+    {
+      "id": "F-03",
+      "severity": "moderate",
+      "category": "traceability-consistency",
+      "packages": ["DASH-UI-DEBT-001"],
+      "title": "progress.json history records DEBT-001~004 as implemented but acceptanceStates still says planned with zero evidence",
+      "evidence": [
+        "docs/traceability/progress.json history[87] (0-based): to=implemented, ids=DASH-UI-DEBT-001..004, source=.../20261016-debt-ui001-v2/receipt.md",
+        "docs/traceability/progress.json acceptanceStates: DASH-UI-DEBT-001..004 status=planned, implementationEvidence absent",
+        "File updatedAt = 2026-10-16 22:40, same as the history entry"
+      ],
+      "impact": "Machine-readable tracking contradicts the human-readable history. The audit package table asserts DEBT-001~004 = implemented. This is an architecture-side registry inconsistency, not an implementer defect (DEBT was forbidden from touching progress.json and did not).",
+      "recommendation": "Architecture party back-fills acceptanceStates for DEBT-001~004 (status=implemented, implementationEvidence from the DEBT-v2 run).",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-04",
+      "severity": "minor",
+      "category": "audit-package-defect",
+      "packages": ["DASH-HALL-CRUISE-001"],
+      "title": "Acceptance-item count in the audit package is internally inconsistent (26 / 27 / 31)",
+      "evidence": [
+        "Header §审计范围 says 26 items",
+        "§一 table sums to 27 (CRUISE 4 + ROOMS 4 + GEO 4 + PROFILE 5 + NAV 6 + BPREM 4 + DEBT 4)",
+        "§一 states 验收项总数 = 31 with the breakdown '巡航引擎 4 + 房间 4 + 位置 4 + 画像 5 + 导航 6 + 血压移出 4 + 技术债 4' which also sums to 31 only if CRUISE=7",
+        "The frozen task package DASH-HALL-CRUISE-001.md defines CRUISE-001~006; progress.json registers 6"
+      ],
+      "impact": "Sampling ratio and coverage are ambiguous. This audit treated the in-scope registered set as 27 items and sampled 14 (2 per package), additionally closing CRUISE-005/006 coverage via the delivered gate logs.",
+      "recommendation": "Architecture party fixes the arithmetic and the CRUISE item count; no re-audit needed.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-05",
+      "severity": "moderate",
+      "category": "evidence-integrity",
+      "packages": ["DASH-HALL-GEO-001"],
+      "title": "GEO gate logs are malformed and record red exits; the claimed green re-run is not stored in GEO's deliverable",
+      "evidence": [
+        "evidence/build-output.txt (993B, mtime 14:06:02) contains only 9 lines of TypeScript errors from tests/demo-bprem.test.ts; no command, timestamp, exit code, or conclusion line",
+        "evidence/lint-output.txt (990B, mtime 14:03:45) is identical in content; same structural defects",
+        "receipt.md §门禁摘要 claims 'Lint/Build：本面隔离验证 0 错误' and 'progress：退出码 0' — progress-output.txt does not carry an exit-code line flag (records 'exit code: 0' only in the flat text)",
+        "progress.json history[80] records 'BPREM 交付后架构方全量复跑四门禁确认整树归零，作为 GEO-004 收尾证据' — that re-run evidence is not present under GEO's run directory"
+      ],
+      "impact": "GEO's own deliverable cannot demonstrate GEO-004 green gates. This audit independently confirmed the current tree is green (357/357, build 0, lint 0 errors, progress 0), which corroborates the attribution to the parallel BPREM red file, but the attribution evidence is out-of-band.",
+      "recommendation": "Architecture party either stores the promised post-BPREM four-gate re-run logs under GEO's run directory, or records a signed corroboration note per agent-handoff.md §效率与审计收敛 6.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-06",
+      "severity": "minor",
+      "category": "evidence-integrity",
+      "packages": ["DASH-DEMO-BPREM-001"],
+      "title": "BPREM records lint/build exit 2 (red); attribution to the parallel PROFILE file is honest and independently confirmed",
+      "evidence": [
+        "evidence/lint-output.txt: 'exit: 2 / conclusion: lint FAILURE (exit 2)' for two TS errors in tests/hall-profile.test.ts",
+        "evidence/build-output.txt: 'conclusion: build FAILURE (exit 2)' same file",
+        "report.md §7.1 and receipt.md §4.2 disclose the red attribution to the concurrent DASH-HALL-PROFILE-001 test-first file and state the isolated face was not re-run"
+      ],
+      "impact": "BPREM-004's '四门禁' clause is not satisfied by stored artifacts. The attribution is accurate (PROFILE-001's run directory confirms its test-first red phase at 16:28-16:41).",
+      "recommendation": "Architecture party accepts the attribution (supported by this audit's current-tree green result) or asks for an isolated re-run log.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-07",
+      "severity": "minor",
+      "category": "hash-drift",
+      "packages": ["DASH-DEMO-BPREM-001", "DASH-HALL-GEO-001", "DASH-HALL-PROFILE-001"],
+      "title": "Three no-touch anchors drifted during the controlled-parallel window; attribution to GEO/PROFILE is confirmed",
+      "evidence": [
+        "server/hall-api.mjs: BPREM dispatch value 01DA5F64… -> current A484C99D…; GEO report §3.2 和 PROFILE report §2 both declare this as their own allowed edit; current value matches all downstream baselines",
+        "server/hall-api.d.mts: BPREM dispatch E8447799… -> current 649DFBE6…; same attribution",
+        "src/features/hall-cruise/HallCruiseContainer.vue: BPREM dispatch 09EE2A88… -> current 11DF9A69…; same attribution"
+      ],
+      "impact": "None on business behaviour — each file's current value matches the owning package's declared post-edit value, and all three are within their owner's allowed edit set. Recorded per audit package §3.1 ('抽检不一致 -> 归因, 记录即可, 不阻断').",
+      "recommendation": "None (record only).",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-08",
+      "severity": "moderate",
+      "category": "missing-evidence",
+      "packages": ["DASH-HALL-PROFILE-001", "DASH-DEMO-BPREM-001"],
+      "title": "Two packages delivered zero browser artifacts although their task packages required browser walkthroughs",
+      "evidence": [
+        "DASH-HALL-PROFILE-001/20261016-162523: 0 PNG files, no evidence/browser-assertions.json, no browser-verify-run.log; report.md §5.1 discloses '浏览器 1920×1080 实测未执行'",
+        "DASH-DEMO-BPREM-001/20261016-145309: 0 PNG files, no evidence/browser-assertions.json, no browser-verify-run.log; report.md §7.3 discloses '浏览器验证未执行'",
+        "Both task packages list '浏览器断言记录与截图' as a required deliverable"
+      ],
+      "impact": "PROFILE-003 (empty/error/real/expired page states), PROFILE-005 (page layout) and BPREM-002 (observation card / history list / trend empty states) rest on HTTP and pure-function evidence only. The disclosure is honest and consistent with the standing rule agent-handoff.md §8 (no per-slice human visual review), but the required programmatic browser evidence is absent.",
+      "recommendation": "Architecture party either accepts these two items on HTTP/pure-function evidence (recording the limitation) or requests browser walkthrough evidence before upgrading them.",
+      "affectsVerdict": true
+    },
+    {
+      "id": "F-09",
+      "severity": "minor",
+      "category": "known-leftover",
+      "packages": ["DASH-HALL-CRUISE-001", "DASH-HALL-NAV-001", "DASH-UI-DEBT-001"],
+      "title": "registry.ts page kinds remain 'placeholder' for four page slots now served by real pages",
+      "evidence": [
+        "src/features/hall-cruise/registry.ts L37/L42/L47/L52: kind='placeholder' for ROOMS/PLAN/DEVICE_PLAN/PROFILE",
+        "Disclosed in CRUISE-001 20261016-204221 report §8.1, NAV report §七.4, DEBT report §五.1",
+        "Independent confirmation in finding F-02"
+      ],
+      "impact": "Registry semantics diverge from actual rendering; the placeholder component is imported but unreachable.",
+      "recommendation": "Assign a cleanup slice (change registry.kind or delete the placeholder layer).",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-10",
+      "severity": "minor",
+      "category": "resolved-during-audit",
+      "packages": ["DASH-HALL-NAV-001"],
+      "title": "NAV progress gate exit 1 was caused by two source-less history records; now resolved",
+      "evidence": [
+        "evidence/progress-output.txt: exit code 1, 'Error: 证据或来源路径为空' at scripts/progress.mjs:32",
+        "diagnostics/progress-with-sources-restored.log: exit 0 and 'restored byte-identical: true' after adding the two sources",
+        "Current progress.json history indices 81 and 82 (0-based) both carry a valid source field; the two duplicate NAV-freeze records were deduplicated to one, and node scripts/progress.mjs --no-open now exits 0 (evidence/audit-current-progress.txt)"
+      ],
+      "impact": "None remaining. Recorded because the audit package's exception clause ('或已归因为派发侧数据问题') applies and the fix is verified.",
+      "recommendation": "None.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-11",
+      "severity": "minor",
+      "category": "dispatch-registry",
+      "packages": ["DASH-HALL-NAV-001"],
+      "title": "Execution-model field was empty at dispatch; NAV refused to invent a model id",
+      "evidence": [
+        "NAV report §一: '任务包「执行模型」字段：未填写（派发时该字段为空）'",
+        "NAV report and receipt both declare the actual runtime as DeepSeek Harness / deepseek-flash, consistent with each other"
+      ],
+      "impact": "No evidence-integrity issue: report and receipt agree, and the audit package's 'report.md 声明执行模型且与 receipt.md 一致' condition is satisfied.",
+      "recommendation": "Architecture party back-fills the field in tracking.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-12",
+      "severity": "minor",
+      "category": "workspace-hygiene",
+      "packages": ["DASH-HALL-NAV-001"],
+      "title": "A malformed duplicate NAV handoff tree exists at docs/reference/handoffs/docs/reference/handoffs/...",
+      "evidence": [
+        "docs/reference/handoffs/docs/reference/handoffs/DASH-HALL-NAV-001/20261016-hallnav-nav001/evidence/ contains browser-assertions.json, browser-assertions.md and 8 screenshots",
+        "All 8 screenshots are byte-different from the canonical copies under docs/reference/handoffs/DASH-HALL-NAV-001/20261016-hallnav-nav001/evidence/screenshots/ (e.g. ops-1920x1080-cruise-on.png flat=41951277B49B vs nested=B218B7FB036B)"
+      ],
+      "impact": "A stray earlier-run evidence set sits on a self-referential path. It does not affect the canonical delivery (whose 60/60 assertions and 8 screenshots are self-consistent), but it can confuse later evidence indexing.",
+      "recommendation": "Architecture party quarantines or removes the stray tree and records the earlier run as superseded.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-13",
+      "severity": "minor",
+      "category": "disclosed-limitation",
+      "packages": ["DASH-HALL-CRUISE-001", "DASH-HALL-ROOMS-001"],
+      "title": "401 SWITCH_CONTEXT_EXPIRED end-to-end wiring at the App layer remains an open registered to-do",
+      "evidence": [
+        "CRUISE architectural reception §四.1: 'App 层 401 装配登记为真实接入切片的待办关注项'",
+        "ROOMS report §七.3 confirms the same limitation",
+        "Current HallCruiseContainer.vue L75-79 implements only the engine primitive (stop/reset/emit)"
+      ],
+      "impact": "CRUISE-003's 401 clause is satisfied at the engine-primitive level only, not end-to-end. This was disclosed and accepted by the architecture party at reception; it is not an implementation defect.",
+      "recommendation": "Track against the real-integration slice (tied to OPEN-02/03).",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-14",
+      "severity": "minor",
+      "category": "delivery-hygiene",
+      "packages": ["DASH-HALL-CRUISE-001"],
+      "title": "CRUISE-001 run 20261016-204221 is a blocked pre-check receipt whose stated premise (no remaining scope) is correct",
+      "evidence": [
+        "receipt.md B1-B6 list hash drift, prior delivery, superseded CRUISE-004 premise, and a concurrent DASH-UI-DEBT-001 write",
+        "This audit confirms B4 (run 20261016-103240 delivered and accepted) and B5 (four placeholder slots taken over by ROOMS/GEO/PROFILE)"
+      ],
+      "impact": "None. Recorded so the blocked receipt is not mistaken for a failed implementation of this slice.",
+      "recommendation": "Architecture party closes the blocked run per its own §十一 request.",
+      "affectsVerdict": false
+    },
+    {
+      "id": "F-15",
+      "severity": "minor",
+      "category": "scheduling",
+      "packages": ["DASH-DEMO-BPREM-001", "DASH-HALL-GEO-001", "DASH-HALL-PROFILE-001"],
+      "title": "BPREM ran concurrently with GEO and PROFILE despite its task package mandating serial scheduling",
+      "evidence": [
+        "DASH-DEMO-BPREM-001.md first paragraph: '排程：ROOMS 之后、GEO 之前串行（与 GEO/PROFILE/DEBT 共享或锚定彼此基线文件，禁止并行）'",
+        "GEO inputs.json generatedBy records '受控并行模式——与在途 DASH-DEMO-BPREM-001 编辑面零交集'",
+        "progress.json history[79] documents the controlled-parallel dispatch decision",
+        "Consequences are visible as F-05 (GEO red gates) and F-06 (BPREM red gates)"
+      ],
+      "impact": "The architecture party knowingly overrode the package's serial constraint and documented why (zero edit-scope intersection). Both packages disclosed the resulting cross-contamination honestly. The cost was two malformed/red gate logs, not behavioural defects.",
+      "recommendation": "When a package's own text forbids parallelism, the dispatch record should amend that text rather than proceed under a contradicting note.",
+      "affectsVerdict": false
+    }
+  ],
+  "upgradeRecommendation": {
+    "immediately": ["DASH-HALL-ROOMS-001 (001~004)", "DASH-HALL-NAV-001 (001~006)"],
+    "afterArchitectureRuling": [
+      "DASH-HALL-CRUISE-001 (001~006) — resolve F-02, F-01, F-09",
+      "DASH-HALL-GEO-001 (001~004) — close F-05 by corroboration or re-run log",
+      "DASH-HALL-PROFILE-001 (001~005) — rule on F-08 browser limitation for 003/005",
+      "DASH-DEMO-BPREM-001 (001~004) — rule on F-08 and F-06",
+      "DASH-UI-DEBT-001 (001~004) — back-fill F-03 tracking, then upgrade"
+    ],
+    "requiresFixAndReaudit": []
+  },
+  "auditLimitations": [
+    "Sampling only: 14 of 27 in-scope items were individually spot-checked, per the simplification directive and the audit package §三.3. Remaining items were covered only at package level (gate logs, edit-scope, browser inventory).",
+    "Browser automation was not re-run (audit package §3.4). Screenshot and assertion inventories were compared against report claims; image content was not visually inspected (standing rule agent-handoff.md §8).",
+    "The current-tree four-gate run is corroborating evidence for a point-in-time delta, not a re-verification of each package's delivery-time gate.",
+    "Cloud-side BPREM --purge/--apply was not executed (requires tunnel and credentials; credentials are never stored). Only local dry-run/purge artifacts were inspected."
+  ]
+}

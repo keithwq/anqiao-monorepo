@@ -1,0 +1,357 @@
+{
+  "base": "http://127.0.0.1:5191",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "generatedAt": "2026-10-13T16:59:45.711Z",
+  "visualReview": "not-performed; screenshots captured for human review only",
+  "summary": {
+    "total": 36,
+    "pass": 36,
+    "fail": 0
+  },
+  "shots": [
+    "screenshot-01-hall-operations-1920x1080.png",
+    "screenshot-02-hall-device-1920x1080.png",
+    "screenshot-20-lifecycle-panel.png",
+    "screenshot-03-hall-switch-1920x1080.png",
+    "screenshot-03b-hall-switch-invalid-1920x1080.png",
+    "screenshot-04-nurse-station-1920x1080.png",
+    "screenshot-05-states-ops-loading.png",
+    "screenshot-14-states-nurse-loading.png",
+    "screenshot-06-states-ops-empty.png",
+    "screenshot-07-states-ops-invalid-data.png",
+    "screenshot-08-states-ops-error.png",
+    "screenshot-09-states-ops-expired.png",
+    "screenshot-11-states-device-error.png",
+    "screenshot-13-states-device-small-sample.png",
+    "screenshot-12-states-device-not-connected.png",
+    "screenshot-21-states-nurse-not-connected.png",
+    "screenshot-19-states-nurse-error-503.png",
+    "screenshot-15-states-nurse-vacant.png",
+    "screenshot-17-states-nurse-unbound.png",
+    "screenshot-16-states-nurse-expired.png",
+    "screenshot-18-states-nurse-alert.png",
+    "screenshot-10-states-ops-not-connected.png",
+    "screenshot-22-f02-bed-not-found.png",
+    "screenshot-24-hall-operations-1280x720.png",
+    "screenshot-25-hall-device-1280x720.png"
+  ],
+  "checks": [
+    {
+      "id": "RESKIN-001.ops-rendered",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "bg": "rgb(7, 13, 28)",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ]
+      }
+    },
+    {
+      "id": "RESKIN-001.ops-token-bg",
+      "ok": true,
+      "detail": {
+        "bg": "rgb(7, 13, 28)"
+      }
+    },
+    {
+      "id": "OPEN-15.panel-present",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "OPEN-15.new-labels",
+      "ok": true,
+      "detail": {
+        "missingNew": []
+      }
+    },
+    {
+      "id": "OPEN-15.no-old-labels",
+      "ok": true,
+      "detail": {
+        "oldHits": [],
+        "enumHits": []
+      }
+    },
+    {
+      "id": "OPEN-15.numbers",
+      "ok": true,
+      "detail": {
+        "has90": true,
+        "has833": true,
+        "has324": true
+      }
+    },
+    {
+      "id": "RESKIN-001.device-rendered",
+      "ok": true,
+      "detail": {
+        "status": 200
+      }
+    },
+    {
+      "id": "RESKIN-001.switch-modal",
+      "ok": true,
+      "detail": {
+        "title": " 切换数据维度 "
+      }
+    },
+    {
+      "id": "REGRESSION.switch-invalid-ui",
+      "ok": true,
+      "detail": {
+        "clicked": true,
+        "snippet": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 00:59:16\n有效期至 01:04:16\n演示数据\n真实数据\n当前：机构运营\n切换数据维度\n\n目标维度：【核心设备】 · 请输入机构专用切换密码\n\n●\n●\n●\n●\n●\n●\n●\n●\n●\n●\n●\n●\n●\n●\n密码不回显明文 · 提交前不请求目标维度数据\n尝试过多，294 秒后可重试\n1\n2\n3\n4\n5\n6\n7\n8\n9\n清除\n0\n删除\n密码错误次数超限（5次/5分钟），已触发限流锁定\n取消\n确认切换\n错误 5 次锁定 5 分钟 · 切换上下文 120 分钟有效\n密码由机构管理员配置 · 不扩大业务权限\n0-9\nEnter\nEsc\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n24人\n占床位 60.0%\n趋势口径待冻结（OPEN-0"
+      }
+    },
+    {
+      "id": "RESKIN-002.nurse-rendered",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "consoleErrors": [],
+        "metrics": {
+          "rowHeight": "60px",
+          "minHeight": "60px",
+          "bg": "rgb(7, 13, 28)"
+        }
+      }
+    },
+    {
+      "id": "RESKIN-002.row-height-60",
+      "ok": true,
+      "detail": {
+        "rowHeight": "60px",
+        "minHeight": "60px",
+        "bg": "rgb(7, 13, 28)"
+      }
+    },
+    {
+      "id": "RESKIN-004.loading.screenshot-05-states-ops-loading.png",
+      "ok": true,
+      "detail": {
+        "skeleton": 4,
+        "head": "机构运营概览 — · INSTITUTION OPERATIONS 【演示模式】 加载中 快照时间 — 有效期至 — 演示数据 真实数据 当前：机构运营 正在加载大厅运营快照... 已清除上一来源数字，正在拉取最新快照 只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作 验证场景： 标准演示 (40/2"
+      }
+    },
+    {
+      "id": "RESKIN-004.loading.screenshot-14-states-nurse-loading.png",
+      "ok": true,
+      "detail": {
+        "skeleton": 1,
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:20 护 演示护士 登出 床位列表 0 / 0 床 全部 有告警 0 无数据 0 有观察 无数据 离线 告警 空床 未选中床位 请从左侧床位列表中选择床位以进入对象观察工作区 供数服务：正常 | 路径：护士台 Phase 1（NA-001~0"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-06-states-ops-empty.png",
+      "ok": true,
+      "detail": {
+        "label": "零床位空态",
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-06-states-ops-empty.png",
+      "ok": true,
+      "detail": {
+        "pattern": "暂无|0",
+        "consoleErrors": [],
+        "head": "机构运营概览 示例养老机构 · INSTITUTION OPERATIONS 【演示模式】 零床位空态 快照时间 2026-10-14 00:59:21 有效期至 01:04:21 演示数据 真实数据 当前：机构运营 当前机构床位总数为 0，系统处于零床位空态，入住率不计算。 总床位 已验收切片 0张 全院合计口径 — 无环比口径 在住 已验收切片 0人 占床位 — 趋势口径待冻结（OPEN-07） 空闲 已验收切片 0张 可安排入住 接待可用 预约保留 已验收切片 0张 7 日内预计入住 占位锁定期 床位构成 同一快照 2026-10-14 00:59"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-07-states-ops-invalid-data.png",
+      "ok": true,
+      "detail": {
+        "label": "校验失败",
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-07-states-ops-invalid-data.png",
+      "ok": true,
+      "detail": {
+        "pattern": "校验|不一致|失败",
+        "consoleErrors": [],
+        "head": "机构运营概览 — · INSTITUTION OPERATIONS 【演示模式】 数据校验未通过 快照时间 — 有效期至 — 演示数据 真实数据 当前：机构运营 数据校验未通过 (invalid-data) 上游返回数据不符合 hall-ops/1 契约（如床位守恒校验 occupied + vacant + reserved ≠ totalBeds 或字段缺失）。 已执行熔断清理：清空全部数字，禁止把坏数据当做有效数字展示。 只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作 验证场景： 标准演示"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-08-states-ops-error.png",
+      "ok": true,
+      "detail": {
+        "label": "网络错误",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        ]
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-08-states-ops-error.png",
+      "ok": true,
+      "detail": {
+        "pattern": "失败|错误|不可用",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        ],
+        "head": "机构运营概览 — · INSTITUTION OPERATIONS 【演示模式】 请求异常 快照时间 — 有效期至 — 演示数据 真实数据 当前：机构运营 快照获取异常 (error) 上游服务不可用或网络异常。上一来源数字已清除，请点击上方“刷新”重试。 只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作 验证场景： 标准演示 (40/24/12/4) 零床位空态 (0/0/0/0) 过期快照 校验失败 (和≠总数) 网络错误"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-09-states-ops-expired.png",
+      "ok": true,
+      "detail": {
+        "label": "过期快照",
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-09-states-ops-expired.png",
+      "ok": true,
+      "detail": {
+        "pattern": "过期",
+        "consoleErrors": [],
+        "head": "机构运营概览 示例养老机构 · INSTITUTION OPERATIONS 【演示模式】 快照已过期 快照时间 2026-10-14 00:49:27 已过期 演示数据 真实数据 当前：机构运营 注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。 总床位 已验收切片 40张 全院合计口径 — 无环比口径 在住 已验收切片 24人 占床位 60.0% 趋势口径待冻结（OPEN-07） 空闲 已验收切片 12张 可安排入住 接待可用 预约保留 已验收切片 4张 7 日内预计入住 占位锁定期 床位构成 同"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-11-states-device-error.png",
+      "ok": true,
+      "detail": {
+        "label": "模拟供数故障",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        ]
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-11-states-device-error.png",
+      "ok": true,
+      "detail": {
+        "pattern": "失败|503|错误",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        ],
+        "head": "核心设备维度 凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE 【演示模式】 加载失败 快照时间 — 有效期至 — 当前：核心设备 数据加载失败 数据加载失败（后台供数不可用或服务异常 HTTP 503） 按大厅安全契约：不回退至旧快照伪装当前值，保持设备维度错误提示。 重试正常供数 只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断） 验证场景： 正常演示供数 (13台/9采样) 模拟供数故障 (HTTP 503) 小样本保护示例"
+      }
+    },
+    {
+      "id": "RESKIN-004.click.screenshot-13-states-device-small-sample.png",
+      "ok": true,
+      "detail": {
+        "label": "小样本保护示例",
+        "consoleErrors": []
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-13-states-device-small-sample.png",
+      "ok": true,
+      "detail": {
+        "pattern": "人数不足",
+        "consoleErrors": [],
+        "head": "核心设备维度 凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE 【演示模式】 供数正常 快照时间 2026-10-14 00:59:30 有效期至 01:04:30 当前：核心设备 设备覆盖率 口径已冻结 · 已验收 90.0%% 有效采样 9 / 已绑定 10 分母=verified+sampling+suspended 设备在线率 口径已冻结 83.3%% 在线 10 / 应在线 12 5 分钟心跳窗口 当日采样 口径已冻结 · 已验收 324次 平均间隔 8.5 分钟 数据缺失 1 台（>30min） 待处置告警 口径"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-12-states-device-not-connected.png",
+      "ok": true,
+      "detail": {
+        "pattern": "真实数据未接入|未接入",
+        "consoleErrors": [],
+        "head": "核心设备维度 未连接机构 · CORE DEVICE PERSPECTIVE 【真实模式 (未接入)】 未接入 快照时间 — 有效期至 — 当前：核心设备 真实数据未接入 当前切片严格隔离真实与演示来源。真实后台 MySQL 聚合与鉴权接口尚未连接，真实供数不返回任何示例或虚构数字。 后续将通过共同后台授权聚合接口接入，前端绝不以演示数据兜底。 只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断） 验证场景： 正常演示供数 (13台/9采样) 模拟供数故障 (HTTP 503) 小样"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-21-states-nurse-not-connected.png",
+      "ok": true,
+      "detail": {
+        "pattern": "未接入|503|失败",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        ],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:34 护 演示护士 登出 数据加载失败 真实数据来源未接入 (REAL_SOURCE_NOT_CONNECTED) 后台供数服务中断或不可用，请检查本地供数 API（npm run dev:api） 重试连接 供数服务：异常中断 | 路径：护士台 Phase 1（NA-001~003 只读） | 数据空间：演示（SIM） 系统时间 2026-10-14 00:59:34 · 刷新不重置选中上下文"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-19-states-nurse-error-503.png",
+      "ok": true,
+      "detail": {
+        "pattern": "失败|503|不可用",
+        "consoleErrors": [
+          "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+        ],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:35 护 演示护士 登出 数据加载失败 数据加载失败 (SERVICE_UNAVAILABLE) 后台供数服务中断或不可用，请检查本地供数 API（npm run dev:api） 重试连接 供数服务：异常中断 | 路径：护士台 Phase 1（NA-001~003 只读） | 数据空间：演示（SIM） 系统时间 2026-10-14 00:59:35 · 刷新不重置选中上下文"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-15-states-nurse-vacant.png",
+      "ok": true,
+      "detail": {
+        "pattern": "空床",
+        "consoleErrors": [],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:36 护 演示护士 登出 床位列表 21 / 21 床 全部 有告警 3 无数据 4 201 李XX 有观察 202 王XX 无数据 203 张XX 无数据 204 赵XX 告警 1 205 钱XX 告警 1 206 孙XX 有观察 207 周XX 有观察 208 吴XX 有观察 209 郑XX 有观察 210 空床 空 211 冯XX 有观察 212 陈XX 有观察 213 褚XX 有观察 214 卫XX 有观察 215 蒋XX 有观察"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-17-states-nurse-unbound.png",
+      "ok": true,
+      "detail": {
+        "pattern": "未绑定",
+        "consoleErrors": [],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:37 护 演示护士 登出 床位列表 21 / 21 床 全部 有告警 3 无数据 4 201 李XX 有观察 202 王XX 无数据 203 张XX 无数据 204 赵XX 告警 1 205 钱XX 告警 1 206 孙XX 有观察 207 周XX 有观察 208 吴XX 有观察 209 郑XX 有观察 210 空床 空 211 冯XX 有观察 212 陈XX 有观察 213 褚XX 有观察 214 卫XX 有观察 215 蒋XX 有观察"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-16-states-nurse-expired.png",
+      "ok": true,
+      "detail": {
+        "pattern": "过期|暂停",
+        "consoleErrors": [],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:38 护 演示护士 登出 床位列表 21 / 21 床 全部 有告警 3 无数据 4 201 李XX 有观察 202 王XX 无数据 203 张XX 无数据 204 赵XX 告警 1 205 钱XX 告警 1 206 孙XX 有观察 207 周XX 有观察 208 吴XX 有观察 209 郑XX 有观察 210 空床 空 211 冯XX 有观察 212 陈XX 有观察 213 褚XX 有观察 214 卫XX 有观察 215 蒋XX 有观察"
+      }
+    },
+    {
+      "id": "RESKIN-004.text.screenshot-18-states-nurse-alert.png",
+      "ok": true,
+      "detail": {
+        "pattern": "心率|告警|偏高",
+        "consoleErrors": [],
+        "head": "护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-14 00:59:39 护 演示护士 登出 床位列表 21 / 21 床 全部 有告警 3 无数据 4 201 李XX 有观察 202 王XX 无数据 203 张XX 无数据 204 赵XX 告警 1 205 钱XX 告警 1 206 孙XX 有观察 207 周XX 有观察 208 吴XX 有观察 209 郑XX 有观察 210 空床 空 211 冯XX 有观察 212 陈XX 有观察 213 褚XX 有观察 214 卫XX 有观察 215 蒋XX 有观察"
+      }
+    },
+    {
+      "id": "RESKIN-004.ops-real-toggle",
+      "ok": true,
+      "detail": {
+        "clicked": true
+      }
+    },
+    {
+      "id": "RESKIN-005.F02",
+      "ok": true,
+      "detail": {
+        "selected": 0,
+        "consoleErrors": [],
+        "hasCopy": true
+      }
+    },
+    {
+      "id": "RESKIN-001.scale.screenshot-24-hall-operations-1280x720.png",
+      "ok": true,
+      "detail": {
+        "scale": "matrix(0.666667, 0, 0, 0.666667, 0, 0)"
+      }
+    },
+    {
+      "id": "RESKIN-001.scale.screenshot-25-hall-device-1280x720.png",
+      "ok": true,
+      "detail": {
+        "scale": "matrix(0.666667, 0, 0, 0.666667, 0, 0)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE1-AUDIT-001.md",
+  "specPath": "docs/spec/nurse-station-phase1.md",
+  "specVersion": "DASH-NURSE-PHASE1-2026-01-15-v1.0",
+  "specVersionNote": "原值为缩写 \"v1.0\"，2026-10-13 由架构方按冻结版本全名补正；checks[].evidence 原为 run 目录相对路径，同日统一补正为项目根相对路径（追踪层元数据补正，不改变任何审计结论与证据文件本体；见 reviews/DASH-NURSE-PHASE1-001-final-acceptance.md LIMIT-003）",
+  "implementationSession": "gemini-3.8-flash-20261013-140000",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/input-manifest.json",
+  "report": "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/audit-report.md",
+  "findings": "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/findings.json",
+  "auditModel": "GLM-5.3 (High档)",
+  "checks": [
+    {
+      "id": "DASH-NURSE-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-bed-list.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-probe-results.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-001.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-patient-detail.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-002.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations-P004.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations-P005.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-003.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations-P002.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-004.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations-P003.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-005.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-006",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-bed-list-error.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-observations-error.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-outage.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-006.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-007",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-bed-list-real.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/counterexample-results.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-007.png"
+      ]
+    },
+    {
+      "id": "DASH-NURSE-008",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-bed-list.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/http-patient-unknown.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/raw/browser-probe-results-main.json",
+        "docs/reference/audits/DASH-NURSE-PHASE1-AUDIT-001/20261013-160101-glm-5.3-high-independent-audit/evidence/screenshots/nurse-008.png"
+      ]
+    }
+  ],
+  "coverage": {
+    "total": 8,
+    "closed": 8,
+    "open": 0,
+    "probe_error": 0
+  },
+  "findingsSummary": {
+    "total": 3,
+    "blocking": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "signOffRecommendation": "independently-accepted",
+  "note": "签收建议仅供参考，最终验收状态升级由架构方按 delivery-evidence.md 裁决。3 项轻微问题（F-01~F-03）不阻断八项验收，交回架构方裁定。"
+}

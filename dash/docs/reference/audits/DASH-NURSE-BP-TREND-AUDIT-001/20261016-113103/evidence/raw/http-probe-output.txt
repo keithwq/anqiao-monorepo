@@ -1,0 +1,26 @@
+[
+  {
+    "range": "6h",
+    "status": 200,
+    "points": 12,
+    "hasBP": true
+  },
+  {
+    "range": "24h",
+    "status": 200,
+    "points": 48,
+    "hasBP": true
+  },
+  {
+    "range": "72h",
+    "status": 200,
+    "points": 144,
+    "hasBP": true
+  },
+  {
+    "realStatus": 503,
+    "realKind": "not-connected",
+    "realCode": "REAL_SOURCE_NOT_CONNECTED",
+    "hasPoints": false
+  }
+]

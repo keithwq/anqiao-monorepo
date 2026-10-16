@@ -1,0 +1,42 @@
+COMMAND: pwsh -File docs/reference/handoffs/DASH-UI-SIGNAL-RAIL-001/20261015-213904/evidence/scripts/pixel-check.ps1
+TIMESTAMP: 2026-10-16 11:46:22
+TOLERANCE: +/-40 per channel (dot 6px 中心纯色，抗锯齿边缘不采样)
+--- RESULTS ---
+[PASS] image-valid:layout-1280x720.png :: size=1280x720 lumaRange=0.897 mean=0.131
+[PASS] image-valid:layout-1366x768.png :: size=1366x768 lumaRange=0.895 mean=0.131
+[PASS] image-valid:layout-1536x864.png :: size=1536x864 lumaRange=0.895 mean=0.133
+[PASS] image-valid:layout-1920x1080.png :: size=1920x1080 lumaRange=0.895 mean=0.132
+[PASS] image-valid:layout-800x600.png :: size=800x600 lumaRange=0.895 mean=0.115
+[PASS] image-valid:mobile-360x640.png :: size=360x640 lumaRange=0.895 mean=0.127
+[PASS] image-valid:mobile-390x844.png :: size=390x844 lumaRange=0.895 mean=0.123
+[PASS] image-valid:signal-empty-1280x720.png :: size=1280x720 lumaRange=0.895 mean=0.127
+[PASS] image-valid:signal-empty-1920x1080.png :: size=1920x1080 lumaRange=0.895 mean=0.127
+[PASS] image-valid:signal-error-1280x720.png :: size=1280x720 lumaRange=0.893 mean=0.089
+[PASS] image-valid:signal-error-1920x1080.png :: size=1920x1080 lumaRange=0.893 mean=0.087
+[PASS] image-valid:signal-expired-1280x720.png :: size=1280x720 lumaRange=0.895 mean=0.134
+[PASS] image-valid:signal-expired-1920x1080.png :: size=1920x1080 lumaRange=0.895 mean=0.132
+[PASS] image-valid:signal-invalid-data-1280x720.png :: size=1280x720 lumaRange=0.893 mean=0.089
+[PASS] image-valid:signal-invalid-data-1920x1080.png :: size=1920x1080 lumaRange=0.893 mean=0.087
+[PASS] image-valid:signal-loading-1280x720.png :: size=1280x720 lumaRange=0.893 mean=0.088
+[PASS] image-valid:signal-loading-1920x1080.png :: size=1920x1080 lumaRange=0.875 mean=0.086
+[PASS] image-valid:signal-not-connected-1280x720.png :: size=1280x720 lumaRange=0.893 mean=0.088
+[PASS] image-valid:signal-not-connected-1920x1080.png :: size=1920x1080 lumaRange=0.844 mean=0.087
+[PASS] image-valid:signal-ready-1280x720.png :: size=1280x720 lumaRange=0.897 mean=0.131
+[PASS] image-valid:signal-ready-1920x1080.png :: size=1920x1080 lumaRange=0.895 mean=0.131
+[PASS] dot:ready:t-warn:演示空间隔离 :: sampled=RGB(255,180,84) expected=RGB(255,180,84) delta=(0,0,0) @259,111 in screenshots/signal-ready-1920x1080.png
+[PASS] dot:ready:t-ok:数据校验通过 :: sampled=RGB(46,230,168) expected=RGB(46,230,168) delta=(0,0,0) @359,111 in screenshots/signal-ready-1920x1080.png
+[PASS] dot:ready:t-ok:窗口有效 :: sampled=RGB(46,230,168) expected=RGB(46,230,168) delta=(0,0,0) @460,111 in screenshots/signal-ready-1920x1080.png
+[PASS] dot:expired:t-warn:演示空间隔离 :: sampled=RGB(255,180,84) expected=RGB(255,180,84) delta=(0,0,0) @259,111 in screenshots/signal-expired-1920x1080.png
+[PASS] dot:expired:t-ok:数据校验通过 :: sampled=RGB(46,230,168) expected=RGB(46,230,168) delta=(0,0,0) @359,111 in screenshots/signal-expired-1920x1080.png
+[PASS] dot:expired:t-warn:窗口已过期 :: sampled=RGB(255,180,84) expected=RGB(255,180,84) delta=(0,0,0) @460,111 in screenshots/signal-expired-1920x1080.png
+[PASS] dot:invalid-data:t-warn:演示空间隔离 :: sampled=RGB(255,180,84) expected=RGB(255,180,84) delta=(0,0,0) @259,111 in screenshots/signal-invalid-data-1920x1080.png
+[PASS] dot:invalid-data:t-danger:数据校验失败 :: sampled=RGB(255,92,116) expected=RGB(255,92,116) delta=(0,0,0) @359,111 in screenshots/signal-invalid-data-1920x1080.png
+[PASS] dot:invalid-data:t-danger:窗口无效 :: sampled=RGB(255,92,116) expected=RGB(255,92,116) delta=(0,0,0) @460,111 in screenshots/signal-invalid-data-1920x1080.png
+[PASS] dot:not-connected:t-mut:真实未接入 :: sampled=RGB(95,114,143) expected=RGB(95,114,143) delta=(0,0,0) @259,111 in screenshots/signal-not-connected-1920x1080.png
+[PASS] dot:not-connected:t-mut:未校验 :: sampled=RGB(95,114,143) expected=RGB(95,114,143) delta=(0,0,0) @347,111 in screenshots/signal-not-connected-1920x1080.png
+[PASS] dot:not-connected:t-mut:窗口未接入 :: sampled=RGB(95,114,143) expected=RGB(95,114,143) delta=(0,0,0) @410,111 in screenshots/signal-not-connected-1920x1080.png
+[PASS] dot:error:t-mut:来源未知 :: sampled=RGB(95,114,143) expected=RGB(95,114,143) delta=(0,0,0) @259,111 in screenshots/signal-error-1920x1080.png
+[PASS] dot:error:t-danger:供数故障 :: sampled=RGB(255,92,116) expected=RGB(255,92,116) delta=(0,0,0) @334,111 in screenshots/signal-error-1920x1080.png
+[PASS] dot:error:t-danger:窗口失效 :: sampled=RGB(255,92,116) expected=RGB(255,92,116) delta=(0,0,0) @410,111 in screenshots/signal-error-1920x1080.png
+--- CONCLUSION ---
+pixel-check: 36/36 passed; failures=none

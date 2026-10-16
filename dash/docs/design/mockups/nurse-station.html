@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>设计稿 · 护士台 · 浅色作业区 · 1920×1080</title>
+<style>
+  :root{
+    --lt-bg:#EEF2F7; --lt-panel:#FFFFFF; --lt-line:#D8E1EE;
+    --lt-ink:#13233B; --lt-ink-2:#4E617D; --lt-ink-3:#8BA0BD;
+    --lt-primary:#2F6FED; --lt-primary-soft:#EAF1FE; --lt-teal:#0891B2;
+    --lt-ok:#16A34A; --lt-ok-soft:#E8F7EE; --lt-warn:#D97706; --lt-warn-soft:#FEF3E2;
+    --lt-danger:#DC2626; --lt-danger-soft:#FDECEC; --lt-gray:#94A3B8; --lt-topbar:#12315E;
+    --font-zh:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-num:"Bahnschrift","DIN Alternate","Inter","PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:#403F3F;background:#DDE3EC;font-family:var(--font-zh);color:var(--lt-ink)}
+  .num{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  #stage{width:1920px;height:1080px;position:relative;overflow:hidden;transform-origin:top left;background:var(--lt-bg);display:flex;flex-direction:column}
+
+  /* ============ 顶栏 60px（frozen） ============ */
+  .topbar{height:60px;background:linear-gradient(90deg,#0E2748,var(--lt-topbar) 55%,#164174);
+    color:#EAF2FF;display:flex;align-items:center;justify-content:space-between;padding:0 20px 0 16px;flex:none}
+  .tb-l{display:flex;align-items:center;gap:12px}
+  .tb-logo{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);display:grid;place-items:center}
+  .tb-title{font-size:20px;font-weight:700}
+  .tb-sub{font-size:13px;color:#9FB6D8}
+  .tb-ctx{display:flex;align-items:center;gap:8px;margin-left:14px}
+  .tb-chip{height:30px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;font-size:13px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+  .tb-chip.demo{color:#FFD79A;border-color:rgba(255,180,84,.5);background:rgba(255,180,84,.12)}
+  .tb-r{display:flex;align-items:center;gap:10px}
+  .nurse{display:flex;align-items:center;gap:8px;font-size:14px}
+  .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#22D3EE);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+  .tb-btn{height:32px;padding:0 12px;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#CFE0F5;font-size:13px}
+  .tb-time{font-family:var(--font-num);color:#CFE0F5;font-size:14px}
+
+  /* ============ 主体 ============ */
+  .body{flex:1;display:flex;min-height:0}
+  /* 左：床位列表 320px（frozen） */
+  .bedlist-col{width:320px;flex:none;background:var(--lt-panel);border-right:1px solid var(--lt-line);display:flex;flex-direction:column}
+  .bl-head{padding:14px 14px 10px;border-bottom:1px solid var(--lt-line)}
+  .bl-title{display:flex;align-items:baseline;justify-content:space-between}
+  .bl-title b{font-size:16px}
+  .bl-title span{font-size:12.5px;color:var(--lt-ink-3)}
+  .bl-search{margin-top:10px;display:flex;align-items:center;gap:8px;height:36px;border:1px solid var(--lt-line);border-radius:8px;padding:0 10px;background:#F8FAFD;color:var(--lt-ink-3);font-size:13.5px}
+  .bl-filters{display:flex;gap:8px;margin-top:10px}
+  .fchip{height:28px;padding:0 12px;border-radius:14px;font-size:12.5px;border:1px solid var(--lt-line);color:var(--lt-ink-2);display:flex;align-items:center;gap:6px;background:#fff}
+  .fchip.on{background:var(--lt-primary-soft);border-color:var(--lt-primary);color:var(--lt-primary);font-weight:600}
+  .fchip .n{font-family:var(--font-num);font-weight:700}
+  .bl-scroll{flex:1;overflow:hidden;padding:8px 8px 8px 0;position:relative}
+  .bl-scroll::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0),#FFFFFF 82%)}
+  .bedrow{position:relative;height:60px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;border-radius:0 10px 10px 0;cursor:pointer;border:1px solid transparent}
+  .bedrow:hover{background:#F5F8FC}
+  .bedrow.sel{background:var(--lt-primary-soft);border-color:#C7D9FB}
+  .bedrow.sel::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--lt-primary)}
+  .bedno{font-size:16px;font-weight:700;width:52px}
+  .bedname{font-size:14px;color:var(--lt-ink-2);flex:1}
+  .bedrow.empty .bedno{color:var(--lt-ink-3)} .bedrow.empty .bedname{color:var(--lt-ink-3)}
+  .st{display:flex;align-items:center;gap:5px;font-size:12px}
+  .sd{width:9px;height:9px;border-radius:50%}
+  .sd.ok{background:var(--lt-ok)} .sd.warn{background:var(--lt-warn)} .sd.danger{background:var(--lt-danger)} .sd.gray{background:var(--lt-gray)}
+  .sd.hollow{background:#fff;border:1.5px solid var(--lt-gray)}
+  .alertpill{min-width:18px;height:18px;border-radius:9px;background:var(--lt-danger);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px;font-family:var(--font-num)}
+  .bl-legend{padding:10px 14px;border-top:1px solid var(--lt-line);display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--lt-ink-3)}
+
+  /* 右：工作区 */
+  .ws{flex:1;min-width:0;padding:20px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+
+  .pcard{background:var(--lt-panel);border:1px solid var(--lt-line);border-radius:8px}
+  .phead{display:flex;align-items:center;gap:16px;padding:16px 20px}
+  .pavatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#EAF1FE,#D8E6FD);border:1px solid #C7D9FB;display:grid;place-items:center;flex:none}
+  .pname{font-size:22px;font-weight:800}
+  .ptags{display:flex;gap:8px;flex-wrap:wrap}
+  .ptag{height:24px;display:flex;align-items:center;padding:0 9px;border-radius:5px;font-size:12.5px;border:1px solid var(--lt-line);color:var(--lt-ink-2);background:#F8FAFD}
+  .ptag.bed{background:var(--lt-primary-soft);border-color:#C7D9FB;color:var(--lt-primary);font-weight:700}
+  .ptag.lvl{background:#F3EEFA;border-color:#DCCBF0;color:#7C4DBE;font-weight:600}
+  .pmeta{margin-top:6px;font-size:12.5px;color:var(--lt-ink-3)}
+  .pmeta b{color:var(--lt-ink-2);font-weight:600}
+  .pdev{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--lt-ink-2);
+    border:1px solid #BFE6D2;background:var(--lt-ok-soft);border-radius:6px;padding:8px 12px}
+  .pdev .num{color:var(--lt-teal);font-weight:600}
+
+  /* 告警横幅 */
+  .banner{display:flex;align-items:center;gap:10px;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:600;
+    background:var(--lt-ok-soft);border:1px solid #BFE6D2;color:#137A3D}
+
+  /* 观察卡 */
+  .vital-wrap{background:var(--lt-panel);border:1px solid var(--lt-line);border-radius:8px;padding:16px 20px}
+  .vital-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .vital-head .t{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .stamp{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--lt-ink-3)}
+  .stamp b{color:var(--lt-teal);font-weight:600}
+  .fresh{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:600;
+    color:var(--lt-ok);background:var(--lt-ok-soft);border:1px solid #BFE6D2}
+  .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .vcard{border:1px solid var(--lt-line);border-radius:8px;padding:14px 18px;background:linear-gradient(180deg,#FBFDFF,#FFFFFF)}
+  .vcard .lb{font-size:13.5px;color:var(--lt-ink-2);display:flex;align-items:center;justify-content:space-between}
+  .vcard .vl{margin-top:8px;font-size:20px;font-weight:700;display:flex;align-items:baseline;gap:6px}
+  .vcard .vl .u{font-size:13px;color:var(--lt-ink-3);font-weight:500}
+  .vcard .rf{margin-top:8px;font-size:12px;color:var(--lt-ink-3)}
+  .vcard.normal{border-left:3px solid var(--lt-teal)}
+
+  /* 工作流动作 */
+  .wf-title{font-size:14px;font-weight:700;color:var(--lt-ink-2);margin-top:2px}
+  .wrow{display:flex;gap:10px;flex-wrap:wrap}
+  .wbtn{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--lt-line);
+    background:#F8FAFD;color:var(--lt-ink-3);font-size:13.5px;cursor:not-allowed}
+  .wbtn .lock{font-size:12px}
+  .wbtn b{color:var(--lt-ink-3);font-weight:600}
+  .wbtn .na{font-size:11px;border:1px solid var(--lt-line);border-radius:4px;padding:1px 5px;color:var(--lt-ink-3)}
+
+  /* Phase2 预告区 */
+  .phase2{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1}
+  .ph2{background:#F8FAFD;border:1px dashed #C3D0E2;border-radius:8px;padding:16px 18px;color:var(--lt-ink-3);overflow:hidden}
+  .ph2 .h{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:700;color:var(--lt-ink-2)}
+  .ph2 .h .tag{font-size:11px;font-weight:600;border:1px solid #C3D0E2;border-radius:4px;padding:2px 7px;color:var(--lt-ink-3)}
+  .ph2 .d{margin-top:8px;font-size:12.5px;line-height:1.7}
+  .skl{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .skl i{display:block;height:12px;border-radius:6px;background:repeating-linear-gradient(45deg,#EDF2F9 0 8px,#F5F8FC 8px 16px)}
+
+  /* ============ 底栏 40px（frozen） ============ */
+  .statusbar{height:40px;flex:none;background:#fff;border-top:1px solid var(--lt-line);display:flex;align-items:center;
+    justify-content:space-between;padding:0 20px;font-size:12.5px;color:var(--lt-ink-3)}
+  .sb-l{display:flex;align-items:center;gap:16px}
+  .sb-ok{display:flex;align-items:center;gap:6px;color:var(--lt-ok);font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 顶栏 -->
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" stroke="#7FD8FF" stroke-width="1.5"/>
+          <path d="M7.5 12h2.4l1.2-3 1.9 6 1.2-3h2.3" stroke="#6EE7B7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="tb-title">护士台</span>
+      <span class="tb-sub">示例养老机构</span>
+      <div class="tb-ctx">
+        <span class="tb-chip">东区 / 2F</span>
+        <span class="tb-chip">白班 08:00–16:00</span>
+        <span class="tb-chip demo">演示模式</span>
+      </div>
+    </div>
+    <div class="tb-r">
+      <span class="tb-time num">2026-01-15 10:32:25</span>
+      <span class="nurse"><span class="avatar">护</span>演示护士</span>
+      <button class="tb-btn">登出</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- 左：床位列表 -->
+    <aside class="bedlist-col">
+      <div class="bl-head">
+        <div class="bl-title"><b>床位列表</b><span>21 / 21 床</span></div>
+        <div class="bl-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#8BA0BD" stroke-width="1.8"/><path d="M20 20l-3.8-3.8" stroke="#8BA0BD" stroke-width="1.8" stroke-linecap="round"/></svg>
+          搜索床位号或姓名…
+        </div>
+        <div class="bl-filters">
+          <span class="fchip on">全部</span>
+          <span class="fchip"><i style="width:8px;height:8px;border-radius:50%;background:var(--lt-danger)"></i>有告警 <span class="n">3</span></span>
+          <span class="fchip"><i style="width:8px;height:8px;border-radius:50%;background:var(--lt-warn)"></i>无数据 <span class="n">3</span></span>
+        </div>
+      </div>
+      <div class="bl-scroll">
+        <div class="bedrow sel"><span class="bedno num">201</span><span class="bedname">李XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">202</span><span class="bedname">王XX</span><span class="st"><i class="sd warn"></i><span style="color:var(--lt-ink-2)">无数据</span></span></div>
+        <div class="bedrow"><span class="bedno num">203</span><span class="bedname">张XX</span><span class="st"><i class="sd warn"></i><span style="color:var(--lt-ink-2)">无数据</span></span></div>
+        <div class="bedrow"><span class="bedno num">204</span><span class="bedname">赵XX</span><span class="st"><i class="sd danger"></i><span style="color:var(--lt-ink-2)">告警</span></span><span class="alertpill">1</span></div>
+        <div class="bedrow"><span class="bedno num">205</span><span class="bedname">钱XX</span><span class="st"><i class="sd danger"></i><span style="color:var(--lt-ink-2)">告警</span></span><span class="alertpill">1</span></div>
+        <div class="bedrow"><span class="bedno num">206</span><span class="bedname">孙XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">207</span><span class="bedname">周XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">208</span><span class="bedname">吴XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">209</span><span class="bedname">郑XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">210</span><span class="bedname">陈XX</span><span class="st"><i class="sd gray"></i><span style="color:var(--lt-ink-2)">离线</span></span></div>
+        <div class="bedrow empty"><span class="bedno num">211</span><span class="bedname">空床</span><span class="st"><i class="sd hollow"></i><span style="color:var(--lt-ink-3)">空</span></span></div>
+        <div class="bedrow"><span class="bedno num">212</span><span class="bedname">冯XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">213</span><span class="bedname">褚XX</span><span class="st"><i class="sd ok"></i><span style="color:var(--lt-ink-2)">有观察</span></span></div>
+        <div class="bedrow"><span class="bedno num">214</span><span class="bedname">卫XX</span><span class="st"><i class="sd danger"></i><span style="color:var(--lt-ink-2)">告警</span></span><span class="alertpill">1</span></div>
+      </div>
+      <div class="bl-legend">
+        <span><i class="sd ok" style="display:inline-block;vertical-align:-1px;margin-right:4px"></i>有观察</span>
+        <span><i class="sd warn" style="display:inline-block;vertical-align:-1px;margin-right:4px"></i>无数据</span>
+        <span><i class="sd gray" style="display:inline-block;vertical-align:-1px;margin-right:4px"></i>离线</span>
+        <span><i class="sd danger" style="display:inline-block;vertical-align:-1px;margin-right:4px"></i>告警</span>
+        <span><i class="sd hollow" style="display:inline-block;vertical-align:-1px;margin-right:4px"></i>空床</span>
+      </div>
+    </aside>
+
+    <!-- 右：工作区 -->
+    <section class="ws">
+      <!-- 对象头部 -->
+      <div class="pcard">
+        <div class="phead">
+          <div class="pavatar">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8.2" r="3.6" stroke="#2F6FED" stroke-width="1.6"/><path d="M5 19.5c1-3.4 3.7-5 7-5s6 1.6 7 5" stroke="#2F6FED" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="pname">李XX</span>
+              <div class="ptags">
+                <span class="ptag bed">201 床</span>
+                <span class="ptag lvl">二级护理</span>
+                <span class="ptag">女</span>
+                <span class="ptag num">78 岁</span>
+              </div>
+            </div>
+            <div class="pmeta">入住日期 <b>2024-03-15</b> · 所属 <b>东区 / 2F</b> · 对象 ID <b class="num">DEMO-P001</b> · 姓名已脱敏</div>
+          </div>
+          <div class="pdev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="7" y="3" width="10" height="18" rx="2.5" stroke="#0891B2" stroke-width="1.5"/><circle cx="12" cy="17.5" r="1.2" fill="#0891B2"/><path d="M10.5 6.5h3" stroke="#0891B2" stroke-width="1.5" stroke-linecap="round"/></svg>
+            守护仪 <span class="num">SIM-DEMO-001</span> · 有效采样中
+          </div>
+        </div>
+      </div>
+
+      <!-- 告警横幅 -->
+      <div class="banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="#137A3D" stroke-width="1.6"/><path d="M8.5 12.4l2.3 2.3 4.7-4.9" stroke="#137A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        暂无告警 · 体征监测与护理状态正常
+        <span style="margin-left:auto;font-weight:500;font-size:12.5px">告警队列见 Phase 2（NA-006）</span>
+      </div>
+
+      <!-- 当前观察 -->
+      <div class="vital-wrap">
+        <div class="vital-head">
+          <span class="t">当前健康守护仪观察 <span class="fresh">实时</span></span>
+          <span class="stamp">采样时间 <b class="num">2026-01-15 10:32:18</b> · 数据质量：正常</span>
+        </div>
+        <div class="vgrid">
+          <div class="vcard normal"><div class="lb">心率</div><div class="vl num">72<span class="u">bpm</span></div><div class="rf num">参考 60–100 bpm</div></div>
+          <div class="vcard normal"><div class="lb">血氧饱和度</div><div class="vl num">98<span class="u">%</span></div><div class="rf num">参考 ≥95%</div></div>
+          <div class="vcard normal"><div class="lb">体温</div><div class="vl num">36.5<span class="u">℃</span></div><div class="rf num">参考 36.0–37.5 ℃</div></div>
+          <div class="vcard normal"><div class="lb">血压</div><div class="vl num">120/80<span class="u">mmHg</span></div><div class="rf num">参考 90/60–140/90</div></div>
+        </div>
+      </div>
+
+      <!-- 工作流动作 -->
+      <div>
+        <div class="wf-title">护理工作流动作</div>
+        <div class="wrow" style="margin-top:8px">
+          <span class="wbtn"><b>查看待办任务</b><span class="na">NA-004</span><span class="lock">后续版本</span></span>
+          <span class="wbtn"><b>接单认领</b><span class="na">NA-005</span><span class="lock">后续版本</span></span>
+          <span class="wbtn"><b>确认告警</b><span class="na">NA-006</span><span class="lock">后续版本</span></span>
+          <span class="wbtn"><b>标记处置完成</b><span class="na">NA-007</span><span class="lock">后续版本</span></span>
+          <span class="wbtn"><b>历史观察回查</b><span class="na">NA-008</span><span class="lock">后续版本</span></span>
+        </div>
+      </div>
+
+      <!-- Phase2 预告 -->
+      <div class="phase2">
+        <div class="ph2">
+          <div class="h">本班待办队列 <span class="tag">Phase 2 · 待实施</span></div>
+          <div class="d">按时间排列的照护任务与告警待办；接单/确认/处置经后台校验与审计（DASH-NURSE-OP-001/002）。</div>
+          <div class="skl"><i></i><i style="width:82%"></i><i style="width:64%"></i><i style="width:76%"></i><i style="width:58%"></i><i style="width:70%"></i></div>
+        </div>
+        <div class="ph2">
+          <div class="h">历史观察趋势 <span class="tag">Phase 2 · 待实施</span></div>
+          <div class="d">对象个体体征时间线回查（NA-008）；不换床串档，按观察发生时的有效绑定归属（DASH-BIND-001）。</div>
+          <div class="skl"><i></i><i style="width:70%"></i><i style="width:88%"></i><i style="width:66%"></i><i style="width:80%"></i><i style="width:52%"></i></div>
+        </div>
+        <div class="ph2">
+          <div class="h">交班与记录 <span class="tag">首版非必交 · NA-009/010</span></div>
+          <div class="d">用户已裁定首版不含交班确认与护理记录填写；此位仅作规划提示，不进入首版验收范围。</div>
+          <div class="skl"><i></i><i style="width:60%"></i><i style="width:44%"></i><i style="width:72%"></i></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底栏 -->
+  <div class="statusbar">
+    <div class="sb-l">
+      <span class="sb-ok"><i class="sd ok" style="display:inline-block;width:8px;height:8px"></i>供数服务：正常</span>
+      <span>路径：护士台 Phase 1（NA-001~003 只读）</span>
+      <span>数据空间：演示（SIM）</span>
+    </div>
+    <span class="num">系统时间 10:32:25 · 刷新不重置选中上下文</span>
+  </div>
+
+</div>
+<script>
+  function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');
+    st.style.transform='scale('+s+')';document.body.style.width=1920*s+'px';document.body.style.height=1080*s+'px';}
+  addEventListener('resize',fit);fit();
+  document.body.style.margin='0';document.body.style.overflow='hidden';
+</script>
+</body>
+</html>

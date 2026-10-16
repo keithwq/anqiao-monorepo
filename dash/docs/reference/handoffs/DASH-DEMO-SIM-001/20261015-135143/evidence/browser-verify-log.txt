@@ -1,0 +1,9 @@
+PASS SIM-BV-1: 护士台 40 床列表渲染 :: bed-row=40, badge="40 / 40 床"
+PASS SIM-BV-2a: P001 24h 历史 48 点 :: points=48
+PASS SIM-BV-2b: 昼夜节律 夜间心率均值 < 晨间均值 −3 :: night=67.7 morning=78.0 (Δ=10.3)
+PASS SIM-BV-3: 当前观察卡与图表最新点逐字段一致 :: obs hr=74 spO2=97 t=36.6 bp=120/75 | latest hr=74 spO2=97 t=36.6 bp=120/75 time=2026-10-15T07:05:00.000Z
+PASS SIM-BV-3b: 页面工作区渲染当前观察文本 :: cardText(120)="护士台 凯健（苏州）养老院 东区 / 2F 白班 08:00–16:00 演示模式 2026-10-15 15:23:14 护 演示护士 登出 床位列表 40 / 40 床 全部 有告警 4 无数据 4 201 李XX 有观察 202 王X"
+PASS SIM-BV-4: 引擎住户趋势图 SVG 渲染 :: {"svgCount":5,"lineCount":5,"hasPath":true}
+PASS SIM-BV-5: 告警床位状态（引擎事件点亮或基线常量） :: alertBeds=4 (P004/P005/P018 夹具恒 3), total=40
+
+=== browser-verify: 7/7 passed, 0 failed ===

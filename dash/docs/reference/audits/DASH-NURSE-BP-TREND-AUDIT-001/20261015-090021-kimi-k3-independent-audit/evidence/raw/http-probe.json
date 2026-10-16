@@ -1,0 +1,155 @@
+{
+  "ranAt": "2026-10-15T01:04:12.862Z",
+  "base": "http://127.0.0.1:59054",
+  "passed": 10,
+  "total": 10,
+  "failed": [],
+  "checks": [
+    {
+      "id": "BP-6h",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 12,
+        "desc": true,
+        "bp": 12,
+        "range": "6h"
+      }
+    },
+    {
+      "id": "BP-24h",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 48,
+        "desc": true,
+        "bp": 48,
+        "range": "24h"
+      }
+    },
+    {
+      "id": "BP-72h",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 144,
+        "desc": true,
+        "bp": 144,
+        "range": "72h"
+      }
+    },
+    {
+      "id": "HIST-default",
+      "pass": true,
+      "detail": {
+        "6h": {
+          "status": 200,
+          "count": 12,
+          "desc": true,
+          "bp": 12,
+          "range": "6h"
+        },
+        "24h": {
+          "status": 200,
+          "count": 48,
+          "desc": true,
+          "bp": 48,
+          "range": "24h"
+        },
+        "72h": {
+          "status": 200,
+          "count": 144,
+          "desc": true,
+          "bp": 144,
+          "range": "72h"
+        }
+      }
+    },
+    {
+      "id": "HIST-unbound",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "schemaVersion": "nurse-history/1",
+          "space": "demo",
+          "patientId": "DEMO-P002",
+          "bound": false,
+          "range": "24h",
+          "generatedAt": "2026-10-15T01:04:12.850Z",
+          "validUntil": "2026-10-15T01:09:12.850Z",
+          "points": [],
+          "message": "该对象暂未绑定健康守护仪",
+          "isDemo": true
+        }
+      }
+    },
+    {
+      "id": "HIST-no-samples",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "schemaVersion": "nurse-history/1",
+          "space": "demo",
+          "patientId": "DEMO-P003",
+          "bound": true,
+          "range": "72h",
+          "generatedAt": "2026-10-15T01:04:12.854Z",
+          "validUntil": "2026-10-15T01:09:12.854Z",
+          "points": [],
+          "isDemo": true
+        }
+      }
+    },
+    {
+      "id": "HIST-invalid-range",
+      "pass": true,
+      "detail": {
+        "status": 400,
+        "body": {
+          "kind": "error",
+          "code": "INVALID_REQUEST",
+          "message": "时间范围参数非法",
+          "requestId": "0d5b69fd-8f4a-4836-8f32-151138290663"
+        }
+      }
+    },
+    {
+      "id": "HIST-error",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "error",
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "数据加载失败",
+          "requestId": "9a1cc819-4609-4f44-a6de-9c92a93caf53"
+        }
+      }
+    },
+    {
+      "id": "REAL-isolation",
+      "pass": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED",
+          "message": "真实数据来源未接入",
+          "requestId": "074d5682-e6e6-4212-a77b-33293126fd5e"
+        }
+      }
+    },
+    {
+      "id": "P004-abnormal",
+      "pass": true,
+      "detail": {
+        "status": 200,
+        "count": 48,
+        "hrAbnormal": 48,
+        "bpStringAll": 48
+      }
+    }
+  ]
+}

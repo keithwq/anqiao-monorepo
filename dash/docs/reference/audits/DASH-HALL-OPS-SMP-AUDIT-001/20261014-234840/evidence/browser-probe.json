@@ -1,0 +1,590 @@
+{
+  "probe": "audit-browser-probe",
+  "writtenBy": "DASH-HALL-OPS-SMP-AUDIT-001 session 20261014-234840",
+  "vite": "http://127.0.0.1:5188",
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": "1920x1080",
+  "visualInspection": "programmatic DOM/SVG/network only; screenshots saved for human review, not judged as image content by this audit",
+  "runAt": "2026-10-14T15:57:36.741Z",
+  "failures": 0,
+  "checks": [
+    {
+      "id": "BR-STANDARD-RATE",
+      "ok": true,
+      "detail": {
+        "ring": "60.0%",
+        "status": "正常供数"
+      }
+    },
+    {
+      "id": "BR-STANDARD-TREND",
+      "ok": true,
+      "detail": {
+        "labels": [
+          "0%",
+          "25%",
+          "50%",
+          "75%",
+          "100%",
+          "57.5%",
+          "10-08",
+          "62.5%",
+          "10-09",
+          "50.0%",
+          "10-10",
+          "55.0%",
+          "10-11",
+          "60.0%",
+          "10-12",
+          "65.0%",
+          "10-13",
+          "60.0%",
+          "10-14"
+        ],
+        "paths": 1,
+        "dots": {
+          "plain": 7,
+          "masked": 0
+        }
+      }
+    },
+    {
+      "id": "BR-T4-NO-SPARKLINE",
+      "ok": true,
+      "detail": {
+        "sparklineNodes": 0
+      }
+    },
+    {
+      "id": "BR-SMALL-SAMPLE-MASK",
+      "ok": true,
+      "detail": {
+        "ring": "—",
+        "status": "正常供数",
+        "leakedRate": false,
+        "leakedCount": false,
+        "composition": "床位构成\n同一快照\n2026-10-14 23:57:33\n· 口径 hall-ops/1\n—\n入住率\n人数不足 5 人，暂不公开展示\n在住\n—\n—\n空闲\n35\n87.5%\n预约保留\n—\n—\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n小样本保护 · 构成明细暂不公开展示"
+      }
+    },
+    {
+      "id": "BR-SMALL-TREND-MASK",
+      "ok": true,
+      "detail": {
+        "maskedLabels": 2,
+        "zeroLabels": [
+          "0.0%"
+        ],
+        "numericTrendLabels": [
+          "57.5%",
+          "62.5%",
+          "0.0%",
+          "55.0%",
+          "65.0%"
+        ],
+        "maskedDots": 2,
+        "plainDots": 5,
+        "pathCount": 1,
+        "svgTexts": [
+          "0%",
+          "25%",
+          "50%",
+          "75%",
+          "100%",
+          "57.5%",
+          "10-08",
+          "62.5%",
+          "10-09",
+          "0.0%",
+          "10-10",
+          "55.0%",
+          "10-11",
+          "—",
+          "10-12",
+          "65.0%",
+          "10-13",
+          "—",
+          "10-14"
+        ]
+      }
+    },
+    {
+      "id": "BR-A1-SMALL-VISIBLE",
+      "ok": true,
+      "detail": {
+        "leakedRate": false,
+        "leakedCount": false,
+        "ring": "—"
+      }
+    },
+    {
+      "id": "BR-TREND-PROTECTED-PLACEHOLDER",
+      "ok": true,
+      "detail": {
+        "trend": "近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n暂无趋势数据",
+        "ring": "—",
+        "paths": 0
+      }
+    },
+    {
+      "id": "BR-EXPIRED-RETAIN",
+      "ok": true,
+      "detail": {
+        "status": "快照已过期",
+        "ring": "60.0%",
+        "labels": [
+          "0%",
+          "25%",
+          "50%",
+          "75%",
+          "100%",
+          "57.5%",
+          "10-08",
+          "62.5%",
+          "10-09",
+          "50.0%",
+          "10-10",
+          "55.0%",
+          "10-11",
+          "60.0%",
+          "10-12",
+          "65.0%",
+          "10-13",
+          "60.0%",
+          "10-14"
+        ]
+      }
+    },
+    {
+      "id": "BR-EMPTY",
+      "ok": true,
+      "detail": {
+        "status": "零床位空态",
+        "ring": "—",
+        "trend": "近 7 日入住趋势\n窗口 近 7 日 · 日级聚合（DASH-TRENDS-2026-10-14-v1.0）\n暂无趋势数据"
+      }
+    },
+    {
+      "id": "BR-INVALID",
+      "ok": true,
+      "detail": {
+        "status": "数据校验未通过"
+      }
+    },
+    {
+      "id": "BR-ERROR",
+      "ok": true,
+      "detail": {
+        "status": "请求异常"
+      }
+    },
+    {
+      "id": "BR-REAL",
+      "ok": true,
+      "detail": {
+        "status": "未接入"
+      }
+    },
+    {
+      "id": "BR-NETWORK-COVERAGE",
+      "ok": true,
+      "detail": [
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=small-sample",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=trend-protected",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=expired",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=empty",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=invalid",
+          "status": 200
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=error",
+          "status": 500
+        },
+        {
+          "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=real",
+          "status": 503
+        }
+      ]
+    }
+  ],
+  "screenshots": {
+    "standard": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/standard-1920x1080.png",
+    "smallSample": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/small-sample-1920x1080.png",
+    "trendProtected": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/trend-protected-1920x1080.png",
+    "expired": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/expired-1920x1080.png",
+    "empty": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/empty-1920x1080.png",
+    "invalid": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/invalid-1920x1080.png",
+    "error": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/error-1920x1080.png",
+    "real": "docs/reference/audits/DASH-HALL-OPS-SMP-AUDIT-001/20261014-234840/evidence/screenshots/real-not-connected-1920x1080.png"
+  },
+  "network": [
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-c45d037b-c7bc-4cf4-9f23-c6e436298b3c",
+          "generatedAt": "2026-10-14T15:57:32.049Z",
+          "validUntil": "2026-10-14T16:02:32.049Z",
+          "beds": {
+            "totalBeds": 40,
+            "occupied": 24,
+            "vacant": 12,
+            "reserved": 4
+          },
+          "trend": {
+            "window": "7d",
+            "points": [
+              {
+                "date": "2026-10-08",
+                "occupied": 23,
+                "occupancyRate": 0.575
+              },
+              {
+                "date": "2026-10-09",
+                "occupied": 25,
+                "occupancyRate": 0.625
+              },
+              {
+                "date": "2026-10-10",
+                "occupied": 20,
+                "occupancyRate": 0.5
+              },
+              {
+                "date": "2026-10-11",
+                "occupied": 22,
+                "occupancyRate": 0.55
+              },
+              {
+                "date": "2026-10-12",
+                "occupied": 24,
+                "occupancyRate": 0.6
+              },
+              {
+                "date": "2026-10-13",
+                "occupied": 26,
+                "occupancyRate": 0.65
+              },
+              {
+                "date": "2026-10-14",
+                "occupied": 24,
+                "occupancyRate": 0.6
+              }
+            ],
+            "generatedAt": "2026-10-14T15:57:32.049Z",
+            "validUntil": "2026-10-14T16:02:32.049Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=small-sample",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-d57d8d40-9bd6-4014-9ce5-3668d26ce758",
+          "generatedAt": "2026-10-14T15:57:33.158Z",
+          "validUntil": "2026-10-14T16:02:33.158Z",
+          "beds": {
+            "totalBeds": 40,
+            "occupied": 3,
+            "vacant": 35,
+            "reserved": 2
+          },
+          "trend": {
+            "window": "7d",
+            "points": [
+              {
+                "date": "2026-10-08",
+                "occupied": 23,
+                "occupancyRate": 0.575
+              },
+              {
+                "date": "2026-10-09",
+                "occupied": 25,
+                "occupancyRate": 0.625
+              },
+              {
+                "date": "2026-10-10",
+                "occupied": 0,
+                "occupancyRate": 0
+              },
+              {
+                "date": "2026-10-11",
+                "occupied": 22,
+                "occupancyRate": 0.55
+              },
+              {
+                "date": "2026-10-12",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-13",
+                "occupied": 26,
+                "occupancyRate": 0.65
+              },
+              {
+                "date": "2026-10-14",
+                "occupied": 3,
+                "occupancyRate": null
+              }
+            ],
+            "generatedAt": "2026-10-14T15:57:33.158Z",
+            "validUntil": "2026-10-14T16:02:33.158Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=trend-protected",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-ea856b4f-89aa-458a-aa6c-7b1651170349",
+          "generatedAt": "2026-10-14T15:57:33.729Z",
+          "validUntil": "2026-10-14T16:02:33.729Z",
+          "beds": {
+            "totalBeds": 40,
+            "occupied": 3,
+            "vacant": 35,
+            "reserved": 2
+          },
+          "trend": {
+            "window": "7d",
+            "points": [
+              {
+                "date": "2026-10-08",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-09",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-10",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-11",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-12",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-13",
+                "occupied": 3,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-14",
+                "occupied": 3,
+                "occupancyRate": null
+              }
+            ],
+            "generatedAt": "2026-10-14T15:57:33.729Z",
+            "validUntil": "2026-10-14T16:02:33.729Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=expired",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-eaa26526-d5df-42e7-8c8e-4b3dc76e79d0",
+          "generatedAt": "2026-10-14T15:47:34.295Z",
+          "validUntil": "2026-10-14T15:56:34.295Z",
+          "beds": {
+            "totalBeds": 40,
+            "occupied": 24,
+            "vacant": 12,
+            "reserved": 4
+          },
+          "trend": {
+            "window": "7d",
+            "points": [
+              {
+                "date": "2026-10-08",
+                "occupied": 23,
+                "occupancyRate": 0.575
+              },
+              {
+                "date": "2026-10-09",
+                "occupied": 25,
+                "occupancyRate": 0.625
+              },
+              {
+                "date": "2026-10-10",
+                "occupied": 20,
+                "occupancyRate": 0.5
+              },
+              {
+                "date": "2026-10-11",
+                "occupied": 22,
+                "occupancyRate": 0.55
+              },
+              {
+                "date": "2026-10-12",
+                "occupied": 24,
+                "occupancyRate": 0.6
+              },
+              {
+                "date": "2026-10-13",
+                "occupied": 26,
+                "occupancyRate": 0.65
+              },
+              {
+                "date": "2026-10-14",
+                "occupied": 24,
+                "occupancyRate": 0.6
+              }
+            ],
+            "generatedAt": "2026-10-14T15:47:34.295Z",
+            "validUntil": "2026-10-14T15:52:34.295Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=empty",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-8244bbfb-cbda-47f4-8801-86c53cd54bed",
+          "generatedAt": "2026-10-14T15:57:34.871Z",
+          "validUntil": "2026-10-14T16:02:34.871Z",
+          "beds": {
+            "totalBeds": 0,
+            "occupied": 0,
+            "vacant": 0,
+            "reserved": 0
+          },
+          "trend": {
+            "window": "7d",
+            "points": [
+              {
+                "date": "2026-10-08",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-09",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-10",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-11",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-12",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-13",
+                "occupied": 0,
+                "occupancyRate": null
+              },
+              {
+                "date": "2026-10-14",
+                "occupied": 0,
+                "occupancyRate": null
+              }
+            ],
+            "generatedAt": "2026-10-14T15:57:34.871Z",
+            "validUntil": "2026-10-14T16:02:34.871Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=invalid",
+      "status": 200,
+      "body": {
+        "kind": "snapshot",
+        "snapshot": {
+          "schemaVersion": "hall-ops/1",
+          "space": "demo",
+          "institutionLabel": "示例养老机构",
+          "snapshotId": "SIM-SNAPSHOT-0a61b1b6-cb67-4b1a-84a0-1d3f95d7fe0a",
+          "generatedAt": "2026-10-14T15:57:35.409Z",
+          "validUntil": "2026-10-14T16:02:35.409Z",
+          "beds": {
+            "totalBeds": 40,
+            "occupied": 24,
+            "vacant": 12,
+            "reserved": 5
+          }
+        }
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=demo&scenario=error",
+      "status": 500,
+      "body": {
+        "kind": "error",
+        "code": "DEMO_UPSTREAM_ERROR"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5188/api/dash/hall-overview?space=real",
+      "status": 503,
+      "body": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED"
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "kind": "independent-device-trend-http-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075638-kimi-k3-independent-audit",
+  "startedAt": "2026-10-15T00:06:18.629Z",
+  "endedAt": "2026-10-15T00:06:18.828Z",
+  "results": [
+    {
+      "name": "DT1: window=7d with exactly 7 ascending Asia/Shanghai dates ending at D-0",
+      "pass": true,
+      "detail": "2026-10-09, 2026-10-10, 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-15"
+    },
+    {
+      "name": "DT2: D-0 onlineRate equals live recomputation (online/expected, heartbeat<=5min)",
+      "pass": true,
+      "detail": "point=0.8333333333333334 live=10/12"
+    },
+    {
+      "name": "DT2: all onlineRate values are number|null within [0,1]",
+      "pass": true,
+      "detail": "[0.75,0.9166666666666666,0.8333333333333334,0.6666666666666666,0.8333333333333334,0.9166666666666666,0.8333333333333334]"
+    },
+    {
+      "name": "DT3: D-0 samplingCount equals today sampling total (sampling devices * 36), not device count",
+      "pass": true,
+      "detail": "point=324 today=324 devices=9"
+    },
+    {
+      "name": "DT3/DT4: no-sample day exists and equals 0 (not null, not heartbeat count)",
+      "pass": true,
+      "detail": "[292,275,340,0,324,308,324]"
+    },
+    {
+      "name": "DT3: all samplingCount are non-negative integers or null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Validity: snapshot and trend both carry 300s validUntil-generatedAt",
+      "pass": true,
+      "detail": "2026-10-15T04:00:00.000Z -> 2026-10-15T04:05:00.000Z"
+    },
+    {
+      "name": "DT4: empty set -> all points onlineRate/samplingCount null",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "DT4: 2-device fleet returns numeric rate 50.0% (no person small-sample masking)",
+      "pass": true,
+      "detail": "50.0%"
+    },
+    {
+      "name": "DT5: real-space aggregation carries no trend field",
+      "pass": true,
+      "detail": "kind,schemaVersion,space,isDemo,institutionLabel,snapshotId,generatedAt,validUntil,coverage,runtime,quality,alerts,statusBreakdown"
+    },
+    {
+      "name": "HTTP: standard demo snapshot 200, schemaVersion=hall-device/1, trend 7d/7pts",
+      "pass": true,
+      "detail": "status=200 pts=7"
+    },
+    {
+      "name": "HTTP: trend D-0 consistent with snapshot runtime onlineRate and todaySamplingCount",
+      "pass": true,
+      "detail": "rate=0.8333333333333334 count=324"
+    },
+    {
+      "name": "HTTP: snapshot validity 300s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HTTP: demo snapshot+trend leak-free (no resident/bed/ward/sim/name/finance)",
+      "pass": true,
+      "detail": "no-leak"
+    },
+    {
+      "name": "HTTP: trend-empty -> 200 with all-null 7 points",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "HTTP: expired snapshot 200, generatedAt/validUntil in past, trend retained 7pts",
+      "pass": true,
+      "detail": "gen=2026-10-14T23:56:18.688Z valid=2026-10-15T00:01:18.688Z pts=7"
+    },
+    {
+      "name": "HTTP: expired snapshot still 300s validity and trend D-0 readable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HTTP: space=real -> 503 REAL_SOURCE_NOT_CONNECTED, no trend/points",
+      "pass": true,
+      "detail": "status=503 code=REAL_SOURCE_NOT_CONNECTED"
+    },
+    {
+      "name": "HTTP: supply failure -> 503 SERVICE_UNAVAILABLE, no trend fallback",
+      "pass": true,
+      "detail": "status=503 code=SERVICE_UNAVAILABLE"
+    },
+    {
+      "name": "HTTP: illegal space -> 400 INVALID_REQUEST",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "HTTP: regression coverage 90.0% / online 83.3% / sampling 324 / alerts 5-3-2",
+      "pass": true,
+      "detail": "90.0% 83.3% 324"
+    },
+    {
+      "name": "HTTP: perspective switch operations <- demo123 still 200 success",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "HTTP: hall-overview demo snapshot still 40/24/12/4",
+      "pass": true,
+      "detail": "{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}"
+    },
+    {
+      "name": "HTTP: hall-overview space=real still 503 REAL_SOURCE_NOT_CONNECTED",
+      "pass": true,
+      "detail": "status=503"
+    },
+    {
+      "name": "HTTP: scenario param rejected when demo scenarios disabled -> 400 INVALID_REQUEST",
+      "pass": true,
+      "detail": "status=400"
+    }
+  ]
+}

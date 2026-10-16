@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "executedAt": "2026-10-15T00:00:29.216Z",
+    "summary": "8/8 通过"
+  },
+  "checks": [
+    {
+      "id": "ADM-001-projection-ok",
+      "description": "3/1/1/1 投影成功且四数同值、守恒",
+      "passed": true,
+      "details": {
+        "totalBeds": 3,
+        "occupied": 1,
+        "vacant": 1,
+        "reserved": 1
+      }
+    },
+    {
+      "id": "ADM-001-snapshot-shape",
+      "description": "快照为 hall-ops/1：space=demo、institutionLabel=示例养老机构、300s 有效期",
+      "passed": true,
+      "details": {
+        "schemaVersion": "hall-ops/1",
+        "space": "demo",
+        "institutionLabel": "示例养老机构",
+        "validity": 300000
+      }
+    },
+    {
+      "id": "ADM-001-no-leak",
+      "description": "快照不含 occupancyRate/floors/床号/档案标识/姓名/isDemo",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "ADM-002-4/1/2/1",
+      "description": "4/1/2/1 投影保留；controller 判 ready、occupancyRate=null、isProtected=small-sample（不展示 0.25）",
+      "passed": true,
+      "details": {
+        "beds": {
+          "totalBeds": 4,
+          "occupied": 1,
+          "vacant": 2,
+          "reserved": 1
+        },
+        "status": "ready",
+        "occupancyRate": null,
+        "isProtected": true
+      }
+    },
+    {
+      "id": "ADM-002-0/0/0/0",
+      "description": "0/0/0/0 投影保留；controller 判 empty、occupancyRate=null",
+      "passed": true,
+      "details": {
+        "beds": {
+          "totalBeds": 0,
+          "occupied": 0,
+          "vacant": 0,
+          "reserved": 0
+        },
+        "status": "empty"
+      }
+    },
+    {
+      "id": "ADM-003-invalid-inputs",
+      "description": "8 类非法输入全部失败且无床位快照",
+      "passed": true,
+      "details": [
+        {
+          "name": "缺字段",
+          "pass": true
+        },
+        {
+          "name": "负数",
+          "pass": true
+        },
+        {
+          "name": "非整数",
+          "pass": true
+        },
+        {
+          "name": "四数不守恒",
+          "pass": true
+        },
+        {
+          "name": "isDemo 在 data",
+          "pass": true
+        },
+        {
+          "name": "space 在 top",
+          "pass": true
+        },
+        {
+          "name": "saas 错误信封",
+          "pass": true
+        },
+        {
+          "name": "beds 明细数组",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "id": "ADM-003-demo-40/24/12/4",
+      "description": "既有演示 provider 仍返回 40/24/12/4（不回退）",
+      "passed": true,
+      "details": {
+        "totalBeds": 40,
+        "occupied": 24,
+        "vacant": 12,
+        "reserved": 4
+      }
+    },
+    {
+      "id": "ADM-003-real-not-connected",
+      "description": "既有 real provider 仍返回 not-connected（不回退）",
+      "passed": true,
+      "details": {
+        "kind": "not-connected"
+      }
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "meta": {
+    "command": "node evidence/verify-small-sample-browser.mjs（前置：dev:api --demo-scenarios + vite --port 5174）",
+    "executedAt": "2026-10-14T01:58:08.140Z",
+    "viewport": "1920x1080",
+    "url": "http://localhost:5174/",
+    "summary": "21/21 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5174/api/dash/hall-overview?space=demo",
+    "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=small-sample"
+  ],
+  "assertions": [
+    {
+      "id": "STD-RATE-60",
+      "description": "标准场景入住率 60.0% 不回退（验收 002 回归）",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "STD-CARDS",
+      "description": "标准场景四卡片 40/24/12/4",
+      "passed": true,
+      "details": [
+        "40张",
+        "24人",
+        "12张",
+        "4张"
+      ]
+    },
+    {
+      "id": "STD-BAR-SEGMENTS",
+      "description": "标准场景构成条三段渲染",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "SMP-BTN-CLICK",
+      "description": "页脚「小样本保护 (40/3/35/2)」验证按钮存在并可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "SMP-RATE-MASKED",
+      "description": "入住率显示 \"—\"（不出现百分比）",
+      "passed": true,
+      "details": {
+        "ringValue": "—"
+      }
+    },
+    {
+      "id": "SMP-RATE-HINT",
+      "description": "环心辅助提示「人数不足 5 人，暂不公开展示」",
+      "passed": true,
+      "details": {
+        "ringHint": "人数不足 5 人，暂不公开展示"
+      }
+    },
+    {
+      "id": "SMP-STATUS-READY",
+      "description": "状态保持 ready（正常供数），不转为空态/校验失败",
+      "passed": true,
+      "details": {
+        "statusBadge": "正常供数"
+      }
+    },
+    {
+      "id": "SMP-KPI-TOTAL-EXEMPT",
+      "description": "豁免项 totalBeds=40 正常展示",
+      "passed": true,
+      "details": {
+        "value": "40张"
+      }
+    },
+    {
+      "id": "SMP-KPI-OCCUPIED-MASKED",
+      "description": "在住卡片数值脱敏为 \"—\"（保留单位）",
+      "passed": true,
+      "details": {
+        "value": "—人"
+      }
+    },
+    {
+      "id": "SMP-KPI-OCCUPIED-HINT",
+      "description": "在住卡片辅助提示「人数不足 5 人，暂不公开展示」",
+      "passed": true,
+      "details": {
+        "sub": "人数不足 5 人，暂不公开展示"
+      }
+    },
+    {
+      "id": "SMP-KPI-VACANT-EXEMPT",
+      "description": "豁免项 vacant=35 正常展示",
+      "passed": true,
+      "details": {
+        "value": "35张"
+      }
+    },
+    {
+      "id": "SMP-KPI-RESERVED-MASKED",
+      "description": "预约保留卡片数值脱敏为 \"—\"（保留单位）",
+      "passed": true,
+      "details": {
+        "value": "—张"
+      }
+    },
+    {
+      "id": "SMP-LEGEND-OCCUPIED-MASKED",
+      "description": "图例在住数量与比例脱敏 \"—\"",
+      "passed": true,
+      "details": {
+        "label": "在住 ——",
+        "count": "—",
+        "pct": "—"
+      }
+    },
+    {
+      "id": "SMP-LEGEND-VACANT-EXEMPT",
+      "description": "图例空闲豁免展示 35 / 87.5%",
+      "passed": true,
+      "details": {
+        "label": "空闲 3587.5%",
+        "count": "35",
+        "pct": "87.5%"
+      }
+    },
+    {
+      "id": "SMP-LEGEND-RESERVED-MASKED",
+      "description": "图例预约保留数量与比例脱敏 \"—\"",
+      "passed": true,
+      "details": {
+        "label": "预约保留 ——",
+        "count": "—",
+        "pct": "—"
+      }
+    },
+    {
+      "id": "SMP-BAR-PLACEHOLDER",
+      "description": "构成条为中性占位（无 bar-seg 分段），标注小样本保护",
+      "passed": true,
+      "details": {
+        "barSegCount": 0,
+        "note": "小样本保护 · 构成明细暂不公开展示"
+      }
+    },
+    {
+      "id": "SMP-NO-DERIVED-PCT-TEXT",
+      "description": "可见文本不独立出现可反推百分比（7.5% / 5.0%）",
+      "passed": true,
+      "details": {
+        "leakedPct": []
+      }
+    },
+    {
+      "id": "SMP-NO-TITLE-ATTR-PCT",
+      "description": "无任何 title 属性携带构成百分比",
+      "passed": true,
+      "details": {
+        "leakedTitlePct": []
+      }
+    },
+    {
+      "id": "SMP-NO-ARIA-PCT",
+      "description": "aria 属性不出现构成百分比",
+      "passed": true,
+      "details": {
+        "leakedAria": []
+      }
+    },
+    {
+      "id": "SMP-NO-OCCUPIED-EXACT-TEXT",
+      "description": "可见文本不出现 occupied 精确值 \"3人\"",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "SMP-NETWORK-SCENARIO",
+      "description": "页面实际请求携带 scenario=small-sample",
+      "passed": true,
+      "details": [
+        "http://localhost:5174/api/dash/hall-overview?space=demo",
+        "http://localhost:5174/api/dash/hall-overview?space=demo&scenario=small-sample"
+      ]
+    }
+  ],
+  "standardDom": {
+    "statusBadge": "正常供数",
+    "spaceBadge": "【演示模式】",
+    "ringValue": "60.0%",
+    "ringHint": null,
+    "barSegCount": 3,
+    "barProtectedNote": null,
+    "barProtectedAria": null,
+    "barSegTitles": [
+      "点击切换数据维度（需密码）",
+      "在住: 60.0%",
+      "空闲: 30.0%",
+      "保留: 10.0%"
+    ],
+    "ariaLabels": [
+      "数据来源选择",
+      "切换看板数据维度",
+      "刷新快照数据",
+      "床位核心指标",
+      "测试场景触发器"
+    ],
+    "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 09:58:08\n有效期至 10:03:08\n演示数据\n真实数据\n当前：机构运营\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n24人\n占床位 60.0%\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n12张\n可安排入住\n接待可用\n预约保留\n已验收切片\n4张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 09:58:08\n· 口径 hall-ops/1\n60.0%\n入住率\n在住\n24\n60.0%\n空闲\n12\n30.0%\n预约保留\n4\n10.0%\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n近 7 日入住趋势\n待冻结 · 趋势口径未定（需历史快照投影）\n单位：在住人数 · 窗口：近 7 自然日 · 趋势数值为设计占位，口径须与指标字典冻结值一致后可上线\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-06447656-34ed-40a4-953a-c566b8b9fbdd\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误",
+    "kpiCards": [
+      {
+        "kicker": "总床位",
+        "value": "40张",
+        "sub": "全院合计口径"
+      },
+      {
+        "kicker": "在住",
+        "value": "24人",
+        "sub": "占床位 60.0%"
+      },
+      {
+        "kicker": "空闲",
+        "value": "12张",
+        "sub": "可安排入住"
+      },
+      {
+        "kicker": "预约保留",
+        "value": "4张",
+        "sub": "7 日内预计入住"
+      }
+    ],
+    "legendItems": [
+      {
+        "label": "在住 2460.0%",
+        "count": "24",
+        "pct": "60.0%"
+      },
+      {
+        "label": "空闲 1230.0%",
+        "count": "12",
+        "pct": "30.0%"
+      },
+      {
+        "label": "预约保留 410.0%",
+        "count": "4",
+        "pct": "10.0%"
+      }
+    ],
+    "viewport": {
+      "w": 1920,
+      "h": 1080
+    }
+  },
+  "smallSampleDom": {
+    "statusBadge": "正常供数",
+    "spaceBadge": "【演示模式】",
+    "ringValue": "—",
+    "ringHint": "人数不足 5 人，暂不公开展示",
+    "barSegCount": 0,
+    "barProtectedNote": "小样本保护 · 构成明细暂不公开展示",
+    "barProtectedAria": "小样本保护中，床位构成比例不予展示",
+    "barSegTitles": [
+      "点击切换数据维度（需密码）"
+    ],
+    "ariaLabels": [
+      "数据来源选择",
+      "切换看板数据维度",
+      "刷新快照数据",
+      "床位核心指标",
+      "小样本保护中，床位构成比例不予展示",
+      "测试场景触发器"
+    ],
+    "bodyText": "机构运营概览\n示例养老机构 · INSTITUTION OPERATIONS\n【演示模式】\n正常供数\n快照时间 2026-10-14 09:58:09\n有效期至 10:03:09\n演示数据\n真实数据\n当前：机构运营\n总床位\n已验收切片\n40张\n全院合计口径\n— 无环比口径\n在住\n已验收切片\n—人\n人数不足 5 人，暂不公开展示\n趋势口径待冻结（OPEN-07）\n空闲\n已验收切片\n35张\n可安排入住\n接待可用\n预约保留\n已验收切片\n—张\n7 日内预计入住\n占位锁定期\n床位构成\n同一快照\n2026-10-14 09:58:09\n· 口径 hall-ops/1\n—\n入住率\n人数不足 5 人，暂不公开展示\n在住\n—\n—\n空闲\n35\n87.5%\n预约保留\n—\n—\n总和 = 总床位 40；occupied+vacant+reserved=totalBeds 校验通过（DASH-HALL-OVERVIEW-002）\n小样本保护 · 构成明细暂不公开展示\n近 7 日入住趋势\n待冻结 · 趋势口径未定（需历史快照投影）\n单位：在住人数 · 窗口：近 7 自然日 · 趋势数值为设计占位，口径须与指标字典冻结值一致后可上线\n今日照护服务与事件\n口径已冻结（指标字典 v1.0）· 真实来源待定 OPEN-02\n照护任务完成率\n92.3% 24/26\n服务覆盖人数\n21 人\n今日事件处置率\n60% 3/5 起\n待处置事件\n2 起 · 未含个人信息\n以上为设计基线合成占位数值，非供数承诺；均为全机构聚合值，无对象/床号/姓名（大厅投影约束表）；照护履约权威来源待 saas 契约确认后此项才可上线\n数据来源与口径\n已验收切片\n数据空间\n演示空间 · SIM-INSTITUTION-001\n机构显示名\n示例养老机构\n快照编号\nSIM-SNAPSHOT-51b13e27-ad70-44c2-9a15-29edf8787201\n指标定义版本\nhall-ops/1\n时区 / 窗口\nAsia/Shanghai · 自然日\n机构公告位（待 saas 公告契约）：用于发布探视安排、维保通知等公开信息；不承载个人信息与财务数据。\n只读展示 · 大厅投影不含个人信息、床号、风险排行与经营财务（大厅字段投影约束） · 大厅身份无业务写操作\n验证场景：\n标准演示 (40/24/12/4)\n小样本保护 (40/3/35/2)\n零床位空态 (0/0/0/0)\n过期快照\n校验失败 (和≠总数)\n网络错误",
+    "kpiCards": [
+      {
+        "kicker": "总床位",
+        "value": "40张",
+        "sub": "全院合计口径"
+      },
+      {
+        "kicker": "在住",
+        "value": "—人",
+        "sub": "人数不足 5 人，暂不公开展示"
+      },
+      {
+        "kicker": "空闲",
+        "value": "35张",
+        "sub": "可安排入住"
+      },
+      {
+        "kicker": "预约保留",
+        "value": "—张",
+        "sub": "7 日内预计入住"
+      }
+    ],
+    "legendItems": [
+      {
+        "label": "在住 ——",
+        "count": "—",
+        "pct": "—"
+      },
+      {
+        "label": "空闲 3587.5%",
+        "count": "35",
+        "pct": "87.5%"
+      },
+      {
+        "label": "预约保留 ——",
+        "count": "—",
+        "pct": "—"
+      }
+    ],
+    "viewport": {
+      "w": 1920,
+      "h": 1080
+    }
+  }
+}

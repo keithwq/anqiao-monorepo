@@ -1,0 +1,53 @@
+{
+  "packageId": "DASH-BACKEND-RECON-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-13",
+  "executor": "独立执行会话（用户可指定模型/工具）",
+  "dispatchStatus": "ready-to-send",
+  "root": "D:/Project/中科安樵/dash",
+  "connection": {
+    "host": "1.94.51.126",
+    "port": 3306,
+    "user": "readonly_check (由派发方经环境变量注入，不落盘)",
+    "database": "api_health_track",
+    "accessStatus": "blocked-on-account-grant; egress IP 49.64.55.219 denied 2026-10-13"
+  },
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-BACKEND-RECON-001.md",
+      "sha256": "210650CA4425816D01353DBAE629669A54CBDBF1CE76968F5E1917CC14155A83"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256": "EDC0ADFCDF3C3CAAF84215CCA7313426B1D9EEA1B422C6DF8C8233B78197B696"
+    },
+    {
+      "path": "docs/engineering/open-decisions.md",
+      "sha256": "4EE3F0DF3F7D6AD78F0E8CC37638A48CB4DE4357FB659131D853CC52B5D73C43"
+    },
+    {
+      "path": "docs/spec/commercial-cockpit.md",
+      "sha256": "3EE0071B1CCF37E04C08916EF301B7CA2733D7DAAB95FD302B7B158D15D616FB"
+    },
+    {
+      "path": "docs/spec/institution-boards.md",
+      "sha256": "1E1E8E7BD4FC90D8BBE5AEE2AF0AF149F0664EE71FBFF2CCE627CD9DE30E9A0F"
+    },
+    {
+      "path": "docs/spec/device-lifecycle.md",
+      "sha256": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A"
+    },
+    {
+      "path": "docs/spec/data-isolation-model.md",
+      "sha256": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4"
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "sha256": "18C1EFF59141AF12DA3E921BA63E1F95FB3161A37B766535EB593B0707E2FF02"
+    }
+  ]
+}

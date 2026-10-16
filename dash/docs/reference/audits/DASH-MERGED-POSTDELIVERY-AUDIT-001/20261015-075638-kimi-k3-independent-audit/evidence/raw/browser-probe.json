@@ -1,0 +1,192 @@
+{
+  "kind": "independent-browser-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075638-kimi-k3-independent-audit",
+  "startedAt": "2026-10-15T00:12:29.025Z",
+  "checks": [
+    {
+      "name": "browser-ADMISSION ADMISSION-001 projection ok",
+      "pass": true,
+      "detail": "{\"ok\":true,\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":3,\"occupied\":1,\"vacant\":1,\"reserved\":1}}}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-001 hall-ops/1 demo snapshot",
+      "pass": true,
+      "detail": "{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":3,\"occupied\":1,\"vacant\":1,\"reserved\":1}}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-001 four numbers conserved",
+      "pass": true,
+      "detail": "{\"totalBeds\":3,\"occupied\":1,\"vacant\":1,\"reserved\":1}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-001 no leak fields",
+      "pass": true,
+      "detail": "{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":3,\"occupied\":1,\"vacant\":1,\"reserved\":1}}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-002 4/1/2/1 small-sample protected",
+      "pass": true,
+      "detail": "{\"space\":\"demo\",\"status\":\"ready\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":4,\"occupied\":1,\"vacant\":2,\"reserved\":1}},\"occupancyRate\":null,\"isProtected\":true,\"protectionReason\":\"small-sample\"}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-002 0/0/0/0 empty state",
+      "pass": true,
+      "detail": "{\"space\":\"demo\",\"status\":\"empty\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":0,\"occupied\":0,\"vacant\":0,\"reserved\":0}},\"occupancyRate\":null}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-003 invalid inputs all reject",
+      "pass": true,
+      "detail": "[{\"ok\":false},{\"ok\":false},{\"ok\":false},{\"ok\":false},{\"ok\":false},{\"ok\":false}]"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-003 isDemo/space bodies reject",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-003 demo 40/24/12/4 not replaced",
+      "pass": true,
+      "detail": "{\"kind\":\"snapshot\",\"snapshot\":{\"schemaVersion\":\"hall-ops/1\",\"space\":\"demo\",\"institutionLabel\":\"示例养老机构\",\"snapshotId\":\"SIM-INSTITUTION-001-1776000000000\",\"generatedAt\":\"2026-04-12T13:20:00.000Z\",\"validUntil\":\"2026-04-12T13:25:00.000Z\",\"beds\":{\"totalBeds\":40,\"occupied\":24,\"vacant\":12,\"reserved\":4}}}"
+    },
+    {
+      "name": "browser-ADMISSION ADMISSION-003 real still not-connected",
+      "pass": true,
+      "detail": "{\"kind\":\"not-connected\"}"
+    },
+    {
+      "name": "browser-ADMISSION operations page shows demo 40/24/12/4 + 60.0% + labels",
+      "pass": true,
+      "detail": "{\"has40\":true,\"has24\":true,\"has12\":true,\"has4\":true,\"has60\":true,\"demoLabel\":true,\"instLabel\":true}"
+    },
+    {
+      "name": "browser-ADMISSION real switch clears demo and shows 真实数据未接入",
+      "pass": true,
+      "detail": "{\"notConnected\":true,\"noDemoNumbers\":true,\"chipReal\":true}"
+    },
+    {
+      "name": "browser-TREND-001 two independent SVG polylines + 7 value labels + 7 dates",
+      "pass": true,
+      "detail": "{\"ratePath\":1,\"countPath\":1,\"labelCount\":14,\"dateCount\":7,\"units\":\"单位：%|单位：次\",\"tabLabels\":\" 当日 | 近 7 日 \",\"hasWindowCaption\":true}"
+    },
+    {
+      "name": "browser-TREND-001 unit labels 在线率:% / 采样量:次 and window caption",
+      "pass": true,
+      "detail": "{\"ratePath\":1,\"countPath\":1,\"labelCount\":14,\"dateCount\":7,\"units\":\"单位：%|单位：次\",\"tabLabels\":\" 当日 | 近 7 日 \",\"hasWindowCaption\":true}"
+    },
+    {
+      "name": "browser-TREND-003 expired keeps trend and marks 快照已过期",
+      "pass": true,
+      "detail": "{\"badge\":true,\"trendNote\":true,\"stillHasDates\":7}"
+    },
+    {
+      "name": "browser-TREND-002 empty fleet shows 暂无趋势数据",
+      "pass": true,
+      "detail": "{\"emptyText\":true,\"desc\":true}"
+    },
+    {
+      "name": "browser-TREND-003 supply failure shows 数据加载失败 + retry",
+      "pass": true,
+      "detail": "{\"errorTitle\":true,\"retry\":true}"
+    },
+    {
+      "name": "browser-TREND-003 real space shows 真实数据未接入 and no trend tabs",
+      "pass": true,
+      "detail": "{\"notConnected\":true,\"demoChip\":true,\"noTrendTabs\":0}"
+    },
+    {
+      "name": "browser-TREND-003 rendered page leak-free of identifiers/finance",
+      "pass": true,
+      "detail": "no-leak"
+    },
+    {
+      "name": "ui-layout operations@1920x1080 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout device@1920x1080 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout operations@1280x720 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.6667 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "ui-layout device@1280x720 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.6667 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1280,\"height\":720}"
+    },
+    {
+      "name": "ui-layout operations@1536x864 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.8000 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1536,\"height\":864}"
+    },
+    {
+      "name": "ui-layout device@1536x864 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.8000 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":0,\"width\":1536,\"height\":864}"
+    },
+    {
+      "name": "ui-layout operations@1366x768 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.7111 dx=0.00 dy=0.00 rect={\"x\":0.33331298828125,\"y\":0,\"width\":1365.33349609375,\"height\":768}"
+    },
+    {
+      "name": "ui-layout device@1366x768 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.7111 dx=0.00 dy=0.00 rect={\"x\":0.33331298828125,\"y\":0,\"width\":1365.33349609375,\"height\":768}"
+    },
+    {
+      "name": "ui-layout operations@800x600 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.4167 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":75,\"width\":800,\"height\":450}"
+    },
+    {
+      "name": "ui-layout device@800x600 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=0.4167 dx=0.00 dy=0.00 rect={\"x\":0,\"y\":75,\"width\":800,\"height\":450}"
+    },
+    {
+      "name": "ui-layout operations@2560x1440 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":320,\"y\":180,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout device@2560x1440 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":320,\"y\":180,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout operations@3840x2160 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":960,\"y\":540,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout device@3840x2160 centered/visible/no-overflow",
+      "pass": true,
+      "detail": "scale=1.0000 dx=0.00 dy=0.00 rect={\"x\":960,\"y\":540,\"width\":1920,\"height\":1080}"
+    },
+    {
+      "name": "ui-layout operations@390x844 no horizontal overflow / natural flow",
+      "pass": true,
+      "detail": "{\"stageWidth\":390,\"vpClientWidth\":390,\"docOverflow\":false,\"vpOverflow\":false,\"position\":\"static\",\"transform\":\"none\"}"
+    },
+    {
+      "name": "ui-layout device@390x844 no horizontal overflow / natural flow",
+      "pass": true,
+      "detail": "{\"stageWidth\":390,\"vpClientWidth\":390,\"docOverflow\":false,\"vpOverflow\":false,\"position\":\"static\",\"transform\":\"none\"}"
+    },
+    {
+      "name": "browser: no uncaught page exceptions / unexpected console errors",
+      "pass": true,
+      "detail": "pageErrors=[] consoleErrors=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\",\"Failed to load resource: the server responded with a status of 503 (Service Unavailable)\",\"Failed to load resource: the server responded with a status of 503 (Service Unavailable)\"]"
+    }
+  ],
+  "total": 36,
+  "passed": 36,
+  "failed": 0,
+  "failures": []
+}

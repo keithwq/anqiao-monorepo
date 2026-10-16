@@ -1,0 +1,17 @@
+{
+ "package": "DASH-BACKEND-RECON-001",
+ "time": "2026-10-13 (+08:00)",
+ "session": "architect-side read-only recon (this workspace session)",
+ "mode": "read-only; SHOW/SELECT/information_schema only",
+ "credentialsInEvidence": false,
+ "personalDataInEvidence": false,
+ "visibleDatabases": [
+  "information_schema",
+  "api_health_track"
+ ],
+ "limitations": [
+  "only api_health_track visible to readonly account; other business databases unconfirmed",
+  "no nursing task / admission history / reservation / device lifecycle / space columns found in visible schema",
+  "view 'check' and 'check users' reported invalid references; not executed"
+ ]
+}

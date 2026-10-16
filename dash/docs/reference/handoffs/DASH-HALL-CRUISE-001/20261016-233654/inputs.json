@@ -1,0 +1,138 @@
+{
+  "kind": "task-package-input-verification",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-CRUISE-001.md",
+  "packageVersion": "DASH-HALL-CRUISE-ENGINE-2026-10-16-v1.0",
+  "runId": "20261016-233654",
+  "verifiedAt": "2026-10-16T15:37:00.236Z",
+  "verifiedBy": "implementation executor (deepseek-flash, DSH delegated session)",
+  "result": "BLOCKED_MISMATCH",
+  "frozenInputs": {
+    "docs/spec/hall-cruise.md": {
+      "expected": "3041D303D65D496F3A25F80A42404D76DA9356EBF0C8B57ECD13980DF25BC47B",
+      "actual": "9830E637961262ED5A55FA6A745DDB1619897A3606F2E15353502FA63809A191",
+      "match": false
+    },
+    "docs/spec/perspective-switch.md": {
+      "expected": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "actual": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "match": true
+    },
+    "docs/spec/institution-boards.md": {
+      "expected": "CBC8C2E90DA1E1B8174647221578263B60739AC3B5D257B39B39F7324833E2F4",
+      "actual": "CBC8C2E90DA1E1B8174647221578263B60739AC3B5D257B39B39F7324833E2F4",
+      "match": true
+    },
+    "docs/spec/ui-design-language.md": {
+      "expected": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C",
+      "actual": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C",
+      "match": true
+    },
+    "docs/spec/hall-operations-overview.md": {
+      "expected": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "actual": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "match": true
+    },
+    "docs/spec/hall-device-perspective.md": {
+      "expected": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "actual": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "match": true
+    },
+    "docs/spec/error-protocol.md": {
+      "expected": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "actual": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "match": true
+    },
+    "docs/spec/data-isolation-model.md": {
+      "expected": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "actual": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "match": true
+    },
+    "AGENTS.md": {
+      "expected": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283",
+      "actual": "4D562C8911020FF3EE7F4BB85385B40C2B209B63F04190CAFBEC06359D6996F3",
+      "match": false
+    }
+  },
+  "baselineWorktree": {
+    "src/App.vue": {
+      "expected": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "actual": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "match": true
+    },
+    "src/views/HallOperationsPerspective.vue": {
+      "expected": "9A9C0A3DF679815679C5B8EC3A7127B150874F05165941B1079D9F1A1A8C841B",
+      "actual": "964E5F930837A7AB57ADC8E6F4AFB78A11A264A1B74C74FADC1E783BAC072B93",
+      "match": false
+    },
+    "src/views/HallDevicePerspective.vue": {
+      "expected": "4FAFFC3899F9C25C7CCB8918FD3D7A3FD7636B0CFC5BC3EA1270F8318D2784F1",
+      "actual": "589A6DC781B1CB3DED745645B2C8EA10478AA9DB0E6428859E033D02D1112F7C",
+      "match": false
+    },
+    "src/views/NurseStation.vue": {
+      "expected": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+      "actual": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+      "match": true
+    },
+    "src/components/PerspectiveSwitcher.vue": {
+      "expected": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "actual": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "match": true
+    },
+    "src/features/hall-overview/index.ts": {
+      "expected": "C70CB1CFB6227243C95B6B305FF4F11D6215FC7DC9489DB53A51CFD40B211F05",
+      "actual": "C70CB1CFB6227243C95B6B305FF4F11D6215FC7DC9489DB53A51CFD40B211F05",
+      "match": true
+    },
+    "server/hall-api.mjs": {
+      "expected": "99D3FF64DFFD1A66A37448219BAC9391C3B0C4BC5FBA4EEEBACD041E663B6E5D",
+      "actual": "A484C99DAC05FC31BEC4726CA48CC05F60BE8C2793B7E5F9370CF1D312990C74",
+      "match": false
+    },
+    "docs/design/tokens.css": {
+      "expected": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "actual": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "match": true
+    },
+    "src/styles/base.css": {
+      "expected": "22D21F8AF476170A694FA7B117BAF3E3889F89FE9CC99644806931185F24C602",
+      "actual": "F1FA25CF4590AFC0DAF0137FB01D668E516D99C2AAF014F98EFCAC2B91120A67",
+      "match": false
+    },
+    "tests/hall-signal-rail.test.ts": {
+      "expected": "308F20B1506078FCADE7196AB48587AF38033C3E0DFC164A1D511D4CA9A8653F",
+      "actual": "308F20B1506078FCADE7196AB48587AF38033C3E0DFC164A1D511D4CA9A8653F",
+      "match": true
+    },
+    "tests/hall-overview.test.ts": {
+      "expected": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "actual": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+      "match": true
+    },
+    "tests/hall-api-feed.test.ts": {
+      "expected": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "actual": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B",
+      "match": true
+    },
+    "tests/hall-device.test.ts": {
+      "expected": "22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1",
+      "actual": "22D1A4011E034ABD5ADC1174198459C1FE28B430BDE88AC578A45036BEA773A1",
+      "match": true
+    },
+    "package.json": {
+      "expected": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+      "actual": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+      "match": true
+    }
+  },
+  "frozenInputDeviations": [
+    "docs/spec/hall-cruise.md",
+    "AGENTS.md"
+  ],
+  "baselineDeviations": [
+    "src/views/HallOperationsPerspective.vue",
+    "src/views/HallDevicePerspective.vue",
+    "server/hall-api.mjs",
+    "src/styles/base.css"
+  ]
+}

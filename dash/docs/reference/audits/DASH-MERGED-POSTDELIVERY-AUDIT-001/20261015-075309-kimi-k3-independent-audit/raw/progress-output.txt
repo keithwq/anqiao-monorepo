@@ -1,0 +1,14 @@
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 73,
+    "implemented": 55,
+    "accepted": 42,
+    "production": 0,
+    "open": 7,
+    "closed": 8,
+    "docs": 144
+  },
+  "scopeFrozen": false
+}

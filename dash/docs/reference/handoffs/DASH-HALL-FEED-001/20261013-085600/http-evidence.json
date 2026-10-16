@@ -1,0 +1,196 @@
+[
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo",
+    "method": "GET",
+    "status": 200,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "snapshot",
+      "snapshot": {
+        "schemaVersion": "hall-ops/1",
+        "space": "demo",
+        "institutionLabel": "示例养老机构",
+        "snapshotId": "SIM-SNAPSHOT-95b01c88-c546-42af-b8bf-bd1c6267b632",
+        "generatedAt": "2026-10-13T01:08:36.844Z",
+        "validUntil": "2026-10-13T01:13:36.844Z",
+        "beds": {
+          "totalBeds": 40,
+          "occupied": 24,
+          "vacant": 12,
+          "reserved": 4
+        }
+      }
+    }
+  },
+  {
+    "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+    "method": "GET",
+    "status": 200,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "snapshot",
+      "snapshot": {
+        "schemaVersion": "hall-ops/1",
+        "space": "demo",
+        "institutionLabel": "示例养老机构",
+        "snapshotId": "SIM-SNAPSHOT-c32291ee-bafb-435f-ae7c-77a0354ceb7e",
+        "generatedAt": "2026-10-13T01:08:36.854Z",
+        "validUntil": "2026-10-13T01:13:36.854Z",
+        "beds": {
+          "totalBeds": 40,
+          "occupied": 24,
+          "vacant": 12,
+          "reserved": 4
+        }
+      }
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=real",
+    "method": "GET",
+    "status": 503,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "not-connected",
+      "code": "REAL_SOURCE_NOT_CONNECTED"
+    }
+  },
+  {
+    "url": "http://localhost:5173/api/dash/hall-overview?space=real",
+    "method": "GET",
+    "status": 503,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "not-connected",
+      "code": "REAL_SOURCE_NOT_CONNECTED"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=prod",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&space=real",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&tenantId=t1",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo&scenario=empty",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=demo",
+    "method": "POST",
+    "status": 405,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": "GET"
+    },
+    "body": {
+      "kind": "error",
+      "code": "METHOD_NOT_ALLOWED"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/unknown",
+    "method": "GET",
+    "status": 404,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "NOT_FOUND"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3100/api/dash/hall-overview?space=real&scenario=empty",
+    "method": "GET",
+    "status": 400,
+    "headers": {
+      "contentType": "application/json; charset=utf-8",
+      "cacheControl": "no-store",
+      "allow": null
+    },
+    "body": {
+      "kind": "error",
+      "code": "INVALID_REQUEST"
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "kind": "task-package-inputs-recheck",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-PHASE2-001.md",
+  "packageVersion": "DASH-NURSE-PHASE2-001-2026-10-14-v1.1",
+  "runId": "20261014-131900",
+  "executedAt": "2026-10-14 13:12-13:45 (local)",
+  "source": "docs/engineering/task-packages/DASH-NURSE-PHASE2-001.inputs.json（派发时由架构方生成）",
+  "frozenInputs": {
+    "docs/spec/nurse-station-phase2.md": "0471776F92B76DBE8B97E0C8899D462765EA01EB9A553AFB6F1DC769C5BB6276",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+    "docs/spec/error-protocol.md": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "docs/spec/device-lifecycle.md": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+    "docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "AGENTS.md": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6"
+  },
+  "baselineWorktree": {
+    "server/routes/nurse-api.mjs": "2E232FB02BE6E7001516D19D0775F45827C0FF4DFD8FE3A06D1DBAB7924B8E4E",
+    "server/hall-api.mjs": "B8A88535E0A14C2D2F61B85AE9FA6AFEA811339DE8BE702AC3981DF2E0950BB9",
+    "src/components/nurse/PatientWorkspace.vue": "9E698C31A50423BC2E1F520004712C2639F83F43E060EE24C640CDDD775B9D0B",
+    "src/components/nurse/ObservationCard.vue": "5E8FF705DD6703960BBD357B52124A39566ADFACAC8D81BEEDE2EF92FA373977",
+    "src/views/NurseStation.vue": "6256D77670D2C3378A0BABDBEE732B951F8E6EEAA3CE9F43DA7A1CD71C7DB9C7",
+    "tests/nurse-station.test.ts": "D3742CDFC4FA8F9FBB1CABC66F64346BC9EA0D9C5C31D59917EE8C245114C86B",
+    "server/data/demo-observations.json": "427DBBDEAB8BE6E349D1FA75FFB44840EA983D31243589A2D0724053FF7A6AF5",
+    "server/data/demo-patients.json": "DF66824E2DA1491C38BA7756B8EE416D483ABA020729272EC1E46A35AD931AFB",
+    "server/data/demo-beds.json": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64"
+  },
+  "verification": {
+    "method": "PowerShell Get-FileHash -Algorithm SHA256，与任务包同级 DASH-NURSE-PHASE2-001.inputs.json 逐项比对",
+    "frozenInputsResult": "8/8 一致",
+    "baselineWorktreeResult": "9/9 一致（SMP-001 落盘后基线；路由区无冲突残留）",
+    "postImplementationUnchanged": [
+      "src/components/nurse/ObservationCard.vue（未修改，哈希与基线一致）",
+      "src/views/NurseStation.vue（未修改，哈希与基线一致）",
+      "tests/nurse-station.test.ts（未修改，哈希与基线一致）",
+      "server/data/demo-observations.json（未修改，哈希与基线一致）",
+      "server/data/demo-patients.json（未修改，哈希与基线一致）",
+      "server/data/demo-beds.json（未修改，哈希与基线一致）"
+    ],
+    "postImplementationHashes": {
+      "server/routes/nurse-api.mjs": "2B2ED271B15159CDD9F4E3E2D33D02610018D697533E09D9D03648319C337722（新增 handleNurseObservationHistory 与演示历史数据加载，既有函数零改动）",
+      "server/hall-api.mjs": "5C679C57321628A5525D2E8FCAA7F172F97CC5AE5E0651AE4C7D9FE17522A4D7（仅新增 import 一行与历史路由注册块，既有路由零改动）",
+      "src/components/nurse/PatientWorkspace.vue": "561B61AB2C2167C4FB086219D9A0148B01E5E64AA7E7268F3410522B1AA01046（激活历史页签；既有工作区行为保持）",
+      "src/components/nurse/HistoryPanel.vue": "7D678528F57F53FBC97B96B46DCF4F668F194F71F370C80F046E23EE6B6BEB41（新增组件）",
+      "tests/nurse-history.test.ts": "F779057598BD72AA80B046F72CE91A757DD4F4539CF0F3262F954E682F825B59（新增测试文件）",
+      "server/data/demo-observation-history.json": "F4379B48C34A463FDDF6C62A377159C1B44F6C5182BB1DC6BB7185A8078CE2C2（新增演示历史数据文件）"
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "taskPackage": "docs/engineering/task-packages/DASH-UI-RESKIN-AUDIT-001.md",
+  "auditedTaskPackage": "docs/engineering/task-packages/DASH-UI-RESKIN-001.md",
+  "specVersion": "DASH-UI-RESKIN-2026-10-13-v1.0",
+  "auditSession": "20261014-005800-grok-4.7-independent-audit",
+  "implementationSession": "20261013-211236",
+  "computedAt": "2026-10-13T16:55:17.635Z",
+  "dispatchManifest": "docs/engineering/task-packages/DASH-UI-RESKIN-001.inputs.json",
+  "dispatchManifestSha256": "B71FF42C20889162EA1FAAD5958D032A154D6C0F386E9CDC2D3BD89DAFA1BDEF",
+  "implementerInputs": "docs/reference/handoffs/DASH-UI-RESKIN-001/20261013-211236/inputs.json",
+  "implementerInputsSha256": "5CC6BE497C132A8432D430D3B326DCC1846BC34DA51DCF8AE647847ABF45383E",
+  "implementerClaimedInputsJsonSha256": "B71FF42C20889162EA1FAAD5958D032A154D6C0F386E9CDC2D3BD89DAFA1BDEF",
+  "frozenInputs": [
+    {
+      "path": "docs/spec/ui-design-language.md",
+      "sha256Dispatch": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "sha256ImplementerClaim": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "implementerStatusClaim": "match",
+      "sha256Now": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/tokens.css",
+      "sha256Dispatch": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "sha256ImplementerClaim": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "implementerStatusClaim": "match",
+      "sha256Now": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/mockups/hall-operations.html",
+      "sha256Dispatch": "5ED9E78370834507B7CFD985CDB59310438D969CC3ECE35B44C204EA1FCD8A40",
+      "sha256ImplementerClaim": "5ED9E78370834507B7CFD985CDB59310438D969CC3ECE35B44C204EA1FCD8A40",
+      "implementerStatusClaim": "match",
+      "sha256Now": "5ED9E78370834507B7CFD985CDB59310438D969CC3ECE35B44C204EA1FCD8A40",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/mockups/hall-device.html",
+      "sha256Dispatch": "345F92DB45C6291A36A741B2C508160C88E57ED5F674F04FBBBEBC8A8E363E65",
+      "sha256ImplementerClaim": "345F92DB45C6291A36A741B2C508160C88E57ED5F674F04FBBBEBC8A8E363E65",
+      "implementerStatusClaim": "match",
+      "sha256Now": "345F92DB45C6291A36A741B2C508160C88E57ED5F674F04FBBBEBC8A8E363E65",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/mockups/hall-switch.html",
+      "sha256Dispatch": "62B41BCF855479F0CF0B60E74D996449273E97A72810AC8847E73CF8353BB87B",
+      "sha256ImplementerClaim": "62B41BCF855479F0CF0B60E74D996449273E97A72810AC8847E73CF8353BB87B",
+      "implementerStatusClaim": "match",
+      "sha256Now": "62B41BCF855479F0CF0B60E74D996449273E97A72810AC8847E73CF8353BB87B",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/mockups/nurse-station.html",
+      "sha256Dispatch": "7AABC3F3DCB976312CA13A873BC1424E94F5EFE5084D52B5882DF4D9467792D5",
+      "sha256ImplementerClaim": "7AABC3F3DCB976312CA13A873BC1424E94F5EFE5084D52B5882DF4D9467792D5",
+      "implementerStatusClaim": "match",
+      "sha256Now": "7AABC3F3DCB976312CA13A873BC1424E94F5EFE5084D52B5882DF4D9467792D5",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/design/mockups/states.html",
+      "sha256Dispatch": "00F43AE67CADDE1D6238B172140A2BADE97E67D37ACF1C18B2310E83926BF866",
+      "sha256ImplementerClaim": "00F43AE67CADDE1D6238B172140A2BADE97E67D37ACF1C18B2310E83926BF866",
+      "implementerStatusClaim": "match",
+      "sha256Now": "00F43AE67CADDE1D6238B172140A2BADE97E67D37ACF1C18B2310E83926BF866",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/hall-device-perspective.md",
+      "sha256Dispatch": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "sha256ImplementerClaim": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "implementerStatusClaim": "match",
+      "sha256Now": "345A2C50B022D193926624CC8B33F2C059EC19C8327EA005602D61AFC955FBF8",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/device-lifecycle.md",
+      "sha256Dispatch": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+      "sha256ImplementerClaim": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+      "implementerStatusClaim": "match",
+      "sha256Now": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/nurse-station-phase1.md",
+      "sha256Dispatch": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+      "sha256ImplementerClaim": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+      "implementerStatusClaim": "match",
+      "sha256Now": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "sha256Dispatch": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "sha256ImplementerClaim": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "implementerStatusClaim": "match",
+      "sha256Now": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/hall-api-feed.md",
+      "sha256Dispatch": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "sha256ImplementerClaim": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "implementerStatusClaim": "match",
+      "sha256Now": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/perspective-switch.md",
+      "sha256Dispatch": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "sha256ImplementerClaim": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "implementerStatusClaim": "match",
+      "sha256Now": "1E6FFC0A633F7AFE0B3431AF0DF91A15DD9DDF32FFE8A747820C05421762A561",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/error-protocol.md",
+      "sha256Dispatch": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+      "sha256ImplementerClaim": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+      "implementerStatusClaim": "match",
+      "sha256Now": "88E6AA401F14CC46354AE3C69A1C08E1CA17BCA4B2514682D97232641FB08855",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/data-isolation-model.md",
+      "sha256Dispatch": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "sha256ImplementerClaim": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "implementerStatusClaim": "match",
+      "sha256Now": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/spec/operations-metrics-dictionary.md",
+      "sha256Dispatch": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "sha256ImplementerClaim": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "implementerStatusClaim": "match",
+      "sha256Now": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-NURSE-PHASE1-001-final-acceptance.md",
+      "sha256Dispatch": "00ED5E3DC98924C01975F12BAA7582B8F92368494D203F129BCA369037626D37",
+      "sha256ImplementerClaim": "486D145AE989FEEE85FA6001AFC942EA718C82A1CA574126E8F98F86D2FD093E",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "486D145AE989FEEE85FA6001AFC942EA718C82A1CA574126E8F98F86D2FD093E",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256Dispatch": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E",
+      "sha256ImplementerClaim": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E",
+      "implementerStatusClaim": "match",
+      "sha256Now": "D0E1146EA9F61BC8D5F1D6F09E4AF4FE265319803A83F6522C0DA2589556883E",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    }
+  ],
+  "baselineWorktree": [
+    {
+      "path": "src/views/HallOperationsPerspective.vue",
+      "sha256Dispatch": "3BCF1A0004558A7DF4394EE96516D31559A08B76DA5841B2E73D400A41E5EC8A",
+      "sha256ImplementerClaim": "4969DB6EA8938BAC2B81182459D46DB602335E727A876CAEB10B5A45FF048C71",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "4969DB6EA8938BAC2B81182459D46DB602335E727A876CAEB10B5A45FF048C71",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/views/HallDevicePerspective.vue",
+      "sha256Dispatch": "7DEBC91BD3B29493DCF48B8F40B1BE4B57DFF462B006166E6BE631706A8B13C8",
+      "sha256ImplementerClaim": "D0F58C10C2D798793F51480ED7E0EEEC2DBA024FEEA25BA51E9DB6DFB3A7ABB4",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "D0F58C10C2D798793F51480ED7E0EEEC2DBA024FEEA25BA51E9DB6DFB3A7ABB4",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/views/NurseStation.vue",
+      "sha256Dispatch": "0E5B11453A98EA0EFB595BDE0115E056B7196BEAD5A7C5A5BA766719C56B5857",
+      "sha256ImplementerClaim": "DCE627A59B0FD37811B81BCE83C5CD11EA49B305256944853C16FE04DBC8999B",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "DCE627A59B0FD37811B81BCE83C5CD11EA49B305256944853C16FE04DBC8999B",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/components/PerspectiveSwitcher.vue",
+      "sha256Dispatch": "E50CA816DEF1DB4AFCAD665639B61B3DB576B335EE02338D81A04A56CBD1ABEF",
+      "sha256ImplementerClaim": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "8307C7001E57CDC54FCF50823DC262C2D55E7F7F4D4C803A6E1F0D2B6AF829BC",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/components/nurse/BedList.vue",
+      "sha256Dispatch": "4BE0F257D84B6E5173AC92BA67DD171A68D0F9BC577013A4FD7FB41DF02C3B2B",
+      "sha256ImplementerClaim": "3F007CCEA4795BAB25584DB87A0364F36E1072F3F69DACDE0FE9CCAC3A47AC91",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "3F007CCEA4795BAB25584DB87A0364F36E1072F3F69DACDE0FE9CCAC3A47AC91",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/components/nurse/PatientWorkspace.vue",
+      "sha256Dispatch": "D54E32F6267817A93D8FBE32472C60FA900078A3B864292EF818B95C2F09190A",
+      "sha256ImplementerClaim": "9E698C31A50423BC2E1F520004712C2639F83F43E060EE24C640CDDD775B9D0B",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "9E698C31A50423BC2E1F520004712C2639F83F43E060EE24C640CDDD775B9D0B",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/components/nurse/ObservationCard.vue",
+      "sha256Dispatch": "E12643A717B523E8E3F7E232D3B97D87D7E4D8435D1445D8000B40FBE5C621B2",
+      "sha256ImplementerClaim": "5E8FF705DD6703960BBD357B52124A39566ADFACAC8D81BEEDE2EF92FA373977",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "5E8FF705DD6703960BBD357B52124A39566ADFACAC8D81BEEDE2EF92FA373977",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "server/routes/device-perspective.mjs",
+      "sha256Dispatch": "8B141160F7FABC865197EA732D60BD870FB150C1530FBCC85059B97B01AC799C",
+      "sha256ImplementerClaim": "9490F5238712FFB70500A47EBD4C5110961F774B7F30A8206E41A25DC6657019",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "9490F5238712FFB70500A47EBD4C5110961F774B7F30A8206E41A25DC6657019",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "server/data/demo-devices.json",
+      "sha256Dispatch": "D52B0795BC58D05975E541371FA2CAFAB31CC1C6A1BD58AFF33B2CBABA6A5B3A",
+      "sha256ImplementerClaim": "6BA2581CC58BBD3B241A6B169B7A42350B73319C85F5A9600E463AA6E4A7E4C4",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "6BA2581CC58BBD3B241A6B169B7A42350B73319C85F5A9600E463AA6E4A7E4C4",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "tests/hall-device.test.ts",
+      "sha256Dispatch": "719A289C82B65C44F476442987FD8604691C7D768D03FB0004D5FE7E16680233",
+      "sha256ImplementerClaim": "DEDFE5E1066AF4498D37FC7D807F608E59ABB3FB5A5474A11141EB3A5DFEF43C",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "DEDFE5E1066AF4498D37FC7D807F608E59ABB3FB5A5474A11141EB3A5DFEF43C",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "tests/nurse-station.test.ts",
+      "sha256Dispatch": "1916632A1589AEE6AEC60E86AAF09D281140D19C08E3B0C6E6A332D5E779E517",
+      "sha256ImplementerClaim": "D3742CDFC4FA8F9FBB1CABC66F64346BC9EA0D9C5C31D59917EE8C245114C86B",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "D3742CDFC4FA8F9FBB1CABC66F64346BC9EA0D9C5C31D59917EE8C245114C86B",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "sha256Dispatch": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+      "sha256ImplementerClaim": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+      "implementerStatusClaim": "match",
+      "sha256Now": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "tests/hall-api-feed.test.ts",
+      "sha256Dispatch": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139",
+      "sha256ImplementerClaim": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139",
+      "implementerStatusClaim": "match",
+      "sha256Now": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139",
+      "readError": null,
+      "vsDispatch": "match",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/App.vue",
+      "sha256Dispatch": "80033E9FBCFE744F122C8745CB4ED69A2ADEDA2D43777AD4EC51CA25831D7FBB",
+      "sha256ImplementerClaim": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "DCE17D24348AD59469B3345A1529DB33CC88871B88C4D461CE3F4A72786561F0",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256Dispatch": "B5793576FE35AB72D7B3CDC56162BC825743BA64EBA386AB5A71C5BD93B15168",
+      "sha256ImplementerClaim": "1676012919A5DD11DB642058846A46E63ADA195C2B70561505167B754DA51BDB",
+      "implementerStatusClaim": "changed-at-run",
+      "sha256Now": "1676012919A5DD11DB642058846A46E63ADA195C2B70561505167B754DA51BDB",
+      "readError": null,
+      "vsDispatch": "differ",
+      "vsImplementerClaim": "match"
+    }
+  ],
+  "extraAuditInputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-UI-RESKIN-001.md",
+      "sha256Now": "9E6648FC36DDE5028C1BF8854EC94EB97EFBB3C8429538922ED79C43D1F29535"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-UI-RESKIN-AUDIT-001.md",
+      "sha256Now": "F115134BADDF54D21172672AFD7F7CADB48F92C8B4B89C35338D7DABCFCCB981"
+    },
+    {
+      "path": "docs/spec/delivery-evidence.md",
+      "sha256Now": "98718F70B7799D0A29CCDE7629D81C6F9FA3B99DF95CBC7B8F0EA36F070753FD"
+    },
+    {
+      "path": "docs/engineering/reviews/DASH-UI-RESKIN-001-quality-check.md",
+      "sha256Now": "4496580B204D94AA75D2D244F2991C3171B8B8E0804804C1B471B3EB98EDB4DC"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256Now": "EDC0ADFCDF3C3CAAF84215CCA7313426B1D9EEA1B422C6DF8C8233B78197B696"
+    },
+    {
+      "path": "server/routes/device-perspective.d.mts",
+      "sha256Now": "E1644AC38008C9669D710F5E6B3E94BFB9EFDF82D1CF692D09E0C72531CE71B9"
+    },
+    {
+      "path": "src/styles/base.css",
+      "sha256Now": "D586DF6899DE1DA8B06CBC10B6F9480C11807E677A400C6AB7DAB2DDB538710C"
+    }
+  ],
+  "summary": {
+    "frozenVsDispatchMatch": 17,
+    "frozenVsDispatchDiffer": 1,
+    "frozenVsImplementerMatch": 18,
+    "worktreeVsDispatchMatch": 2,
+    "worktreeVsDispatchDiffer": 13,
+    "worktreeVsImplementerMatch": 15,
+    "worktreeVsImplementerDiffer": 0
+  }
+}

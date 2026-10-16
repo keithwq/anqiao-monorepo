@@ -1,0 +1,34 @@
+{
+  "name": "observations-DEMO-P003",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/patient/DEMO-P003/observations?space=demo",
+    "startedAt": "2026-10-13T08:07:29.513Z"
+  },
+  "response": {
+    "status": 200,
+    "statusText": "OK",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "schemaVersion": "nurse/1",
+      "space": "demo",
+      "patientId": "DEMO-P003",
+      "bound": true,
+      "deviceId": "DEV-DEMO-003",
+      "deviceSIM": "SIM-DEMO-003",
+      "heartRate": 75,
+      "bloodOxygen": 97,
+      "temperature": 36.6,
+      "bloodPressure": "122/82",
+      "dataQuality": "missing",
+      "deviceStatus": "suspended",
+      "minutesAgo": 45,
+      "isExpired": true,
+      "isDemo": true,
+      "observationTime": "2026-10-13T07:22:29.513Z"
+    },
+    "rawTextLength": 351,
+    "parseError": null
+  }
+}

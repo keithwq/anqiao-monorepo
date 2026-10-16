@@ -1,0 +1,42 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-DEMO-SIM-001.md",
+  "generatedAt": "2026-10-15",
+  "generatedBy": "architect (dispatch-time frozen inputs, post-BP-TREND-001 baseline)",
+  "notes": [
+    "冻结输入为口径源与行为边界；基线工作树为执行者必须保持零回退的现状锚点。",
+    "若执行时复算哈希与本文不一致：停止并报告阻塞（树上可能有其他在途切片交付，如 DASH-NURSE-BP-TREND-001 的后续 run）。",
+    "AGENTS.md 哈希为 2026-10-15 当前版（含架构自主决策授权与审计克制条目）；与历史包（如 DASH-NURSE-PHASE2-001.inputs.json 记录的 99A5D3FC…）不同属正常演进。"
+  ],
+  "rechecks": [
+    {
+      "date": "2026-10-15 SPEC v1.0→v1.1 同日补正",
+      "result": "demo-institution-simulation.md 因用户预建演示库实测事实升 v1.1（schema 名 api_health_track_sim→api_health_track_demo、表集 6→7、镜像改结构核验、写入器不建库）：变化仅 §四 共同库部分（切片 B 范围），本切片（SIM-001~006、§一~§三、允许编辑范围）验收语义零变化。frozenInputs 中该文件哈希已按 v1.1 就地补正；其余冻结输入与基线工作树哈希不变。按交接协议效率规则就地补正哈希，不构成业务失败。"
+    }
+  ],
+  "frozenInputs": {
+    "docs/spec/demo-institution-simulation.md": "9B8BF4E7701B44ABFD64B16E9EE84EBE2CC8AD8FB3EB9EBEB2B15CFD4F08F11F",
+    "docs/spec/nurse-station-phase1.md": "6AFE3306A11E186E6F03957D1A71532F89108B9134D2E01C05A1048120E3ECC7",
+    "docs/spec/nurse-station-phase2.md": "F802DB8D786BFA026F630B3256C5C5C3A129258DD9D9579C8E1475806D463955",
+    "docs/spec/nurse-vital-trend.md": "B1327B777BBA30BE7CC9B19992E79F94E29B7BE2EED1E9F7B7F6FD3106C4343A",
+    "docs/spec/nurse-bp-trend.md": "2F21880B74DADFDE2B3FA20010599FA7E3448677A99491E51C7CA664A51FE9F9",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "docs/spec/device-lifecycle.md": "806B2C60027D547F2297F09446D352003027EA4DE633FD11731025F9253A436A",
+    "AGENTS.md": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283"
+  },
+  "baselineWorktree": {
+    "server/routes/nurse-api.mjs": "2B2ED271B15159CDD9F4E3E2D33D02610018D697533E09D9D03648319C337722",
+    "server/routes/nurse-api.d.mts": "9A6467790B8CFABB011ABDDE132923D29BABB642825D6C76D4B87204D1B25DC8",
+    "server/hall-api.mjs": "99D3FF64DFFD1A66A37448219BAC9391C3B0C4BC5FBA4EEEBACD041E663B6E5D",
+    "server/data/demo-beds.json": "63AB0C82B0C01161D88BBFBAB5D8893804F6B5C6A0ED14F80C398FCF772ECD64",
+    "server/data/demo-patients.json": "DF66824E2DA1491C38BA7756B8EE416D483ABA020729272EC1E46A35AD931AFB",
+    "server/data/demo-observations.json": "427DBBDEAB8BE6E349D1FA75FFB44840EA983D31243589A2D0724053FF7A6AF5",
+    "server/data/demo-observation-history.json": "F4379B48C34A463FDDF6C62A377159C1B44F6C5182BB1DC6BB7185A8078CE2C2",
+    "tests/nurse-station.test.ts": "D3742CDFC4FA8F9FBB1CABC66F64346BC9EA0D9C5C31D59917EE8C245114C86B",
+    "tests/nurse-history.test.ts": "F779057598BD72AA80B046F72CE91A757DD4F4539CF0F3262F954E682F825B59",
+    "tests/nurse-trend.test.ts": "332CEB2382CE8E4B4313695ACE1E280F0E172F314E0E3C61ADEB2EB7388A818A",
+    "tests/nurse-bp-trend.test.ts": "608BF0A79F4255A688E173E6593C7751724D0751A898F13D7C5637585B47C4F7",
+    "package.json": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388"
+  }
+}

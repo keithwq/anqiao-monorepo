@@ -1,0 +1,87 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-DEVICE-AUDIT-001.md",
+  "specPath": "docs/spec/hall-device-perspective.md",
+  "specVersion": "DASH-HALL-DEVICE-2026-01-15-v1.0",
+  "implementationSession": "gemini-3.8-flash-20261013-132100",
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "inputManifest": "docs/reference/handoffs/DASH-HALL-DEVICE-001/20261013-132100/inputs.json",
+  "inputManifestNote": "docs/engineering/task-packages/DASH-HALL-DEVICE-AUDIT-001.inputs.json NOT FOUND in repo (F-04); audit used implementation inputs.json + on-site SHA-256 recomputation as substitute",
+  "report": "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/audit-report.md",
+  "revision": {
+    "revisionSession": "gemini-3.8-flash-20261013-151800",
+    "revisionReport": "docs/reference/handoffs/DASH-HALL-DEVICE-REVISION-001/20261013-151800/revision-report.md",
+    "revisedFindings": ["F-01", "F-02", "F-03"],
+    "revisionDate": "2026-01-15",
+    "architectDecision": "docs/engineering/reviews/DASH-HALL-DEVICE-001-final-acceptance.md",
+    "note": "定向修复F-01/F-02/F-03完成，修订报告提供充分证据，架构方按效率原则直接裁决001/006升级independently-accepted"
+  },
+  "checks": [
+    {
+      "id": "DASH-HALL-DEVICE-001",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-001.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/scenario-empty.png",
+        "docs/reference/handoffs/DASH-HALL-DEVICE-REVISION-001/20261013-151800/evidence/f03-after-empty.png",
+        "docs/reference/handoffs/DASH-HALL-DEVICE-REVISION-001/20261013-151800/evidence/f03-after-normal.png"
+      ],
+      "note": "初审open（F-03质量指标硬编码）；修订后closed：F-03已修复，质量指标动态计算，空数据时不显示陈旧值"
+    },
+    {
+      "id": "DASH-HALL-DEVICE-002",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-002.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-003",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-003.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-004",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-rate-limit.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-004.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-005",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser2.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser3.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-005.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-005-backend-stopped.png"
+      ]
+    },
+    {
+      "id": "DASH-HALL-DEVICE-006",
+      "result": "closed",
+      "evidence": [
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-http-check.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/audit-isolation.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/raw/browser.out.json",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/device-006.png",
+        "docs/reference/audits/DASH-HALL-DEVICE-AUDIT-001/20261013-140500-glm-5.3-independent-audit/evidence/screenshots/ops-real-not-connected.png",
+        "docs/reference/handoffs/DASH-HALL-DEVICE-REVISION-001/20261013-151800/evidence/f01-after-space-other-error.txt",
+        "docs/reference/handoffs/DASH-HALL-DEVICE-REVISION-001/20261013-151800/evidence/f02-after-space-real.png"
+      ],
+      "note": "初审open（F-02前端忽略space=real；后台隔离正确）；修订后closed：F-01/F-02已修复，space参数校验与前端space=real处理完整"
+    }
+  ]
+}

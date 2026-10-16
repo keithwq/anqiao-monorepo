@@ -1,0 +1,6 @@
+[1] 正常快照：通过，tables=beds,users,devices,health_monitor_device_map,health_monitor_data,health_data,alarm_logs 列核验=7 表
+[2] 缺列（heart_rate）：抛错阻塞 ✓ => [probe_error] 结构核验：health_monitor_data 缺少列 heart_rate（列名/类型与冻结附录不符，阻塞后续模式，不静默适配）
+[3] 类型不符（heart_rate int→varchar）：抛错阻塞 ✓ => [probe_error] 结构核验：health_monitor_data.heart_rate 类型 varchar(20) 与冻结附录不符（期望 /^int/）
+
+RESULT: ok=3 fail=0
+

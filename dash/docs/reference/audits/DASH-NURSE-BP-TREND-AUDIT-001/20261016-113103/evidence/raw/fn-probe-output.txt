@@ -1,0 +1,10 @@
+
+ RUN  v5.0.4 D:/Project/中科安樵/dash
+
+ ✓ docs/reference/audits/DASH-NURSE-BP-TREND-AUDIT-001/20261016-113103/evidence/scripts/audit-bp-counterexamples.test.ts (16 tests) 55ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  11:44:56
+   Duration  319ms (import 40%, tests 30%, transform 27%, worker 3%)
+

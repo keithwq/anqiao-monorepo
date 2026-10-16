@@ -1,0 +1,32 @@
+{
+  "auditSession": "20261013-143326-glm-5.3-flash-independent-audit",
+  "ranAt": "2026-10-13T07:08:19.486Z",
+  "assertions": [
+    {
+      "name": "005b-error-shown",
+      "ok": true,
+      "detail": "数据加载失败 shown after API stop"
+    },
+    {
+      "name": "005b-no-snapshot-values",
+      "ok": true,
+      "detail": "no stale values"
+    },
+    {
+      "name": "005b-still-device",
+      "ok": true,
+      "detail": "still device dimension (no fallback to ops)"
+    },
+    {
+      "name": "005b-error-message",
+      "ok": true,
+      "detail": "error detail present"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://localhost:5173/api/device-perspective?demo=true",
+      "status": 502
+    }
+  ]
+}

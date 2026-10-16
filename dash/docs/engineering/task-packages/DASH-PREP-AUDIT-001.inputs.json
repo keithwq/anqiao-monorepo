@@ -1,0 +1,41 @@
+{
+  "packageId": "DASH-PREP-AUDIT-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-12",
+  "executor": "Kimi Code",
+  "dispatchStatus": "ready-to-send",
+  "root": "D:/Project/中科安樵/dash",
+  "targetRunId": "20261012-202043",
+  "mappingRows": 16,
+  "evidenceRows": 24,
+  "inputs": [
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.md",
+      "sha256": "90358FF649A131087EB8B88E4AC03E79A3A360E4D35E1260ECE77FC2F77DFF36"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.inputs.json",
+      "sha256": "AAB661492B7C0E8EAA2D6AA106B2B8F9681EE0A79EC9A1513FB98E9CF1DC4BCE"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-AUDIT-001.md",
+      "sha256": "D21BB84DFF48D25068FD44F3EC60C2C7BD719AA04820ACE48BD1B1D0B6850488"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/report.md",
+      "sha256": "7816DF2360BD3E1B2310FB4613AB3E2A0E342F1134EBEF4224009A6348E71966"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/mapping.json",
+      "sha256": "0314B0963220567BB6F18629296F4E2BE48DCDE49EA1044AF5DC1CC375FA45D0"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/evidence.json",
+      "sha256": "7A3BBCD2D82A3BE4266FE653FC76763C0FF29CC537BC6DFD176415FEA85953BF"
+    },
+    {
+      "path": "docs/reference/handoffs/DASH-PREP-001/20261012-202043/receipt.md",
+      "sha256": "D2209671ECC88690E7701145155B3E793DD2E6857AB6B0E83C32EF34BB455211"
+    }
+  ]
+}

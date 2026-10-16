@@ -1,0 +1,48 @@
+{
+  "packageId": "DASH-HALL-OVERVIEW-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-12",
+  "executor": "Gemini 3.8 Flash",
+  "dispatchStatus": "ready-to-send",
+  "specVersion": "DASH-HALL-OPS-2026-10-12-v1.0",
+  "root": "D:/Project/中科安樵/dash",
+  "scope": "local-runnable-hall-operations-demo",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "3E8A9390F22AB3590E77E6161A7D97180E559CF806C81372C0F51005A1BA6C7E"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256": "88345B8F967393F800A45FCCEB261DDA83A167C2C9FC3D079533230568251FBB"
+    },
+    {
+      "path": "docs/spec/commercial-cockpit.md",
+      "sha256": "822353E2200A8B0E6B0FBCCA94D86936F59565BFCAFBE23B22A175C4DC07FFA7"
+    },
+    {
+      "path": "docs/adr/0001-shared-mysql-and-two-boards.md",
+      "sha256": "2B6BA28F000CD5F63C33C61FCAFDED083FA5242083C0E98D27A5850E725C4798"
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "sha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-OVERVIEW-001.md",
+      "sha256": "B4B0C1B67DF930A9B530A2DD08D7C0F86F7F0AFF684A96EEAC7104DA7B9B2001"
+    }
+  ],
+  "existingScripts": [
+    "progress",
+    "progress:preview"
+  ],
+  "scriptsToCreate": [
+    "dev",
+    "lint",
+    "test",
+    "build",
+    "preview"
+  ],
+  "runtimeObservation": "Node v24.13.1 observed; frontend dependencies not installed by architecture agent"
+}

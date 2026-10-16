@@ -1,0 +1,3570 @@
+{
+  "_meta": {
+    "kind": "demo-observation-history",
+    "note": "夹具专用：仅保留特征夹具住户（P002/P003/P004/P005/P018/P019/P020）的历史条目；引擎住户（P001/P006-P009/P011-P017/P021-P025）由 server/sim 按请求时刻实时求值（DASH-DEMO-SIM-001）",
+    "samplingIntervalMinutes": 30,
+    "windowHours": 72,
+    "isDemo": true
+  },
+  "DEMO-P004": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 3,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "129/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 33,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "127/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 63,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "134/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 93,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "132/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 123,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "130/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 153,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "128/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 183,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "126/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 213,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "133/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 243,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "131/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 273,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "129/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 303,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "127/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 333,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "134/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 363,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 393,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "130/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 423,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "128/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 453,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "126/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 483,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "133/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 513,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "131/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 543,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "129/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 573,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "127/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 603,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "134/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 633,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "132/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 663,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "130/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 693,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "128/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 723,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "126/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 753,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "133/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 783,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "131/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 813,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "129/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 843,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "127/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 873,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "134/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 903,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "132/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 933,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "130/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 963,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "128/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 993,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "126/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1023,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "133/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1053,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "131/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1083,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "129/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1113,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "127/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1143,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "134/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1173,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "132/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1203,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "130/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1233,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "128/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1263,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "126/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1293,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "133/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1323,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "131/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1353,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "129/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1383,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "127/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1413,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1443,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "132/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1473,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "130/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1503,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "128/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1533,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "126/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1563,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "133/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1593,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "131/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1623,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "129/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1653,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "127/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1683,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "134/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1713,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "132/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1743,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "130/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1773,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "128/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1803,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "126/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1833,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1863,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "131/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1893,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "129/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1923,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "127/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1953,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "134/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1983,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "132/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2013,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "130/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2043,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "128/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2073,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "126/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2103,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "133/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2133,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "131/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2163,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "129/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2193,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "127/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2223,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "134/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2253,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2283,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "130/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2313,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "128/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2343,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "126/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2373,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "133/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2403,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "131/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2433,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "129/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2463,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "127/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2493,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "134/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2523,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "132/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2553,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "130/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2583,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "128/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2613,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "126/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2643,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "133/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2673,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "131/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2703,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "129/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2733,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "127/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2763,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "134/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2793,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "132/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2823,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "130/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2853,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "128/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2883,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "126/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2913,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "133/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2943,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "131/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2973,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "129/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3003,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "127/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3033,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "134/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3063,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "132/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3093,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "130/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3123,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "128/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3153,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "126/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3183,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "133/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3213,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "131/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3243,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "129/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3273,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "127/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3303,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3333,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "132/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3363,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "130/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3393,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "128/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3423,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "126/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3453,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "133/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3483,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "131/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3513,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "129/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3543,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "127/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3573,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "134/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3603,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "132/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3633,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "130/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3663,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "128/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3693,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "126/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3723,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3753,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "131/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3783,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "129/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3813,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "127/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3843,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "134/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3873,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.9,
+        "bloodPressure": "132/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3903,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "130/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3933,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "128/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3963,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "126/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3993,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "133/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4023,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "131/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4053,
+        "heartRate": 104,
+        "bloodOxygen": 98,
+        "temperature": 36.7,
+        "bloodPressure": "129/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4083,
+        "heartRate": 102,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "127/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4113,
+        "heartRate": 109,
+        "bloodOxygen": 96,
+        "temperature": 36.8,
+        "bloodPressure": "134/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4143,
+        "heartRate": 107,
+        "bloodOxygen": 98,
+        "temperature": 36.6,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4173,
+        "heartRate": 105,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "130/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4203,
+        "heartRate": 103,
+        "bloodOxygen": 96,
+        "temperature": 36.7,
+        "bloodPressure": "128/84",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4233,
+        "heartRate": 101,
+        "bloodOxygen": 98,
+        "temperature": 37,
+        "bloodPressure": "126/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4263,
+        "heartRate": 108,
+        "bloodOxygen": 97,
+        "temperature": 36.8,
+        "bloodPressure": "133/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4293,
+        "heartRate": 106,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "131/85",
+        "dataQuality": "normal"
+      }
+    ]
+  },
+  "DEMO-P005": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 4,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "127/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 34,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "125/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 64,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "123/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 94,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "121/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 124,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "128/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 154,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "126/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 184,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "124/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 214,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "122/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 244,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "129/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 274,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "127/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 304,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "125/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 334,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "123/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 364,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "121/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 394,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "128/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 424,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "126/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 454,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "124/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 484,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "122/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 514,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "129/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 544,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "127/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 574,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "125/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 604,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "123/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 634,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "121/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 664,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "128/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 694,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "126/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 724,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "124/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 754,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "122/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 784,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "129/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 814,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "127/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 844,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "125/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 874,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "123/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 904,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "121/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 934,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "128/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 964,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "126/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 994,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "124/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1024,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "122/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1054,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "129/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1084,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "127/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1114,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "125/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1144,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "123/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1174,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "121/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1204,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "128/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1234,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "126/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1264,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "124/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1294,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "122/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1324,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "129/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1354,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "127/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1384,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "125/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1414,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "123/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1444,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "121/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1474,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "128/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1504,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "126/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1534,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "124/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1564,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "122/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1594,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "129/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1624,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "127/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1654,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "125/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1684,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "123/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1714,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "121/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1744,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "128/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1774,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "126/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1804,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "124/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1834,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "122/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1864,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "129/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1894,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "127/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1924,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "125/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1954,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "123/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1984,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "121/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2014,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "128/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2044,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "126/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2074,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "124/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2104,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "122/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2134,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "129/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2164,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "127/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2194,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "125/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2224,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "123/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2254,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "121/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2284,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "128/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2314,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "126/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2344,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "124/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2374,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "122/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2404,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "129/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2434,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "127/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2464,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "125/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2494,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "123/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2524,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "121/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2554,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "128/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2584,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "126/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2614,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "124/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2644,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "122/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2674,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "129/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2704,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "127/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2734,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "125/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2764,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "123/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2794,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "121/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2824,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "128/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2854,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "126/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2884,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "124/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2914,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "122/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2944,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "129/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2974,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "127/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3004,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "125/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3034,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "123/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3064,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "121/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3094,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "128/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3124,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "126/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3154,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "124/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3184,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "122/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3214,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "129/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3244,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "127/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3274,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "125/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3304,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "123/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3334,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "121/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3364,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "128/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3394,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "126/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3424,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "124/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3454,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "122/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3484,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "129/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3514,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "127/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3544,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "125/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3574,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "123/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3604,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "121/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3634,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "128/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3664,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "126/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3694,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "124/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3724,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "122/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3754,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "129/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3784,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "127/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3814,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "125/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3844,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "123/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3874,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.9,
+        "bloodPressure": "121/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3904,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.7,
+        "bloodPressure": "128/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3934,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.5,
+        "bloodPressure": "126/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3964,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.8,
+        "bloodPressure": "124/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3994,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.6,
+        "bloodPressure": "122/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4024,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.9,
+        "bloodPressure": "129/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4054,
+        "heartRate": 82,
+        "bloodOxygen": 93,
+        "temperature": 36.7,
+        "bloodPressure": "127/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4084,
+        "heartRate": 80,
+        "bloodOxygen": 92,
+        "temperature": 36.5,
+        "bloodPressure": "125/82",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4114,
+        "heartRate": 78,
+        "bloodOxygen": 94,
+        "temperature": 36.8,
+        "bloodPressure": "123/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4144,
+        "heartRate": 76,
+        "bloodOxygen": 93,
+        "temperature": 36.6,
+        "bloodPressure": "121/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4174,
+        "heartRate": 83,
+        "bloodOxygen": 92,
+        "temperature": 36.9,
+        "bloodPressure": "128/83",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4204,
+        "heartRate": 81,
+        "bloodOxygen": 94,
+        "temperature": 36.7,
+        "bloodPressure": "126/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4234,
+        "heartRate": 79,
+        "bloodOxygen": 93,
+        "temperature": 36.5,
+        "bloodPressure": "124/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4264,
+        "heartRate": 77,
+        "bloodOxygen": 92,
+        "temperature": 36.8,
+        "bloodPressure": "122/77",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4294,
+        "heartRate": 84,
+        "bloodOxygen": 94,
+        "temperature": 36.6,
+        "bloodPressure": "129/82",
+        "dataQuality": "normal"
+      }
+    ]
+  },
+  "DEMO-P018": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 2,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 32,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 62,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 92,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "132/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 122,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 152,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 182,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "135/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 212,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "133/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 242,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 272,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 302,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "136/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 332,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 362,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 392,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 422,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "137/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 452,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 482,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 512,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 542,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 572,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 602,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "134/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 632,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "132/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 662,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 692,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 722,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "135/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 752,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 782,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 812,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 842,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "136/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 872,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 902,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 932,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 962,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 992,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1022,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "133/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1052,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1082,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1112,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1142,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "134/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1172,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1202,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1232,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "137/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1262,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "135/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1292,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1322,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1352,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1382,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1412,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1442,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "132/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1472,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1502,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1532,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1562,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "133/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1592,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1622,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1652,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "136/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1682,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "134/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1712,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1742,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1772,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "137/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1802,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1832,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1862,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1892,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1922,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1952,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 1982,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "132/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2012,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2042,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2072,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "135/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2102,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "133/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2132,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2162,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2192,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "136/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2222,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2252,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2282,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2312,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "137/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2342,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2372,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2402,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2432,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2462,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2492,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "134/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2522,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "132/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2552,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2582,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2612,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "135/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2642,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2672,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2702,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2732,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "136/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2762,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2792,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2822,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2852,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2882,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2912,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "133/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2942,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 2972,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3002,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3032,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "134/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3062,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3092,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3122,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "137/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3152,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "135/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3182,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3212,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3242,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3272,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3302,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3332,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "132/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3362,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3392,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3422,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3452,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "133/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3482,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3512,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3542,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "136/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3572,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "134/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3602,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3632,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3662,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "137/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3692,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3722,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3752,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3782,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "138/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3812,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "136/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3842,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3872,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37,
+        "bloodPressure": "132/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3902,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37.3,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3932,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.1,
+        "bloodPressure": "137/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3962,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 36.9,
+        "bloodPressure": "135/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 3992,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 37.2,
+        "bloodPressure": "133/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4022,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4052,
+        "heartRate": 94,
+        "bloodOxygen": 96,
+        "temperature": 37.3,
+        "bloodPressure": "138/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4082,
+        "heartRate": 92,
+        "bloodOxygen": 95,
+        "temperature": 37.1,
+        "bloodPressure": "136/86",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4112,
+        "heartRate": 90,
+        "bloodOxygen": 97,
+        "temperature": 36.9,
+        "bloodPressure": "134/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4142,
+        "heartRate": 88,
+        "bloodOxygen": 96,
+        "temperature": 37.2,
+        "bloodPressure": "132/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4172,
+        "heartRate": 95,
+        "bloodOxygen": 95,
+        "temperature": 37,
+        "bloodPressure": "138/87",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4202,
+        "heartRate": 93,
+        "bloodOxygen": 97,
+        "temperature": 37.3,
+        "bloodPressure": "137/85",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4232,
+        "heartRate": 91,
+        "bloodOxygen": 96,
+        "temperature": 37.1,
+        "bloodPressure": "135/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4262,
+        "heartRate": 89,
+        "bloodOxygen": 95,
+        "temperature": 36.9,
+        "bloodPressure": "133/88",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4292,
+        "heartRate": 96,
+        "bloodOxygen": 97,
+        "temperature": 37.2,
+        "bloodPressure": "138/86",
+        "dataQuality": "normal"
+      }
+    ]
+  },
+  "DEMO-P002": {
+    "bound": false,
+    "isDemo": true,
+    "points": []
+  },
+  "DEMO-P003": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 4455,
+        "heartRate": 74,
+        "bloodOxygen": 96,
+        "temperature": 36.5,
+        "bloodPressure": "121/81",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4485,
+        "heartRate": 72,
+        "bloodOxygen": 98,
+        "temperature": 36.8,
+        "bloodPressure": "119/79",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4515,
+        "heartRate": 79,
+        "bloodOxygen": 97,
+        "temperature": 36.6,
+        "bloodPressure": "126/84",
+        "dataQuality": "normal"
+      }
+    ]
+  },
+  "DEMO-P019": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 4360,
+        "heartRate": 76,
+        "bloodOxygen": 97,
+        "temperature": 36.7,
+        "bloodPressure": "123/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4390,
+        "heartRate": 74,
+        "bloodOxygen": 96,
+        "temperature": 36.5,
+        "bloodPressure": "121/78",
+        "dataQuality": "normal"
+      }
+    ]
+  },
+  "DEMO-P020": {
+    "bound": true,
+    "isDemo": true,
+    "points": [
+      {
+        "minutesAgo": 4350,
+        "heartRate": 72,
+        "bloodOxygen": 97,
+        "temperature": 36.3,
+        "bloodPressure": "120/80",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4380,
+        "heartRate": 70,
+        "bloodOxygen": 96,
+        "temperature": 36.6,
+        "bloodPressure": "118/78",
+        "dataQuality": "normal"
+      },
+      {
+        "minutesAgo": 4410,
+        "heartRate": 77,
+        "bloodOxygen": 98,
+        "temperature": 36.4,
+        "bloodPressure": "125/76",
+        "dataQuality": "normal"
+      }
+    ]
+  }
+}

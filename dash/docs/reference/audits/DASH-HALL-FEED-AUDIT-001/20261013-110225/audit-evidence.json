@@ -1,0 +1,31 @@
+{
+  "auditSession": "20261013-110225-kimi-k3-independent-subagent",
+  "observedAt": "2026-10-13T11:02:25+08:00 onward",
+  "repositoryRoot": "D:/Project/中科安樵/dash",
+  "runtime": { "node": "v24.13.1", "npm": "11.13.0", "model": "kimi-k3", "tool": "DeepSeek Harness functions tools", "browser": "system Chrome via puppeteer-core" },
+  "inputBinding": { "manifest": "docs/engineering/task-packages/DASH-HALL-FEED-AUDIT-001.inputs.json", "boundInputsMatched": true, "boundInputCount": 17 },
+  "commands": [
+    { "id": "E1", "command": "npm run dev:api", "exitCode": "running then killed", "stdout": "raw/dev-api-normal.log" },
+    { "id": "E2", "command": "npm run dev -- --port 5173 --strictPort", "exitCode": "running", "stdout": "raw/vite-dev.log" },
+    { "id": "E3", "command": "node raw/audit-http-check.mjs", "exitCode": 0, "evidence": "raw/audit-http-check.out.json", "coverage": "27 HTTP assertions, failures=0" },
+    { "id": "E4", "command": "node raw/audit-browser-phase1.mjs", "exitCode": 0, "evidence": "raw/browser-phase1.out.json", "coverage": "5 browser assertions, failures=0" },
+    { "id": "E5", "command": "node raw/audit-browser-phase2-stopped.mjs", "exitCode": 0, "evidence": "raw/browser-phase2-stopped.out.json", "coverage": "2 browser assertions, failures=0" },
+    { "id": "E6", "command": "npm run dev:api -- --demo-scenarios; node raw/audit-browser-phase3-scenarios.mjs", "exitCode": 0, "evidence": "raw/browser-phase3-scenarios.out.json", "coverage": "4 scenario assertions, failures=0" },
+    { "id": "E7", "command": "npm run lint", "exitCode": 0, "evidence": "raw/lint.log" },
+    { "id": "E8", "command": "npm test", "exitCode": 0, "evidence": "raw/test.log", "coverage": "2 files, 24 tests passed, 0 failed" },
+    { "id": "E9", "command": "npm run build", "exitCode": 0, "evidence": "raw/build.log" },
+    { "id": "E10", "command": "npm run progress -- --no-open", "exitCode": 0, "evidence": "raw/progress.log", "counts": { "total": 28, "implemented": 10, "accepted": 0, "production": 0, "open": 9, "closed": 4, "docs": 46 } },
+    { "id": "E11", "command": "grep source for production URL/MySQL/cloud credentials and binding", "exitCode": 0, "evidence": "audit-report.md#反例检查" }
+  ],
+  "objectHashes": {
+    "src/features/hall-overview/index.ts": "C05F9998D4D089AF4E35FE6EFE5805DFF8B8A93D47AFC36C4337A382D04A3460",
+    "src/App.vue": "A290F9527C819048EE722CD980A120468B70F2DDBCF7782A9B950D9A68BACD2B",
+    "server/hall-api.mjs": "0933F3E090C45CF37B521D2E20AFD8D138AC9CC18F517B443CD8734DA21B21E7",
+    "server/start.mjs": "BA26D2F8A337481413E18133DD167CE72F9312F7EC5AC303F22898B2EBF0392F",
+    "tests/hall-api-feed.test.ts": "E35724915C73D15719CC46811F068B468650AC588DC5FCEC9270BB1620491139",
+    "package.json": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388",
+    "vite.config.ts": "8EC98A4DDE9B7EEB134BF1667607C40E51EDF74F6AD0F51B5821F4D75B7AAC5C"
+  },
+  "visualInspection": { "performed": true, "screenshots": ["raw/screenshot-1920-demo.png", "raw/screenshot-1920-real-not-connected.png", "raw/screenshot-1280-demo.png", "raw/screenshot-1280-real-not-connected.png", "raw/screenshot-1920-backend-stopped-error.png", "raw/screenshot-1280-backend-stopped-error.png", "raw/screenshot-scenario-empty.png", "raw/screenshot-scenario-expired.png", "raw/screenshot-scenario-invalid.png", "raw/screenshot-scenario-error.png"], "note": "Screenshots were actually visually inspected via read_image; browser assertions also checked dimensions/overflow." },
+  "evidenceFiles": ["raw/audit-http-check.mjs", "raw/audit-http-check.out.json", "raw/browser-phase1.out.json", "raw/browser-phase2-stopped.out.json", "raw/browser-phase3-scenarios.out.json", "raw/lint.log", "raw/test.log", "raw/build.log", "raw/progress.log", "audit-record.json", "findings.json"]
+}

@@ -1,0 +1,19 @@
+=== PROGRESS GATE ===
+timestamp: 2026-10-16 14:10:08 +08:00
+command: node scripts/progress.mjs --no-open
+---
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 121,
+    "implemented": 86,
+    "accepted": 70,
+    "production": 0,
+    "open": 9,
+    "closed": 9,
+    "docs": 197
+  },
+  "scopeFrozen": false
+}
+exit code: 0

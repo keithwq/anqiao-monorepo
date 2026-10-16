@@ -1,0 +1,55 @@
+{
+  "taskPackageId": "DASH-NURSE-PHASE1-001",
+  "runId": "20261016-nursephase1-v1",
+  "verifier": "deepseek-v4.1-flash (dispatched execution model)",
+  "verifiedAt": "2026-10-16T23:35:00+08:00",
+  "declaredCommand": "node scripts/verify-inputs.mjs docs/reference/handoffs/DASH-NURSE-PHASE1-001/20261016-nursephase1-v1/inputs.json",
+  "declaredCommandAvailable": false,
+  "declaredCommandNote": "派发文档指定的校验脚本在仓库中不存在（scripts/verify-inputs.mjs、scripts/hash-inputs.mjs 均不存在）。改用独立 PowerShell SHA-256 计算逐项比对 inputs.json 声明值。",
+  "method": "Get-FileHash -Algorithm SHA256，逐路径与 inputs.json.baselineFiles[].hash 比对",
+  "summary": {
+    "baselineFiles": 23,
+    "verifiedMatch": 6,
+    "confirmedAbsentAsDeclared": 0,
+    "missingButDeclaredPresent": 0,
+    "mismatch": 0,
+    "targetNewFilesConfirmedAbsent": 14,
+    "targetNewFilesAlreadyPresent": 3
+  },
+  "baselineFiles": [
+    { "path": "src/features/hall-cruise/index.ts", "declared": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49", "actual": "97E276A72668E82F470D7835D92E44CE8AFFFA4CCE58593380929B85C0619C49", "result": "MATCH" },
+    { "path": "src/features/hall-cruise/controller.ts", "declared": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0", "actual": "16484764AB6B3112A83158DDB0BE6551F490531A47D7C0D34B8E8BC658B264E0", "result": "MATCH" },
+    { "path": "src/features/hall-cruise/HallCruiseContainer.vue", "declared": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94", "actual": "4358C3FD5E571446C9EB9CF9B4970360707E3659751AC2CDA78A7759A0010F94", "result": "MATCH" },
+    { "path": "src/features/hall-cruise/HallCruisePlaceholderPage.vue", "declared": "A31D9F5D14559906899A837B2D5B33C5AECBEBC4F24200BB26CA16320F4496A0", "actual": "A31D9F5D14559906899A837B2D5B33C5AECBEBC4F24200BB26CA16320F4496A0", "result": "MATCH" },
+    { "path": "server/routes/nurse-api.mjs", "declared": "FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B", "actual": "FDEE60F2B354BD2B7A1FFB6A3681F2BC66E36C58A00C591240C123111D12092B", "result": "MATCH", "note": "派发文档的哈希锚点要求已满足：FDEE60F2...12092B 未被修改" },
+    { "path": "server/routes/nurse-api.d.mts", "declared": "2BB18CAA775871F165463A5E1D5C40F810F00870506FB39FB363ECD40372FA15", "actual": "2BB18CAA775871F165463A5E1D5C40F810F00870506FB39FB363ECD40372FA15", "result": "MATCH" },
+    { "path": "tests/hall-cruise.test.ts", "declared": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27", "actual": "2854461EA6999E2A5A241803B1AB47FA4293376218BD8768A98D0A8B72CECF27", "result": "MATCH" }
+  ],
+  "declaredNotExistsAndConfirmedAbsent": [
+    "src/features/hall-nurse/index.ts",
+    "src/features/hall-nurse/HallNurseView.vue",
+    "src/features/hall-nurse/resident-card/ResidentCard.vue",
+    "src/features/hall-nurse/resident-card/ResidentCardSkeleton.vue",
+    "src/features/hall-nurse/task-card/TaskCard.vue",
+    "src/features/hall-nurse/task-card/TaskCardSkeleton.vue",
+    "src/features/hall-nurse/nurse-data-fetcher.ts",
+    "src/features/hall-nurse/styles.css",
+    "src/features/hall-cruise/styles.css",
+    "src/features/hall-nurse-rooms/index.ts",
+    "src/features/hall-nurse-rooms/HallNurseRoomsView.vue",
+    "src/features/hall-nurse-rooms/room-card/RoomCard.vue",
+    "src/features/hall-nurse-rooms/room-card/RoomCardSkeleton.vue",
+    "src/features/hall-nurse-rooms/nurse-rooms-data-fetcher.ts",
+    "src/features/hall-nurse-rooms/styles.css"
+  ],
+  "dispatchTargetedFilesAlreadyImplementedElsewhere": [
+    { "dispatchPath": "src/views/NurseStation.vue", "dispatchExpectation": "新增", "actual": "已存在（16123 bytes），Phase 1 主干页面，已接入 src/App.vue 路由" },
+    { "dispatchPath": "src/components/nurse/BedList.vue", "dispatchExpectation": "新增", "actual": "已存在（13536 bytes）" },
+    { "dispatchPath": "src/components/nurse/PatientWorkspace.vue", "dispatchExpectation": "新增", "actual": "已存在（23657 bytes）" },
+    { "dispatchPath": "src/components/nurse/ObservationCard.vue", "dispatchExpectation": "新增", "actual": "已存在（12574 bytes）" },
+    { "dispatchPath": "src/components/nurse/HistoryPanel.vue", "dispatchExpectation": "未在派发清单（Phase 2）", "actual": "已存在（35226 bytes）" },
+    { "dispatchPath": "tests/nurse-station.test.ts", "dispatchExpectation": "新增", "actual": "已存在（10679 bytes）" }
+  ],
+  "outcome": "BLOCKED",
+  "outcomeReason": "派发前提与仓库事实冲突：派发所述新增文件已在不同路径交付并通过独立审计；派发指定的校验脚本、SPEC 与任务包路径均不存在。未修改任何仓库文件。"
+}

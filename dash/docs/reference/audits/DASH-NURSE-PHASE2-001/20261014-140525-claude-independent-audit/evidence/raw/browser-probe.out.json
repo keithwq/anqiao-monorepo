@@ -1,0 +1,204 @@
+{
+  "ranAt": "2026-10-14T06:43:34.695Z",
+  "vite": "http://localhost:5174",
+  "results": [
+    {
+      "check": "PH1-REG",
+      "assertion": "床位列表 21 行（Phase 1 回归）",
+      "pass": true,
+      "detail": {
+        "bedCount": 21
+      }
+    },
+    {
+      "check": "HIST-001",
+      "assertion": "页签条三页签：当前观察默认激活、历史观察可点、待办任务禁用",
+      "pass": true,
+      "detail": {
+        "tabs": [
+          {
+            "text": "当前观察",
+            "active": true,
+            "disabled": false
+          },
+          {
+            "text": "历史观察NA-008",
+            "active": false,
+            "disabled": false
+          },
+          {
+            "text": "待办任务NA-004",
+            "active": false,
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "check": "PH1-REG",
+      "assertion": "当前观察卡片心率 72（Phase 1 回归）",
+      "pass": true,
+      "detail": {
+        "vital": [
+          "72bpm",
+          "98%",
+          "36.5°C",
+          "120/80mmHg"
+        ]
+      }
+    },
+    {
+      "check": "HIST-001",
+      "assertion": "工作流「历史观察回查」按钮已激活（非禁用）",
+      "pass": true,
+      "detail": {
+        "historyBtn": {
+          "disabled": false,
+          "text": "历史观察回查NA-008进入页签"
+        }
+      }
+    },
+    {
+      "check": "HIST-001",
+      "assertion": "历史页签默认 24h 渲染 48 行倒序、表头六列、时间精确到秒",
+      "pass": true,
+      "detail": {
+        "rows": 48,
+        "meta": "共 48 条采样记录 · 24h 范围 · 按采样时间倒序|快照时间 2026-10-14 14:42:54|有效期至 2026-10-14 14:47:54",
+        "firstTime": "2026-10-14 14:40:54"
+      }
+    },
+    {
+      "check": "HIST-002",
+      "assertion": "切换 72h → 144 行",
+      "pass": true,
+      "detail": {
+        "rows": 144
+      }
+    },
+    {
+      "check": "HIST-002",
+      "assertion": "切换 6h → 12 行",
+      "pass": true,
+      "detail": {
+        "rows": 12
+      }
+    },
+    {
+      "check": "HIST-002",
+      "assertion": "切回 24h → 48 行",
+      "pass": true,
+      "detail": {
+        "rows": 48
+      }
+    },
+    {
+      "check": "HIST-001",
+      "assertion": "P004 历史行全部带异常视觉提示（心率走廊 >100）",
+      "pass": true,
+      "detail": {
+        "rows": 48,
+        "abnormalRows": 48
+      }
+    },
+    {
+      "check": "HIST-003",
+      "assertion": "未绑定对象（202）：显示「该对象暂未绑定健康守护仪」且 0 行",
+      "pass": true,
+      "detail": {
+        "emptyText": "该对象暂未绑定健康守护仪",
+        "rows": 0
+      }
+    },
+    {
+      "check": "HIST-003",
+      "assertion": "范围内无采样对象（203）：显示「该时间范围内暂无历史观察」且 0 行",
+      "pass": true,
+      "detail": {
+        "emptyText": "该时间范围内暂无历史观察",
+        "rows": 0
+      }
+    },
+    {
+      "check": "HIST-005",
+      "assertion": "切换床位后历史页签保持并请求新对象历史",
+      "pass": true,
+      "detail": {
+        "kept": true,
+        "rows": 48,
+        "newReqs": [
+          "http://localhost:5174/api/nurse/patient/DEMO-P004/observation-history?space=demo&range=24h"
+        ]
+      }
+    },
+    {
+      "check": "HIST-005",
+      "assertion": "页面全部历史请求均 space=demo（无真实空间混入）",
+      "pass": true,
+      "detail": {
+        "total": 9,
+        "nonDemo": []
+      }
+    },
+    {
+      "check": "HIST-004",
+      "assertion": "供数故障：显示「数据加载失败」、旧列表清空（不以旧缓存冒充）、提供重试",
+      "pass": true,
+      "detail": {
+        "errText": "数据加载失败",
+        "rowsBeforeErr": 48,
+        "rowsAfterError": 0,
+        "hasRetry": true
+      }
+    },
+    {
+      "check": "HIST-004",
+      "assertion": "重试路径闭环：故障解除后重试恢复 48 行",
+      "pass": true,
+      "detail": {
+        "duringRetryStillErr": "数据加载失败",
+        "rowsAfterRecovery": 48
+      }
+    },
+    {
+      "check": "HIST-004",
+      "assertion": "快照过期：列表保留 48 行并显示过期标注横幅（不静默清空/刷新）",
+      "pass": true,
+      "detail": {
+        "banner": "快照已过期（2026-10-14 14:42:26），以下为历史静态数据；为避免覆盖正在阅读的记录，不再自动刷新，可手动",
+        "rows": 48
+      }
+    },
+    {
+      "check": "HIST-005",
+      "assertion": "space=real 整页：床位列表 503、工作区与历史页签不渲染、无任何演示历史数据出现在真实空间视图",
+      "pass": true,
+      "detail": {
+        "bedList503": [
+          503
+        ],
+        "realRows": 0,
+        "panelRendered": false,
+        "realHistoryReqs": 0,
+        "bodyHasDemoHistory": false
+      }
+    },
+    {
+      "check": "HIST-001",
+      "assertion": "重开页面默认页签仍为「当前观察」（Phase 1 行为不回退）",
+      "pass": true,
+      "detail": {
+        "defaultTab": "当前观察"
+      }
+    }
+  ],
+  "pass": 18,
+  "fail": 0,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "historyRequestsTotal": 14
+}

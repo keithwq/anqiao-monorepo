@@ -1,0 +1,32 @@
+{
+  "kind": "task-package-inputs-recomputed",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+  "packageVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+  "runId": "20261014-233015",
+  "recomputedAt": "2026-10-14T15:30:15+08:00",
+  "recomputedBy": "grok-4.7",
+  "algorithm": "SHA-256",
+  "tool": "PowerShell Get-FileHash -Algorithm SHA256",
+  "frozenInputsMatch": true,
+  "baselineWorktreeMatch": true,
+  "checkedCount": 13,
+  "mismatch": [],
+  "frozenInputs": {
+    "docs/spec/hall-operations-overview.md": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+    "docs/spec/operations-metrics-dictionary.md": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/institution-boards.md": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "docs/engineering/task-packages/DASH-SAAS-MAP-001.md": "81060FC9AA2854CE10FD186D9D7359BED0091D06B100CE78FD7A8C220765E8EC",
+    "docs/reference/handoffs/DASH-SAAS-MAP-001/20261014-231451/mapping.json": "5E5762556D16D6891231BB5B12AC65E7C7A0690CB8849EE1BBC134471D43B236",
+    "docs/reference/handoffs/DASH-SAAS-MAP-001/20261014-231451/report.md": "0EC0A3BF7A656085EAFF5968BF6D7D3F133FC85F689581348AA944D59F3B8EA2",
+    "AGENTS.md": "1A4EEA587D2ABE128C9D731F41D9976EA7FD15BDB80477844B23F029175CC7E6"
+  },
+  "baselineWorktree": {
+    "server/hall-api.mjs": "FA545594C28595115792C007CA6211B3C155B3F8F11438BD7D1EA2C241782DE8",
+    "src/features/hall-overview/index.ts": "7F2F0506B52CECD325DCD4A6E5374879F4FCA6DC675EE612E5C2521E581EB851",
+    "tests/hall-overview.test.ts": "D26D99BA78AB9BCD171A5E50B77193450C3342E81A1A42512B0D11E7968E42F6",
+    "tests/hall-api-feed.test.ts": "D1EC2752D6CBF2B33FEC433980C7DE9461B104F8A8BBEBE47440E31E7E5FEB3B"
+  },
+  "note": "index.ts baseline hash is the pre-edit hash. The post-edit hash is recorded in report.md and is an export-only addition."
+}

@@ -1,0 +1,4 @@
+
+> lint
+> vue-tsc --noEmit && eslint .
+

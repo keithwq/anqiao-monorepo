@@ -1,0 +1,156 @@
+{
+  "kind": "saas-admission-readonly-projection-map",
+  "taskPackage": "DASH-SAAS-MAP-001",
+  "packageVersion": "DASH-SAAS-MAP-2026-10-14-v1.0",
+  "runId": "20261014-231451",
+  "executedAt": "2026-10-14T15:18:04.348Z",
+  "executorModel": "grok-4.7",
+  "status": "映射已记录",
+  "not": ["implemented", "accepted", "production-ready", "real-integration"],
+  "source": {
+    "process": "saas createApplication",
+    "bind": "127.0.0.1",
+    "port": 58454,
+    "database": ":memory:",
+    "deletedOnStop": true
+  },
+  "rows": [
+    {
+      "id": "totalBeds",
+      "dashField": "beds.totalBeds",
+      "dashSpec": "operations-metrics-dictionary.md OPS-01/OPS-04：有效编制床位，维护/停用床移出分母",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.totalBeds",
+      "saasRule": "COUNT(beds.bed_id) WHERE availability != 'disabled'，按 floor 汇总",
+      "equivalence": "等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data.totalBeds",
+        "evidence/B.json#roomState.body.data.totalBeds",
+        "evidence/B.json#controlWhenDisabledBedSetVacant.body.data.totalBeds",
+        "evidence/probes.log"
+      ],
+      "observation": "A：4 张物理床中 1 张 disabled，totalBeds=3。B 对照：同一张床改为 vacant 后 totalBeds=4、vacant=2；改回 disabled 后 totalBeds 回到 3。disabled 不进入 occupied/vacant/reserved。",
+      "limitation": "本地内存库合成床位。未对共同 MySQL 对账。room-state 还返回 floors[].floorId，大厅若直接转发整包会带楼层标识；四数本身不含床号或姓名。"
+    },
+    {
+      "id": "occupied",
+      "dashField": "beds.occupied",
+      "dashSpec": "operations-metrics-dictionary.md：已正式入住且未退住的占用床位，作为入住率分子",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.occupied",
+      "saasRule": "未结束 bed_assignments（end_at IS NULL）且床位未 disabled 的床位数",
+      "equivalence": "等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data.occupied",
+        "evidence/A.json#beds.body.data",
+        "evidence/A.json#admissions.body.data",
+        "evidence/probes.log"
+      ],
+      "observation": "A：1 条未结束床位分配，occupied=1。GET /beds 中 availability=occupied 的行数为 1，且 occupiedByAdmissionId=adm-map-001。GET /admissions 的 active 记录数在本探针等于 1。",
+      "limitation": "未分床入住未能用公共接口构造：checkinElder 在床位不存在或非 vacant/匹配 reserved 时拒绝，不会写出无 bed_assignments 的 active 入住。因此「入住记录数是否总能等于 occupied」本探针只看到相等，不能外推为永远相等。beds 明细含 occupiedByAdmissionId / occupiedByProfileId，不可作大厅响应。"
+    },
+    {
+      "id": "vacant",
+      "dashField": "beds.vacant",
+      "dashSpec": "operations-metrics-dictionary.md：分母内空闲可用床，不计入分子",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.vacant",
+      "saasRule": "在分母内、无当前 bed_assignment、且 availability != 'reserved'",
+      "equivalence": "等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data.vacant",
+        "evidence/A.json#bedAvailabilityCounts",
+        "evidence/B.json#controlWhenDisabledBedSetVacant",
+        "evidence/probes.log"
+      ],
+      "observation": "A：分母 3 张中无分配且非 reserved 的床为 1，vacant=1。disabled 不计入。B 对照把 disabled 改成 vacant 后 vacant 从 1 变为 2。",
+      "limitation": "saas 的 vacant 是「分母内其余非 reserved」。若一张非 disabled 床的 availability 既不是 reserved 也不是 vacant/occupied，只要没有当前分配，仍会计入 vacant。本探针未另造第四种非 disabled 状态。"
+    },
+    {
+      "id": "reserved",
+      "dashField": "beds.reserved",
+      "dashSpec": "operations-metrics-dictionary.md：预约保留计入分母、不计入分子",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.reserved",
+      "saasRule": "无当前 bed_assignment 且 beds.availability = 'reserved'",
+      "equivalence": "等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data.reserved",
+        "evidence/A.json#beds.body.data",
+        "evidence/probes.log"
+      ],
+      "observation": "A：仅 bed-res 经 reserveBed 标为 reserved 且无当前入住，reserved=1。创建预约本身不占床；保留动作之后才进入 reserved。GET /beds 的 availability=reserved 计数与 room-state 一致。",
+      "limitation": "预约记录数不等于 reserved。未保留床位的 pending 预约不进四数。本探针没有构造「availability=reserved 但已有未结束分配」的冲突行；SQL 在该冲突下不把该床计入 reserved。"
+    },
+    {
+      "id": "occupancyRate",
+      "dashField": "occupancyRate",
+      "dashSpec": "hall-operations-overview.md：dash 自己计算 occupied/totalBeds；totalBeds=0 展示为「—」；0<occupied<5 时大厅展示「—」",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.occupancyRate",
+      "saasRule": "totalBeds>0 ? occupied/totalBeds : null；不格式化百分比，不实现小样本保护",
+      "equivalence": "不等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data.occupancyRate",
+        "evidence/C.json#roomState.body.data.occupancyRate",
+        "evidence/probes.log"
+      ],
+      "observation": "A：saas 比率=0.3333333333333333，等于 1/3，不是 dash 一位小数百分比 33.3%。C：totalBeds=0 时 saas 为 null，与 dash 内部 null 同向；dash 展示「—」不在 saas。A 的 occupied=1 落在 0<occupied<5，saas 仍返回比率，小样本保护不在本接口。",
+      "limitation": "dash 不直接采用 saas 展示格式。真实接入后小样本保护仍在 dash 投影层，不要求 saas 改聚合。本包不实现格式化。"
+    },
+    {
+      "id": "conservation",
+      "dashField": "occupied + vacant + reserved === totalBeds",
+      "dashSpec": "operations-metrics-dictionary.md §1.3；不等则 dash invalid-data",
+      "saasPath": "GET /api/v1/admission/room-state?facilityId=",
+      "saasField": "data.occupied + data.vacant + data.reserved 对照 data.totalBeds",
+      "saasRule": "单条 SQL 的三个 SUM 与 COUNT 同一非 disabled 床集合",
+      "equivalence": "等价",
+      "evidence": [
+        "evidence/A.json#roomState.body.data",
+        "evidence/B.json#roomState.body.data",
+        "evidence/B.json#controlWhenDisabledBedSetVacant.body.data",
+        "evidence/C.json#roomState.body.data",
+        "evidence/probes.log"
+      ],
+      "observation": "A：1+1+1=3。B 禁用态：1+1+1=3。B 对照（disabled 改为 vacant）：1+2+1=4。C：0+0+0=0。四次响应均守恒。GET /beds 在 A/B 的非 disabled 三态计数与四数一致；disabled 只出现在明细，不进四数。",
+      "limitation": "守恒只在本次内存库四次读到的响应上成立。未跑生产库，未跑并发转床。"
+    },
+    {
+      "id": "projection",
+      "dashField": "大厅投影：只允许床位聚合四数与机构级入住率",
+      "dashSpec": "institution-boards.md 大厅字段投影约束表：禁止姓名、床号、房间号、个体体征、财务与设备序列",
+      "saasPath": "GET /api/v1/admission/room-state；对照 GET /api/v1/admission/beds 与 GET /api/v1/admissions",
+      "saasField": "room-state data 与 floors；beds[]；admissions[]",
+      "saasRule": "room-state 为机构/楼层聚合；beds 与 admissions 为明细",
+      "equivalence": "不可作大厅投影",
+      "evidence": [
+        "evidence/A.json#roomState.body.data",
+        "evidence/A.json#sensitiveFieldHits",
+        "evidence/A.json#beds.body.data",
+        "evidence/A.json#admissions.body.data",
+        "evidence/probes.log"
+      ],
+      "observation": "room-state 本体 0 命中姓名、证件号、体征、财务、设备序列。它含 floorId 与楼层四数。beds 命中 displayNumber、occupiedByAdmissionId、occupiedByProfileId。admissions 命中 displayName=探针长者甲、profileId。因此整包 HTTP 响应不可直接作大厅投影。dash 只可采用 room-state 的四数，入住率由 dash 自己计算。",
+      "limitation": "beds 明细接口默认不可作大厅响应。admissions 列表默认不可作大厅响应。本包不改 dash 投影，不接 hall-api。"
+    },
+    {
+      "id": "spaceIsolation",
+      "dashField": "真实/演示空间隔离（space、isDemo）",
+      "dashSpec": "data-isolation-model.md L1–L3；OPEN-04 仍开放。space=real 在 dash 仍是 REAL_SOURCE_NOT_CONNECTED",
+      "saasPath": "GET /api/v1/admission/room-state|beds|admissions",
+      "saasField": "响应无 isDemo，无 space",
+      "saasRule": "租户 tenantId + 会话 facilityScope 隔离；不是真实/演示空间隔离",
+      "equivalence": "缺口",
+      "evidence": [
+        "evidence/A.json#roomState.body.data",
+        "evidence/C.json#roomState.body.data",
+        "evidence/D.json",
+        "evidence/first-run/C-out-of-scope-403.json",
+        "evidence/probes.log"
+      ],
+      "observation": "A/C 成功响应的键只有 totalBeds、occupied、vacant、reserved、occupancyRate、floors。0 命中 isDemo 或 space。会话按租户与授权院区拒绝越权：首跑把零床院区放在 facilityScope 外时，三个读接口均 403，且不返回床位计数。这只证明租户/院区授权，不证明真实与演示空间隔离。",
+      "limitation": "OPEN-04 仍开放。本包不修隔离，不把 space=real 接上真实数字，不关闭 OPEN-01/02/03/04。"
+    }
+  ]
+}

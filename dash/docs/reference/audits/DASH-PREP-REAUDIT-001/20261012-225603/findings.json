@@ -1,0 +1,60 @@
+{
+  "auditPackage": "DASH-PREP-REAUDIT-001",
+  "reauditRunId": "20261012-225603",
+  "revisionRunId": "20261012-212200",
+  "addendumRunId": "20261012-214250",
+  "findings": [
+    {
+      "id": "RA-01",
+      "severity": "medium",
+      "category": "源码后来变动",
+      "affected": [
+        "docs/reference/handoffs/DASH-PREP-001/20261012-212200/evidence.json EVID-SAAS-ADMISSION-ROUTES",
+        "saas/server/modules/admission-checkin/internal/admission-http-routes.js（当前 418 行）"
+      ],
+      "claim": "evidence 记录 sha256=2B705024C411C000E6B6AE3EF7F56B6524149FE034659178155877A6CE1D3BC6、L26-297（observedAt 21:22:00）；当前实读 sha256=84BD18506C24BC9249BF1F46F631085A81035E7186DFF97E796C914F6C4F66EA、418 行",
+      "steps": [
+        "sha256sum/wc -l 实读当前文件",
+        "stat 取 mtime=2026-10-12 21:34:28（晚于修订窗口 21:32:00）",
+        "全盘 find 无该文件历史副本/.bak；saas 未跟踪无 git 历史，无法重建 2B705024 内容"
+      ],
+      "impact": "该证据记录的历史哈希/行号不可重放；不证明 Gemini 历史记录虚假（其观察早于 mtime，且与原准备 20:25、原审计 20:53 三处记录一致）。当前路由语义（room-state L38、reservations L51、beds L64、checkins L289、admissions/{id} L350 等）与授权链独立复核成立",
+      "suggestedFix": "Gemini 将 EVID-SAAS-ADMISSION-ROUTES 刷新为 418 行当前哈希/行号，或注明记录时点快照；被审 mapping/report 结论无需改，仅证据元数据刷新"
+    },
+    {
+      "id": "RA-02",
+      "severity": "low",
+      "category": "审计材料问题（补正 20261012-214250）",
+      "affected": ["docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/addendum.md §一.3"],
+      "claim": "addendum.md 正文写 ltc.js 哈希 CEAC843222C3BCB17325F87D3023346D…（3023346D），实际为 3023356D（audit-evidence.json add-03 与 findings AF-03 正确，当前实读一致）",
+      "steps": ["对比 addendum.md L45 与 audit-evidence.json add-03、findings AF-03、sha256sum 实读"],
+      "impact": "补正正文笔误 6↔5；结构化 JSON 材料正确，正文引用需对齐",
+      "suggestedFix": "在追踪/接收记录中注明 addendum.md 正文哈希笔误，以 JSON 结构化值（3023356D）为准；历史产物不覆盖"
+    },
+    {
+      "id": "RA-03",
+      "severity": "low",
+      "category": "审计材料问题（补正 20261012-214250）",
+      "affected": ["docs/reference/audits/DASH-PREP-AUDIT-001/20261012-214250/addendum.md 正文（ADD-01/07/08/09/10/12/13）"],
+      "claim": "补正正文使用 ADD-01、ADD-07/08/09/10、ADD-12、ADD-13 等概述名，与 audit-evidence.json 实际记录 ID（r0、add-01、add-02、add-03、add-04、add-db、add-route、add-no-mysql、add-dim、endrec）不对应",
+      "steps": ["逐一核对 addendum.md 引用名与 audit-evidence.json 记录 id 字段"],
+      "impact": "正文概述名不可作可定位 ID，追溯时指向不明；JSON 记录本身 ID 唯一且可定位",
+      "suggestedFix": "后续引用一律使用 audit-evidence.json 实际记录 ID（add-01/add-02/…/endrec）；历史产物不覆盖"
+    },
+    {
+      "id": "RA-04",
+      "severity": "low",
+      "category": "被审报告问题（轻微措辞）",
+      "affected": ["docs/reference/handoffs/DASH-PREP-001/20261012-212200/report.md §二.6"],
+      "claim": "用户管理端点守卫写'仅 su'；实际守卫为 isAllocator=canAllocateUsers(authPayload)（role==='su'||unified_role==='su'，index.js:1573-1577）",
+      "steps": ["rg 'function canAllocateUsers' 读取 L1573-1577；对照 admin/users 分支守卫"],
+      "impact": "语义等价（su 或 unified_role=su），但未注明守卫函数名；不影响端点事实与权限宿主结论",
+      "suggestedFix": "后续修订注明守卫为 canAllocateUsers（su 或 unified_role=su），便于权限审计"
+    }
+  ],
+  "resolvedOriginal": {
+    "note": "原 F-01~10 全部经独立源码复核确认纠正，无剩余被审报告事实错误；明细见 reconciliation.json revisions",
+    "items": ["F-01","F-02","F-03","F-04","F-05","F-06","F-07","F-08","F-09","F-10"]
+  },
+  "signOff": "本轮不自行修改被审修订、历史审计产物、SPEC、ADR 或追踪状态；业务与实际 MySQL 联调保持未验收"
+}

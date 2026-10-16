@@ -1,0 +1,451 @@
+{
+  "ranAt": "2026-10-14T06:26:11.071Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "pass": 22,
+  "fail": 0,
+  "results": [
+    {
+      "id": "HIST-001:normal-24h-48-desc",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "count": 48,
+        "sample": {
+          "schemaVersion": "nurse-history/1",
+          "space": "demo",
+          "patientId": "DEMO-P001",
+          "bound": true,
+          "range": "24h",
+          "generatedAt": "2026-10-14T06:26:10.780Z",
+          "validUntil": "2026-10-14T06:31:10.780Z",
+          "points": "<48 points>",
+          "isDemo": true
+        }
+      }
+    },
+    {
+      "id": "HIST-001:default-range-24h",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "range": "24h",
+        "count": 48
+      }
+    },
+    {
+      "id": "HIST-001:snapshot-ttl-300s",
+      "ok": true,
+      "detail": {
+        "diff": 300000
+      }
+    },
+    {
+      "id": "HIST-001:abnormal-continuation",
+      "ok": true,
+      "detail": {
+        "p004HrAllAbove100": true,
+        "p005BoAllBelow95": true
+      }
+    },
+    {
+      "id": "HIST-002:range-filter-counts",
+      "ok": true,
+      "detail": {
+        "6h": {
+          "status": 200,
+          "count": 12,
+          "inWindow": true
+        },
+        "24h": {
+          "status": 200,
+          "count": 48,
+          "inWindow": true
+        },
+        "72h": {
+          "status": 200,
+          "count": 144,
+          "inWindow": true
+        }
+      }
+    },
+    {
+      "id": "HIST-002:invalid-range-400",
+      "ok": true,
+      "detail": [
+        {
+          "query": "range=12h",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=abc",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=6h&range=24h",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=6H",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=6h%20",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=48h",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        },
+        {
+          "query": "range=-6h",
+          "status": 400,
+          "code": "INVALID_REQUEST",
+          "clean": true
+        }
+      ]
+    },
+    {
+      "id": "HIST-003:unbound-empty",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "body": {
+          "schemaVersion": "nurse-history/1",
+          "space": "demo",
+          "patientId": "DEMO-P002",
+          "bound": false,
+          "range": "72h",
+          "generatedAt": "2026-10-14T06:26:10.827Z",
+          "validUntil": "2026-10-14T06:31:10.827Z",
+          "points": "<0 points>",
+          "message": "该对象暂未绑定健康守护仪",
+          "isDemo": true
+        }
+      }
+    },
+    {
+      "id": "HIST-003:bound-no-samples-empty",
+      "ok": true,
+      "detail": {
+        "DEMO-P003": {
+          "6h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "24h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "72h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          }
+        },
+        "DEMO-P019": {
+          "6h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "24h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "72h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          }
+        },
+        "DEMO-P020": {
+          "6h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "24h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          },
+          "72h": {
+            "status": 200,
+            "bound": true,
+            "count": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "HIST-004:scenario-error-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "error",
+          "code": "SERVICE_UNAVAILABLE",
+          "message": "数据加载失败",
+          "requestId": "3a18cb1e-0047-4893-8c15-763b316b72f2"
+        }
+      }
+    },
+    {
+      "id": "HIST-004:space-real-503",
+      "ok": true,
+      "detail": {
+        "status": 503,
+        "body": {
+          "kind": "not-connected",
+          "code": "REAL_SOURCE_NOT_CONNECTED",
+          "message": "真实数据来源未接入",
+          "requestId": "45adfecb-857e-4d87-a4de-b43f9087a1a8"
+        }
+      }
+    },
+    {
+      "id": "HIST-005:real-space-no-demo-leak",
+      "ok": true,
+      "detail": {
+        "checked": 45,
+        "bad": []
+      }
+    },
+    {
+      "id": "HIST-005:15-observed-objects-covered",
+      "ok": true,
+      "detail": {
+        "DEMO-P001": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P004": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P005": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P006": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P007": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P008": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P009": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P011": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P012": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P013": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P014": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P015": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P016": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P017": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        },
+        "DEMO-P018": {
+          "status": 200,
+          "count": 144,
+          "isDemo": true,
+          "space": "demo"
+        }
+      }
+    },
+    {
+      "id": "HIST-005:unknown-patient-404",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "body": {
+          "kind": "error",
+          "code": "PATIENT_NOT_FOUND",
+          "message": "未找到对象: DEMO-VACANT-210",
+          "requestId": "1a86a4fb-7f4a-43e1-b343-5bf0ca5a254b"
+        }
+      }
+    },
+    {
+      "id": "PROBE:405-method-guard",
+      "ok": true,
+      "detail": {
+        "POST": {
+          "status": 405,
+          "allow": "GET",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "PUT": {
+          "status": 405,
+          "allow": "GET",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "DELETE": {
+          "status": 405,
+          "allow": "GET",
+          "code": "METHOD_NOT_ALLOWED"
+        },
+        "PATCH": {
+          "status": 405,
+          "allow": "GET",
+          "code": "METHOD_NOT_ALLOWED"
+        }
+      }
+    },
+    {
+      "id": "PROBE:space-variant-consistency-with-phase1",
+      "ok": true,
+      "detail": {
+        "history_REAL": 200,
+        "obs_REAL": 200,
+        "history_xyz": 200,
+        "obs_xyz": 200,
+        "history_nospace": 200,
+        "obs_nospace": 200,
+        "note": "非 real 值按 demo 供数为 Phase 1 既有已验收口径；本包与既有端点行为一致"
+      }
+    },
+    {
+      "id": "PROBE:determinism-two-calls",
+      "ok": true,
+      "detail": {
+        "identical": true
+      }
+    },
+    {
+      "id": "PROBE:concurrent-10-requests",
+      "ok": true,
+      "detail": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "id": "PROBE:patientid-case-and-encoding-strict",
+      "ok": true,
+      "detail": {
+        "lower": 404,
+        "trailingSpace": 404
+      }
+    },
+    {
+      "id": "PROBE:patientid-path-injection",
+      "ok": true,
+      "detail": {
+        "status": 404,
+        "code": "PATIENT_NOT_FOUND"
+      }
+    },
+    {
+      "id": "PROBE:scenario-standard-neutral",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "count": 12
+      }
+    },
+    {
+      "id": "PROBE:200-no-store-and-p018-coverage",
+      "ok": true,
+      "detail": {
+        "status": 200,
+        "cacheControl": "no-store",
+        "count": 144
+      }
+    },
+    {
+      "id": "PROBE:dataquality-enum-domain",
+      "ok": true,
+      "detail": {
+        "observedValues": [
+          "normal"
+        ]
+      }
+    }
+  ]
+}

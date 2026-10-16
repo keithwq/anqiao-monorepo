@@ -1,0 +1,22 @@
+{
+  "name": "bed-list-error-scenario",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:3100/api/nurse/bed-list?space=demo&scenario=error",
+    "startedAt": "2026-10-13T08:07:29.517Z"
+  },
+  "response": {
+    "status": 503,
+    "statusText": "Service Unavailable",
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-store",
+    "body": {
+      "kind": "error",
+      "code": "SERVICE_UNAVAILABLE",
+      "message": "数据加载失败",
+      "requestId": "184c36d9-12f9-4587-b2c6-6843327bddd7"
+    },
+    "rawTextLength": 115,
+    "parseError": null
+  }
+}

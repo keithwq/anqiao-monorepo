@@ -1,0 +1,15 @@
+{
+  "kind": "independent-audit",
+  "taskPackage": "docs/engineering/task-packages/DASH-MERGED-POSTDELIVERY-AUDIT-001.md",
+  "specPath": "docs/engineering/task-packages/DASH-HALL-ADMISSION-001.md",
+  "specVersion": "DASH-HALL-ADMISSION-2026-10-14-v1.0",
+  "implementationSession": "20261014-233015",
+  "auditSession": "20261015-075309-kimi-k3-independent-audit",
+  "inputManifest": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/input-manifest.json",
+  "report": "docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/audit-report.md",
+  "checks": [
+    {"id":"DASH-HALL-ADMISSION-001","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json"]},
+    {"id":"DASH-HALL-ADMISSION-002","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.out.json"]},
+    {"id":"DASH-HALL-ADMISSION-003","result":"closed","evidence":["docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-projection.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/audit-http-check.out.json","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/test-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/lint-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/build-output.txt","docs/reference/audits/DASH-MERGED-POSTDELIVERY-AUDIT-001/20261015-075309-kimi-k3-independent-audit/raw/progress-output.txt"]}
+  ]
+}

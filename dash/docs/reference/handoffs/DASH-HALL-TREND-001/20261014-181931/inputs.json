@@ -1,0 +1,78 @@
+{
+  "kind": "task-package-inputs-recheck",
+  "taskPackage": "docs/engineering/task-packages/DASH-HALL-TREND-001.md",
+  "runId": "20261014-181931",
+  "executedBy": "kimi-for-coding（用户按次选择的执行会话；本会话执行，中途未更换）",
+  "recheckDate": "2026-10-14",
+  "recheckMethod": "PowerShell Get-FileHash -Algorithm SHA256，与派发时 DASH-HALL-TREND-001.inputs.json 逐项比对",
+  "frozenInputsVerification": {
+    "docs/spec/operations-trends.md": {
+      "expected": "AFC051C8E6923BB2FD1979D770671EC19E5DCE2A8B58B1D0C1C1B4E50DDF2FA1",
+      "actual": "AFC051C8E6923BB2FD1979D770671EC19E5DCE2A8B58B1D0C1C1B4E50DDF2FA1",
+      "match": true
+    },
+    "docs/spec/hall-operations-overview.md": {
+      "expected": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "actual": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF",
+      "match": true
+    },
+    "docs/spec/operations-metrics-dictionary.md": {
+      "expected": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "actual": "396D705A5310BC477072BC700A88F301448489E56A0D3A6BD7D95C9011702AAE",
+      "match": true
+    },
+    "docs/spec/error-protocol.md": {
+      "expected": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "actual": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+      "match": true
+    },
+    "docs/spec/institution-boards.md": {
+      "expected": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+      "actual": "B4906A7BFF2E355B762F4C2B71757D6B0BF1AE49A59AB9F2A34E0D68633D88A6",
+      "match": true
+    },
+    "docs/spec/data-isolation-model.md": {
+      "expected": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "actual": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+      "match": true
+    },
+    "docs/spec/ui-design-language.md": {
+      "expected": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "actual": "E9F9778A6B749D925CC2BC5985BD80018BF8C158CBA77DC44AF6B53A9325D3D0",
+      "match": true
+    },
+    "AGENTS.md": {
+      "expected": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6",
+      "actual": "99A5D3FC4EBA6F9B33D94D7FD2617D3625012C1E51EEB3DAFB94F8B15518EBC6",
+      "match": true
+    }
+  },
+  "baselineWorktreeVerification": {
+    "server/hall-api.mjs": {
+      "expected": "5C679C57321628A5525D2E8FCAA7F172F97CC5AE5E0651AE4C7D9FE17522A4D7",
+      "actual": "5C679C57321628A5525D2E8FCAA7F172F97CC5AE5E0651AE4C7D9FE17522A4D7",
+      "match": true
+    },
+    "src/features/hall-overview/index.ts": {
+      "expected": "8A93B375E8D31AD9730D637773124A6F6FB780CC19AEA38715A27139E294689F",
+      "actual": "8A93B375E8D31AD9730D637773124A6F6FB780CC19AEA38715A27139E294689F",
+      "match": true
+    },
+    "src/views/HallOperationsPerspective.vue": {
+      "expected": "94836B9A29432C67731BE642217A0F65A5B6A89ADD9E61037D00ACFE4D9AAB60",
+      "actual": "94836B9A29432C67731BE642217A0F65A5B6A89ADD9E61037D00ACFE4D9AAB60",
+      "match": true
+    },
+    "tests/hall-overview.test.ts": {
+      "expected": "877EF20CF95463C01FB514B25F6B663E3192EA7F06724F5C2535B2CB35EDB21C",
+      "actual": "877EF20CF95463C01FB514B25F6B663E3192EA7F06724F5C2535B2CB35EDB21C",
+      "match": true
+    },
+    "tests/hall-api-feed.test.ts": {
+      "expected": "A39CA2A5089408572A4CF9B8A616E9F52D91579B1BE3A7ABC5737FD190587CDA",
+      "actual": "A39CA2A5089408572A4CF9B8A616E9F52D91579B1BE3A7ABC5737FD190587CDA",
+      "match": true
+    }
+  },
+  "summary": "冻结输入 8/8 一致，基线工作区 5/5 一致，合计 13/13；实现后工作区哈希见 report.md 编辑清单（版本绑定）"
+}

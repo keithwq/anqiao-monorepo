@@ -1,0 +1,10 @@
+== 引擎重放 alarm_logs=12 ==
+== dry-run.sql alarm INSERT=12 ==
+  [PASS] dry-run alarm 行数=引擎重放 :: 12 vs 12
+  [PASS] dry-run alarm 与引擎重放逐字段等值
+  handled=12 triggered=0
+  [PASS] handled 行 handle_time>trigger_time 且处置人为工作人员 :: time_bad=0 staff_bad=0
+  [FAIL] 既有 handled 又有 triggered 语义覆盖
+
+RESULT: ok=3 fail=1
+

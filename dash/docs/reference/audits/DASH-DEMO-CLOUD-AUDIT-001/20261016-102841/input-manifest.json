@@ -1,0 +1,25 @@
+{
+  "kind": "independent-audit-input-manifest",
+  "auditRunId": "20261016-102841",
+  "auditSession": "deepseek-v4.1-flash via goai route (DSH harness independent audit subagent session, session-155acb95-97e2-4188-83ac-5a10115c2bf1)",
+  "taskPackage": "docs/engineering/task-packages/DASH-DEMO-CLOUD-001.md",
+  "specVersion": "DASH-DEMO-CLOUD-2026-10-15-v1.1",
+  "hashTool": "Get-FileHash -Algorithm SHA256 (PowerShell)",
+  "recomputedAt": "2026-10-16 10:30 CST",
+  "frozenInputs": { "declared": 6, "match": 6, "mismatch": 0 },
+  "baselineWorktree": { "declared": 34, "match": 34, "mismatch": 0 },
+  "allItemsMatch": true,
+  "dispatchFile": "docs/engineering/task-packages/DASH-DEMO-CLOUD-001.inputs.json",
+  "deliveryCopy": "docs/reference/handoffs/DASH-DEMO-CLOUD-001/20261015-193506/inputs.json",
+  "deliveryCopySha256": "8C8C45F6413D1961A157E1CF398CF351FA40F901F94E3E3760CEA2DB77730405",
+  "deliveryCopyByteIdenticalToDispatch": true,
+  "matchesReceiptClaim": "8C8C45F6413D1961A157E1CF398CF351FA40F901F94E3E3760CEA2DB77730405",
+  "expectedChangePackageJson": {
+    "baselineSha256": "CB38B869F10B2ADA33AF1333AF7582ADAAA81948EB10BD47FFE8B936B2046388",
+    "actualSha256": "8A09B5E258B47EB851C094C85F7B8B5E90F4F66779BBCF75D658914C6977604C",
+    "deltaVerified": true,
+    "deltaDetail": "scripts['demo:cloud']='node scripts/demo-cloud-writer.mjs' (新增)；devDependencies.mysql2='^3.24.6' (新增，唯一新依赖)；其余 scripts 9 项与 deps=vue 与基线同名项一致"
+  },
+  "rawHashOutput": "evidence/hash-recompute-40.txt",
+  "note": "40/40 全部一致；任一不一致应停止并报告，未触发。"
+}

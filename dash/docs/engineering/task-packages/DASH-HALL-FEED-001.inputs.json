@@ -1,0 +1,83 @@
+{
+  "packageId": "DASH-HALL-FEED-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-13",
+  "executor": "Gemini 3.8 Flash",
+  "dispatchStatus": "ready-to-send",
+  "specVersion": "DASH-HALL-FEED-2026-10-13-v1.0",
+  "root": "D:/Project/中科安樵/dash",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "4CEDD987A1DD5D3170D66653E9D7D8DC036E48D975A50C0D2F7DB6B3548DDD41"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256": "19DF6AB525DD39CED5B54171280A940389BF502E66DBD8AF33C29C2B9EE5C24B"
+    },
+    {
+      "path": "docs/spec/hall-operations-overview.md",
+      "sha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF"
+    },
+    {
+      "path": "docs/spec/hall-api-feed.md",
+      "sha256": "9C98261BA5ED22142645A6AF2AFF4A14EB0680F987513F52ADD79C0A005A7A24"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-HALL-FEED-001.md",
+      "sha256": "F26E787B5BE30376B78CB12C70C6A9ECBB444F9DD655CC8C5B10B93CB14E4697"
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "path": "src/App.vue",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/src/App.vue",
+      "sha256": "8C95F761C9C6C695941E608989B15D3B7C1B093FC12F100F34E6512CD2BC6DD6"
+    },
+    {
+      "path": "src/features/hall-overview/index.ts",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/src/features/hall-overview/index.ts",
+      "sha256": "CA7A1EDC25E1860E1D8217E85E488E0A5B110481C704A082413FE89E9E9F3B2D"
+    },
+    {
+      "path": "tests/hall-overview.test.ts",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/tests/hall-overview.test.ts",
+      "sha256": "81C79BD93910DA31232E850006C0AD04429D34DE6AE4B87B7AAD5BDAA91F80C0"
+    },
+    {
+      "path": "package.json",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/package.json",
+      "sha256": "E5D4278F2A68BFB247FFF1AEA701812BE95A4EA1DF5EB86557427E30559310F0"
+    },
+    {
+      "path": "package-lock.json",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/package-lock.json",
+      "sha256": "09575FBE6B7E5E11B7DAE60BF0430A0BD332636369BD628233838A16429E9591"
+    },
+    {
+      "path": "vite.config.ts",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/vite.config.ts",
+      "sha256": "1601705E8D129439FEED283FCC435F5A0E567689D591AC1A0073E6BFD15DAFAD"
+    },
+    {
+      "path": "tsconfig.json",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/tsconfig.json",
+      "sha256": "DC3E8408EA872336C3295F17211FD999CBBE2DE0AAF63172E22754EC95F5848C"
+    },
+    {
+      "path": "eslint.config.js",
+      "snapshotPath": ".artifacts/task-inputs/DASH-HALL-FEED-001/dispatch-1791852749531/eslint.config.js",
+      "sha256": "5A891000037C5BA2C8CDDBE29A55856B6CD3B8D4315B0BF8DDCED83E175221A7"
+    }
+  ],
+  "existingCommands": [
+    "npm run dev",
+    "npm run lint",
+    "npm test",
+    "npm run build",
+    "npm run preview",
+    "npm run progress -- --no-open"
+  ],
+  "scriptToCreate": "dev:api",
+  "realBackendStatus": "unverified; no credentials required for this local slice"
+}

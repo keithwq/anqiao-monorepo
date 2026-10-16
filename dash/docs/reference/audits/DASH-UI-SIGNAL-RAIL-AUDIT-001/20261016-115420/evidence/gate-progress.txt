@@ -1,0 +1,18 @@
+
+> progress
+> node scripts/progress.mjs --no-open
+
+{
+  "page": "D:\\Project\\中科安樵\\dash\\.artifacts\\progress.html",
+  "counts": {
+    "baseline": 11,
+    "total": 113,
+    "implemented": 76,
+    "accepted": 61,
+    "production": 0,
+    "open": 9,
+    "closed": 9,
+    "docs": 187
+  },
+  "scopeFrozen": false
+}

@@ -1,0 +1,14 @@
+L2: // SignalRail 七态映射纯函数（ui-design-language v1.1 §3 映射表；仅供本组件与 tests/hall-signal-rail.test.ts 导入）。
+L525: class="signal-rail"
+L529: <span class="signal-label">{{ SIGNAL_RAIL_LABEL }}</span>
+L540: <span class="signal-code num">{{ signalSnapshotCode }}</span>
+L1375: .signal-rail {
+L1397: .signal-rail:hover {
+L1401: .signal-label {
+L1443: .signal-code {
+L1451: .signal-rail,
+L1452: .signal-label,
+L1455: .signal-code {
+L2253: .signal-rail {
+L2261: .signal-label {
+L2265: .signal-code {

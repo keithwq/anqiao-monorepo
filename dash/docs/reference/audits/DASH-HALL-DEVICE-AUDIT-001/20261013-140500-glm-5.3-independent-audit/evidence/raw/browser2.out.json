@@ -1,0 +1,41 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "ranAt": "2026-10-13T06:16:17.519Z",
+  "assertions": [
+    {
+      "name": "005a-error-shown",
+      "ok": true,
+      "detail": "数据加载失败 shown"
+    },
+    {
+      "name": "005a-no-snapshot-values",
+      "ok": true,
+      "detail": "no stale snapshot values"
+    },
+    {
+      "name": "005a-still-device",
+      "ok": true,
+      "detail": "still device dimension (no fallback to ops)"
+    },
+    {
+      "name": "006-ops-real-not-connected",
+      "ok": true,
+      "detail": "ops real shows 真实数据未接入"
+    },
+    {
+      "name": "B-empty-no-crash",
+      "ok": true,
+      "detail": "page rendered (no crash)"
+    },
+    {
+      "name": "B-empty-zero-and-dash",
+      "ok": true,
+      "detail": "0 devices and coverage dash"
+    },
+    {
+      "name": "B-empty-no-stale-324",
+      "ok": false,
+      "detail": "no stale values"
+    }
+  ]
+}

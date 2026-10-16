@@ -1,0 +1,102 @@
+{
+  "phase": "demo-scenarios",
+  "runAt": "2026-10-13T03:15:24.771Z",
+  "assertions": [
+    {
+      "id": "BROWSER-SCENARIO-EMPTY",
+      "description": "scenario empty state",
+      "passed": true,
+      "detail": {
+        "status": "零床位空态",
+        "cards": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "rate": "—",
+        "panel": null,
+        "expired": null,
+        "empty": "ℹ️当前机构床位总数为 0，系统处于零床位空态，入住率不计算。",
+        "source": "演示来源 (合成)"
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-EXPIRED",
+      "description": "scenario expired state",
+      "passed": true,
+      "detail": {
+        "status": "快照已过期",
+        "cards": [
+          "40",
+          "24",
+          "12",
+          "4"
+        ],
+        "rate": "60.0%",
+        "panel": null,
+        "expired": "⚠️ 注意：当前快照已超过有效期（已过期）。按大厅看板安全契约，仅保留同来源历史快照供参考，不得作为新鲜数据。",
+        "empty": null,
+        "source": "演示来源 (合成)"
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-INVALID",
+      "description": "scenario invalid state",
+      "passed": true,
+      "detail": {
+        "status": "数据校验未通过",
+        "cards": [],
+        "rate": null,
+        "panel": "数据校验未通过 (invalid-data)",
+        "expired": null,
+        "empty": null,
+        "source": "演示来源 (合成)"
+      }
+    },
+    {
+      "id": "BROWSER-SCENARIO-ERROR",
+      "description": "scenario error state",
+      "passed": true,
+      "detail": {
+        "status": "请求异常",
+        "cards": [],
+        "rate": null,
+        "panel": "快照获取异常 (error)",
+        "expired": null,
+        "empty": null,
+        "source": "演示来源 (合成)"
+      }
+    }
+  ],
+  "networkEvents": [
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=empty",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=expired",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=invalid",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:5173/api/dash/hall-overview?space=demo&scenario=error",
+      "status": 500
+    }
+  ],
+  "errors": [],
+  "total": 4,
+  "failures": 0
+}

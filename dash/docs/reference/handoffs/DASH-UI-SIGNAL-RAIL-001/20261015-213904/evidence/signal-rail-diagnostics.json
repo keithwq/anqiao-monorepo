@@ -1,0 +1,1679 @@
+{
+  "verifiedAt": "2026-10-15T14:17:56.130Z",
+  "reusedServices": [
+    "dev:api (3100, --demo-scenarios)",
+    "vite (5173)"
+  ],
+  "states": [
+    {
+      "id": "ready@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "empty@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "expired@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "invalid-data@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "error@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "not-connected@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "loading@1920x1080",
+      "passed": true
+    },
+    {
+      "id": "ready@1280x720",
+      "passed": true
+    },
+    {
+      "id": "empty@1280x720",
+      "passed": true
+    },
+    {
+      "id": "expired@1280x720",
+      "passed": true
+    },
+    {
+      "id": "invalid-data@1280x720",
+      "passed": true
+    },
+    {
+      "id": "error@1280x720",
+      "passed": true
+    },
+    {
+      "id": "not-connected@1280x720",
+      "passed": true
+    },
+    {
+      "id": "loading@1280x720",
+      "passed": true
+    }
+  ],
+  "layout": [
+    {
+      "id": "geometry-1920x1080",
+      "viewport": "1920x1080",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(1, 0, 0, 1, -960, -540)",
+          "left": "960px",
+          "top": "540px",
+          "width": "1920px",
+          "height": "1080px"
+        },
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 1,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "hasHorizontalOverflow": false
+      },
+      "extra": {
+        "integrityFailures": []
+      }
+    },
+    {
+      "id": "geometry-1280x720",
+      "viewport": "1280x720",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.666667, 0, 0, 0.666667, -960, -540)",
+          "left": "640px",
+          "top": "360px",
+          "width": "1920px",
+          "height": "1080px"
+        },
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.6667,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "hasHorizontalOverflow": false
+      },
+      "extra": {}
+    },
+    {
+      "id": "geometry-1536x864",
+      "viewport": "1536x864",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.8, 0, 0, 0.8, -960, -540)",
+          "left": "768px",
+          "top": "432px",
+          "width": "1920px",
+          "height": "1080px"
+        },
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.8,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "hasHorizontalOverflow": false
+      },
+      "extra": {}
+    },
+    {
+      "id": "geometry-1366x768",
+      "viewport": "1366x768",
+      "measure": {
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.711111, 0, 0, 0.711111, -960, -540)",
+          "left": "683px",
+          "top": "384px",
+          "width": "1920px",
+          "height": "1080px"
+        },
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.7111,
+        "centerOffsetAbs": {
+          "x": 0.00006103515625,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "hasHorizontalOverflow": false
+      },
+      "extra": {}
+    },
+    {
+      "id": "geometry-800x600",
+      "viewport": "800x600",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "stageStyle": {
+          "position": "absolute",
+          "transform": "matrix(0.416667, 0, 0, 0.416667, -960, -540)",
+          "left": "400px",
+          "top": "300px",
+          "width": "1920px",
+          "height": "1080px"
+        },
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": false
+      },
+      "analysis": {
+        "scale": 0.4167,
+        "centerOffsetAbs": {
+          "x": 0,
+          "y": 0
+        },
+        "centered": true,
+        "fullyVisible": true,
+        "hasHorizontalOverflow": false
+      },
+      "extra": {}
+    },
+    {
+      "id": "mobile-390x844",
+      "viewport": "390x844",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3212.5625,
+          "width": 390,
+          "height": 3212.5625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3212.56px"
+        },
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 844,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3213
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": true
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": true,
+        "scrollHeight": 3213,
+        "clientHeight": 844
+      },
+      "passed": true
+    },
+    {
+      "id": "mobile-360x640",
+      "viewport": "360x640",
+      "measure": {
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3291.953125,
+          "width": 360,
+          "height": 3291.953125
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3291.95px"
+        },
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 640,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3292
+        },
+        "hasHorizontalOverflow": false,
+        "hasVerticalOverflow": true
+      },
+      "analysis": {
+        "stageWidthPlateausViewport": true,
+        "naturalFlowPosition": true,
+        "transformNone": true,
+        "noHorizontalOverflow": true,
+        "verticalScrollable": true,
+        "scrollHeight": 3292,
+        "clientHeight": 640
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "failures": []
+  },
+  "checks": [
+    {
+      "id": "ready@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "ready@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-ok",
+            "数据校验通过"
+          ],
+          [
+            "window",
+            "t-ok",
+            "窗口有效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "signal-dot t-ok"
+          },
+          {
+            "text": "窗口有效",
+            "dotClass": "signal-dot t-ok"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-e712bf15-e640-4f1c-a42a-988c5c86058d",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-ready-1920x1080.png"
+    },
+    {
+      "id": "empty@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "empty@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "无数据"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口待生成"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "无数据",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-a56febc3-680d-4a85-a926-b8d0a215dd44",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-empty-1920x1080.png"
+    },
+    {
+      "id": "expired@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "expired@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-ok",
+            "数据校验通过"
+          ],
+          [
+            "window",
+            "t-warn",
+            "窗口已过期"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "signal-dot t-ok"
+          },
+          {
+            "text": "窗口已过期",
+            "dotClass": "signal-dot t-warn"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-77986049-7d73-4678-aa93-c6a37de19a8a",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-expired-1920x1080.png"
+    },
+    {
+      "id": "invalid-data@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "invalid-data@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-danger",
+            "数据校验失败"
+          ],
+          [
+            "window",
+            "t-danger",
+            "窗口无效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验失败",
+            "dotClass": "signal-dot t-danger"
+          },
+          {
+            "text": "窗口无效",
+            "dotClass": "signal-dot t-danger"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-invalid-data-1920x1080.png"
+    },
+    {
+      "id": "error@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "error@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "来源未知"
+          ],
+          [
+            "validation",
+            "t-danger",
+            "供数故障"
+          ],
+          [
+            "window",
+            "t-danger",
+            "窗口失效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "来源未知",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "供数故障",
+            "dotClass": "signal-dot t-danger"
+          },
+          {
+            "text": "窗口失效",
+            "dotClass": "signal-dot t-danger"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-error-1920x1080.png"
+    },
+    {
+      "id": "not-connected@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "not-connected@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "真实未接入"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "未校验"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口未接入"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "真实未接入",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "未校验",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口未接入",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-not-connected-1920x1080.png"
+    },
+    {
+      "id": "loading@1920x1080",
+      "phase": "states",
+      "passed": true,
+      "description": "loading@1920x1080 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "来源确认中"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "校验中"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口待生成"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "来源确认中",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "校验中",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 40,
+          "top": 94,
+          "right": 1880,
+          "bottom": 128,
+          "width": 1840,
+          "height": 34
+        },
+        "chromeRect": {
+          "left": 40,
+          "top": 0,
+          "right": 1880,
+          "bottom": 84,
+          "width": 1840,
+          "height": 84
+        },
+        "mainRect": {
+          "left": 40,
+          "top": 128,
+          "right": 1880,
+          "bottom": 1040,
+          "width": 1840,
+          "height": 912
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-loading-1920x1080.png"
+    },
+    {
+      "id": "ready@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "ready@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-ok",
+            "数据校验通过"
+          ],
+          [
+            "window",
+            "t-ok",
+            "窗口有效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "signal-dot t-ok"
+          },
+          {
+            "text": "窗口有效",
+            "dotClass": "signal-dot t-ok"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-25f816d9-8cf5-4c2b-9616-c02cbbd0f57b",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-ready-1280x720.png"
+    },
+    {
+      "id": "empty@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "empty@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "无数据"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口待生成"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "无数据",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-bf088500-f505-4736-b235-8d69ee62b17e",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-empty-1280x720.png"
+    },
+    {
+      "id": "expired@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "expired@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-ok",
+            "数据校验通过"
+          ],
+          [
+            "window",
+            "t-warn",
+            "窗口已过期"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验通过",
+            "dotClass": "signal-dot t-ok"
+          },
+          {
+            "text": "窗口已过期",
+            "dotClass": "signal-dot t-warn"
+          }
+        ],
+        "code": "SNAP://SIM-SNAPSHOT-100acdab-6dc5-4dcd-95e5-a5c9edd214c8",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-expired-1280x720.png"
+    },
+    {
+      "id": "invalid-data@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "invalid-data@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-warn",
+            "演示空间隔离"
+          ],
+          [
+            "validation",
+            "t-danger",
+            "数据校验失败"
+          ],
+          [
+            "window",
+            "t-danger",
+            "窗口无效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "演示空间隔离",
+            "dotClass": "signal-dot t-warn"
+          },
+          {
+            "text": "数据校验失败",
+            "dotClass": "signal-dot t-danger"
+          },
+          {
+            "text": "窗口无效",
+            "dotClass": "signal-dot t-danger"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-invalid-data-1280x720.png"
+    },
+    {
+      "id": "error@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "error@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "来源未知"
+          ],
+          [
+            "validation",
+            "t-danger",
+            "供数故障"
+          ],
+          [
+            "window",
+            "t-danger",
+            "窗口失效"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "来源未知",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "供数故障",
+            "dotClass": "signal-dot t-danger"
+          },
+          {
+            "text": "窗口失效",
+            "dotClass": "signal-dot t-danger"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-error-1280x720.png"
+    },
+    {
+      "id": "not-connected@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "not-connected@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "真实未接入"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "未校验"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口未接入"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "真实未接入",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "未校验",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口未接入",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-not-connected-1280x720.png"
+    },
+    {
+      "id": "loading@1280x720",
+      "phase": "states",
+      "passed": true,
+      "description": "loading@1280x720 信号轨三状态项与快照码",
+      "expected": {
+        "items": [
+          [
+            "source",
+            "t-mut",
+            "来源确认中"
+          ],
+          [
+            "validation",
+            "t-mut",
+            "校验中"
+          ],
+          [
+            "window",
+            "t-mut",
+            "窗口待生成"
+          ]
+        ],
+        "codePattern": {}
+      },
+      "rail": {
+        "label": "CARE OS / LIVE SNAPSHOT",
+        "items": [
+          {
+            "text": "来源确认中",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "校验中",
+            "dotClass": "signal-dot t-mut"
+          },
+          {
+            "text": "窗口待生成",
+            "dotClass": "signal-dot t-mut"
+          }
+        ],
+        "code": "SNAP://PENDING",
+        "railRect": {
+          "left": 26.666667938232422,
+          "top": 62.66666793823242,
+          "right": 1253.3334159851074,
+          "bottom": 85.33333587646484,
+          "width": 1226.666748046875,
+          "height": 22.666667938232422
+        },
+        "chromeRect": {
+          "left": 26.666667938232422,
+          "top": 0,
+          "right": 1253.3334159851074,
+          "bottom": 56,
+          "width": 1226.666748046875,
+          "height": 56
+        },
+        "mainRect": {
+          "left": 26.666667938232422,
+          "top": 85.33333587646484,
+          "right": 1253.3334159851074,
+          "bottom": 693.3333969116211,
+          "width": 1226.666748046875,
+          "height": 608.0000610351562
+        }
+      },
+      "shot": "D:\\Project\\中科安樵\\dash\\docs\\reference\\handoffs\\DASH-UI-SIGNAL-RAIL-001\\20261015-213904\\evidence\\screenshots\\signal-loading-1280x720.png"
+    },
+    {
+      "id": "geometry-1920x1080",
+      "phase": "layout",
+      "passed": true,
+      "description": "1920x1080 舞台中心偏差≤1px、完整可见、全部既有元素无重叠且信号轨在 chrome 与 main 之间",
+      "details": {
+        "viewport": {
+          "innerWidth": 1920,
+          "innerHeight": 1080,
+          "clientWidth": 1920,
+          "clientHeight": 1080,
+          "scrollWidth": 1920,
+          "scrollHeight": 1080,
+          "stageViewportClientWidth": 1920,
+          "stageViewportClientHeight": 1080,
+          "stageViewportScrollWidth": 1920,
+          "stageViewportScrollHeight": 1080
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "analysis": {
+          "scale": 1,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "hasHorizontalOverflow": false
+        },
+        "integrityFailures": []
+      }
+    },
+    {
+      "id": "geometry-1280x720",
+      "phase": "layout",
+      "passed": true,
+      "description": "1280x720 舞台中心偏差≤1px、完整可见",
+      "details": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 720,
+          "clientWidth": 1280,
+          "clientHeight": 720,
+          "scrollWidth": 1280,
+          "scrollHeight": 720,
+          "stageViewportClientWidth": 1280,
+          "stageViewportClientHeight": 720,
+          "stageViewportScrollWidth": 1280,
+          "stageViewportScrollHeight": 720
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1280,
+          "bottom": 720,
+          "width": 1280,
+          "height": 720
+        },
+        "analysis": {
+          "scale": 0.6667,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "hasHorizontalOverflow": false
+        }
+      }
+    },
+    {
+      "id": "geometry-1536x864",
+      "phase": "layout",
+      "passed": true,
+      "description": "1536x864 舞台中心偏差≤1px、完整可见",
+      "details": {
+        "viewport": {
+          "innerWidth": 1536,
+          "innerHeight": 864,
+          "clientWidth": 1536,
+          "clientHeight": 864,
+          "scrollWidth": 1536,
+          "scrollHeight": 864,
+          "stageViewportClientWidth": 1536,
+          "stageViewportClientHeight": 864,
+          "stageViewportScrollWidth": 1536,
+          "stageViewportScrollHeight": 864
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 1536,
+          "bottom": 864,
+          "width": 1536,
+          "height": 864
+        },
+        "analysis": {
+          "scale": 0.8,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "hasHorizontalOverflow": false
+        }
+      }
+    },
+    {
+      "id": "geometry-1366x768",
+      "phase": "layout",
+      "passed": true,
+      "description": "1366x768 舞台中心偏差≤1px、完整可见",
+      "details": {
+        "viewport": {
+          "innerWidth": 1366,
+          "innerHeight": 768,
+          "clientWidth": 1366,
+          "clientHeight": 768,
+          "scrollWidth": 1366,
+          "scrollHeight": 768,
+          "stageViewportClientWidth": 1366,
+          "stageViewportClientHeight": 768,
+          "stageViewportScrollWidth": 1366,
+          "stageViewportScrollHeight": 768
+        },
+        "stageRect": {
+          "x": 0.33331298828125,
+          "y": 0,
+          "left": 0.33331298828125,
+          "top": 0,
+          "right": 1365.6668090820312,
+          "bottom": 768,
+          "width": 1365.33349609375,
+          "height": 768
+        },
+        "analysis": {
+          "scale": 0.7111,
+          "centerOffsetAbs": {
+            "x": 0.00006103515625,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "hasHorizontalOverflow": false
+        }
+      }
+    },
+    {
+      "id": "geometry-800x600",
+      "phase": "layout",
+      "passed": true,
+      "description": "800x600 舞台中心偏差≤1px、完整可见",
+      "details": {
+        "viewport": {
+          "innerWidth": 800,
+          "innerHeight": 600,
+          "clientWidth": 800,
+          "clientHeight": 600,
+          "scrollWidth": 800,
+          "scrollHeight": 600,
+          "stageViewportClientWidth": 800,
+          "stageViewportClientHeight": 600,
+          "stageViewportScrollWidth": 800,
+          "stageViewportScrollHeight": 600
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 75,
+          "left": 0,
+          "top": 75,
+          "right": 800,
+          "bottom": 525,
+          "width": 800,
+          "height": 450
+        },
+        "analysis": {
+          "scale": 0.4167,
+          "centerOffsetAbs": {
+            "x": 0,
+            "y": 0
+          },
+          "centered": true,
+          "fullyVisible": true,
+          "hasHorizontalOverflow": false
+        }
+      }
+    },
+    {
+      "id": "mobile-390x844",
+      "phase": "layout",
+      "passed": true,
+      "description": "390x844 移动自然流：无横向溢出、transform none、可滚动",
+      "details": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844,
+          "clientWidth": 390,
+          "clientHeight": 844,
+          "scrollWidth": 390,
+          "scrollHeight": 844,
+          "stageViewportClientWidth": 390,
+          "stageViewportClientHeight": 844,
+          "stageViewportScrollWidth": 390,
+          "stageViewportScrollHeight": 3213
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 390,
+          "bottom": 3212.5625,
+          "width": 390,
+          "height": 3212.5625
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "left": "auto",
+          "top": "auto",
+          "width": "390px",
+          "height": "3212.56px"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": true,
+          "scrollHeight": 3213,
+          "clientHeight": 844
+        }
+      }
+    },
+    {
+      "id": "mobile-360x640",
+      "phase": "layout",
+      "passed": true,
+      "description": "360x640 移动自然流：无横向溢出、transform none、可滚动",
+      "details": {
+        "viewport": {
+          "innerWidth": 360,
+          "innerHeight": 640,
+          "clientWidth": 360,
+          "clientHeight": 640,
+          "scrollWidth": 360,
+          "scrollHeight": 640,
+          "stageViewportClientWidth": 360,
+          "stageViewportClientHeight": 640,
+          "stageViewportScrollWidth": 360,
+          "stageViewportScrollHeight": 3292
+        },
+        "stageRect": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 360,
+          "bottom": 3291.953125,
+          "width": 360,
+          "height": 3291.953125
+        },
+        "stageStyle": {
+          "position": "static",
+          "transform": "none",
+          "left": "auto",
+          "top": "auto",
+          "width": "360px",
+          "height": "3291.95px"
+        },
+        "analysis": {
+          "stageWidthPlateausViewport": true,
+          "naturalFlowPosition": true,
+          "transformNone": true,
+          "noHorizontalOverflow": true,
+          "verticalScrollable": true,
+          "scrollHeight": 3292,
+          "clientHeight": 640
+        }
+      }
+    }
+  ]
+}

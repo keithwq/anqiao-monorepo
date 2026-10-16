@@ -1,0 +1,401 @@
+{
+  "auditSession": "20261013-140500-glm-5.3-independent-audit",
+  "base": "http://127.0.0.1:3100",
+  "ranAt": "2026-10-13T06:10:05.110Z",
+  "requests": [
+    {
+      "id": "HTTP-001",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo",
+      "status": 200,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:10:05 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-7a11a54a-ec4e-4ca7-995e-91a947598be6",
+        "generatedAt": "2026-10-13T06:10:05.137Z",
+        "validUntil": "2026-10-13T06:15:05.137Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-006-real",
+      "method": "GET",
+      "path": "/api/device-perspective?space=real",
+      "status": 503,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:10:05 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "not-connected",
+        "code": "REAL_SOURCE_NOT_CONNECTED",
+        "message": "真实数据来源未接入",
+        "requestId": "34266db0-bd78-44af-a523-d6171db11f80"
+      }
+    },
+    {
+      "id": "HTTP-002",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "demo123",
+        "targetPerspective": "device"
+      },
+      "status": 200,
+      "response": {
+        "kind": "success",
+        "targetPerspective": "device",
+        "token": "SWITCH-CTX-ce37ee7d-444a-46fe-bbdf-9d55f5fde2a9",
+        "expiresInSeconds": 7200,
+        "requestId": "704318e0-02a4-4b7f-a79d-8314830c397d"
+      }
+    },
+    {
+      "id": "HTTP-003",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "demo123",
+        "targetPerspective": "operations"
+      },
+      "status": 200,
+      "response": {
+        "kind": "success",
+        "targetPerspective": "operations",
+        "token": "SWITCH-CTX-295c5519-c6b0-483b-ad39-0e08e19bfd22",
+        "expiresInSeconds": 7200,
+        "requestId": "93f31e85-ab5f-497c-8239-7237749060e1"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-1",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "wrong-pass",
+        "targetPerspective": "device"
+      },
+      "status": 403,
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "17045ba3-eea3-4d9b-9a30-acaead57dca9"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-2",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "wrong-pass",
+        "targetPerspective": "device"
+      },
+      "status": 403,
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "77f71d02-8a6f-4834-bfee-94392f02a6fd"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-3",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "wrong-pass",
+        "targetPerspective": "device"
+      },
+      "status": 403,
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "e80afb3c-2640-40b1-81dc-8f099f16698f"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-4",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "wrong-pass",
+        "targetPerspective": "device"
+      },
+      "status": 403,
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "c7d7c034-9370-47aa-b35c-46ddae7b5513"
+      }
+    },
+    {
+      "id": "HTTP-004-wrong-5",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "wrong-pass",
+        "targetPerspective": "device"
+      },
+      "status": 403,
+      "response": {
+        "kind": "error",
+        "code": "SWITCH_PASSWORD_INVALID",
+        "message": "切换密码错误",
+        "requestId": "f9c62fd0-f524-448f-a7a8-95db73092ee6"
+      }
+    },
+    {
+      "id": "HTTP-004-locked",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "demo123",
+        "targetPerspective": "device"
+      },
+      "status": 429,
+      "response": {
+        "kind": "error",
+        "code": "RATE_LIMITED",
+        "message": "密码错误次数超限（5次/5分钟），已触发限流锁定",
+        "retryAfterSeconds": 300,
+        "requestId": "8ab94a49-3acd-489c-886c-5876c3e9ad0b"
+      }
+    },
+    {
+      "id": "HTTP-005",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo&scenario=error",
+      "status": 503,
+      "response": {
+        "kind": "error",
+        "code": "SERVICE_UNAVAILABLE",
+        "message": "数据加载失败",
+        "requestId": "c4f18d8b-8081-42bf-8d20-1223a166556f"
+      }
+    },
+    {
+      "id": "HTTP-B1",
+      "method": "GET",
+      "path": "/api/device-perspective?space=other",
+      "status": 200,
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-13dd3135-51d4-4802-8dd1-d667f3debb4c",
+        "generatedAt": "2026-10-13T06:10:05.158Z",
+        "validUntil": "2026-10-13T06:15:05.158Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-B2",
+      "method": "GET",
+      "path": "/api/device-perspective?space=demo&foo=bar",
+      "status": 200,
+      "response": {
+        "kind": "snapshot",
+        "schemaVersion": "hall-device/1",
+        "space": "demo",
+        "isDemo": true,
+        "institutionLabel": "凯健（苏州）养老院（演示）",
+        "snapshotId": "SIM-SNAPSHOT-bb0fe574-25ab-48bb-affb-fd596e090e1f",
+        "generatedAt": "2026-10-13T06:10:05.159Z",
+        "validUntil": "2026-10-13T06:15:05.159Z",
+        "coverage": {
+          "registered": 12,
+          "bound": 10,
+          "sampling": 9,
+          "coverageRate": 0.9,
+          "coverageRateFormatted": "90.0%"
+        },
+        "runtime": {
+          "online": 10,
+          "offline": 2,
+          "onlineRate": 0.8333333333333334,
+          "onlineRateFormatted": "83.3%"
+        },
+        "quality": {
+          "todaySamplingCount": 324,
+          "averageSamplingIntervalMinutes": 8.5,
+          "dataMissingCount": 1
+        },
+        "alerts": {
+          "total": 5,
+          "resolved": 3,
+          "pending": 2
+        },
+        "statusBreakdown": {
+          "planned": 1,
+          "registered": 2,
+          "bound": 1,
+          "sampling": 9,
+          "paused": 0,
+          "unbound": 0,
+          "retired": 0
+        }
+      }
+    },
+    {
+      "id": "HTTP-B3",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "demo123",
+        "targetPerspective": "xxx"
+      },
+      "status": 400,
+      "response": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "无效的目标维度 \"xxx\"",
+        "requestId": "587263aa-3ffc-488c-8f03-1b2b90f2aedc"
+      }
+    },
+    {
+      "id": "HTTP-B4",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "password": "demo123"
+      },
+      "status": 400,
+      "response": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "缺少必需字段 targetPerspective 或 password",
+        "requestId": "0b03b897-bc43-456d-a2aa-33e539f10818"
+      }
+    },
+    {
+      "id": "HTTP-B5",
+      "method": "POST",
+      "path": "/api/switch-perspective",
+      "body": {
+        "targetPerspective": "device"
+      },
+      "status": 400,
+      "response": {
+        "kind": "error",
+        "code": "INVALID_REQUEST",
+        "message": "缺少必需字段 targetPerspective 或 password",
+        "requestId": "0d5f1911-b38a-4777-a85c-cce8652fd2ed"
+      }
+    },
+    {
+      "id": "HTTP-B6",
+      "method": "POST",
+      "path": "/api/device-perspective?space=demo",
+      "status": 405,
+      "headers": {
+        "access-control-allow-headers": "Content-Type, Authorization, x-forwarded-for",
+        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-origin": "*",
+        "allow": "GET",
+        "cache-control": "no-store",
+        "connection": "keep-alive",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Tue, 13 Oct 2026 06:10:05 GMT",
+        "keep-alive": "timeout=5",
+        "transfer-encoding": "chunked"
+      },
+      "response": {
+        "kind": "error",
+        "code": "METHOD_NOT_ALLOWED"
+      }
+    }
+  ],
+  "summary": {
+    "total": 43,
+    "passed": 42,
+    "failed": 1
+  }
+}

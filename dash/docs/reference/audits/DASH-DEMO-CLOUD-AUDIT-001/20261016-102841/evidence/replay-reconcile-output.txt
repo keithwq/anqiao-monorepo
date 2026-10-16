@@ -1,0 +1,28 @@
+parsed monitor_rows=2448 vitals_rows=2448
+
+== DEMO-P001 (SIM-DEMO-001) ==
+  engine_points=144 sql_monitor=144 sql_vitals=144（期望 144 各）
+  抽查 10 点：失败 0/10
+
+== DEMO-P011 (SIM-DEMO-011) ==
+  engine_points=144 sql_monitor=144 sql_vitals=144（期望 144 各）
+  抽查 10 点：失败 0/10
+
+== DEMO-P021 (SIM-DEMO-021) ==
+  engine_points=144 sql_monitor=144 sql_vitals=144（期望 144 各）
+  抽查 10 点：失败 0/10
+
+== health_data.temperature 抽查（P001 10 点） ==
+  health.temperature 抽查 10 点：失败 0/10
+
+== 外键写入顺序（INSERT 表首现） ==
+  order=devices -> users -> beds -> health_monitor_device_map -> health_monitor_data -> health_data -> alarm_logs -> sim_vitals -> sim_institution
+  expect=devices -> users -> beds -> health_monitor_device_map -> health_monitor_data -> health_data -> alarm_logs -> sim_vitals -> sim_institution
+  顺序一致=true
+
+== sim_ 建表（CREATE TABLE IF NOT EXISTS，MySQL 5.7 语法） ==
+  sim_vitals 建表=true
+  sim_institution 建表=true
+  建库语句=false
+
+TOTAL: PASS（引擎同参重放与 dry-run.sql 逐行等值）

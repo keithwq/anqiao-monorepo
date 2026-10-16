@@ -1,0 +1,100 @@
+{
+  "probe": "error-envelope-samples",
+  "note": "Read-only GET samples for 400/401/404. 403 was not forced: the single local session is authorized for both facilities used by the successful probes. No cross-tenant write or production call was made.",
+  "samples": {
+    "unauthenticatedSummary": {
+      "httpStatus": 401,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "retryable",
+        "requestId"
+      ],
+      "code": "UNAUTHENTICATED",
+      "hasRequestId": true
+    },
+    "unauthenticatedFinancial": {
+      "httpStatus": 401,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "retryable",
+        "requestId"
+      ],
+      "code": "UNAUTHENTICATED",
+      "hasRequestId": true
+    },
+    "missingFacilitySummary": {
+      "httpStatus": 400,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "retryable",
+        "requestId"
+      ],
+      "code": "VALIDATION_FAILED",
+      "hasRequestId": true
+    },
+    "unknownAdmission": {
+      "httpStatus": 404,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "retryable",
+        "requestId"
+      ],
+      "code": "RESOURCE_NOT_FOUND",
+      "hasRequestId": true
+    },
+    "unknownBillingRoute": {
+      "httpStatus": 404,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "requestId"
+      ],
+      "code": "RESOURCE_NOT_FOUND",
+      "hasRequestId": true
+    },
+    "unknownDischargeRoute": {
+      "httpStatus": 404,
+      "topLevelKeys": [
+        "ok",
+        "error"
+      ],
+      "hasKind": false,
+      "errorKeys": [
+        "code",
+        "message",
+        "requestId"
+      ],
+      "code": "RESOURCE_NOT_FOUND",
+      "hasRequestId": true
+    }
+  }
+}

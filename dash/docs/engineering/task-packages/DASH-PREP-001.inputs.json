@@ -1,0 +1,60 @@
+{
+  "packageId": "DASH-PREP-001",
+  "packageVersion": "1.0",
+  "date": "2026-10-12",
+  "kind": "local-source-preparation",
+  "dispatchStatus": "ready-to-send",
+  "deliveryChannel": "Antigravity",
+  "executor": "Gemini 3.8 Flash",
+  "scopeFrozen": false,
+  "root": "D:/Project/中科安樵/dash",
+  "inputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "97388B0CFBAB9DF2D2190C4305A6416199410A1C0B44AD44B5A44D7D808D8837"
+    },
+    {
+      "path": "docs/spec/commercial-cockpit.md",
+      "sha256": "822353E2200A8B0E6B0FBCCA94D86936F59565BFCAFBE23B22A175C4DC07FFA7"
+    },
+    {
+      "path": "docs/spec/institution-boards.md",
+      "sha256": "B0B3DF0D166A6CDC2D23037FDE78E7F23F05FEB53181883A13C0652048875209"
+    },
+    {
+      "path": "docs/spec/perspective-switch.md",
+      "sha256": "1BAF7EAD153943BB5F0968E81E55441CCD86064CDB03B3D2937F103A5324585B"
+    },
+    {
+      "path": "docs/adr/0001-shared-mysql-and-two-boards.md",
+      "sha256": "2B6BA28F000CD5F63C33C61FCAFDED083FA5242083C0E98D27A5850E725C4798"
+    },
+    {
+      "path": "docs/adr/0002-perspectives-and-nursing-workspace.md",
+      "sha256": "689A806EE4CBD6A46BC370EFBB19918C706FAD1A7F1E7596E3D944A8C166CCC8"
+    },
+    {
+      "path": "docs/engineering/open-decisions.md",
+      "sha256": "9D6C84C3AB5D7E1251953BC0BB5996E72EE26B8C671205950CB7D581593BE0BF"
+    },
+    {
+      "path": "docs/engineering/agent-handoff.md",
+      "sha256": "A2B3CE34F7A901C15922E8FD20A01F1D27DB11D6822440052B71FBC8ECF01A2B"
+    },
+    {
+      "path": "docs/reference/local-evidence.md",
+      "sha256": "D93ADD52498D808756838907200D9729785F38C5D504F54FF16ECDB8C8551040"
+    },
+    {
+      "path": "docs/engineering/task-packages/DASH-PREP-001.md",
+      "sha256": "90358FF649A131087EB8B88E4AC03E79A3A360E4D35E1260ECE77FC2F77DFF36"
+    }
+  ],
+  "parentInstructions": [
+    {
+      "path": "D:/Project/AGENTS.md",
+      "sha256": "D968235E06FC6EBC8C9917BD6072385BE5ACAAAED1987937C902F1631EF5B186"
+    }
+  ],
+  "runtimeVerification": "not-performed"
+}

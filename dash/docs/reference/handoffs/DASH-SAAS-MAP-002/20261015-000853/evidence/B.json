@@ -1,0 +1,64 @@
+{
+  "probe": "B",
+  "method": "GET",
+  "path": "/api/v1/discharge/admissions/adm-map-002/financial-status",
+  "query": {
+    "facilityId": "fac-map-002"
+  },
+  "session": "present-redacted",
+  "httpStatus": 200,
+  "body": {
+    "ok": true,
+    "data": {
+      "tenantId": "tenant-map-002",
+      "dischargeId": "dc_c75d55f9-6b61-49f2-b382-d1d4ee842653",
+      "admissionId": "adm-map-002",
+      "dischargedAt": "2026-10-20T04:00:00.000Z",
+      "operatorId": "acct-map-002",
+      "settlementStatus": "unsettled",
+      "admissionStatus": "discharged",
+      "startAt": "2026-10-01T08:00:00.000Z",
+      "endAt": "2026-10-20T04:00:00.000Z",
+      "financialStatus": {
+        "totalReceivableMinor": 30000,
+        "totalReceivedMinor": 30000,
+        "totalOutstandingMinor": 0,
+        "depositPaidMinor": 20000,
+        "depositRefundedMinor": 0,
+        "depositRefundableMinor": 20000,
+        "remainingDepositRefundableMinor": 20000
+      },
+      "notes": "MAP-002 local synthetic note",
+      "createdAt": "2026-10-14T16:13:09.543Z"
+    }
+  },
+  "fieldCheck": {
+    "keys": [
+      "tenantId",
+      "dischargeId",
+      "admissionId",
+      "dischargedAt",
+      "operatorId",
+      "settlementStatus",
+      "admissionStatus",
+      "startAt",
+      "endAt",
+      "financialStatus",
+      "notes",
+      "createdAt"
+    ],
+    "financialStatusKeys": [
+      "totalReceivableMinor",
+      "totalReceivedMinor",
+      "totalOutstandingMinor",
+      "depositPaidMinor",
+      "depositRefundedMinor",
+      "depositRefundableMinor",
+      "remainingDepositRefundableMinor"
+    ],
+    "hasAdmissionId": true,
+    "hasOperatorId": true,
+    "hasNotes": true,
+    "hasFinancialStatus": true
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "meta": {
+    "command": "node evidence/verify-device-trend-browser.mjs（前置：dev:api --demo-scenarios @3102 + vite @5175）",
+    "executedAt": "2026-10-14T18:17:05.911Z",
+    "url": "http://localhost:5175/?perspective=device",
+    "summary": "28/28 断言通过"
+  },
+  "networkRequests": [
+    "http://localhost:5175/api/device-perspective?demo=true",
+    "http://localhost:5175/api/device-perspective?demo=true&scenario=expired",
+    "http://localhost:5175/api/device-perspective?demo=true&scenario=trend-empty",
+    "http://localhost:5175/api/device-perspective?demo=true"
+  ],
+  "assertions": [
+    {
+      "id": "TAB-INSIDE-CARD",
+      "description": "「当日/近 7 日」页签位于运行与数据质量卡内且仅此一处",
+      "passed": true,
+      "details": {
+        "tabsInCard": true,
+        "totalTabBars": 1
+      }
+    },
+    {
+      "id": "TAB-LABELS",
+      "description": "页签文案为「当日」「近 7 日」",
+      "passed": true,
+      "details": {
+        "tabLabels": [
+          "当日",
+          "近 7 日"
+        ]
+      }
+    },
+    {
+      "id": "NO-NEW-GRID-ROW",
+      "description": "不新增顶层网格行（stage-main 顶层 section 仍为 3）",
+      "passed": true,
+      "details": {
+        "topLevelSections": 3
+      }
+    },
+    {
+      "id": "TODAY-ROWS-KEPT",
+      "description": "当日页签默认展示既有 MetricRow 组",
+      "passed": true,
+      "details": {
+        "metricRows": [
+          "10 台",
+          "2 台",
+          "链路正常",
+          "324 次",
+          "8.5 分钟",
+          "1 台 · >30min"
+        ]
+      }
+    },
+    {
+      "id": "TODAY-ANCHORS",
+      "description": "当日锚点不回退（在线10台/离线2台/采样324次/平均8.5分钟/缺失1台）",
+      "passed": true,
+      "details": {
+        "metricRows": [
+          "10 台",
+          "2 台",
+          "链路正常",
+          "324 次",
+          "8.5 分钟",
+          "1 台 · >30min"
+        ]
+      }
+    },
+    {
+      "id": "TAB-7D-CLICK",
+      "description": "「近 7 日」页签可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "TREND-WINDOW-LABEL",
+      "description": "窗口标签含「近 7 日」",
+      "passed": true,
+      "details": {
+        "trendWindowTag": "窗口：近 7 日 · 日级聚合"
+      }
+    },
+    {
+      "id": "TREND-TWO-SERIES",
+      "description": "两条独立序列标题：在线率 / 采样量",
+      "passed": true,
+      "details": {
+        "seriesNames": [
+          "在线率",
+          "采样量"
+        ]
+      }
+    },
+    {
+      "id": "TREND-UNIT-LABELS",
+      "description": "单位标签：% / 次",
+      "passed": true,
+      "details": {
+        "unitLabels": [
+          "单位：%",
+          "单位：次"
+        ]
+      }
+    },
+    {
+      "id": "TREND-7-POINTS",
+      "description": "两条折线各恰 7 个数据点",
+      "passed": true,
+      "details": {
+        "rateDots": 7,
+        "countDots": 7
+      }
+    },
+    {
+      "id": "TREND-LINES-DRAWN",
+      "description": "两条 SVG 折线均已绘制（path 存在）",
+      "passed": true,
+      "details": {
+        "rateLine": "M8.0,22.8 L55.3,12.9 L102.7,17.8 L150.0,27.7 L197.3,17.8 L244.7,12.9 L292.0,17.8",
+        "countLine": "M8.0,16.3 L55.3,19.3 L102.7,8.0 L150.0,67.0 L197.3,10.8 L244.7,13.6 L292.0,10.8"
+      }
+    },
+    {
+      "id": "TREND-RATE-LABELS",
+      "description": "在线率标签含 75%（D-6）与 83%（D-4/D-0）",
+      "passed": true,
+      "details": {
+        "rateLabels": [
+          "75%",
+          "92%",
+          "83%",
+          "67%",
+          "83%",
+          "92%",
+          "83%"
+        ]
+      }
+    },
+    {
+      "id": "TREND-COUNT-LABELS",
+      "description": "采样量标签含 0 次日（D-3）与 324 次（D-2/D-0）",
+      "passed": true,
+      "details": {
+        "countLabels": [
+          "292",
+          "275",
+          "340",
+          "0",
+          "324",
+          "308",
+          "324"
+        ]
+      }
+    },
+    {
+      "id": "TREND-DATES-7",
+      "description": "日期行恰 7 个 MM-DD 标签",
+      "passed": true,
+      "details": {
+        "dateLabels": [
+          "10-09",
+          "10-10",
+          "10-11",
+          "10-12",
+          "10-13",
+          "10-14",
+          "10-15"
+        ]
+      }
+    },
+    {
+      "id": "TREND-NO-SMALL-SAMPLE",
+      "description": "设备指标不触发人数小样本保护（趋势区无「人数不足」，KPI/折线给出真实数字）",
+      "passed": true,
+      "details": {
+        "trendHasSmallSample": false,
+        "rateLabels": [
+          "75%",
+          "92%",
+          "83%",
+          "67%",
+          "83%",
+          "92%",
+          "83%"
+        ]
+      }
+    },
+    {
+      "id": "TREND-KPI-NO-SPARKLINE",
+      "description": "KPI 卡无迷你趋势线（T4 类比禁止）",
+      "passed": true,
+      "details": {
+        "kpiSvgCount": 0
+      }
+    },
+    {
+      "id": "SCALE-720-LINES",
+      "description": "1280×720 缩放后双折线仍渲染（7 点×2）",
+      "passed": true,
+      "details": {
+        "rateDots": 7,
+        "countDots": 7
+      }
+    },
+    {
+      "id": "EXP-BTN-CLICK",
+      "description": "页脚「过期快照 (趋势保留)」按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "EXP-BADGE",
+      "description": "运行与数据质量卡标注「快照已过期」",
+      "passed": true,
+      "details": {
+        "expiredBadge": "快照已过期"
+      }
+    },
+    {
+      "id": "EXP-STATUS-CHIP",
+      "description": "顶部状态徽章显示「快照已过期」",
+      "passed": true,
+      "details": {
+        "statusChip": "快照已过期"
+      }
+    },
+    {
+      "id": "EXP-TREND-KEPT",
+      "description": "过期后保留已读趋势（7 点×2 仍在、折线仍在、324 次标签保留）",
+      "passed": true,
+      "details": {
+        "rateDots": 7,
+        "countDots": 7
+      }
+    },
+    {
+      "id": "EXP-NETWORK-SCENARIO",
+      "description": "页面实际请求携带 scenario=expired",
+      "passed": true,
+      "details": [
+        "http://localhost:5175/api/device-perspective?demo=true",
+        "http://localhost:5175/api/device-perspective?demo=true&scenario=expired",
+        "http://localhost:5175/api/device-perspective?demo=true&scenario=trend-empty",
+        "http://localhost:5175/api/device-perspective?demo=true"
+      ]
+    },
+    {
+      "id": "EMPTY-BTN-CLICK",
+      "description": "页脚「近 7 日空系集」按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "EMPTY-PLACEHOLDER",
+      "description": "全序列无有效点 → 占位「暂无趋势数据」",
+      "passed": true,
+      "details": {
+        "emptyText": "暂无趋势数据"
+      }
+    },
+    {
+      "id": "EMPTY-NO-LINE",
+      "description": "空系集不渲染折线与数据点",
+      "passed": true,
+      "details": {
+        "lineCount": 0,
+        "rateDots": 0,
+        "countDots": 0
+      }
+    },
+    {
+      "id": "EMPTY-NETWORK-SCENARIO",
+      "description": "页面实际请求携带 scenario=trend-empty",
+      "passed": true,
+      "details": [
+        "http://localhost:5175/api/device-perspective?demo=true",
+        "http://localhost:5175/api/device-perspective?demo=true&scenario=expired",
+        "http://localhost:5175/api/device-perspective?demo=true&scenario=trend-empty",
+        "http://localhost:5175/api/device-perspective?demo=true"
+      ]
+    },
+    {
+      "id": "NORMAL-BTN-CLICK",
+      "description": "页脚「正常演示供数」按钮可点击",
+      "passed": true,
+      "details": null
+    },
+    {
+      "id": "NORMAL-ANCHORS",
+      "description": "正常供数回归：KPI 在线率 83.3%、当日采样 324 次",
+      "passed": true,
+      "details": {
+        "kpiOnlineRate": "83.3%",
+        "kpiSampling": "324"
+      }
+    }
+  ],
+  "dom": {
+    "today": {
+      "panelTitle": "运行与数据质量 窗口：当日（自然日）",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": true,
+      "metricRows": [
+        "10 台",
+        "2 台",
+        "链路正常",
+        "324 次",
+        "8.5 分钟",
+        "1 台 · >30min"
+      ],
+      "paneVisible": false,
+      "trendWindowTag": "窗口：当日（自然日）",
+      "rateDots": 0,
+      "countDots": 0,
+      "rateLine": null,
+      "countLine": null,
+      "rateLabels": [],
+      "countLabels": [],
+      "dateLabels": [],
+      "unitLabels": [],
+      "seriesNames": [],
+      "emptyText": null,
+      "emptyVisible": false,
+      "lineCount": 0,
+      "expiredBadge": null,
+      "expiredNote": null,
+      "statusChip": "供数正常",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "83.3%",
+      "kpiSampling": "324",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n供数正常\n快照时间 2026-10-15 02:17:06\n有效期至 02:22:06\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n324次\n平均间隔 8.5 分钟\n数据缺失 1 台（>30min）\n待处置告警\n口径已冻结\n2起\n今日总 5 · 已处置 3\n处置闭环率 60%\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n1台\n待安装\n1台\n已安装待核验\n1台\n已核验接入\n1台\n有效采样中\n9台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：当日（自然日）\n当日\n近 7 日\n在线设备\n10 台\n离线设备\n2 台\n通信质量状态\n链路正常\n当日采样总次数\n324 次\n平均采样间隔\n8.5 分钟\n数据缺失设备\n1 台 · >30min\n今日告警与处置\n口径已冻结\n60%\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n9 台\n采样缺失 >30min\n1 台\n离线无心跳\n2 台\n未接入链路\n1 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    },
+    "trend7d": {
+      "panelTitle": "运行与数据质量 窗口：近 7 日 · 日级聚合",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": false,
+      "metricRows": [],
+      "paneVisible": true,
+      "trendWindowTag": "窗口：近 7 日 · 日级聚合",
+      "rateDots": 7,
+      "countDots": 7,
+      "rateLine": "M8.0,22.8 L55.3,12.9 L102.7,17.8 L150.0,27.7 L197.3,17.8 L244.7,12.9 L292.0,17.8",
+      "countLine": "M8.0,16.3 L55.3,19.3 L102.7,8.0 L150.0,67.0 L197.3,10.8 L244.7,13.6 L292.0,10.8",
+      "rateLabels": [
+        "75%",
+        "92%",
+        "83%",
+        "67%",
+        "83%",
+        "92%",
+        "83%"
+      ],
+      "countLabels": [
+        "292",
+        "275",
+        "340",
+        "0",
+        "324",
+        "308",
+        "324"
+      ],
+      "dateLabels": [
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14",
+        "10-15"
+      ],
+      "unitLabels": [
+        "单位：%",
+        "单位：次"
+      ],
+      "seriesNames": [
+        "在线率",
+        "采样量"
+      ],
+      "emptyText": null,
+      "emptyVisible": false,
+      "lineCount": 2,
+      "expiredBadge": null,
+      "expiredNote": null,
+      "statusChip": "供数正常",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "83.3%",
+      "kpiSampling": "324",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n供数正常\n快照时间 2026-10-15 02:17:06\n有效期至 02:22:06\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n324次\n平均间隔 8.5 分钟\n数据缺失 1 台（>30min）\n待处置告警\n口径已冻结\n2起\n今日总 5 · 已处置 3\n处置闭环率 60%\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n1台\n待安装\n1台\n已安装待核验\n1台\n已核验接入\n1台\n有效采样中\n9台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：近 7 日 · 日级聚合\n当日\n近 7 日\n在线率\n单位：%\n75%\n92%\n83%\n67%\n83%\n92%\n83%\n采样量\n单位：次\n292\n275\n340\n0\n324\n308\n324\n10-09\n10-10\n10-11\n10-12\n10-13\n10-14\n10-15\n窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切）· 演示确定性合成（device-trends v1.0）；在线率=在线设备/应在线设备（pending_install/installed_unverified/verified/sampling/suspended），分母为 0 显示 \"—\"；采样量=有效观察记录次数（仅 sampling 设备），无采样日显示 0 次 · 来源：演示空间\n今日告警与处置\n口径已冻结\n60%\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n9 台\n采样缺失 >30min\n1 台\n离线无心跳\n2 台\n未接入链路\n1 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    },
+    "scaled720": {
+      "panelTitle": "运行与数据质量 窗口：近 7 日 · 日级聚合",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": false,
+      "metricRows": [],
+      "paneVisible": true,
+      "trendWindowTag": "窗口：近 7 日 · 日级聚合",
+      "rateDots": 7,
+      "countDots": 7,
+      "rateLine": "M8.0,22.8 L55.3,12.9 L102.7,17.8 L150.0,27.7 L197.3,17.8 L244.7,12.9 L292.0,17.8",
+      "countLine": "M8.0,16.3 L55.3,19.3 L102.7,8.0 L150.0,67.0 L197.3,10.8 L244.7,13.6 L292.0,10.8",
+      "rateLabels": [
+        "75%",
+        "92%",
+        "83%",
+        "67%",
+        "83%",
+        "92%",
+        "83%"
+      ],
+      "countLabels": [
+        "292",
+        "275",
+        "340",
+        "0",
+        "324",
+        "308",
+        "324"
+      ],
+      "dateLabels": [
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14",
+        "10-15"
+      ],
+      "unitLabels": [
+        "单位：%",
+        "单位：次"
+      ],
+      "seriesNames": [
+        "在线率",
+        "采样量"
+      ],
+      "emptyText": null,
+      "emptyVisible": false,
+      "lineCount": 2,
+      "expiredBadge": null,
+      "expiredNote": null,
+      "statusChip": "供数正常",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "83.3%",
+      "kpiSampling": "324",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n供数正常\n快照时间 2026-10-15 02:17:06\n有效期至 02:22:06\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n324次\n平均间隔 8.5 分钟\n数据缺失 1 台（>30min）\n待处置告警\n口径已冻结\n2起\n今日总 5 · 已处置 3\n处置闭环率 60%\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n1台\n待安装\n1台\n已安装待核验\n1台\n已核验接入\n1台\n有效采样中\n9台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：近 7 日 · 日级聚合\n当日\n近 7 日\n在线率\n单位：%\n75%\n92%\n83%\n67%\n83%\n92%\n83%\n采样量\n单位：次\n292\n275\n340\n0\n324\n308\n324\n10-09\n10-10\n10-11\n10-12\n10-13\n10-14\n10-15\n窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切）· 演示确定性合成（device-trends v1.0）；在线率=在线设备/应在线设备（pending_install/installed_unverified/verified/sampling/suspended），分母为 0 显示 \"—\"；采样量=有效观察记录次数（仅 sampling 设备），无采样日显示 0 次 · 来源：演示空间\n今日告警与处置\n口径已冻结\n60%\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n9 台\n采样缺失 >30min\n1 台\n离线无心跳\n2 台\n未接入链路\n1 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    },
+    "expired": {
+      "panelTitle": "运行与数据质量 窗口：近 7 日 · 日级聚合 快照已过期",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": false,
+      "metricRows": [],
+      "paneVisible": true,
+      "trendWindowTag": "窗口：近 7 日 · 日级聚合 快照已过期",
+      "rateDots": 7,
+      "countDots": 7,
+      "rateLine": "M8.0,22.8 L55.3,12.9 L102.7,17.8 L150.0,27.7 L197.3,17.8 L244.7,12.9 L292.0,17.8",
+      "countLine": "M8.0,16.3 L55.3,19.3 L102.7,8.0 L150.0,67.0 L197.3,10.8 L244.7,13.6 L292.0,10.8",
+      "rateLabels": [
+        "75%",
+        "92%",
+        "83%",
+        "67%",
+        "83%",
+        "92%",
+        "83%"
+      ],
+      "countLabels": [
+        "292",
+        "275",
+        "340",
+        "0",
+        "324",
+        "308",
+        "324"
+      ],
+      "dateLabels": [
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14",
+        "10-15"
+      ],
+      "unitLabels": [
+        "单位：%",
+        "单位：次"
+      ],
+      "seriesNames": [
+        "在线率",
+        "采样量"
+      ],
+      "emptyText": null,
+      "emptyVisible": false,
+      "lineCount": 2,
+      "expiredBadge": "快照已过期",
+      "expiredNote": "快照已过期：保留最近一次已读趋势，不静默清空或刷新为演示值",
+      "statusChip": "快照已过期",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "83.3%",
+      "kpiSampling": "324",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n快照已过期\n快照时间 2026-10-15 02:07:08\n有效期至 02:12:08\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n324次\n平均间隔 8.5 分钟\n数据缺失 1 台（>30min）\n待处置告警\n口径已冻结\n2起\n今日总 5 · 已处置 3\n处置闭环率 60%\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n1台\n待安装\n1台\n已安装待核验\n1台\n已核验接入\n1台\n有效采样中\n9台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：近 7 日 · 日级聚合\n快照已过期\n当日\n近 7 日\n在线率\n单位：%\n75%\n92%\n83%\n67%\n83%\n92%\n83%\n采样量\n单位：次\n292\n275\n340\n0\n324\n308\n324\n10-09\n10-10\n10-11\n10-12\n10-13\n10-14\n10-15\n窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切）· 演示确定性合成（device-trends v1.0）；在线率=在线设备/应在线设备（pending_install/installed_unverified/verified/sampling/suspended），分母为 0 显示 \"—\"；采样量=有效观察记录次数（仅 sampling 设备），无采样日显示 0 次 · 来源：演示空间\n快照已过期：保留最近一次已读趋势，不静默清空或刷新为演示值\n今日告警与处置\n口径已冻结\n60%\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n9 台\n采样缺失 >30min\n1 台\n离线无心跳\n2 台\n未接入链路\n1 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    },
+    "empty": {
+      "panelTitle": "运行与数据质量 窗口：近 7 日 · 日级聚合",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": false,
+      "metricRows": [],
+      "paneVisible": true,
+      "trendWindowTag": "窗口：近 7 日 · 日级聚合",
+      "rateDots": 0,
+      "countDots": 0,
+      "rateLine": null,
+      "countLine": null,
+      "rateLabels": [],
+      "countLabels": [],
+      "dateLabels": [],
+      "unitLabels": [],
+      "seriesNames": [],
+      "emptyText": "暂无趋势数据",
+      "emptyVisible": true,
+      "lineCount": 0,
+      "expiredBadge": null,
+      "expiredNote": null,
+      "statusChip": "供数正常",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "-",
+      "kpiSampling": "0",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n供数正常\n快照时间 2026-10-15 02:17:08\n有效期至 02:22:08\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n-%\n有效采样 0 / 已绑定 0\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n-%\n在线 0 / 应在线 0\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n0次\n平均间隔 分钟\n数据缺失 0 台（>30min）\n待处置告警\n口径已冻结\n0起\n今日总 0 · 已处置 0\n处置闭环率 -\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n0台\n待安装\n0台\n已安装待核验\n0台\n已核验接入\n0台\n有效采样中\n0台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：近 7 日 · 日级聚合\n当日\n近 7 日\n暂无趋势数据\n近 7 日无有效在线率/采样量数据（分母为 0 或无有效设备）；设备指标不触发人数小样本保护\n今日告警与处置\n口径已冻结\n-\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n0 台\n采样缺失 >30min\n0 台\n离线无心跳\n0 台\n未接入链路\n0 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    },
+    "normal": {
+      "panelTitle": "运行与数据质量 窗口：近 7 日 · 日级聚合",
+      "tabLabels": [
+        "当日",
+        "近 7 日"
+      ],
+      "tabsInCard": true,
+      "totalTabBars": 1,
+      "topLevelSections": 3,
+      "todayVisible": false,
+      "metricRows": [],
+      "paneVisible": true,
+      "trendWindowTag": "窗口：近 7 日 · 日级聚合",
+      "rateDots": 7,
+      "countDots": 7,
+      "rateLine": "M8.0,22.8 L55.3,12.9 L102.7,17.8 L150.0,27.7 L197.3,17.8 L244.7,12.9 L292.0,17.8",
+      "countLine": "M8.0,16.3 L55.3,19.3 L102.7,8.0 L150.0,67.0 L197.3,10.8 L244.7,13.6 L292.0,10.8",
+      "rateLabels": [
+        "75%",
+        "92%",
+        "83%",
+        "67%",
+        "83%",
+        "92%",
+        "83%"
+      ],
+      "countLabels": [
+        "292",
+        "275",
+        "340",
+        "0",
+        "324",
+        "308",
+        "324"
+      ],
+      "dateLabels": [
+        "10-09",
+        "10-10",
+        "10-11",
+        "10-12",
+        "10-13",
+        "10-14",
+        "10-15"
+      ],
+      "unitLabels": [
+        "单位：%",
+        "单位：次"
+      ],
+      "seriesNames": [
+        "在线率",
+        "采样量"
+      ],
+      "emptyText": null,
+      "emptyVisible": false,
+      "lineCount": 2,
+      "expiredBadge": null,
+      "expiredNote": null,
+      "statusChip": "供数正常",
+      "kpiSvgCount": 0,
+      "trendHasSmallSample": false,
+      "kpiOnlineRate": "83.3%",
+      "kpiSampling": "324",
+      "bodyText": "核心设备维度\n凯健（苏州）养老院（演示） · CORE DEVICE PERSPECTIVE\n【演示模式】\n供数正常\n快照时间 2026-10-15 02:17:08\n有效期至 02:22:08\n当前：核心设备\n设备覆盖率\n口径已冻结 · 已验收\n90.0%%\n有效采样 9 / 已绑定 10\n分母=verified+sampling+suspended\n设备在线率\n口径已冻结\n83.3%%\n在线 10 / 应在线 12\n5 分钟心跳窗口\n当日采样\n口径已冻结 · 已验收\n324次\n平均间隔 8.5 分钟\n数据缺失 1 台（>30min）\n待处置告警\n口径已冻结\n2起\n今日总 5 · 已处置 3\n处置闭环率 60%\n设备生命周期状态\n口径已裁决 · OPEN-15 已决：device-lifecycle\n已赠送\n1台\n待安装\n1台\n已安装待核验\n1台\n已核验接入\n1台\n有效采样中\n9台\n暂停采集（suspended）\n0 台\n已退役/调出（decommissioned）\n0 台\n合计台账\n13 台\n仅「有效采样中」计入有效观测（device-lifecycle）；已赠送/待安装数不等于在线或有数据\n运行与数据质量\n窗口：近 7 日 · 日级聚合\n当日\n近 7 日\n在线率\n单位：%\n75%\n92%\n83%\n67%\n83%\n92%\n83%\n采样量\n单位：次\n292\n275\n340\n0\n324\n308\n324\n10-09\n10-10\n10-11\n10-12\n10-13\n10-14\n10-15\n窗口：近 7 自然日（D-6…D-0，Asia/Shanghai 日切）· 演示确定性合成（device-trends v1.0）；在线率=在线设备/应在线设备（pending_install/installed_unverified/verified/sampling/suspended），分母为 0 显示 \"—\"；采样量=有效观察记录次数（仅 sampling 设备），无采样日显示 0 次 · 来源：演示空间\n今日告警与处置\n口径已冻结\n60%\n处置闭环率\n06-09时\n09-12时\n12-15时\n15时-现在\n新告警\n已处置\n时序为设计占位 · 待指标字典\n设备健康速览\n按授权粒度\n采样良好\n9 台\n采样缺失 >30min\n1 台\n离线无心跳\n2 台\n未接入链路\n1 台\n不展示个体体征与设备轨迹；体征族聚合人数 < 5 人时显示「人数不足，按机构策略不展示」（阈值已裁定）\n只读展示 · 设备维度不含个体体征、床号与风险排行 · 设备在线 ≠ 护理履约（device-lifecycle 禁止推断）\n验证场景：\n正常演示供数 (13台/9采样)\n模拟供数故障 (HTTP 503)\n过期快照 (趋势保留)\n近 7 日空系集\n小样本保护示例"
+    }
+  }
+}

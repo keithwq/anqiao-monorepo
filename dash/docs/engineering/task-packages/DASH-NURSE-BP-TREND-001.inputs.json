@@ -1,0 +1,18 @@
+{
+  "kind": "task-package-inputs",
+  "taskPackage": "docs/engineering/task-packages/DASH-NURSE-BP-TREND-001.md",
+  "generatedAt": "2026-10-15",
+  "generatedBy": "architect (dispatch-time frozen inputs)",
+  "frozenInputs": {
+    "docs/spec/nurse-bp-trend.md": "2F21880B74DADFDE2B3FA20010599FA7E3448677A99491E51C7CA664A51FE9F9",
+    "docs/spec/nurse-vital-trend.md": "B1327B777BBA30BE7CC9B19992E79F94E29B7BE2EED1E9F7B7F6FD3106C4343A",
+    "docs/spec/nurse-station-phase2.md": "F802DB8D786BFA026F630B3256C5C5C3A129258DD9D9579C8E1475806D463955",
+    "docs/spec/error-protocol.md": "8C2C16C0CABD76B02C2BF3D73AC96FC9A7EBC5FBDEBB6E0F273D07E941F3F5F3",
+    "docs/spec/data-isolation-model.md": "2E4C03469294AAB8FCCC8BCDD0857B2BC4044812A0F5B649DC1909E8196CC9F4",
+    "AGENTS.md": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283"
+  },
+  "baselineWorktree": {
+    "src/components/nurse/HistoryPanel.vue": "BA35EAFDD3FF07C4AF34C4D2ECBBDE5EAB83B6C777837D46C2735478CA848DD4",
+    "tests/nurse-trend.test.ts": "332CEB2382CE8E4B4313695ACE1E280F0E172F314E0E3C61ADEB2EB7388A818A"
+  }
+}

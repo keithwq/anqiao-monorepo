@@ -1,0 +1,84 @@
+{
+  "probe": "screenshot-pixel-verification",
+  "auditSession": "20261013-160101-glm-5.3-high-independent-audit",
+  "executedAt": "2026-10-13T08:30:52.895Z",
+  "note": "执行模型无图像输入能力，以无头 Chrome canvas 采样替代目视：验证尺寸、非空白（色彩桶>20）、唯一哈希计数",
+  "allScreenshots1920x1080": true,
+  "uniqueHashCount": 8,
+  "totalScreenshots": 8,
+  "allOk": true,
+  "stats": [
+    {
+      "file": "nurse-001.png",
+      "sha256": "0b7e43c88a45069948589b37192dd8a25440447a5968cc6aec1660b2e28abfb9",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 26.2,
+      "distinctColorBuckets": 256,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-002.png",
+      "sha256": "ae18353c2a627bbd16805f1ad0e73132edb0b0b499593fa69c5f2b3ce513dd14",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 26.2,
+      "distinctColorBuckets": 256,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-003.png",
+      "sha256": "9978fb48738948238c991ca9ca22cc27a88d492d91ac7f50c5715ab8d5ea2456",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 26.2,
+      "distinctColorBuckets": 256,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-004.png",
+      "sha256": "8af6c67266fd644b62b57f8b787a022aeed3a197a920da0e908edab84cd99fa7",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 25.7,
+      "distinctColorBuckets": 243,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-005.png",
+      "sha256": "93e9e11ab3805f323d7542db73c340890139aa3b2984de5b29843de62e9d5de1",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 26.1,
+      "distinctColorBuckets": 247,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-006.png",
+      "sha256": "32efc12e505feb34c6b01e8da09b0b93640dc7fc3ca12bbda84dc174e5b36a21",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 18.6,
+      "distinctColorBuckets": 119,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-007.png",
+      "sha256": "5523f08b0688d423e7d74443b0b678d2dd387c2c43343e0d981304dcd4dab3b9",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 18.6,
+      "distinctColorBuckets": 129,
+      "pixels": 2073600
+    },
+    {
+      "file": "nurse-008.png",
+      "sha256": "0cbbaabcf9b00a9fd0a00a665a2f1ffb4fae9a061f64be8b2274c9db8c7e32fd",
+      "width": 1920,
+      "height": 1080,
+      "meanBrightness": 21.5,
+      "distinctColorBuckets": 172,
+      "pixels": 2073600
+    }
+  ]
+}

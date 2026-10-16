@@ -1,0 +1,137 @@
+[
+  {
+    "findingId": "F-01",
+    "severity": "high",
+    "responseStatus": "addressed",
+    "changeDescription": "按冻结 open-decisions.md (v0.4) 严格对齐 OPEN-01~09/12/13 的原 ID、原名称、阻塞范围和关闭条件。将大厅专用切换密码管理从 OPEN-05 移入 OPEN-13。删除非 OPEN 条目'旧大屏资产与组件复用度'。保留 OPEN-10/11 的关闭状态。补齐 OPEN-06/09/12/13 的现状分析，并明确标注 OPEN-06/08/09 本轮静态后台映射未覆盖。明确指出本地源码现状不能据此关闭任何 OPEN 条目。",
+    "originalLocation": "report.md 第 234-247 行 §五 OPEN 表",
+    "newLocation": "report.md §五（未决事项缺口分析及 OPEN 对齐表）",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-ENTRY-ROUTER",
+      "EVID-CONSOLE-KIOSK-AUTH",
+      "EVID-CONSOLE-DB-MODES",
+      "EVID-CONSOLE-DB-SCHEMAS-SQLITE",
+      "EVID-CONSOLE-DB-SCHEMAS-MYSQL",
+      "EVID-CONSOLE-TENANT-SWITCH",
+      "EVID-CONSOLE-USER-ADMIN"
+    ],
+    "limitations": "静态源码映射仅能呈现本地现有实现缺口，不能关闭任何 OPEN 项；OPEN 的关闭必须由架构/产品方根据关闭条件做出裁决并经后续运行验证。"
+  },
+  {
+    "findingId": "F-02",
+    "severity": "high",
+    "responseStatus": "addressed",
+    "changeDescription": "纠正 anqiao-console 租户切换公共入口路由为 'POST /v1/auth/switch'（挂载于 server/index.js:1772，处理函数 handleTenantSwitch 定义于 L561-606）。明确其上下文效果：检查 TENANT_IDS 白名单、限定账号所属租户切换（无跨租户越权）、生成新 JWT token 并重下发 permissions。",
+    "originalLocation": "report.md L58, mapping.json row[1].publicEntry",
+    "newLocation": "report.md §二.1, mapping.json row[1].publicEntry",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-TENANT-SWITCH",
+      "EVID-CONSOLE-ENTRY-ROUTER"
+    ],
+    "limitations": "仅基于本地 server/index.js 静态源码核对，未在生产或运行态调用验证实际 Token 签发与租户上下文隔离表现 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-03",
+    "severity": "high",
+    "responseStatus": "addressed",
+    "changeDescription": "彻底分开用户管理各个端点与权限宿主：同租户用户列表为 GET /v1/org/users (index.js:1810，守卫 user:manage)；管理面用户为 GET/POST /v1/admin/users (index.js:1968/1982，仅 su) 与 PATCH/DELETE /v1/admin/users/{username} (index.js:2019/2044，仅 su)。持久化目标明确为 MySQL/SQLite 表 saas_users (deleteSaaSUser 置 is_active=0，db.js:387-401) 及内存 ACCOUNTS。单独说明无状态 JWT 校验边界 (index.js:384-409 verifyToken)：Token 具有 8h TTL，停用/删除用户后不会导致已签发旧令牌即时失效，不存在实时吊销黑名单机制。",
+    "originalLocation": "mapping.json row[15], report.md L211-213, report.md §五 OPEN-05 行",
+    "newLocation": "mapping.json row[15], report.md §二.6, §三.3, §五 (OPEN-03, OPEN-05, OPEN-13)",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-USER-ADMIN",
+      "EVID-CONSOLE-DB-USER-DELETE",
+      "EVID-CONSOLE-DB-SCHEMAS-SQLITE",
+      "EVID-CONSOLE-DB-SCHEMAS-MYSQL"
+    ],
+    "limitations": "静态源码分析确认了 verifyToken 不查 DB 且未设 token 黑名单，但运行环境中是否存在上游网关/Nginx 层面的即时拦截未经验证 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-04",
+    "severity": "medium",
+    "responseStatus": "addressed",
+    "changeDescription": "核对 LTC 工单动作授权：actionWorkOrder 实际权限断言为 assertPerm(ctx, 'supervision:operate') (ltc.js:4169)；明确 'work_order.action' (ltc.js:4211) 仅为审计日志事件字符串 (audit(ctx, 'work_order.action', ...))，绝非权限能力串。补充 ltc.js 完整 64 位 SHA-256 哈希 (CEAC843222C3BCB17325F87D3023356D278D56EBE5C01F9C98572767C6367B87) 与确切起止行号 (L4168-4214)。",
+    "originalLocation": "report.md L99, mapping.json row[5].authPath",
+    "newLocation": "report.md §二.3, mapping.json row[5].authPath",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-LTC-ACTION",
+      "EVID-CONSOLE-LTC-ROUTES"
+    ],
+    "limitations": "仅核查静态 ltc.js 函数与断言代码，未在长护险运行服务中触发工单流转测试 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-05",
+    "severity": "medium",
+    "responseStatus": "addressed",
+    "changeDescription": "分别独立记录 MySQL 与 SQLite 的 DDL 差异：SQLite DDL (server/db.js:82-140) 字段类型为 TEXT，且无 device_registry 表；MySQL DDL (server/db.js:174-245) 字段类型为 MEDIUMTEXT，且包含 device_registry 表 (id=1, assets MEDIUMTEXT, lifecycle_logs MEDIUMTEXT)。saveDeviceRegistry/loadDeviceRegistry (server/db.js:403-428) 仅在 MySQL 模式下执行。删除用 SQLite 行号支撑 MEDIUMTEXT 的表述，为各断言分配准确证据 ID 与行号。",
+    "originalLocation": "evidence.json EVID-CONSOLE-DB-SCHEMAS, report.md L101/L122/L198, mapping.json row[5]/row[7]/row[9]",
+    "newLocation": "evidence.json (EVID-CONSOLE-DB-SCHEMAS-SQLITE, EVID-CONSOLE-DB-SCHEMAS-MYSQL, EVID-CONSOLE-DB-DEVICE-REGISTRY), report.md §二.3/4/5, §三.1, mapping.json row[5]/row[7]/row[9]",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-DB-SCHEMAS-SQLITE",
+      "EVID-CONSOLE-DB-SCHEMAS-MYSQL",
+      "EVID-CONSOLE-DB-DEVICE-REGISTRY"
+    ],
+    "limitations": "静态 DDL 分析不证明真实数据库连接的字段类型兼容性与大字段查询性能 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-06",
+    "severity": "medium",
+    "responseStatus": "addressed",
+    "changeDescription": "修正对 anqiao-console 持久化能力的断言：确认 TENANT_CONFIGS 确实为纯内存配置对象 (seed.js:1233，未持久化落库，重启丢失配置)；同时删除'持久化仅有 saas_users 和 perm_groups 落库'的过度概括，全面列出实际持久化表：meta, tenant_alerts, accounts, ltc_state, tenant_vitals, saas_users, public_leads, perm_groups 及 MySQL 特有的 device_registry。",
+    "originalLocation": "report.md L61, mapping.json row[1].storagePath",
+    "newLocation": "report.md §二.1, mapping.json row[1].storagePath",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-DB-SCHEMAS-SQLITE",
+      "EVID-CONSOLE-DB-SCHEMAS-MYSQL",
+      "EVID-CONSOLE-DB-MODES"
+    ],
+    "limitations": "表中数据的实际读写调用链完整度因具体业务模块而异，未在此处推导全表持久化行为在生产中的可靠性 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-07",
+    "severity": "medium",
+    "responseStatus": "addressed",
+    "changeDescription": "核对数据库回退逻辑：server/db.js:544 与 L562 在 loadAllTenantAlerts 查询失败时均执行 console.error('[db] ... failed, falling back to seed:', err.message)，因此修正'静默回退'用词为'日志化回退（具有 console.error 错误日志输出）至 seed 内存态'。同时指明：虽然有日志输出，但生产环境真实数据库故障时退回伪造/模拟数据仍严重威胁真实与演示隔离，且本地静态日志存在不等于生产运行可观测性完备。",
+    "originalLocation": "report.md L217, reconciliation A-38",
+    "newLocation": "report.md §三.4, §五 (OPEN-04)",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-DB-FALLBACK-LOG"
+    ],
+    "limitations": "是否配置了外部日志聚合或告警（如 ELK、Prometheus）属于生产运维配置范畴，静态代码无法证明，运行可观测性维持 runtime-unverified。"
+  },
+  {
+    "findingId": "F-08",
+    "severity": "low",
+    "responseStatus": "addressed",
+    "changeDescription": "严格区分公屏放行门控与身份选择标头：公屏请求放行门控纯粹基于 isScreenPublicGet(method, path) (index.js:1555-1571) 白名单（且严格排除了 /v1/ltc/, /v1/hardware/, /v1/admin/, /v1/auth/, /v1/partner/, /v1/sales/, /v1/tenants）；X-Screen-Tenant 标头仅用于 isSuqianScreenRequest (index.js:1513-1523) 决定注入身份的租户口味 (bureau_suqian vs anqiao)；且 index.js:1762-1764 明确规定，若已有令牌的租户与 X-Screen-Tenant 标头错配，会将 authPayload 作废置 null。修正了此前'或包含 X-Screen-Tenant 标头即直接伪造注入'的失真表述。",
+    "originalLocation": "report.md L81, L211, evidence.json EVID-CONSOLE-KIOSK-AUTH",
+    "newLocation": "report.md §二.2, §三.3, evidence.json (EVID-CONSOLE-KIOSK-AUTH)",
+    "newEvidenceIds": [
+      "EVID-CONSOLE-KIOSK-AUTH"
+    ],
+    "limitations": "公屏机制在真实多屏投屏场景下的会话生存期与防伪造能力未在实际硬件屏幕上进行联调验证 (runtime-unverified)。"
+  },
+  {
+    "findingId": "F-09",
+    "severity": "low",
+    "responseStatus": "addressed",
+    "changeDescription": "保留旧交付时间自述的客观差异记录（原 report 自述 20:20:43–20:28:40，原 receipt 自述 20:20:43–20:28:00，因缺乏执行日志，历史实际结束时间记录为未知/不一致）；针对本次修订运行，如实记录本次修订的真实开始与结束观察时间，并在 report.md 与 receipt.md 严格统一；真实记录模型配置来源（Antigravity IDE 中配置并由用户指定执行的 Gemini 3.8 Flash (High)），不使用文件 mtime 代替事实证明。",
+    "originalLocation": "report.md L6, receipt.md L7",
+    "newLocation": "report.md §一.1, receipt.md §基本信息, revision-response.json",
+    "newEvidenceIds": [],
+    "limitations": "无外部不可篡改日志系统时的静态文本时间戳记录属性为受控自述；本地文件 mtime 仅反映写入时刻，不代表观察或思考生命周期。"
+  },
+  {
+    "findingId": "F-10",
+    "severity": "low",
+    "responseStatus": "addressed",
+    "changeDescription": "全面梳理证据交叉引用：为原先未被 mapping 引用的 EVID-SAAS-APP 补充进入 mapping.json (row[0], row[2])；在 report.md §一.2 与 §二 中明确引用 EVID-SAAS-ENTRY 与 EVID-SAAS-HTTP 作为服务入口与 HTTP 装配的基准证据；在 evidence.json 中为每一条证据明确注明引用关系（被 mapping 引用、被 report 引用、或作为基准架构留档），避免机械重复或悬空遗漏。",
+    "originalLocation": "evidence.json, mapping.json, report.md",
+    "newLocation": "evidence.json (全部 31 项均带引用说明), mapping.json, report.md §一, §二",
+    "newEvidenceIds": [
+      "EVID-SAAS-ENTRY",
+      "EVID-SAAS-APP",
+      "EVID-SAAS-HTTP"
+    ],
+    "limitations": "交叉引用的静态对齐通过结构化检查保证，不改变被引用代码的运行时就绪状态。"
+  }
+]

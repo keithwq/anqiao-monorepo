@@ -1,0 +1,45 @@
+{
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "major",
+      "check": "DASH-HALL-DEVICE-006",
+      "summary": "设备维度前端忽略 `space` URL 参数：访问 `?perspective=device&space=real` 时展示演示看板（含【演示模式】标注），未显示'真实数据未接入'，未通过审计任务包浏览器步骤 6 的冻结验证。后端隔离本身正确（`GET /api/device-perspective?space=real` 返回 503 REAL_SOURCE_NOT_CONNECTED 且不泄漏快照；聚合函数 real 空间仅统计 isDemo=false）。",
+      "evidence": "evidence/screenshots/device-006.png; evidence/raw/browser-A.out.json (006-device-shows-not-connected FAIL); evidence/raw/audit-http-check.out.json (HTTP-006 503 REAL_SOURCE_NOT_CONNECTED PASS)",
+      "recommendation": "由架构方裁决：设备维度页面是否应在 `space=real` 下消费 URL 参数并展示'真实数据未接入'安全态（对齐审计任务包步骤 6），或修订审计任务包浏览器预期；后端隔离已达标，仅前端表现与冻结步骤不一致。"
+    },
+    {
+      "id": "F-02",
+      "severity": "major",
+      "check": "DASH-HALL-DEVICE-001",
+      "summary": "数据质量指标为硬编码常量而非按 SPEC 定义计算：`aggregateDeviceMetrics` 固定返回 todaySamplingCount=324、averageSamplingIntervalMinutes=8.5。将 demo-devices.json 置为 `[]` 后 API 仍返回 324/8.5，页面显示'当日采样总次数 324 次'（0 台设备却显示 324 次，数据伪造）；且空数据场景未显示审计任务包边界检查要求的'暂无设备数据'空态文案。SPEC 定义当日采样总次数=sampling 设备今日观察记录总数、平均采样间隔=有效采样设备平均间隔，实现未按定义从数据计算。",
+      "evidence": "evidence/raw/browser-B.out.json (B-empty-api-quality-324-STALE PASS、B-empty-temporary-msg FAIL、B-empty-stale-324-hidden FAIL); evidence/screenshots/scenario-empty.png; server/routes/device-perspective.mjs:212-215",
+      "recommendation": "将当日采样总次数与平均采样间隔改为从演示观察记录派生（或补充观察记录数据源）；空数据时质量卡片应显示 0/'-' 并给出空态文案，杜绝伪造数值。"
+    },
+    {
+      "id": "F-03",
+      "severity": "minor",
+      "check": "DASH-HALL-DEVICE-001 / DASH-HALL-DEVICE-004（工程门禁）",
+      "summary": "当前工作树 `npm run lint` 退出码 1：`eslint .` 报 `.tmp_verify/capture-design.mjs` 4 个 no-undef 错误（该文件创建于 2026-10-13 15:10:39，晚于 DEVICE 实施交接 13:21，属并发/环境临时文件，不在被审交付范围内）。独立范围 lint（src、server、tests）与 `vue-tsc --noEmit` 均退出 0，说明被审交付自身代码质量门禁通过。",
+      "evidence": "evidence/raw/lint-output.txt（树级退出 1）; evidence/raw/lint-scoped-output.txt（交付范围退出 0）; .tmp_verify/capture-design.mjs 创建时间 2026-10-13 15:10:39",
+      "recommendation": "请 .tmp_verify 目录所有者清理该临时文件或在 eslint.config.js 忽略 `.tmp_verify/**`；审计判定该问题非本切片交付缺陷，由架构方/环境处理。"
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIMIT-001",
+      "severity": "info",
+      "description": "独立浏览器截图已实际生成（puppeteer-core + 系统 Chrome，1920×1080），但本审计模型（glm-5.3）不支持图像输入，无法用 read_image 目视复核截图像素；已用 DOM innerText 断言、API 原始响应与网络请求日志作为等价验证，截图保留供架构方目视复核。"
+    },
+    {
+      "id": "LIMIT-002",
+      "severity": "info",
+      "description": "npm test 当前为 40 项（4 个测试文件），比实施报告声明的 32 项多出 8 项 nurse-station 测试（DASH-NURSE 后续切片于 13:57 新增，晚于 DEVICE 交接）；本切片相关 32 项（overview 14 + device 8 + feed 10）全部通过，0 失败。"
+    },
+    {
+      "id": "LIMIT-003",
+      "severity": "info",
+      "description": "审计边界限于本地演示切片与冻结六项验收；未验证真实 MySQL、鉴权、生产部署。demo-observations.json 属护士台切片数据源，未纳入本切片聚合计算。"
+    }
+  ]
+}

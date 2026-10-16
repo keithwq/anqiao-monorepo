@@ -1,0 +1,144 @@
+{
+  "kind": "independent-browser-probe",
+  "audit": "DASH-MERGED-POSTDELIVERY-AUDIT-001",
+  "runId": "20261015-075045",
+  "startedAt": "2026-10-14T23:59:24.745Z",
+  "endedAt": "2026-10-15T00:00:04.352Z",
+  "results": [
+    {
+      "name": "A1: device page ready, today tab default, MetricRows present",
+      "pass": true,
+      "detail": "rtabs=当日,近 7 日"
+    },
+    {
+      "name": "A2: 7d tab renders two independent SVG polylines with 7 points each",
+      "pass": true,
+      "detail": "rateDots=7 countDots=7 labels=7/7"
+    },
+    {
+      "name": "A3: unit + window + source labels present on 7d pane",
+      "pass": true,
+      "detail": "units=单位：%,单位：次 window=窗口：近 7 日 · 日级聚合"
+    },
+    {
+      "name": "A4: no new top-level grid row (stage-main sections remain 3), trend inside quality card",
+      "pass": true,
+      "detail": "sections=3"
+    },
+    {
+      "name": "A5: 7 date labels present and ascending",
+      "pass": true,
+      "detail": "10-09,10-10,10-11,10-12,10-13,10-14,10-15"
+    },
+    {
+      "name": "A6: supply-failure -> 数据加载失败, no trend fallback rendered",
+      "pass": true,
+      "detail": "title=数据加载失败"
+    },
+    {
+      "name": "A7: expired snapshot -> badge 快照已过期 + trend retained (7+7 dots) + expired note",
+      "pass": true,
+      "detail": "badge=快照已过期 dots=7/7"
+    },
+    {
+      "name": "A8: trend-empty -> 暂无趋势数据 pane, no polyline rendered",
+      "pass": true,
+      "detail": "text=暂无趋势数据"
+    },
+    {
+      "name": "A9: space=real -> 真实数据未接入, real-mode chip, no demo trend",
+      "pass": true,
+      "detail": "title=真实数据未接入 chip=【真实模式 (未接入)】"
+    },
+    {
+      "name": "B: operations @1920x1080 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=1920/1920"
+    },
+    {
+      "name": "B: operations @1280x720 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1280.0x720.0 dev=0.00px scale=0.6666666666666666 scrollW=1280/1280"
+    },
+    {
+      "name": "B: operations @1536x864 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1536.0x864.0 dev=0.00px scale=0.8 scrollW=1536/1536"
+    },
+    {
+      "name": "B: operations @1366x768 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.3,0.0) 1365.3x768.0 dev=0.00px scale=0.7111111958821614 scrollW=1366/1366"
+    },
+    {
+      "name": "B: operations @800x600 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,75.0) 800.0x450.0 dev=0.00px scale=0.4166666666666667 scrollW=800/800"
+    },
+    {
+      "name": "B: operations @2560x1440 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(320.0,180.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=2560/2560"
+    },
+    {
+      "name": "B: operations @3840x2160 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(960.0,540.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=3840/3840"
+    },
+    {
+      "name": "B: operations @360x640 mobile static-flow, no horizontal overflow",
+      "pass": true,
+      "detail": "pos=static transform=none rectW=360.0 scrollW=360/360"
+    },
+    {
+      "name": "B: operations @390x844 mobile static-flow, no horizontal overflow",
+      "pass": true,
+      "detail": "pos=static transform=none rectW=390.0 scrollW=390/390"
+    },
+    {
+      "name": "B: device @1920x1080 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=1920/1920"
+    },
+    {
+      "name": "B: device @1280x720 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1280.0x720.0 dev=0.00px scale=0.6666666666666666 scrollW=1280/1280"
+    },
+    {
+      "name": "B: device @1536x864 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,0.0) 1536.0x864.0 dev=0.00px scale=0.8 scrollW=1536/1536"
+    },
+    {
+      "name": "B: device @1366x768 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.3,0.0) 1365.3x768.0 dev=0.00px scale=0.7111111958821614 scrollW=1366/1366"
+    },
+    {
+      "name": "B: device @800x600 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(0.0,75.0) 800.0x450.0 dev=0.00px scale=0.4166666666666667 scrollW=800/800"
+    },
+    {
+      "name": "B: device @2560x1440 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(320.0,180.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=2560/2560"
+    },
+    {
+      "name": "B: device @3840x2160 centered (dev<=1px), fully visible, no h-overflow",
+      "pass": true,
+      "detail": "rect=(960.0,540.0) 1920.0x1080.0 dev=0.00px scale=1 scrollW=3840/3840"
+    },
+    {
+      "name": "B: device @360x640 mobile static-flow, no horizontal overflow",
+      "pass": true,
+      "detail": "pos=static transform=none rectW=360.0 scrollW=360/360"
+    },
+    {
+      "name": "B: device @390x844 mobile static-flow, no horizontal overflow",
+      "pass": true,
+      "detail": "pos=static transform=none rectW=390.0 scrollW=390/390"
+    }
+  ]
+}

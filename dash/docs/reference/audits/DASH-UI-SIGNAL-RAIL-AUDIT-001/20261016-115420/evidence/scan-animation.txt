@@ -1,0 +1,3 @@
+L1456: animation: none;
+L1580: animation: skeleton-sweep 1.8s linear infinite;
+L1583: @keyframes skeleton-sweep {

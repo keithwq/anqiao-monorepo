@@ -1,0 +1,359 @@
+{
+  "auditPackage": "DASH-PREP-REAUDIT-001",
+  "reauditRunId": "20261012-225603",
+  "revisionRunId": "20261012-212200",
+  "addendumRunId": "20261012-214250",
+  "observer": "Kimi Code (kimi-k3), independent session (re-audit)",
+  "observedWindow": "2026-10-12T22:41:43+08:00 ~ 2026-10-12T22:5x:xx+08:00",
+  "method": "本轮重新执行的本地静态只读核对；sha256sum/wc -l/rg/node 只读命令 + Read；未运行业务服务、未访问数据库/设备/生产、未读取 .env*/密钥/数据库文件/台账/个人数据",
+  "note": "源文件一条记录一个可定位条目，含完整 SHA-256、行数、观察时间与命令/退出码。引用历史证据（原审计 AE-*/补正 add-*）时同时写原文件与 ID。rg 无命中=1、工具错误=2、sha256sum/node 成功=0。",
+  "sourceFiles": [
+    {
+      "id": "RE-01",
+      "repository": "saas",
+      "path": "server/index.js",
+      "lines": 36,
+      "sha256": "5CF0DDA3D397E9A40C6E0DD0B77BFED3DF93C2349A38DC56081AC39344B3FF85",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/index.js ; wc -l < <repo>/server/index.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-02",
+      "repository": "saas",
+      "path": "server/app.js",
+      "lines": 123,
+      "sha256": "D0D71C347D442AF3AE172FBF7C43DD93CD7D89437BCC135AFC80C4C5E81407FD",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/app.js ; wc -l < <repo>/server/app.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-03",
+      "repository": "saas",
+      "path": "server/platform/http.js",
+      "lines": 102,
+      "sha256": "B7981888D225A80319DD42BA16DE6C183DD5F90501511181FA3742D1E128D163",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/platform/http.js ; wc -l < <repo>/server/platform/http.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-04",
+      "repository": "saas",
+      "path": "server/platform/storage.js",
+      "lines": 50,
+      "sha256": "6D5330C8094A31DF189067B036E911D119B7FA3564A0276A5ED8DC865F8EB6BB",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/platform/storage.js ; wc -l < <repo>/server/platform/storage.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-05",
+      "repository": "saas",
+      "path": "server/platform/schema.js",
+      "lines": 473,
+      "sha256": "40BF180A8255031F7895E32B2E454B1522556CEA4C7C013ABA412B052FE99FD8",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/platform/schema.js ; wc -l < <repo>/server/platform/schema.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-06",
+      "repository": "saas",
+      "path": "server/modules/account/internal/schema.js",
+      "lines": 142,
+      "sha256": "16A840AFC1053A20F14BAB7B9FD0D2E032A42CDBEB5E6A368289541F46EEF578",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/account/internal/schema.js ; wc -l < <repo>/server/modules/account/internal/schema.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-07",
+      "repository": "saas",
+      "path": "server/modules/account/internal/account-http-dispatcher.js",
+      "lines": 248,
+      "sha256": "7DE202E881B2D55F08C4C01C265766D7832D659CED6E7B87401870BD9C223889",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/account/internal/account-http-dispatcher.js ; wc -l < <repo>/server/modules/account/internal/account-http-dispatcher.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-08",
+      "repository": "saas",
+      "path": "server/modules/account/internal/session-store.js",
+      "lines": 316,
+      "sha256": "50F16B8CD308F881E4558822D1974AF6D7FC4C3FECF9208CCF813ACAA5934FE9",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/account/internal/session-store.js ; wc -l < <repo>/server/modules/account/internal/session-store.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-09",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-routes.js",
+      "lines": 418,
+      "sha256": "84BD18506C24BC9249BF1F46F631085A81035E7186DFF97E796C914F6C4F66EA",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/admission-checkin/internal/admission-http-routes.js ; wc -l < <repo>/server/modules/admission-checkin/internal/admission-http-routes.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-10",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-dispatcher.js",
+      "lines": 233,
+      "sha256": "A0FC0F9DCC057128D4A3F20F454E13352DB93FA5943CD88E4810FA9CF9ECBEB7",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/admission-checkin/internal/admission-http-dispatcher.js ; wc -l < <repo>/server/modules/admission-checkin/internal/admission-http-dispatcher.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-11",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/schema.js",
+      "lines": 317,
+      "sha256": "A6416E5452D0AEC7BD05967854535300597911FB328AAE54FA2B21FA85A5739D",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/admission-checkin/internal/schema.js ; wc -l < <repo>/server/modules/admission-checkin/internal/schema.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-12",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/room-state-service.js",
+      "lines": 324,
+      "sha256": "DA736909C27DF821DF1A195A172E27794D6770ACCC9E409A84BB1C2E6A990CA7",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/admission-checkin/internal/room-state-service.js ; wc -l < <repo>/server/modules/admission-checkin/internal/room-state-service.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-13",
+      "repository": "saas",
+      "path": "server/modules/billing/index.js",
+      "lines": 30,
+      "sha256": "BC4A49FD1D5093B0CE7C4EE5B518CF47DE41BB6A025C48C8B312532540587B90",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/billing/index.js ; wc -l < <repo>/server/modules/billing/index.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-14",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/residence-event-service.js",
+      "lines": 324,
+      "sha256": "25B69264264FBFFCB2B71C053034AF18DDD2901E1BE384605FBB8C06A7BB1B69",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/modules/admission-checkin/internal/residence-event-service.js ; wc -l < <repo>/server/modules/admission-checkin/internal/residence-event-service.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-15",
+      "repository": "console",
+      "path": "server/index.js",
+      "lines": 2420,
+      "sha256": "8C9D91DDD64AAD5A20CF896A15A463B8CF3A19584C2890CC1DD315B3CD7279CB",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/index.js ; wc -l < <repo>/server/index.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-16",
+      "repository": "console",
+      "path": "server/ltc.js",
+      "lines": 5682,
+      "sha256": "CEAC843222C3BCB17325F87D3023356D278D56EBE5C01F9C98572767C6367B87",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/ltc.js ; wc -l < <repo>/server/ltc.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-17",
+      "repository": "console",
+      "path": "server/db.js",
+      "lines": 767,
+      "sha256": "45E411882100E2AAE7539D930E035470BAF75D53BCF8ABA03AA547BB02127216",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/db.js ; wc -l < <repo>/server/db.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-18",
+      "repository": "console",
+      "path": "server/hw.js",
+      "lines": 76,
+      "sha256": "9B477D8C43EC7E54948EA1D8AAE3628F7BEDFB8206AEACBD47AF7557242C854F",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/hw.js ; wc -l < <repo>/server/hw.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-19",
+      "repository": "console",
+      "path": "server/sim-telemetry.js",
+      "lines": 434,
+      "sha256": "79286ADC816A179B35968B770F10A3E485F5C708901F9E2340E1E204A027B733",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/sim-telemetry.js ; wc -l < <repo>/server/sim-telemetry.js",
+      "exitCode": 0
+    },
+    {
+      "id": "RE-20",
+      "repository": "console",
+      "path": "server/shared-terminal-fsm.js",
+      "lines": 100,
+      "sha256": "621C3D69B33CDE62DF90D2E5A97823739C4384B8989E903B37AB9F39F3725E02",
+      "observedAt": "2026-10-12T22:45:00+08:00",
+      "command": "sha256sum <repo>/server/shared-terminal-fsm.js ; wc -l < <repo>/server/shared-terminal-fsm.js",
+      "exitCode": 0
+    }
+  ],
+  "anchorRecords": [
+    {
+      "id": "RE-A1",
+      "subject": "handleTenantSwitch 全段 L561-606",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "anchors": [
+        "白名单校验 L569 TENANT_IDS.includes",
+        "跨机构 403 L575-576 allowedTenants=[account.tenant_id]",
+        "签发新 JWT signToken(newPayload) + effectivePermissionsOf"
+      ],
+      "observedAt": "2026-10-12T22:43:xx+08:00"
+    },
+    {
+      "id": "RE-A2",
+      "subject": "用户管理端点 L1808-2051",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "anchors": [
+        "GET /v1/org/users L1810 (user:manage)",
+        "GET /v1/admin/users L1968 (canAllocateUsers)",
+        "POST /v1/admin/users L1982",
+        "PATCH/DELETE adminUserMatch L2018+ (PATCH 2019/DELETE 2044)",
+        "deleteSaaSUser 调用 L2044-2050"
+      ],
+      "observedAt": "2026-10-12T22:43:xx+08:00"
+    },
+    {
+      "id": "RE-A3",
+      "subject": "canAllocateUsers L1573-1577",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "note": "role==='su'||unified_role==='su' —— 报告'仅 su'语义等价",
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A4",
+      "subject": "verifyToken L384-409",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "anchors": [
+        "HMAC-SHA256 验签",
+        "exp 校验 payload.exp*1000<=Date.now() 拒",
+        "不查库/无黑名单：无 liveAccount 仍返回 payload"
+      ],
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A5",
+      "subject": "ltc.js 授权锚点",
+      "repository": "anqiao-console",
+      "path": "server/ltc.js",
+      "anchors": [
+        "actionWorkOrder 定义 L4168",
+        "assertPerm(ctx,'supervision:operate') L4169",
+        "audit(ctx,'work_order.action',...) L4211"
+      ],
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A6",
+      "subject": "db.js 双 DDL 与函数锚点",
+      "repository": "anqiao-console",
+      "path": "server/db.js",
+      "anchors": [
+        "模式选择 L14-17 (DATA_LAYER||'seed')",
+        "SQLite DDL L82-140 payload TEXT (tenant_alerts L90/ltc_state L100/tenant_vitals L106/public_leads L129)",
+        "MySQL DDL L174-245 payload MEDIUMTEXT (L181/L193/L200/L232) + device_registry L205",
+        "deleteSaaSUser L387-401 is_active=0 双分支",
+        "saveDeviceRegistry L403 / loadDeviceRegistry L418 仅 mysql",
+        "loadAllTenantAlerts fallback L544/L562 console.error"
+      ],
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A7",
+      "subject": "公屏门控与错配处理",
+      "repository": "anqiao-console",
+      "path": "server/index.js",
+      "anchors": [
+        "SCREEN_GET_EXACT L1496",
+        "isSuqianScreenRequest L1513-1523",
+        "isScreenPublicGet L1555-1571",
+        "X-Screen-Tenant 错配置 authPayload=null L1760-1764"
+      ],
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A8",
+      "subject": "saas 入住路由当前锚点（漂移后）",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-routes.js",
+      "anchors": [
+        "GET /room-state L38",
+        "GET /reservations L51",
+        "GET /beds L64",
+        "POST /reservations L145",
+        "POST /reservations/expire-overdue L180",
+        "GET /reservations/{id} L207",
+        "POST /reservations/{id}/cancel L222",
+        "POST /reservations/{id}/reserve-bed L242",
+        "POST /reservations/{id}/release-bed L269",
+        "POST /checkins L289",
+        "GET /admissions/{id} L350"
+      ],
+      "observedAt": "2026-10-12T22:44:xx+08:00"
+    },
+    {
+      "id": "RE-A9",
+      "subject": "route 漂移时间线",
+      "repository": "saas",
+      "path": "server/modules/admission-checkin/internal/admission-http-routes.js",
+      "recorded": {
+        "lines": 351,
+        "sha256": "2B705024C411C000E6B6AE3EF7F56B6524149FE034659178155877A6CE1D3BC6"
+      },
+      "observed": {
+        "lines": 418,
+        "sha256": "84BD18506C24BC9249BF1F46F631085A81035E7186DFF97E796C914F6C4F66EA"
+      },
+      "mtime": "2026-10-12 21:34:28 +0800",
+      "verdict": "Gemini 观察 21:22 早于 mtime 21:34:28；无历史副本，历史哈希不可重放（probe_error）；当前语义复核成立",
+      "observedAt": "2026-10-12T22:45:00+08:00"
+    },
+    {
+      "id": "RE-A10",
+      "subject": "未引用证据口径（F-10）",
+      "note": "3 条未入 mapping（ENTRY/APP/HTTP），APP 在旧 report L67 被引；修订版 31/31 均有引用点（APP 入 mapping row0/2，ENTRY/HTTP 入 report §一.2）",
+      "observedAt": "2026-10-12T22:45:00+08:00"
+    },
+    {
+      "id": "RE-A11",
+      "subject": "补正 ltc 哈希一致性",
+      "note": "audit-evidence.json add-03 与 findings AF-03 = 3023356D（正确，与当前实读一致）；addendum.md 正文 = 3023346D（笔误，见 findings RA-02）",
+      "observedAt": "2026-10-12T22:45:00+08:00"
+    }
+  ],
+  "objectBinding": {
+    "inputsBound": 27,
+    "inputsMatched": 27,
+    "sourceSnapshots": 31,
+    "snapshotsMatchCurrent": 31,
+    "driftedAtDispatch": [
+      "EVID-SAAS-ADMISSION-ROUTES"
+    ],
+    "worktreeEntries": 20
+  }
+}

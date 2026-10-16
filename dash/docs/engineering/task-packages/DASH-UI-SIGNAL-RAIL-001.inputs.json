@@ -1,0 +1,19 @@
+{
+  "packageId": "DASH-UI-SIGNAL-RAIL-001",
+  "packageVersion": "DASH-UI-SIGNAL-RAIL-2026-10-15-v1.0",
+  "date": "2026-10-15",
+  "status": "planned",
+  "executor": "GLM-5.3",
+  "dispatchNote": "用户 2026-10-15 按次指定实施执行模型＝GLM-5.3（报告/回执注明，中途不换，不可用即报阻塞）。任务包与冻结输入已备齐，执行会话由用户发出；发出即进入实施，指定执行者不等于已完成。",
+  "inputs": [
+    { "path": "AGENTS.md", "sha256": "BCD2B9E8428465181D1EC80C9A134D56F700726968F22C19CCFBDBA5F2E03283" },
+    { "path": "docs/engineering/agent-handoff.md", "sha256": "687AA8D9F2074E7177ABBEBAA5D9D93AEC731D3293C22DD81D91978B76E743A4" },
+    { "path": "docs/spec/ui-design-language.md", "sha256": "8B8FD0EA2E23210657A16E1523355F7BB483FF37860752FD80002A4E6243A63C" },
+    { "path": "docs/spec/hall-operations-overview.md", "sha256": "B524D3659EF54B7C05D34C4035230FB4F9BFF7A23DD289165D7781D21BB344AF" },
+    { "path": "docs/design/tokens.css", "sha256": "79CD5FEF9276E15EC87A12A238E7948BBEAF474ABABBDDB8580D2EAEC6E14809" },
+    { "path": "docs/engineering/task-packages/DASH-UI-SIGNAL-RAIL-001.md", "sha256": "35EFC15C7396B7956C9D9D5A355AF2CF7A93C75BDE3C6E68E643EB1086865A14" },
+    { "path": ".artifacts/drift/HallOperationsPerspective.20261014-post-audit-drift.vue", "sha256": "F30A3640C1FC0C921B0AAF3AE4A3F7DE5C6302BA0D35ED86A9A37944DAE78B2E", "role": "版式参考；其无条件状态文案与 signal-flow 动画不得继承" },
+    { "path": "docs/reference/cockpit-comparison-2026.md", "sha256": "6550B395BF32C3404279AE6CE80140092D40B26A21BD67A89FE3A71B22AF5AF5", "role": "对标依据（P0/P1 缺口）" }
+  ],
+  "scopeNote": "仅允许修改 src/views/HallOperationsPerspective.vue（含清理 signal-rail 残留 CSS）、新增测试文件与本包 handoff 证据目录。执行模型由用户按次选择，派发时填入。"
+}

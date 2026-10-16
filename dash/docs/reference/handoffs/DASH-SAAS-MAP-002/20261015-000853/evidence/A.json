@@ -1,0 +1,77 @@
+{
+  "probe": "A",
+  "method": "GET",
+  "path": "/api/v1/billing/summary",
+  "query": {
+    "facilityId": "fac-map-002",
+    "period": "2026-10"
+  },
+  "session": "present-redacted",
+  "httpStatus": 200,
+  "body": {
+    "ok": true,
+    "data": {
+      "period": "2026-10",
+      "totalReceivableMinor": 30000,
+      "totalReceivedMinor": 30000,
+      "totalOutstandingMinor": 0,
+      "totalRefundedMinor": 0,
+      "netReceivedMinor": 30000,
+      "depositReceivableMinor": 20000,
+      "depositReceivedMinor": 20000,
+      "depositRefundableMinor": null,
+      "depositRefundableLabel": "待结算",
+      "records": [
+        {
+          "billId": "bill_ff6080dd-c22b-42df-9f9f-a3cbe3bcf289",
+          "admissionId": "adm-map-002",
+          "profileId": "47c8cacb-0406-416e-b8c2-ba8594c2db5e",
+          "admissionStatus": "discharged",
+          "receivableAmountMinor": 30000,
+          "paidAmountMinor": 30000,
+          "outstandingAmountMinor": 0,
+          "depositReceivableMinor": 20000,
+          "depositReceivedMinor": 20000,
+          "refundedMinor": 0,
+          "billKind": "admission",
+          "status": "settled",
+          "paymentRefs": [
+            "PAY-MAP-002"
+          ]
+        }
+      ]
+    }
+  },
+  "fieldCheck": {
+    "topAmountKeys": [
+      "totalReceivableMinor",
+      "totalReceivedMinor",
+      "totalOutstandingMinor",
+      "totalRefundedMinor",
+      "netReceivedMinor",
+      "depositReceivableMinor",
+      "depositReceivedMinor",
+      "depositRefundableMinor"
+    ],
+    "depositRefundableMinor": null,
+    "depositRefundableLabel": "待结算",
+    "recordKeys": [
+      "billId",
+      "admissionId",
+      "profileId",
+      "admissionStatus",
+      "receivableAmountMinor",
+      "paidAmountMinor",
+      "outstandingAmountMinor",
+      "depositReceivableMinor",
+      "depositReceivedMinor",
+      "refundedMinor",
+      "billKind",
+      "status",
+      "paymentRefs"
+    ],
+    "recordHasIdentity": true,
+    "recordHasAmount": true,
+    "recordCount": 1
+  }
+}
