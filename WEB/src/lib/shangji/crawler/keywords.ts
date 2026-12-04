@@ -1,7 +1,9 @@
 export const KEYWORDS: string[] = [
   "养老",
+  "老年",
   "护理院",
   "敬老院",
+  "福利院",
   "养护",
   "长护险",
   "智慧养老",
@@ -9,8 +11,15 @@ export const KEYWORDS: string[] = [
   "跌倒",
   "适老化",
   "居家养老",
+  "日间照料",
+  "为老",
+  "助老",
+  "医养",
+  "康养",
   "毫米波雷达",
   "照护",
+  "护理",
+  "康复",
   "红外",
 ];
 
@@ -25,6 +34,8 @@ export const SEARCH_TERMS: string[] = [
   "护理院",
   "敬老院",
   "居家养老",
+  "康养",
+  "日间照料",
 ];
 
 export const SEARCH_TERMS_CSV = SEARCH_TERMS.join(",");

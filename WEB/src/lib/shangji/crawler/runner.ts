@@ -125,7 +125,7 @@ export async function runSource(
         .map((r) => r.url),
     );
 
-    const limit = pLimit(3);
+    const limit = pLimit(6);
     let saved = 0;
 
     await Promise.all(
@@ -138,11 +138,24 @@ export async function runSource(
 
             const rawPurchaser = extracted.purchaser || item.purchaser || null;
             const purchaser = rawPurchaser
-              ? normalizeUnitName(rawPurchaser)
+              ? normalizeUnitName(rawPurchaser).slice(0, 185)
               : null;
             const winner = extracted.winner
-              ? normalizeUnitName(extracted.winner)
+              ? normalizeUnitName(extracted.winner).slice(0, 185)
               : null;
+
+            const rawAmount = extracted.amount ?? item.amount ?? null;
+            const amount =
+              rawAmount !== null && rawAmount !== undefined
+                ? String(rawAmount).trim().slice(0, 120) || null
+                : null;
+            const region = String(
+              extracted.region || item.region || source.region || "",
+            )
+              .trim()
+              .slice(0, 80) || null;
+            const title = String(item.title || "").trim().slice(0, 190);
+            if (!title) return;
 
             let publishDate: Date | null = null;
             const dateStr = extracted.publishDate || item.date;
@@ -154,21 +167,21 @@ export async function runSource(
             await db.announcement.upsert({
               where: { url: item.url },
               create: {
-                title: item.title,
+                title,
                 url: item.url,
                 sourceId: source.id,
-                region: extracted.region || item.region || source.region,
+                region,
                 publishDate,
                 content: text.slice(0, 10000),
                 purchaser,
                 winner,
-                amount: extracted.amount || item.amount || null,
+                amount,
                 keywords: JSON.stringify(keywords),
               },
               update: {
                 purchaser,
                 winner,
-                amount: extracted.amount || item.amount || null,
+                amount,
                 keywords: JSON.stringify(keywords),
               },
             });

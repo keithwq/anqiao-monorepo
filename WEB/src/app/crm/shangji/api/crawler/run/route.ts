@@ -16,9 +16,10 @@ function buildConfig(source: {
   fields: unknown;
 }) {
   const fields = (source.fields ?? {}) as Record<string, unknown>;
-  const keywords = Array.isArray(fields.keywords)
+  const customKws = Array.isArray(fields.keywords)
     ? (fields.keywords as string[])
-    : KEYWORDS;
+    : [];
+  const keywords = Array.from(new Set([...customKws, ...KEYWORDS]));
   return {
     id: source.id,
     name: source.name,
@@ -64,7 +65,7 @@ export async function POST(req: NextRequest) {
   const ordered = [...sources].sort((a, b) => score(b) - score(a));
 
   void (async () => {
-    const limit = pLimit(3);
+    const limit = pLimit(5);
     await Promise.all(
       ordered.map((s) =>
         limit(async () => {

@@ -34,23 +34,37 @@ async function queryZcyOnce(
   pageSize: number,
 ): Promise<ZcyItem[]> {
   const base = host.replace(/\/+$/, "");
-  const res = await axios.post(
-    `${base}/portal/category`,
-    {
-      pageNo: 1,
-      pageSize,
-      categoryCode,
-      keyword,
-    },
-    {
-      timeout: 20000,
-      headers: {
-        "Content-Type": "application/json",
-        "User-Agent": UA,
-        Referer: `${base}/`,
+  const postOnce = () =>
+    axios.post(
+      `${base}/portal/category`,
+      {
+        pageNo: 1,
+        pageSize,
+        categoryCode,
+        keyword,
       },
-    },
-  );
+      {
+        timeout: 20000,
+        headers: {
+          "Content-Type": "application/json",
+          "User-Agent": UA,
+          Referer: `${base}/`,
+        },
+      },
+    );
+
+  let res;
+  try {
+    res = await postOnce();
+  } catch (err) {
+    const status = (err as { response?: { status?: number } })?.response?.status;
+    if (status === 429) {
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await postOnce();
+    } else {
+      throw err;
+    }
+  }
 
   const rows = (res.data?.result?.data?.data ?? []) as ZcyRow[];
   return rows
