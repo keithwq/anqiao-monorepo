@@ -1,0 +1,113 @@
+import axios from "axios";
+
+const UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+
+export interface ZcyItem {
+  title: string;
+  url: string;
+  date?: string;
+  purchaser?: string;
+  region?: string;
+  detailApiUrl: string;
+}
+
+interface ZcyRow {
+  articleId?: string;
+  title?: string;
+  author?: string;
+  publishDate?: number | string;
+  districtName?: string;
+}
+
+function formatDate(raw: number | string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const d = typeof raw === "number" ? new Date(raw) : new Date(raw);
+  if (Number.isNaN(d.getTime())) return undefined;
+  return d.toISOString().slice(0, 10);
+}
+
+async function queryZcyOnce(
+  host: string,
+  categoryCode: string,
+  keyword: string,
+  pageSize: number,
+): Promise<ZcyItem[]> {
+  const base = host.replace(/\/+$/, "");
+  const res = await axios.post(
+    `${base}/portal/category`,
+    {
+      pageNo: 1,
+      pageSize,
+      categoryCode,
+      keyword,
+    },
+    {
+      timeout: 20000,
+      headers: {
+        "Content-Type": "application/json",
+        "User-Agent": UA,
+        Referer: `${base}/`,
+      },
+    },
+  );
+
+  const rows = (res.data?.result?.data?.data ?? []) as ZcyRow[];
+  return rows
+    .filter((r) => r.articleId && r.title)
+    .map((r) => {
+      const encodedId = encodeURIComponent(String(r.articleId));
+      return {
+        title: String(r.title).trim(),
+        url: `${base}/site/detail?parentId=600007&articleId=${encodedId}`,
+        date: formatDate(r.publishDate),
+        purchaser: r.author ? String(r.author).trim() : undefined,
+        region: r.districtName ? String(r.districtName).trim() : undefined,
+        detailApiUrl: `${base}/portal/detail?articleId=${encodedId}`,
+      };
+    });
+}
+
+/**
+ * 政采云（ZCYGov）统一 JSON 接口取数：支持上海、浙江、安徽、广西等省级政府采购网。
+ * listUrl 格式：zcygov:<host>|<categoryCode>|<逗号分隔检索词>
+ */
+export async function fetchZcyProcurement(
+  host: string,
+  categoryCode: string,
+  searchText = "",
+  pageSize = 15,
+): Promise<ZcyItem[]> {
+  const terms = searchText
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const queries = terms.length > 0 ? terms : ["养老"];
+
+  const merged = new Map<string, ZcyItem>();
+  for (const term of queries) {
+    try {
+      const list = await queryZcyOnce(host, categoryCode, term, pageSize);
+      for (const item of list) {
+        if (!merged.has(item.url)) merged.set(item.url, item);
+      }
+    } catch (e) {
+      console.warn(
+        `[zcygov] ${host} 检索"${term}"失败: ${(e as Error).message}`,
+      );
+    }
+  }
+  return Array.from(merged.values());
+}
+
+export async function fetchZcyDetailText(detailApiUrl: string): Promise<string> {
+  const res = await axios.get(detailApiUrl, {
+    timeout: 20000,
+    headers: { "User-Agent": UA },
+  });
+  const html = String(res.data?.result?.data?.content ?? "");
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}

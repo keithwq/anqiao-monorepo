@@ -5,7 +5,11 @@ const SITE = CANONICAL_ORIGIN;
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/" },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/crm/", "/api/"],
+    },
     sitemap: `${SITE}/sitemap.xml`,
   };
 }

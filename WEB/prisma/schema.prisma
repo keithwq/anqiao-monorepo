@@ -1,0 +1,105 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Announcement {
+  id            String        @id @default(cuid())
+  title         String
+  url           String        @unique
+  sourceId      String
+  region        String?
+  category      String?
+  publishDate   DateTime?
+  content       String?       @db.Text
+  purchaser     String?
+  winner        String?
+  amount        String?
+  keywords      Json          @default("[]")
+  createdAt     DateTime      @default(now())
+  opportunities Opportunity[]
+
+  @@index([publishDate])
+  @@index([purchaser])
+  @@index([winner])
+  @@map("crm_announcements")
+}
+
+model Unit {
+  id             String   @id @default(cuid())
+  normalizedName String   @unique
+  rawNames       Json     @default("[]")
+  announcements  Json?
+  createdAt      DateTime @default(now())
+
+  @@map("crm_units")
+}
+
+model Opportunity {
+  id                String        @id @default(cuid())
+  title             String
+  type              String
+  seedUnitId        String?
+  seedUnitName      String?
+  refAnnouncementId String?
+  basis             String?       @db.Text
+  status            String        @default("new")
+  assigneeId        String?
+  createdAt         DateTime      @default(now())
+  refAnnouncement   Announcement? @relation(fields: [refAnnouncementId], references: [id])
+
+  @@index([status])
+  @@index([type])
+  @@map("crm_opportunities")
+}
+
+model CrawlerSource {
+  id           String    @id @default(cuid())
+  name         String
+  region       String
+  type         String
+  enabled      Boolean   @default(true)
+  listUrl      String
+  itemSelector String?
+  fields       Json
+  lastRunAt    DateTime?
+  lastStatus   String?
+  createdAt    DateTime  @default(now())
+
+  @@map("crm_crawler_sources")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         String
+  createdAt    DateTime @default(now())
+
+  @@map("crm_users")
+}
+
+model TrackedWinner {
+  id               String    @id @default(cuid())
+  name             String
+  normalizedName   String    @unique
+  tags             Json      @default("[]")
+  autoScan         Boolean   @default(true)
+  scanIntervalDays Int       @default(3)
+  contacts         Json      @default("[]")
+  notes            String?   @db.Text
+  regions          Json      @default("[]")
+  winCount         Int       @default(0)
+  lastScannedAt    DateTime?
+  lastScanStatus   String?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([autoScan])
+  @@map("crm_tracked_winners")
+}

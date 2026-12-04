@@ -1,0 +1,202 @@
+import pLimit from "p-limit";
+import { db } from "../db";
+import { extractAnnouncement } from "../ai";
+import { normalizeUnitName } from "../normalize";
+import { matchKeywords } from "../match";
+import { fetchHtml } from "./fetcher";
+import { parseList, FieldSelectors, ParsedItem } from "./parser";
+import { fetchSuzhouProcurement, resolveSuzhouDetail } from "./suzhou";
+import { fetchZcyProcurement, fetchZcyDetailText } from "./zcygov";
+import { fetchBingSearch } from "./bing";
+import {
+  fetchChongqingProcurement,
+  fetchChongqingDetailText,
+} from "./chongqing";
+
+export interface CrawlerSourceConfig {
+  id: string;
+  name: string;
+  region: string;
+  listUrl: string;
+  enabled: boolean;
+  itemSelector?: string;
+  type?: string;
+  fields: FieldSelectors;
+  keywords: string[];
+}
+
+async function fetchItems(source: CrawlerSourceConfig): Promise<ParsedItem[]> {
+  if (source.type === "json_api") {
+    if (source.listUrl.startsWith("suzhou:")) {
+      const [, categorynum, ...rest] = source.listUrl.split(":");
+      if (categorynum) {
+        return fetchSuzhouProcurement(categorynum, 20, rest.join(":"));
+      }
+      throw new Error(`suzhou 配置缺少栏目编号: ${source.listUrl}`);
+    }
+
+    if (source.listUrl.startsWith("zcygov:")) {
+      const payload = source.listUrl.slice("zcygov:".length);
+      const [host, categoryCode, searchText] = payload.split("|");
+      if (host && categoryCode) {
+        return fetchZcyProcurement(host, categoryCode, searchText || "", 15);
+      }
+      throw new Error(`zcygov 配置格式错误: ${source.listUrl}`);
+    }
+
+    if (source.listUrl.startsWith("chongqing:")) {
+      const [, noticeType, ...rest] = source.listUrl.split(":");
+      return fetchChongqingProcurement(
+        noticeType || "all",
+        rest.join(":"),
+        15,
+      );
+    }
+
+    if (source.listUrl.startsWith("bing:")) {
+      const searchText = source.listUrl.slice("bing:".length);
+      return fetchBingSearch(searchText);
+    }
+
+    throw new Error(`暂不支持的 json_api 协议: ${source.listUrl}`);
+  }
+
+  const html = await fetchHtml(source.listUrl);
+  return parseList(html, source.fields, source.listUrl);
+}
+
+async function fetchItemText(item: ParsedItem): Promise<string> {
+  if (item.detailApiUrl) {
+    if (item.detailApiUrl.includes("ccgp-chongqing.gov.cn")) {
+      return fetchChongqingDetailText(item.detailApiUrl);
+    }
+    return fetchZcyDetailText(item.detailApiUrl);
+  }
+  let fetchUrl = item.url;
+  if (item.url.includes("jump.html")) {
+    const q = new URL(item.url).searchParams;
+    fetchUrl = await resolveSuzhouDetail(
+      q.get("infoguid") || "",
+      q.get("categorynum") || "",
+    );
+  }
+  try {
+    const detailHtml = await fetchHtml(fetchUrl);
+    return detailHtml
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  } catch (e) {
+    if (item.snippet) return item.snippet;
+    throw e;
+  }
+}
+
+export async function runSource(
+  source: CrawlerSourceConfig,
+): Promise<{ saved: number; fail?: string }> {
+  try {
+    const items = await fetchItems(source);
+
+    // 先按标题关键词过滤，跳过无关条目，避免无谓的详情页抓取与 AI 消耗
+    const matchedItems = items
+      .map((item) => ({
+        item,
+        keywords: matchKeywords(
+          `${item.title} ${item.snippet ?? ""}`,
+          source.keywords,
+        ),
+      }))
+      .filter((x) => x.keywords.length > 0);
+
+    // 查已入库 URL，避免对已抽取过的公告重复抓详情调 AI
+    const existingRows = matchedItems.length
+      ? await db.announcement.findMany({
+          where: { url: { in: matchedItems.map((x) => x.item.url) } },
+          select: { url: true, purchaser: true, winner: true },
+        })
+      : [];
+    const existingSet = new Set(
+      existingRows
+        .filter((r) => r.purchaser || r.winner)
+        .map((r) => r.url),
+    );
+
+    const limit = pLimit(3);
+    let saved = 0;
+
+    await Promise.all(
+      matchedItems.map(({ item, keywords }) =>
+        limit(async () => {
+          if (existingSet.has(item.url)) return;
+          try {
+            const text = await fetchItemText(item);
+            const extracted = await extractAnnouncement(text || item.title);
+
+            const rawPurchaser = extracted.purchaser || item.purchaser || null;
+            const purchaser = rawPurchaser
+              ? normalizeUnitName(rawPurchaser)
+              : null;
+            const winner = extracted.winner
+              ? normalizeUnitName(extracted.winner)
+              : null;
+
+            let publishDate: Date | null = null;
+            const dateStr = extracted.publishDate || item.date;
+            if (dateStr) {
+              const parsed = new Date(dateStr);
+              if (!Number.isNaN(parsed.getTime())) publishDate = parsed;
+            }
+
+            await db.announcement.upsert({
+              where: { url: item.url },
+              create: {
+                title: item.title,
+                url: item.url,
+                sourceId: source.id,
+                region: extracted.region || item.region || source.region,
+                publishDate,
+                content: text.slice(0, 10000),
+                purchaser,
+                winner,
+                amount: extracted.amount || item.amount || null,
+                keywords: JSON.stringify(keywords),
+              },
+              update: {
+                purchaser,
+                winner,
+                amount: extracted.amount || item.amount || null,
+                keywords: JSON.stringify(keywords),
+              },
+            });
+
+            saved++;
+          } catch (itemErr) {
+            console.warn(
+              `[runner] 跳过失败条目 ${item.url}: ${(itemErr as Error).message}`,
+            );
+          }
+        }),
+      ),
+    );
+
+    await db.crawlerSource.update({
+      where: { id: source.id },
+      data: {
+        lastRunAt: new Date(),
+        lastStatus: `success (入库 ${saved} / 命中 ${matchedItems.length})`,
+      },
+    });
+
+    return { saved };
+  } catch (error) {
+    await db.crawlerSource.update({
+      where: { id: source.id },
+      data: {
+        lastRunAt: new Date(),
+        lastStatus: `fail: ${(error as Error).message}`,
+      },
+    });
+    return { saved: 0, fail: (error as Error).message };
+  }
+}

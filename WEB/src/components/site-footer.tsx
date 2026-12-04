@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Pending } from "@/components/pending";
 
@@ -56,13 +57,21 @@ export async function SiteFooter() {
             </div>
             <div>
               <dt className="text-xs font-medium text-text-muted">{t("partnerLogin")}</dt>
-              <dd className="mt-0.5">
+              <dd className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1">
                 <a
                   href="https://anqiao.aibrain.wiki/saas/"
                   className="text-sm font-semibold text-primary-dark underline decoration-primary-dark/40 underline-offset-4 transition-colors hover:decoration-primary-dark inline-flex items-center gap-1"
                 >
                   {t("partnerLoginLink")} <span aria-hidden="true">→</span>
                 </a>
+                <Link
+                  href="/crm/shangji"
+                  prefetch={false}
+                  rel="nofollow"
+                  className="text-sm font-semibold text-primary-dark underline decoration-primary-dark/40 underline-offset-4 transition-colors hover:decoration-primary-dark inline-flex items-center gap-1"
+                >
+                  商机系统 <span aria-hidden="true">→</span>
+                </Link>
               </dd>
             </div>
           </dl>
