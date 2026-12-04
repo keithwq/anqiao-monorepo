@@ -202,10 +202,10 @@ function FlywheelContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: `飞轮发现 - ${site.host}`,
+          name: `飞轮发现(中标) - ${site.host}`,
           region: "飞轮发现",
-          type: "html",
-          listUrl: site.origin,
+          type: "json_api",
+          listUrl: `bing:site:${site.host} 养老 中标,site:${site.host} 养老 成交,site:${site.host} 适老化 中标`,
           fields: { title: "a", url: "a" },
         }),
       });

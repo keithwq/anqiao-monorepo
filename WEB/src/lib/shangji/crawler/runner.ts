@@ -39,7 +39,7 @@ async function fetchItems(source: CrawlerSourceConfig): Promise<ParsedItem[]> {
       const payload = source.listUrl.slice("zcygov:".length);
       const [host, categoryCode, searchText] = payload.split("|");
       if (host && categoryCode) {
-        return fetchZcyProcurement(host, categoryCode, searchText || "", 15);
+        return fetchZcyProcurement(host, categoryCode, searchText || "", 25);
       }
       throw new Error(`zcygov 配置格式错误: ${source.listUrl}`);
     }
@@ -49,7 +49,7 @@ async function fetchItems(source: CrawlerSourceConfig): Promise<ParsedItem[]> {
       return fetchChongqingProcurement(
         noticeType || "all",
         rest.join(":"),
-        15,
+        25,
       );
     }
 
@@ -83,7 +83,10 @@ async function fetchItemText(item: ParsedItem): Promise<string> {
   try {
     const detailHtml = await fetchHtml(fetchUrl);
     return detailHtml
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
       .replace(/<[^>]+>/g, " ")
+      .replace(/&nbsp;/g, " ")
       .replace(/\s+/g, " ")
       .trim();
   } catch (e) {

@@ -101,13 +101,31 @@ export async function fetchZcyProcurement(
 }
 
 export async function fetchZcyDetailText(detailApiUrl: string): Promise<string> {
-  const res = await axios.get(detailApiUrl, {
-    timeout: 20000,
-    headers: { "User-Agent": UA },
-  });
+  const fetchOnce = async () =>
+    axios.get(detailApiUrl, {
+      timeout: 20000,
+      headers: { "User-Agent": UA },
+    });
+
+  let res;
+  try {
+    res = await fetchOnce();
+  } catch (err) {
+    // 广西等站偶发 429 限流，等待 1.5 秒重试一次
+    const status = (err as { response?: { status?: number } })?.response?.status;
+    if (status === 429) {
+      await new Promise((r) => setTimeout(r, 1500));
+      res = await fetchOnce();
+    } else {
+      throw err;
+    }
+  }
   const html = String(res.data?.result?.data?.content ?? "");
   return html
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

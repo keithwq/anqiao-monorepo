@@ -121,6 +121,10 @@ const IGNORED_SITE_HOSTS = new Set([
   "bing.com",
   "www.baidu.com",
   "baidu.com",
+  "www.zhaopin.com",
+  "zhaopin.com",
+  "www.zhipin.com",
+  "www.51job.com",
 ]);
 
 function shortenCompanyName(norm: string): string {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import pLimit from "p-limit";
 import { db } from "@/lib/shangji/db";
 import { getSessionUser } from "@/lib/shangji/auth";
 import { runSource } from "@/lib/shangji/crawler/runner";
@@ -53,17 +54,31 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "无可用站点源" }, { status: 404 });
   }
 
+  // 优先抓中标/成交/合同及 json_api 高产站点，避免被慢站点排在前面拖住
+  const score = (s: { name: string; type: string }) => {
+    let v = 0;
+    if (/中标|成交|合同/.test(s.name)) v += 10;
+    if (s.type === "json_api") v += 5;
+    return v;
+  };
+  const ordered = [...sources].sort((a, b) => score(b) - score(a));
+
   void (async () => {
-    for (const s of sources) {
-      try {
-        await runSource(buildConfig(s));
-      } catch (e) {
-        console.error(
-          `[crawler] 源 ${s.name} 抓取异常:`,
-          (e as Error).message,
-        );
-      }
-    }
+    const limit = pLimit(3);
+    await Promise.all(
+      ordered.map((s) =>
+        limit(async () => {
+          try {
+            await runSource(buildConfig(s));
+          } catch (e) {
+            console.error(
+              `[crawler] 源 ${s.name} 抓取异常:`,
+              (e as Error).message,
+            );
+          }
+        }),
+      ),
+    );
   })();
 
   return NextResponse.json({

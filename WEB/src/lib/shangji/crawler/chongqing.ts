@@ -110,7 +110,10 @@ export async function fetchChongqingDetailText(
   );
   const html = String(res.data?.notice?.html ?? res.data?.notice?.content ?? "");
   return html
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
