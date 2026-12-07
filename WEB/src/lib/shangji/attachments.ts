@@ -3,8 +3,12 @@ import * as cheerio from "cheerio";
 import AdmZip from "adm-zip";
 import { Prisma } from "@prisma/client";
 import { db } from "./db";
-import { fetchHtml } from "./crawler/fetcher";
+import { fetchHtml, throttleHost } from "./crawler/fetcher";
 import { resolveSuzhouDetail } from "./crawler/suzhou";
+import {
+  isCommercialAggregatorUrl,
+  isGovOfficialUrl,
+} from "./source-policy";
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
@@ -287,11 +291,29 @@ export async function backfillSingleAnnouncementAttachments(
   });
   if (!ann) throw new Error("公告不存在");
 
+  // 跳过商业付费聚合站（千里马/采招网等），不向其发送详情/附件请求，避免触发人机验证
+  if (isCommercialAggregatorUrl(ann.url)) {
+    await db.announcement.update({
+      where: { id: ann.id },
+      data: {
+        attachments: [] as unknown as Prisma.InputJsonValue,
+        attachmentText: "",
+      },
+    });
+    return {
+      id: ann.id,
+      attachmentCount: 0,
+      extractedChars: 0,
+      attachments: [],
+    };
+  }
+
   let foundAttachments: AttachmentMeta[] = [];
   let freshContent: string | null = null;
 
   try {
     const u = new URL(ann.url);
+    await throttleHost(u.hostname, 350, 250);
     // 1. 政采云详情页（上海/浙江/安徽/广西）
     if (u.pathname.includes("/site/detail") && u.searchParams.get("articleId")) {
       const articleId = encodeURIComponent(u.searchParams.get("articleId")!);
@@ -406,10 +428,17 @@ export async function backfillAttachmentsBatch(
         ...(ids.length > 0 ? { id: { notIn: ids } } : {}),
       },
       orderBy: [{ publishDate: "desc" }, { createdAt: "desc" }],
-      take: safeBatch - ids.length,
-      select: { id: true },
+      take: (safeBatch - ids.length) * 2,
+      select: { id: true, url: true },
+    });
+    // 优先处理政府官方源（有真实 PDF/Office 附件），商业站排后（且执行时自动跳过）
+    rest.sort((a, b) => {
+      const ag = isGovOfficialUrl(a.url) ? 0 : 1;
+      const bg = isGovOfficialUrl(b.url) ? 0 : 1;
+      return ag - bg;
     });
     for (const r of rest) {
+      if (ids.length >= safeBatch) break;
       if (!seen.has(r.id)) {
         seen.add(r.id);
         ids.push(r.id);

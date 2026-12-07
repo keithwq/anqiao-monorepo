@@ -18,6 +18,7 @@ import {
   fetchChongqingProcurement,
   fetchChongqingDetail,
 } from "./chongqing";
+import { isCommercialAggregatorUrl } from "../source-policy";
 
 export interface CrawlerSourceConfig {
   id: string;
@@ -74,6 +75,10 @@ async function fetchItems(source: CrawlerSourceConfig): Promise<ParsedItem[]> {
 async function fetchItemDetail(
   item: ParsedItem,
 ): Promise<{ text: string; attachments: AttachmentMeta[] }> {
+  // 商业聚合站（千里马/采招网等）风控严且不提供原始附件，避免发起详情抓取
+  if (isCommercialAggregatorUrl(item.url)) {
+    return { text: item.snippet || item.title, attachments: [] };
+  }
   if (item.detailApiUrl) {
     if (item.detailApiUrl.includes("ccgp-chongqing.gov.cn")) {
       return fetchChongqingDetail(item.detailApiUrl);

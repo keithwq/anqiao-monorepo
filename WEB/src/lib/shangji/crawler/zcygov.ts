@@ -1,4 +1,5 @@
 import axios from "axios";
+import { throttleHost } from "./fetcher";
 import {
   extractAttachmentLinksFromHtml,
   extractZcyAttachmentVO,
@@ -123,11 +124,13 @@ export async function fetchZcyProcurement(
 export async function fetchZcyDetail(
   detailApiUrl: string,
 ): Promise<{ text: string; attachments: AttachmentMeta[] }> {
-  const fetchOnce = async () =>
-    axios.get(detailApiUrl, {
+  const fetchOnce = async () => {
+    await throttleHost(detailApiUrl, 250, 200);
+    return axios.get(detailApiUrl, {
       timeout: 20000,
       headers: { "User-Agent": UA },
     });
+  };
 
   let res;
   try {

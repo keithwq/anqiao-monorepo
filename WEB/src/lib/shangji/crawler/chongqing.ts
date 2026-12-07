@@ -1,4 +1,5 @@
 import axios from "axios";
+import { throttleHost } from "./fetcher";
 import {
   extractAttachmentLinksFromHtml,
   type AttachmentMeta,
@@ -105,6 +106,7 @@ export async function fetchChongqingProcurement(
 export async function fetchChongqingDetail(
   detailApiUrl: string,
 ): Promise<{ text: string; attachments: AttachmentMeta[] }> {
+  await throttleHost(detailApiUrl, 300, 250);
   const res = await axios.get<{ notice?: { html?: string; content?: string } }>(
     detailApiUrl,
     {

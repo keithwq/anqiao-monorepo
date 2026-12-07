@@ -2,9 +2,54 @@ import axios from "axios";
 import type { AxiosInstance } from "axios";
 
 const UA =
-  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
 const cookieStore = new Map<string, string>();
+const hostQueues = new Map<string, Promise<void>>();
+const hostLastReqAt = new Map<string, number>();
+
+/**
+ * 单域名礼貌限速器：同一域名串行排队并保持最小间隔 + 随机抖动，
+ * 避免短时间高频并发触发目标站风控/人机校验；不同域名之间仍可并发。
+ */
+export async function throttleHost(
+  hostOrUrl: string,
+  minDelayMs = 450,
+  jitterMs = 350,
+): Promise<void> {
+  let host = hostOrUrl;
+  if (hostOrUrl.startsWith("http")) {
+    try {
+      host = new URL(hostOrUrl).hostname.toLowerCase();
+    } catch {
+      host = hostOrUrl;
+    }
+  } else {
+    host = hostOrUrl.toLowerCase();
+  }
+
+  const prev = hostQueues.get(host) ?? Promise.resolve();
+  let release!: () => void;
+  const next = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  hostQueues.set(host, next);
+
+  await prev;
+  try {
+    const last = hostLastReqAt.get(host) ?? 0;
+    const wait =
+      last > 0
+        ? minDelayMs + Math.floor(Math.random() * jitterMs) - (Date.now() - last)
+        : 0;
+    if (wait > 0) {
+      await new Promise((r) => setTimeout(r, wait));
+    }
+    hostLastReqAt.set(host, Date.now());
+  } finally {
+    release();
+  }
+}
 
 function getClient(host: string): AxiosInstance {
   return axios.create({
@@ -58,6 +103,7 @@ export async function getWithSession(
 
   let current = url;
   for (let hop = 0; hop < 5; hop++) {
+    await throttleHost(current, 450, 350);
     const res = await client.get(current, {
       headers: {
         Referer: `https://${host}/`,

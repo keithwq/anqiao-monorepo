@@ -30,6 +30,9 @@ interface AnnouncementItem {
   id: string;
   title: string;
   url: string;
+  sourceKind: "gov" | "commercial" | "other";
+  sourceLabel: string;
+  officialSearchUrl: string;
   purchaser: string | null;
   winner: string | null;
   amount: string | null;
@@ -43,6 +46,23 @@ interface AnnouncementItem {
   matchedKeywords: string[];
   hitIn: Array<"标题" | "单位" | "正文" | "附件">;
   snippets: MatchSnippet[];
+}
+
+interface AnnouncementDetail {
+  id: string;
+  title: string;
+  url: string;
+  region: string | null;
+  publishDate: string | null;
+  amount: string | null;
+  purchaser: string | null;
+  winner: string | null;
+  content: string | null;
+  attachments: AttachmentMeta[];
+  attachmentText: string | null;
+  sourceKind: "gov" | "commercial" | "other";
+  sourceLabel: string;
+  officialSearchUrl: string;
 }
 
 const PAGE_SIZE = 30;
@@ -135,6 +155,7 @@ export default function AnnouncementsPage() {
   const [allTotal, setAllTotal] = useState(0);
   const [winnerTotal, setWinnerTotal] = useState(0);
   const [bidTotal, setBidTotal] = useState(0);
+  const [govTotal, setGovTotal] = useState(0);
   const [attachmentIndexedCount, setAttachmentIndexedCount] = useState(0);
   const [attachmentPendingCount, setAttachmentPendingCount] = useState(0);
   const [total, setTotal] = useState(0);
@@ -146,6 +167,7 @@ export default function AnnouncementsPage() {
   const [noticeType, setNoticeType] = useState<NoticeType>("all");
   const [scope, setScope] = useState<SearchScope>("all");
   const [matchMode, setMatchMode] = useState<MatchMode>("or");
+  const [onlyGov, setOnlyGov] = useState(false);
   const [reloadTick, setReloadTick] = useState(0);
 
   const [loading, setLoading] = useState(true);
@@ -154,6 +176,10 @@ export default function AnnouncementsPage() {
   const [backfilling, setBackfilling] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [presetExpanded, setPresetExpanded] = useState(true);
+
+  const [previewLoading, setPreviewLoading] = useState(false);
+  const [previewData, setPreviewData] = useState<AnnouncementDetail | null>(null);
+  const [previewTab, setPreviewTab] = useState<"content" | "attachment">("content");
 
   const customKwRaw = useSyncExternalStore(
     subscribeCustomKw,
@@ -194,6 +220,7 @@ export default function AnnouncementsPage() {
       nType: NoticeType;
       sc: SearchScope;
       mode: MatchMode;
+      govOnly: boolean;
       pg: number;
     }) => {
       const params = new URLSearchParams({
@@ -205,6 +232,7 @@ export default function AnnouncementsPage() {
       });
       if (opts.kwKey) params.set("keywords", opts.kwKey);
       if (opts.reg.trim()) params.set("region", opts.reg.trim());
+      if (opts.govOnly) params.set("onlyGov", "true");
 
       const res = await fetch(shangjiApi(`/announcements?${params}`));
       if (res.status === 401) {
@@ -217,6 +245,7 @@ export default function AnnouncementsPage() {
         allTotal?: number;
         winnerTotal?: number;
         bidTotal?: number;
+        govTotal?: number;
         attachmentIndexedCount?: number;
         attachmentPendingCount?: number;
       };
@@ -226,6 +255,7 @@ export default function AnnouncementsPage() {
         allTotal: data.allTotal ?? 0,
         winnerTotal: data.winnerTotal ?? 0,
         bidTotal: data.bidTotal ?? 0,
+        govTotal: data.govTotal ?? 0,
         attachmentIndexedCount: data.attachmentIndexedCount ?? 0,
         attachmentPendingCount: data.attachmentPendingCount ?? 0,
       };
@@ -241,6 +271,7 @@ export default function AnnouncementsPage() {
       nType: noticeType,
       sc: scope,
       mode: matchMode,
+      govOnly: onlyGov,
       pg: page,
     }).then((res) => {
       if (!active || res === null) return;
@@ -249,6 +280,7 @@ export default function AnnouncementsPage() {
       setAllTotal(res.allTotal);
       setWinnerTotal(res.winnerTotal);
       setBidTotal(res.bidTotal);
+      setGovTotal(res.govTotal);
       setAttachmentIndexedCount(res.attachmentIndexedCount);
       setAttachmentPendingCount(res.attachmentPendingCount);
       setLoading(false);
@@ -263,9 +295,50 @@ export default function AnnouncementsPage() {
     noticeType,
     scope,
     matchMode,
+    onlyGov,
     page,
     reloadTick,
   ]);
+
+  useEffect(() => {
+    if (!previewData && !previewLoading) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setPreviewData(null);
+        setPreviewLoading(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewData, previewLoading]);
+
+  async function openPreview(
+    id: string,
+    defaultTab: "content" | "attachment" = "content",
+  ) {
+    setPreviewLoading(true);
+    setPreviewTab(defaultTab);
+    try {
+      const res = await fetch(shangjiApi(`/announcements/${id}`));
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      if (res.ok) {
+        const data = (await res.json()) as AnnouncementDetail;
+        setPreviewData(data);
+        if (
+          defaultTab === "content" &&
+          (!data.content || data.content.length < 20) &&
+          data.attachmentText
+        ) {
+          setPreviewTab("attachment");
+        }
+      }
+    } finally {
+      setPreviewLoading(false);
+    }
+  }
 
   function toggleKeyword(kw: string) {
     setLoading(true);
@@ -292,6 +365,7 @@ export default function AnnouncementsPage() {
     setScope("all");
     setMatchMode("or");
     setNoticeType("all");
+    setOnlyGov(false);
   }
 
   function saveInputAsCustom() {
@@ -438,6 +512,24 @@ export default function AnnouncementsPage() {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOnlyGov((v) => !v);
+              setPage(1);
+              setLoading(true);
+            }}
+            title="只显示各省市政府采购网与公共资源交易中心直连公告，避开商业站人机验证"
+            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+              onlyGov
+                ? "border-emerald-700 bg-emerald-700 text-white"
+                : "border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+            }`}
+          >
+            {onlyGov
+              ? `✓ 仅看政府官方源 (${govTotal})`
+              : `🛡️ 只看政府官方源 (${govTotal})`}
+          </button>
           <button
             type="button"
             disabled={backfilling}
@@ -628,7 +720,8 @@ export default function AnnouncementsPage() {
           {(activeKeywords.length > 0 ||
             region ||
             scope !== "all" ||
-            noticeType !== "all") && (
+            noticeType !== "all" ||
+            onlyGov) && (
             <button
               type="button"
               onClick={clearFilters}
@@ -704,6 +797,18 @@ export default function AnnouncementsPage() {
                     >
                       {a.isWinnerNotice ? "中标" : "招标"}
                     </span>
+                    {a.sourceKind === "gov" ? (
+                      <span className="rounded bg-teal-50 px-1.5 py-0.5 text-[11px] font-medium text-teal-800">
+                        🏛️ 官方政务源
+                      </span>
+                    ) : a.sourceKind === "commercial" ? (
+                      <span
+                        title="商业聚合站可能触发人机验证或付费截断，建议先点「站内预览」或「搜官方原文」"
+                        className="rounded bg-orange-100 px-1.5 py-0.5 text-[11px] font-medium text-orange-800"
+                      >
+                        ⚠️ {a.sourceLabel}（可能有校验）
+                      </span>
+                    ) : null}
                     <span className="text-slate-500">{a.region ?? "全国"}</span>
                     <span className="text-slate-300">|</span>
                     <span className="text-slate-500">
@@ -737,12 +842,42 @@ export default function AnnouncementsPage() {
                     )}
                   </div>
 
-                  {/* 单条解析附件按钮 */}
-                  <div className="flex items-center gap-2">
-                    {a.attachmentStatus === "parsed" ? (
-                      <span className="text-[11px] text-purple-700">
-                        ✓ 已解析附件 {a.attachmentChars} 字
+                  {/* 站内阅读 + 搜官方原文 + 单条解析附件按钮 */}
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void openPreview(
+                          a.id,
+                          a.hitIn.includes("附件") ? "attachment" : "content",
+                        )
+                      }
+                      className="rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-700 hover:border-slate-900 hover:bg-slate-900 hover:text-white"
+                    >
+                      📖 站内预览
+                    </button>
+                    {a.sourceKind === "commercial" && (
+                      <a
+                        href={a.officialSearchUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded border border-teal-300 bg-teal-50 px-2 py-0.5 text-[11px] font-medium text-teal-800 hover:bg-teal-100"
+                      >
+                        🔍 搜官方原文
+                      </a>
+                    )}
+                    {a.sourceKind === "commercial" ? (
+                      <span className="text-[11px] text-slate-400">
+                        商业站无原附件
                       </span>
+                    ) : a.attachmentStatus === "parsed" ? (
+                      <button
+                        type="button"
+                        onClick={() => void openPreview(a.id, "attachment")}
+                        className="text-[11px] text-purple-700 hover:underline"
+                      >
+                        ✓ 已解析附件 {a.attachmentChars} 字
+                      </button>
                     ) : a.attachmentStatus === "checked_empty" ? (
                       <span className="text-[11px] text-slate-400">
                         已检无附件文本
@@ -760,16 +895,27 @@ export default function AnnouncementsPage() {
                   </div>
                 </div>
 
-                {/* 标题 */}
+                {/* 标题：官方政务源直达原页，商业聚合站优先打开站内快照避免触发人机验证 */}
                 <h2 className="mt-1.5 text-sm font-semibold leading-snug">
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-blue-700 hover:underline"
-                  >
-                    <HighlightText text={a.title} keywords={activeKeywords} />
-                  </a>
+                  {a.sourceKind === "commercial" ? (
+                    <button
+                      type="button"
+                      onClick={() => void openPreview(a.id, "content")}
+                      title="来自商业聚合站，默认在站内打开全文快照，避免跳外链触发人机验证"
+                      className="text-left text-blue-700 hover:underline"
+                    >
+                      <HighlightText text={a.title} keywords={activeKeywords} />
+                    </button>
+                  ) : (
+                    <a
+                      href={a.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-blue-700 hover:underline"
+                    >
+                      <HighlightText text={a.title} keywords={activeKeywords} />
+                    </a>
+                  )}
                 </h2>
 
                 {/* 采购单位 & 中标单位 */}
@@ -904,6 +1050,181 @@ export default function AnnouncementsPage() {
             </div>
           </div>
         </>
+      )}
+
+      {/* 站内正文与附件全文预览抽屉（免跳外链、免人机验证） */}
+      {(previewLoading || previewData) && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          onClick={() => {
+            setPreviewData(null);
+            setPreviewLoading(false);
+          }}
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {previewLoading || !previewData ? (
+              <div className="p-8 text-center text-sm text-slate-500">
+                正在加载站内全文快照...
+              </div>
+            ) : (
+              <>
+                <div className="flex items-start justify-between gap-3 border-b border-slate-200 p-4">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                      <span
+                        className={`rounded px-1.5 py-0.5 font-medium ${
+                          previewData.sourceKind === "gov"
+                            ? "bg-teal-100 text-teal-800"
+                            : previewData.sourceKind === "commercial"
+                              ? "bg-orange-100 text-orange-800"
+                              : "bg-slate-100 text-slate-700"
+                        }`}
+                      >
+                        {previewData.sourceKind === "gov"
+                          ? "🏛️ 政府官方源"
+                          : previewData.sourceLabel}
+                      </span>
+                      <span className="text-slate-500">
+                        {previewData.region ?? "全国"}
+                      </span>
+                      <span className="text-slate-300">|</span>
+                      <span className="text-slate-500">
+                        {previewData.publishDate?.slice(0, 10) ?? "未知日期"}
+                      </span>
+                      {previewData.amount && (
+                        <>
+                          <span className="text-slate-300">|</span>
+                          <span className="font-medium text-amber-700">
+                            {previewData.amount}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <h3 className="mt-1 text-base font-bold text-slate-900">
+                      <HighlightText
+                        text={previewData.title}
+                        keywords={activeKeywords}
+                      />
+                    </h3>
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs text-slate-600">
+                      <span>采购单位：{previewData.purchaser ?? "—"}</span>
+                      <span>中标单位：{previewData.winner ?? "—"}</span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewData(null)}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100"
+                  >
+                    关闭 (Esc)
+                  </button>
+                </div>
+
+                {/* 正文 / 附件文本切换 Tab */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2 text-xs">
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTab("content")}
+                      className={`rounded-md px-3 py-1 font-medium ${
+                        previewTab === "content"
+                          ? "bg-slate-900 text-white"
+                          : "bg-white text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      公告正文（{previewData.content?.length ?? 0} 字）
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewTab("attachment")}
+                      className={`rounded-md px-3 py-1 font-medium ${
+                        previewTab === "attachment"
+                          ? "bg-purple-700 text-white"
+                          : "bg-white text-slate-600 hover:bg-slate-100"
+                      }`}
+                    >
+                      附件解析全文（{previewData.attachmentText?.length ?? 0} 字）
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {previewData.sourceKind === "commercial" && (
+                      <a
+                        href={previewData.officialSearchUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="rounded border border-teal-300 bg-teal-50 px-2.5 py-1 font-medium text-teal-800 hover:bg-teal-100"
+                      >
+                        🔍 搜政府官网原文（免校验）
+                      </a>
+                    )}
+                    <a
+                      href={previewData.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded border border-slate-300 bg-white px-2.5 py-1 text-slate-700 hover:bg-slate-100"
+                    >
+                      访问原网页 ↗
+                    </a>
+                  </div>
+                </div>
+
+                {/* 正文或附件内容滚动区 */}
+                <div className="flex-1 overflow-y-auto p-5 text-sm leading-relaxed whitespace-pre-wrap text-slate-800">
+                  {previewTab === "content" ? (
+                    previewData.content && previewData.content.trim() ? (
+                      <HighlightText
+                        text={previewData.content}
+                        keywords={activeKeywords}
+                      />
+                    ) : (
+                      <p className="text-slate-400">
+                        该公告暂无入库正文，可切换查看「附件解析全文」或点击「搜政府官网原文」。
+                      </p>
+                    )
+                  ) : previewData.attachmentText &&
+                    previewData.attachmentText.trim() ? (
+                    <HighlightText
+                      text={previewData.attachmentText}
+                      keywords={activeKeywords}
+                    />
+                  ) : (
+                    <p className="text-slate-400">
+                      {previewData.sourceKind === "commercial"
+                        ? "该记录来自商业聚合站，未提供原始标书附件；建议点击右上角「搜政府官网原文」直达政务网下载标书。"
+                        : "该公告尚未提取到附件文本，可关闭后点击卡片右上角「📎 解析此条附件」。"}
+                    </p>
+                  )}
+                </div>
+
+                {/* 底部附件直链栏 */}
+                {previewData.attachments.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
+                    <span className="font-medium text-slate-500">原始附件：</span>
+                    {previewData.attachments.map((att, idx) => (
+                      <a
+                        key={`${att.url}-${idx}`}
+                        href={att.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 rounded border border-purple-200 bg-white px-2 py-0.5 text-[11px] text-purple-800 hover:bg-purple-50"
+                      >
+                        <span className="uppercase opacity-70">
+                          {att.ext || "file"}
+                        </span>
+                        <span className="max-w-[260px] truncate">{att.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </div>
       )}
     </main>
   );

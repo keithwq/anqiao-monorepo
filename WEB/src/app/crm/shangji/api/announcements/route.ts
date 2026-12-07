@@ -3,6 +3,10 @@ import { Prisma } from "@prisma/client";
 import { db } from "@/lib/shangji/db";
 import { getSessionUser } from "@/lib/shangji/auth";
 import { parseKeywordList } from "@/lib/shangji/search-presets";
+import {
+  buildOfficialSearchUrl,
+  classifySourceUrl,
+} from "@/lib/shangji/source-policy";
 import type { AttachmentMeta } from "@/lib/shangji/attachments";
 
 type SearchScope = "all" | "title" | "content" | "attachment";
@@ -21,6 +25,15 @@ const WIN_WHERE: Prisma.AnnouncementWhereInput = {
     { title: { contains: "中标" } },
     { title: { contains: "成交" } },
     { title: { contains: "合同公告" } },
+  ],
+};
+
+const GOV_WHERE: Prisma.AnnouncementWhereInput = {
+  OR: [
+    { url: { contains: ".gov.cn" } },
+    { url: { contains: "zfcg." } },
+    { url: { contains: "ccgp" } },
+    { url: { contains: "ggzy" } },
   ],
 };
 
@@ -130,6 +143,7 @@ export async function GET(req: NextRequest) {
   const purchaser = searchParams.get("purchaser")?.trim();
   const winner = searchParams.get("winner")?.trim();
   const region = searchParams.get("region")?.trim();
+  const onlyGov = searchParams.get("onlyGov") === "true";
 
   const andConditions: Prisma.AnnouncementWhereInput[] = [];
   if (keywords.length > 0) {
@@ -146,6 +160,7 @@ export async function GET(req: NextRequest) {
   if (purchaser) andConditions.push({ purchaser: { contains: purchaser } });
   if (winner) andConditions.push({ winner: { contains: winner } });
   if (region) andConditions.push({ region: { contains: region } });
+  if (onlyGov) andConditions.push(GOV_WHERE);
   if (noticeType === "win") {
     andConditions.push(WIN_WHERE);
   } else if (noticeType === "bid") {
@@ -158,6 +173,7 @@ export async function GET(req: NextRequest) {
   const [
     allTotal,
     winnerTotal,
+    govTotal,
     attachmentIndexedCount,
     attachmentPendingCount,
     total,
@@ -165,6 +181,7 @@ export async function GET(req: NextRequest) {
   ] = await Promise.all([
     db.announcement.count(),
     db.announcement.count({ where: WIN_WHERE }),
+    db.announcement.count({ where: GOV_WHERE }),
     db.announcement.count({
       where: {
         AND: [{ attachmentText: { not: null } }, { attachmentText: { not: "" } }],
@@ -251,11 +268,15 @@ export async function GET(req: NextRequest) {
         : row.attachmentText.length > 0
           ? "parsed"
           : "checked_empty";
+    const sourceInfo = classifySourceUrl(row.url);
 
     return {
       id: row.id,
       title: row.title,
       url: row.url,
+      sourceKind: sourceInfo.kind,
+      sourceLabel: sourceInfo.label,
+      officialSearchUrl: buildOfficialSearchUrl(row.title),
       purchaser: row.purchaser,
       winner: row.winner,
       amount: row.amount,
@@ -276,6 +297,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     allTotal,
     winnerTotal,
+    govTotal,
     bidTotal: Math.max(0, allTotal - winnerTotal),
     attachmentIndexedCount,
     attachmentPendingCount,
@@ -286,6 +308,7 @@ export async function GET(req: NextRequest) {
     matchMode,
     scope,
     noticeType,
+    onlyGov,
     items,
   });
 }

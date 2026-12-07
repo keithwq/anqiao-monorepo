@@ -64,6 +64,22 @@ export const PRESET_SOURCES: PresetSource[] = [
     fields: { title: "a", url: "a", keywords: KEYWORDS },
     enabled: true,
   },
+  {
+    name: "上海市政府采购网 - 采购合同（含中标供应商）",
+    region: "上海市",
+    type: "json_api",
+    listUrl: `zcygov:https://www.zfcg.sh.gov.cn|ZcyAnnouncement3010|${ZCY_TERMS}`,
+    fields: { title: "a", url: "a", keywords: KEYWORDS },
+    enabled: true,
+  },
+  {
+    name: "上海市政府采购网 - 采购意向（早期商机）",
+    region: "上海市",
+    type: "json_api",
+    listUrl: `zcygov:https://www.zfcg.sh.gov.cn|ZcyAnnouncement10016|${ZCY_TERMS}`,
+    fields: { title: "a", url: "a", keywords: KEYWORDS },
+    enabled: true,
+  },
 
   // ── 浙江（政采云全流程：意向 → 招标/磋商 → 中标 → 合同）──
   {
@@ -132,6 +148,30 @@ export const PRESET_SOURCES: PresetSource[] = [
     fields: { title: "a", url: "a", keywords: KEYWORDS },
     enabled: true,
   },
+  {
+    name: "安徽省政府采购网 - 采购合同（含中标供应商）",
+    region: "安徽省",
+    type: "json_api",
+    listUrl: `zcygov:https://www.ccgp-anhui.gov.cn|ZcyAnnouncement3010|${ZCY_TERMS}`,
+    fields: { title: "a", url: "a", keywords: KEYWORDS },
+    enabled: true,
+  },
+  {
+    name: "安徽省政府采购网 - 采购意向（早期商机）",
+    region: "安徽省",
+    type: "json_api",
+    listUrl: `zcygov:https://www.ccgp-anhui.gov.cn|ZcyAnnouncement10016|${ZCY_TERMS}`,
+    fields: { title: "a", url: "a", keywords: KEYWORDS },
+    enabled: true,
+  },
+  {
+    name: "安徽省政府采购网 - 更正与询价公告",
+    region: "安徽省",
+    type: "json_api",
+    listUrl: `zcygov:https://www.ccgp-anhui.gov.cn|ZcyAnnouncement3005|${ZCY_TERMS}`,
+    fields: { title: "a", url: "a", keywords: KEYWORDS },
+    enabled: true,
+  },
 
   // ── 重庆（结构化 JSON API）──
   {
@@ -169,13 +209,13 @@ export const PRESET_SOURCES: PresetSource[] = [
     enabled: true,
   },
 
-  // ── 全国 & 重点区域全网检索（Bing）──
+  // ── 全国 & 重点区域官方政务网检索（已自动过滤千里马等商业风控站，优先 *.gov.cn）──
   {
-    name: "全国招投标全网检索（Bing）",
+    name: "全国政务网招投标检索（自动去商业站）",
     region: "全国",
     type: "json_api",
     listUrl:
-      "bing:智慧养老 招标公告,适老化改造 中标公告,养老院 健康监测 招标,跌倒监测 养老 采购,毫米波雷达 养老 招标,长护险 信息化 招标",
+      "bing:智慧养老 招标公告,适老化改造 中标公告,养老院 健康监测 招标,跌倒监测 养老 采购,毫米波雷达 养老 招标,长期护理险 招标 中标,长护险 招标 中标",
     fields: { title: "a", url: "a", keywords: KEYWORDS },
     enabled: true,
   },
