@@ -1,4 +1,10 @@
 import axios from "axios";
+import {
+  extractAttachmentLinksFromHtml,
+  extractZcyAttachmentVO,
+  mergeAttachments,
+  type AttachmentMeta,
+} from "../attachments";
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
@@ -114,7 +120,9 @@ export async function fetchZcyProcurement(
   return Array.from(merged.values());
 }
 
-export async function fetchZcyDetailText(detailApiUrl: string): Promise<string> {
+export async function fetchZcyDetail(
+  detailApiUrl: string,
+): Promise<{ text: string; attachments: AttachmentMeta[] }> {
   const fetchOnce = async () =>
     axios.get(detailApiUrl, {
       timeout: 20000,
@@ -134,12 +142,22 @@ export async function fetchZcyDetailText(detailApiUrl: string): Promise<string> 
       throw err;
     }
   }
-  const html = String(res.data?.result?.data?.content ?? "");
-  return html
+  const data = res.data?.result?.data ?? {};
+  const html = String(data.content ?? "");
+  const host = new URL(detailApiUrl).origin;
+  const fromVO = extractZcyAttachmentVO(data.attachmentVO, host);
+  const fromHtml = extractAttachmentLinksFromHtml(html, host);
+  const text = html
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  return { text, attachments: mergeAttachments(fromVO, fromHtml) };
+}
+
+export async function fetchZcyDetailText(detailApiUrl: string): Promise<string> {
+  const { text } = await fetchZcyDetail(detailApiUrl);
+  return text;
 }

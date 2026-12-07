@@ -1,11 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { SHANGJI_BASE_PATH, shangjiApi } from "@/lib/shangji/auth-constants";
+import {
+  KEYWORD_PRESET_GROUPS,
+  parseKeywordList,
+} from "@/lib/shangji/search-presets";
 
-interface Announcement {
+type SearchScope = "all" | "title" | "content" | "attachment";
+type NoticeType = "all" | "bid" | "win";
+type MatchMode = "or" | "and";
+
+interface AttachmentMeta {
+  name: string;
+  url: string;
+  ext: string;
+  extracted?: boolean;
+}
+
+interface MatchSnippet {
+  where: "正文" | "附件";
+  keyword: string;
+  text: string;
+}
+
+interface AnnouncementItem {
   id: string;
   title: string;
   url: string;
@@ -14,56 +35,199 @@ interface Announcement {
   amount: string | null;
   publishDate: string | null;
   region: string | null;
+  isWinnerNotice: boolean;
+  hasContent: boolean;
+  attachments: AttachmentMeta[];
+  attachmentStatus: "parsed" | "checked_empty" | "pending";
+  attachmentChars: number;
+  matchedKeywords: string[];
+  hitIn: Array<"标题" | "单位" | "正文" | "附件">;
+  snippets: MatchSnippet[];
 }
 
 const PAGE_SIZE = 30;
+const CUSTOM_KW_STORAGE_KEY = "anqiao_shangji_custom_keywords_v1";
+
+const QUICK_COMBOS: Array<{ label: string; keywords: string[] }> = [
+  {
+    label: "长护险组合",
+    keywords: ["长期护理险", "长护险", "长期护理保险"],
+  },
+  {
+    label: "无感跌倒雷达组合",
+    keywords: ["毫米波雷达", "跌倒监测", "跌倒报警", "睡眠监测"],
+  },
+  {
+    label: "适老化改造组合",
+    keywords: ["适老化改造", "居家养老", "智慧养老"],
+  },
+];
+
+// 使用 useSyncExternalStore 读取 localStorage 中的自定义常用词，避免 SSR 水合不一致
+const customKwListeners = new Set<() => void>();
+function subscribeCustomKw(cb: () => void) {
+  customKwListeners.add(cb);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === CUSTOM_KW_STORAGE_KEY) cb();
+  };
+  if (typeof window !== "undefined") {
+    window.addEventListener("storage", onStorage);
+  }
+  return () => {
+    customKwListeners.delete(cb);
+    if (typeof window !== "undefined") {
+      window.removeEventListener("storage", onStorage);
+    }
+  };
+}
+function getCustomKwSnapshot(): string {
+  if (typeof window === "undefined") return "[]";
+  return window.localStorage.getItem(CUSTOM_KW_STORAGE_KEY) || "[]";
+}
+function saveCustomKeywordsToStorage(list: string[]) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(CUSTOM_KW_STORAGE_KEY, JSON.stringify(list));
+  for (const cb of customKwListeners) cb();
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function HighlightText({
+  text,
+  keywords,
+}: {
+  text: string;
+  keywords: string[];
+}) {
+  if (!text || keywords.length === 0) return <>{text}</>;
+  const sorted = [...keywords]
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  if (sorted.length === 0) return <>{text}</>;
+  const regex = new RegExp(`(${sorted.map(escapeRegExp).join("|")})`, "gi");
+  const parts = text.split(regex);
+  return (
+    <>
+      {parts.map((part, idx) => {
+        const isHit = sorted.some(
+          (kw) => kw.toLowerCase() === part.toLowerCase(),
+        );
+        return isHit ? (
+          <mark
+            key={idx}
+            className="rounded bg-amber-200 px-0.5 font-medium text-slate-900"
+          >
+            {part}
+          </mark>
+        ) : (
+          <Fragment key={idx}>{part}</Fragment>
+        );
+      })}
+    </>
+  );
+}
 
 export default function AnnouncementsPage() {
   const router = useRouter();
-  const [items, setItems] = useState<Announcement[]>([]);
+  const [items, setItems] = useState<AnnouncementItem[]>([]);
   const [allTotal, setAllTotal] = useState(0);
   const [winnerTotal, setWinnerTotal] = useState(0);
+  const [bidTotal, setBidTotal] = useState(0);
+  const [attachmentIndexedCount, setAttachmentIndexedCount] = useState(0);
+  const [attachmentPendingCount, setAttachmentPendingCount] = useState(0);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
 
-  const [keyword, setKeyword] = useState("");
+  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([]);
+  const [inputText, setInputText] = useState("");
   const [region, setRegion] = useState("");
-  const [onlyWinner, setOnlyWinner] = useState(false);
+  const [noticeType, setNoticeType] = useState<NoticeType>("all");
+  const [scope, setScope] = useState<SearchScope>("all");
+  const [matchMode, setMatchMode] = useState<MatchMode>("or");
+  const [reloadTick, setReloadTick] = useState(0);
 
   const [loading, setLoading] = useState(true);
   const [tracked, setTracked] = useState<Record<string, boolean>>({});
+  const [parsingId, setParsingId] = useState<string | null>(null);
+  const [backfilling, setBackfilling] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [presetExpanded, setPresetExpanded] = useState(true);
+
+  const customKwRaw = useSyncExternalStore(
+    subscribeCustomKw,
+    getCustomKwSnapshot,
+    () => "[]",
+  );
+  const customKeywords = useMemo<string[]>(() => {
+    try {
+      const parsed = JSON.parse(customKwRaw);
+      return Array.isArray(parsed)
+        ? parsed.filter((x): x is string => typeof x === "string" && x.length > 0)
+        : [];
+    } catch {
+      return [];
+    }
+  }, [customKwRaw]);
+
+  // 合并「已点选词」与「输入框中的自由词」
+  const activeKeywords = useMemo(() => {
+    const fromInput = parseKeywordList(inputText);
+    const seen = new Set<string>();
+    const merged: string[] = [];
+    for (const kw of [...selectedKeywords, ...fromInput]) {
+      if (!seen.has(kw)) {
+        seen.add(kw);
+        merged.push(kw);
+      }
+    }
+    return merged.slice(0, 12);
+  }, [selectedKeywords, inputText]);
+
+  const activeKeywordsKey = activeKeywords.join(",");
 
   const fetchList = useCallback(
     async (opts: {
-      kw: string;
+      kwKey: string;
       reg: string;
-      winOnly: boolean;
+      nType: NoticeType;
+      sc: SearchScope;
+      mode: MatchMode;
       pg: number;
     }) => {
       const params = new URLSearchParams({
         page: String(opts.pg),
         pageSize: String(PAGE_SIZE),
+        scope: opts.sc,
+        matchMode: opts.mode,
+        noticeType: opts.nType,
       });
-      if (opts.kw.trim()) params.set("keyword", opts.kw.trim());
+      if (opts.kwKey) params.set("keywords", opts.kwKey);
       if (opts.reg.trim()) params.set("region", opts.reg.trim());
-      if (opts.winOnly) params.set("onlyWinner", "true");
+
       const res = await fetch(shangjiApi(`/announcements?${params}`));
       if (res.status === 401) {
         router.push(`${SHANGJI_BASE_PATH}/login`);
         return null;
       }
       const data = (await res.json()) as {
-        items?: Announcement[];
+        items?: AnnouncementItem[];
         total?: number;
         allTotal?: number;
         winnerTotal?: number;
+        bidTotal?: number;
+        attachmentIndexedCount?: number;
+        attachmentPendingCount?: number;
       };
       return {
         items: data.items ?? [],
         total: data.total ?? 0,
         allTotal: data.allTotal ?? 0,
         winnerTotal: data.winnerTotal ?? 0,
+        bidTotal: data.bidTotal ?? 0,
+        attachmentIndexedCount: data.attachmentIndexedCount ?? 0,
+        attachmentPendingCount: data.attachmentPendingCount ?? 0,
       };
     },
     [router],
@@ -71,20 +235,85 @@ export default function AnnouncementsPage() {
 
   useEffect(() => {
     let active = true;
-    fetchList({ kw: keyword, reg: region, winOnly: onlyWinner, pg: page }).then(
-      (res) => {
-        if (!active || res === null) return;
-        setItems(res.items);
-        setTotal(res.total);
-        setAllTotal(res.allTotal);
-        setWinnerTotal(res.winnerTotal);
-        setLoading(false);
-      },
-    );
+    fetchList({
+      kwKey: activeKeywordsKey,
+      reg: region,
+      nType: noticeType,
+      sc: scope,
+      mode: matchMode,
+      pg: page,
+    }).then((res) => {
+      if (!active || res === null) return;
+      setItems(res.items);
+      setTotal(res.total);
+      setAllTotal(res.allTotal);
+      setWinnerTotal(res.winnerTotal);
+      setBidTotal(res.bidTotal);
+      setAttachmentIndexedCount(res.attachmentIndexedCount);
+      setAttachmentPendingCount(res.attachmentPendingCount);
+      setLoading(false);
+    });
     return () => {
       active = false;
     };
-  }, [fetchList, keyword, onlyWinner, page, region]);
+  }, [
+    fetchList,
+    activeKeywordsKey,
+    region,
+    noticeType,
+    scope,
+    matchMode,
+    page,
+    reloadTick,
+  ]);
+
+  function toggleKeyword(kw: string) {
+    setLoading(true);
+    setPage(1);
+    setSelectedKeywords((prev) =>
+      prev.includes(kw) ? prev.filter((x) => x !== kw) : [...prev, kw],
+    );
+  }
+
+  function applyCombo(kws: string[]) {
+    setLoading(true);
+    setPage(1);
+    setMatchMode("or");
+    setSelectedKeywords(kws);
+    setInputText("");
+  }
+
+  function clearFilters() {
+    setLoading(true);
+    setPage(1);
+    setSelectedKeywords([]);
+    setInputText("");
+    setRegion("");
+    setScope("all");
+    setMatchMode("or");
+    setNoticeType("all");
+  }
+
+  function saveInputAsCustom() {
+    const toAdd = parseKeywordList(inputText);
+    if (toAdd.length === 0) {
+      setNotice("请先在搜索框输入要保存为常用的关键词（多个词可用空格或逗号分隔）");
+      return;
+    }
+    const next = Array.from(new Set([...customKeywords, ...toAdd])).slice(0, 30);
+    saveCustomKeywordsToStorage(next);
+    setSelectedKeywords((prev) => Array.from(new Set([...prev, ...toAdd])));
+    setInputText("");
+    setPage(1);
+    setLoading(true);
+    setNotice(`✓ 已将「${toAdd.join("、")}」加入我的常用检索词，下次可直接点选`);
+  }
+
+  function removeCustomKeyword(kw: string) {
+    const next = customKeywords.filter((x) => x !== kw);
+    saveCustomKeywordsToStorage(next);
+    setSelectedKeywords((prev) => prev.filter((x) => x !== kw));
+  }
 
   async function saveToWinnerDb(winnerName: string) {
     const res = await fetch(shangjiApi("/winners"), {
@@ -108,28 +337,62 @@ export default function AnnouncementsPage() {
     }
   }
 
-  function switchTab(winOnly: boolean) {
-    setOnlyWinner(winOnly);
-    setPage(1);
-    setLoading(true);
+  async function parseRowAttachments(id: string) {
+    setParsingId(id);
+    setNotice(null);
+    try {
+      const res = await fetch(shangjiApi("/announcements/attachments"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as {
+        ok?: boolean;
+        attachmentCount?: number;
+        extractedChars?: number;
+        error?: string;
+      };
+      if (res.ok && data.ok) {
+        setNotice(
+          data.extractedChars && data.extractedChars > 0
+            ? `✓ 附件解析完成：发现 ${data.attachmentCount} 个附件，提取文本 ${data.extractedChars} 字，已支持关键词全文检索`
+            : `已完成检查：发现 ${data.attachmentCount ?? 0} 个附件（无额外可解析文本或该公告无附件）`,
+        );
+        setReloadTick((t) => t + 1);
+      } else {
+        setNotice(`解析失败：${data.error || "网络或站点限制"}`);
+      }
+    } finally {
+      setParsingId(null);
+    }
   }
 
-  async function handleSearch(e: React.FormEvent) {
-    e.preventDefault();
-    setPage(1);
-    setLoading(true);
-    const res = await fetchList({
-      kw: keyword,
-      reg: region,
-      winOnly: onlyWinner,
-      pg: 1,
-    });
-    if (res !== null) {
-      setItems(res.items);
-      setTotal(res.total);
-      setAllTotal(res.allTotal);
-      setWinnerTotal(res.winnerTotal);
-      setLoading(false);
+  async function triggerBatchBackfill() {
+    setBackfilling(true);
+    setNotice(null);
+    try {
+      const res = await fetch(shangjiApi("/announcements/attachments"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "backfill",
+          batchSize: 80,
+          keywords: activeKeywords,
+        }),
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as { message?: string; error?: string };
+      setNotice(data.message || data.error || "已触发历史附件补采");
+      setTimeout(() => setReloadTick((t) => t + 1), 3500);
+    } finally {
+      setBackfilling(false);
     }
   }
 
@@ -137,164 +400,483 @@ export default function AnnouncementsPage() {
 
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      {/* 顶部标题 + 公告类型切换 */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold">
-            公告库（全部 {allTotal} 条 · 含中标单位 {winnerTotal} 条）
+          <h1 className="text-xl font-bold text-slate-900">
+            公告与附件全文检索（共 {allTotal} 条 · 招标 {bidTotal} · 中标{" "}
+            {winnerTotal}）
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            点击任意「采购单位」或「中标单位」进入飞轮全网反查；点击「⭐跟踪」可将中标单位加入定期扫描库。
+            支持对招标/中标公告的标题、正文及 PDF/Word/Excel 附件内容进行多词联合检索；点选下方常用词即可一键筛选。
           </p>
         </div>
-        <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 text-sm">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 text-sm">
+            {(
+              [
+                { key: "all", label: `全部 (${allTotal})`, activeCls: "bg-slate-900 text-white" },
+                { key: "bid", label: `仅招标 (${bidTotal})`, activeCls: "bg-blue-700 text-white" },
+                { key: "win", label: `仅中标 (${winnerTotal})`, activeCls: "bg-emerald-700 text-white" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => {
+                  setNoticeType(tab.key);
+                  setPage(1);
+                  setLoading(true);
+                }}
+                className={`rounded px-2.5 py-1 text-xs font-medium ${
+                  noticeType === tab.key
+                    ? tab.activeCls
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
-            onClick={() => switchTab(false)}
-            className={`rounded px-3 py-1 ${
-              !onlyWinner
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
+            disabled={backfilling}
+            onClick={() => void triggerBatchBackfill()}
+            title="从已入库公告原网页批量下载并解析 PDF/Word/Excel 附件文本，优先处理当前检索词相关公告"
+            className="rounded-lg border border-purple-300 bg-purple-50 px-3 py-1.5 text-xs font-medium text-purple-800 hover:bg-purple-100 disabled:opacity-60"
           >
-            全部公告 ({allTotal})
-          </button>
-          <button
-            type="button"
-            onClick={() => switchTab(true)}
-            className={`rounded px-3 py-1 ${
-              onlyWinner
-                ? "bg-emerald-700 text-white"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            仅看中标公告 ({winnerTotal})
+            {backfilling
+              ? "正在启动补采..."
+              : `📎 补采历史附件（已解析 ${attachmentIndexedCount} · 待查 ${attachmentPendingCount}）`}
           </button>
         </div>
       </div>
 
-      <form onSubmit={handleSearch} className="mt-4 flex flex-wrap gap-2">
-        <input
-          value={keyword}
-          onChange={(e) => {
-            setKeyword(e.target.value);
+      {/* 常用检索词点选面板 */}
+      <section className="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold text-slate-800">
+              常用检索词（点击直接筛选，支持多选）
+            </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {QUICK_COMBOS.map((combo) => (
+                <button
+                  key={combo.label}
+                  type="button"
+                  onClick={() => applyCombo(combo.keywords)}
+                  className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                >
+                  ⚡ {combo.label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPresetExpanded((v) => !v)}
+            className="text-xs text-slate-500 hover:text-slate-800"
+          >
+            {presetExpanded ? "收起词库 ▲" : "展开词库 ▼"}
+          </button>
+        </div>
+
+        {presetExpanded && (
+          <div className="mt-3 space-y-2.5">
+            {KEYWORD_PRESET_GROUPS.map((group) => (
+              <div key={group.label} className="flex flex-wrap items-center gap-1.5">
+                <span className="w-32 shrink-0 text-xs font-medium text-slate-500">
+                  {group.label}
+                </span>
+                <div className="flex flex-1 flex-wrap gap-1.5">
+                  {group.keywords.map((kw) => {
+                    const active = selectedKeywords.includes(kw);
+                    return (
+                      <button
+                        key={kw}
+                        type="button"
+                        onClick={() => toggleKeyword(kw)}
+                        className={`rounded-full border px-2.5 py-0.5 text-xs transition ${
+                          active
+                            ? "border-slate-900 bg-slate-900 text-white shadow-xs"
+                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400 hover:bg-white"
+                        }`}
+                      >
+                        {active ? `✓ ${kw}` : kw}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+            {/* 我的自定义常用词 */}
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
+              <span className="w-32 shrink-0 text-xs font-medium text-amber-700">
+                我的常用词
+              </span>
+              <div className="flex flex-1 flex-wrap items-center gap-1.5">
+                {customKeywords.length === 0 ? (
+                  <span className="text-xs text-slate-400">
+                    在下方输入框输入任意词后点「+ 存为常用」，即可固定在这里随时点选
+                  </span>
+                ) : (
+                  customKeywords.map((kw) => {
+                    const active = selectedKeywords.includes(kw);
+                    return (
+                      <span
+                        key={kw}
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs ${
+                          active
+                            ? "border-amber-700 bg-amber-600 text-white"
+                            : "border-amber-200 bg-amber-50 text-amber-900"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleKeyword(kw)}
+                          className="hover:underline"
+                        >
+                          {active ? `✓ ${kw}` : kw}
+                        </button>
+                        <button
+                          type="button"
+                          title="移出我的常用词"
+                          onClick={() => removeCustomKeyword(kw)}
+                          className="ml-0.5 opacity-70 hover:opacity-100"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* 自由输入 + 范围 + 多词模式 + 地区 */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
             setPage(1);
+            setLoading(true);
+            setReloadTick((t) => t + 1);
           }}
-          placeholder="搜索标题 / 采购单位 / 中标单位，如：养老、跌倒、适老化"
-          className="min-w-[220px] flex-1 rounded border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-        />
-        <input
-          value={region}
-          onChange={(e) => {
-            setRegion(e.target.value);
-            setPage(1);
-          }}
-          placeholder="按地区筛选（如：浙江、上海、苏州、重庆）"
-          className="w-56 rounded border border-slate-300 bg-white px-3 py-2 text-sm focus:border-slate-900 focus:outline-none"
-        />
-        <button
-          type="submit"
-          className="rounded bg-slate-900 px-4 py-2 text-sm text-white hover:bg-slate-800"
+          className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3"
         >
-          搜索
-        </button>
-      </form>
+          <input
+            value={inputText}
+            onChange={(e) => {
+              setInputText(e.target.value);
+              setPage(1);
+            }}
+            placeholder="追加自由检索词（空格或逗号分隔，如：长期护理险 失能评估）"
+            className="min-w-[240px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-slate-900 focus:outline-none"
+          />
+          <button
+            type="button"
+            onClick={saveInputAsCustom}
+            className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-medium text-amber-900 hover:bg-amber-100"
+          >
+            + 存为常用
+          </button>
+          <select
+            value={scope}
+            onChange={(e) => {
+              setScope(e.target.value as SearchScope);
+              setPage(1);
+              setLoading(true);
+            }}
+            aria-label="检索范围"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-slate-900 focus:outline-none"
+          >
+            <option value="all">范围：标题 + 正文 + 附件</option>
+            <option value="content">范围：仅公告正文</option>
+            <option value="attachment">范围：仅附件内容 (PDF/Word/Excel)</option>
+            <option value="title">范围：仅标题与采购/中标单位</option>
+          </select>
+          <select
+            value={matchMode}
+            onChange={(e) => {
+              setMatchMode(e.target.value as MatchMode);
+              setPage(1);
+              setLoading(true);
+            }}
+            aria-label="多词匹配逻辑"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-700 focus:border-slate-900 focus:outline-none"
+          >
+            <option value="or">多词：命中任一词 (OR)</option>
+            <option value="and">多词：同时包含全部 (AND)</option>
+          </select>
+          <input
+            value={region}
+            onChange={(e) => {
+              setRegion(e.target.value);
+              setPage(1);
+            }}
+            placeholder="地区（如：浙江、上海）"
+            className="w-36 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs focus:border-slate-900 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="rounded-lg bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+          >
+            检索
+          </button>
+          {(activeKeywords.length > 0 ||
+            region ||
+            scope !== "all" ||
+            noticeType !== "all") && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600 hover:bg-slate-100"
+            >
+              清空
+            </button>
+          )}
+        </form>
+
+        {/* 当前生效的关键词条 */}
+        {activeKeywords.length > 0 && (
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-slate-500">
+              当前检索（{matchMode === "or" ? "命中任一词" : "同时包含"}）：
+            </span>
+            {activeKeywords.map((kw) => (
+              <span
+                key={kw}
+                className="inline-flex items-center gap-1 rounded bg-slate-900 px-2 py-0.5 text-white"
+              >
+                {kw}
+                {selectedKeywords.includes(kw) && (
+                  <button
+                    type="button"
+                    onClick={() => toggleKeyword(kw)}
+                    className="opacity-75 hover:opacity-100"
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
+            ))}
+          </div>
+        )}
+      </section>
 
       {notice && (
-        <p className="mt-3 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           {notice}
         </p>
       )}
 
+      {/* 结果列表 */}
       {loading ? (
-        <p className="mt-6 text-sm text-slate-500">加载中...</p>
+        <p className="mt-6 text-sm text-slate-500">检索中...</p>
       ) : items.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-500">
-          暂无符合条件的公告。可切换「全部公告」或到「站点配置」执行抓取。
-        </p>
+        <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          <p>暂无符合当前条件的公告。</p>
+          {scope === "attachment" && attachmentPendingCount > 0 && (
+            <p className="mt-2 text-xs text-purple-700">
+              当前还有 {attachmentPendingCount} 条历史公告尚未解析附件，可点击右上角「📎 补采历史附件」后再检索。
+            </p>
+          )}
+        </div>
       ) : (
         <>
-          <div className="mt-5 overflow-x-auto rounded-lg border border-slate-200 bg-white">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 text-slate-500">
-                <tr>
-                  <th className="px-3 py-2">地区</th>
-                  <th className="px-3 py-2">标题</th>
-                  <th className="px-3 py-2">采购单位（点此反查）</th>
-                  <th className="px-3 py-2">中标单位（点此反查）</th>
-                  <th className="px-3 py-2">金额</th>
-                  <th className="px-3 py-2">日期</th>
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((a) => (
-                  <tr
-                    key={a.id}
-                    className="border-b border-slate-100 hover:bg-slate-50"
+          <div className="mt-4 space-y-3">
+            {items.map((a) => (
+              <article
+                key={a.id}
+                className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-slate-300"
+              >
+                {/* 头部元信息 + 命中位置标签 */}
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-medium ${
+                        a.isWinnerNotice
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-blue-100 text-blue-800"
+                      }`}
+                    >
+                      {a.isWinnerNotice ? "中标" : "招标"}
+                    </span>
+                    <span className="text-slate-500">{a.region ?? "全国"}</span>
+                    <span className="text-slate-300">|</span>
+                    <span className="text-slate-500">
+                      {a.publishDate?.slice(0, 10) ?? "未知日期"}
+                    </span>
+                    {a.amount && (
+                      <>
+                        <span className="text-slate-300">|</span>
+                        <span className="font-medium text-amber-700">
+                          {a.amount}
+                        </span>
+                      </>
+                    )}
+                    {a.hitIn.length > 0 && (
+                      <div className="ml-1 flex flex-wrap items-center gap-1">
+                        {a.hitIn.map((loc) => (
+                          <span
+                            key={loc}
+                            className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                              loc === "附件"
+                                ? "bg-purple-100 text-purple-800"
+                                : loc === "正文"
+                                  ? "bg-sky-100 text-sky-800"
+                                  : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            命中{loc}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 单条解析附件按钮 */}
+                  <div className="flex items-center gap-2">
+                    {a.attachmentStatus === "parsed" ? (
+                      <span className="text-[11px] text-purple-700">
+                        ✓ 已解析附件 {a.attachmentChars} 字
+                      </span>
+                    ) : a.attachmentStatus === "checked_empty" ? (
+                      <span className="text-[11px] text-slate-400">
+                        已检无附件文本
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={parsingId === a.id}
+                        onClick={() => void parseRowAttachments(a.id)}
+                        className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600 hover:border-purple-300 hover:bg-purple-50 hover:text-purple-800 disabled:opacity-50"
+                      >
+                        {parsingId === a.id ? "解析中..." : "📎 解析此条附件"}
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* 标题 */}
+                <h2 className="mt-1.5 text-sm font-semibold leading-snug">
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-blue-700 hover:underline"
                   >
-                    <td className="whitespace-nowrap px-3 py-2 text-xs text-slate-500">
-                      {a.region ?? "—"}
-                    </td>
-                    <td className="px-3 py-2">
+                    <HighlightText text={a.title} keywords={activeKeywords} />
+                  </a>
+                </h2>
+
+                {/* 采购单位 & 中标单位 */}
+                <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-600">
+                  <div>
+                    <span className="text-slate-400">采购单位：</span>
+                    {a.purchaser ? (
+                      <Link
+                        href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(a.purchaser)}`}
+                        title="点击飞轮反查该采购单位"
+                        className="text-blue-700 underline decoration-dotted hover:text-blue-900"
+                      >
+                        <HighlightText
+                          text={a.purchaser}
+                          keywords={activeKeywords}
+                        />
+                      </Link>
+                    ) : (
+                      "—"
+                    )}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-slate-400">中标单位：</span>
+                    {a.winner ? (
+                      <>
+                        <Link
+                          href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(a.winner)}`}
+                          title="点击飞轮反查该中标单位的其他中标与招标网站"
+                          className="text-emerald-700 underline decoration-dotted hover:text-emerald-900"
+                        >
+                          <HighlightText
+                            text={a.winner}
+                            keywords={activeKeywords}
+                          />
+                        </Link>
+                        <button
+                          type="button"
+                          disabled={tracked[a.winner]}
+                          onClick={() => void saveToWinnerDb(a.winner!)}
+                          className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800 hover:bg-amber-100 disabled:opacity-60"
+                        >
+                          {tracked[a.winner] ? "已入库" : "⭐跟踪"}
+                        </button>
+                      </>
+                    ) : (
+                      "—"
+                    )}
+                  </div>
+                </div>
+
+                {/* 正文 / 附件命中上下文高亮摘录 */}
+                {a.snippets.length > 0 && (
+                  <div className="mt-2.5 space-y-1.5 rounded-lg bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">
+                    {a.snippets.map((snip, idx) => (
+                      <div key={idx} className="flex items-start gap-1.5">
+                        <span
+                          className={`mt-0.5 shrink-0 rounded px-1 py-0.2 text-[10px] font-medium ${
+                            snip.where === "附件"
+                              ? "bg-purple-200 text-purple-900"
+                              : "bg-sky-200 text-sky-900"
+                          }`}
+                        >
+                          {snip.where}
+                        </span>
+                        <span className="break-all">
+                          <HighlightText
+                            text={snip.text}
+                            keywords={activeKeywords}
+                          />
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* 附件下载列表 */}
+                {a.attachments.length > 0 && (
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="text-slate-400">附件：</span>
+                    {a.attachments.map((att, idx) => (
                       <a
-                        href={a.url}
+                        key={`${att.url}-${idx}`}
+                        href={att.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-blue-600 hover:underline"
+                        className="inline-flex items-center gap-1 rounded border border-purple-200 bg-purple-50/70 px-2 py-0.5 text-[11px] text-purple-800 hover:bg-purple-100"
                       >
-                        {a.title}
+                        <span className="uppercase opacity-70">
+                          {att.ext || "file"}
+                        </span>
+                        <span className="max-w-[260px] truncate">{att.name}</span>
+                        {att.extracted && (
+                          <span className="text-emerald-600" title="已提取全文">
+                            ✓
+                          </span>
+                        )}
                       </a>
-                    </td>
-                    <td className="px-3 py-2 text-slate-700">
-                      {a.purchaser ? (
-                        <Link
-                          href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(a.purchaser)}`}
-                          title="点击飞轮反查该采购单位"
-                          className="text-blue-700 underline decoration-dotted hover:text-blue-900"
-                        >
-                          {a.purchaser}
-                        </Link>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="px-3 py-2 text-slate-700">
-                      {a.winner ? (
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <Link
-                            href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(a.winner)}`}
-                            title="点击飞轮反查该中标单位的其他中标与招标网站"
-                            className="text-emerald-700 underline decoration-dotted hover:text-emerald-900"
-                          >
-                            {a.winner}
-                          </Link>
-                          <button
-                            type="button"
-                            disabled={tracked[a.winner]}
-                            onClick={() => void saveToWinnerDb(a.winner!)}
-                            className="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[11px] text-amber-800 hover:bg-amber-100 disabled:opacity-60"
-                          >
-                            {tracked[a.winner] ? "已入库" : "⭐跟踪"}
-                          </button>
-                        </div>
-                      ) : (
-                        "—"
-                      )}
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-slate-600">
-                      {a.amount ?? "—"}
-                    </td>
-                    <td className="whitespace-nowrap px-3 py-2 text-slate-600">
-                      {a.publishDate?.slice(0, 10) ?? "—"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
           </div>
 
           <div className="mt-4 flex items-center justify-between text-sm text-slate-600">
             <span>
-              当前筛选共 {total} 条，第 {page} / {totalPages} 页
+              当前检索命中 {total} 条，第 {page} / {totalPages} 页
             </span>
             <div className="flex items-center gap-2">
               <button

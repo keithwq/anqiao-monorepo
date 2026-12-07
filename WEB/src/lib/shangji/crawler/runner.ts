@@ -1,16 +1,22 @@
 import pLimit from "p-limit";
+import { Prisma } from "@prisma/client";
 import { db } from "../db";
 import { extractAnnouncement } from "../ai";
 import { normalizeUnitName } from "../normalize";
 import { matchKeywords } from "../match";
+import {
+  extractAttachmentLinksFromHtml,
+  extractAttachmentsContent,
+  type AttachmentMeta,
+} from "../attachments";
 import { fetchHtml } from "./fetcher";
 import { parseList, FieldSelectors, ParsedItem } from "./parser";
 import { fetchSuzhouProcurement, resolveSuzhouDetail } from "./suzhou";
-import { fetchZcyProcurement, fetchZcyDetailText } from "./zcygov";
+import { fetchZcyProcurement, fetchZcyDetail } from "./zcygov";
 import { fetchBingSearch } from "./bing";
 import {
   fetchChongqingProcurement,
-  fetchChongqingDetailText,
+  fetchChongqingDetail,
 } from "./chongqing";
 
 export interface CrawlerSourceConfig {
@@ -65,12 +71,14 @@ async function fetchItems(source: CrawlerSourceConfig): Promise<ParsedItem[]> {
   return parseList(html, source.fields, source.listUrl);
 }
 
-async function fetchItemText(item: ParsedItem): Promise<string> {
+async function fetchItemDetail(
+  item: ParsedItem,
+): Promise<{ text: string; attachments: AttachmentMeta[] }> {
   if (item.detailApiUrl) {
     if (item.detailApiUrl.includes("ccgp-chongqing.gov.cn")) {
-      return fetchChongqingDetailText(item.detailApiUrl);
+      return fetchChongqingDetail(item.detailApiUrl);
     }
-    return fetchZcyDetailText(item.detailApiUrl);
+    return fetchZcyDetail(item.detailApiUrl);
   }
   let fetchUrl = item.url;
   if (item.url.includes("jump.html")) {
@@ -82,15 +90,17 @@ async function fetchItemText(item: ParsedItem): Promise<string> {
   }
   try {
     const detailHtml = await fetchHtml(fetchUrl);
-    return detailHtml
+    const attachments = extractAttachmentLinksFromHtml(detailHtml, fetchUrl);
+    const text = detailHtml
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<script[\s\S]*?<\/script>/gi, " ")
       .replace(/<[^>]+>/g, " ")
       .replace(/&nbsp;/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+    return { text, attachments };
   } catch (e) {
-    if (item.snippet) return item.snippet;
+    if (item.snippet) return { text: item.snippet, attachments: [] };
     throw e;
   }
 }
@@ -133,8 +143,13 @@ export async function runSource(
         limit(async () => {
           if (existingSet.has(item.url)) return;
           try {
-            const text = await fetchItemText(item);
-            const extracted = await extractAnnouncement(text || item.title);
+            const { text, attachments: rawAttachments } =
+              await fetchItemDetail(item);
+            const { attachments, attachmentText } =
+              await extractAttachmentsContent(rawAttachments);
+            const extracted = await extractAnnouncement(
+              text || attachmentText || item.title,
+            );
 
             const rawPurchaser = extracted.purchaser || item.purchaser || null;
             const purchaser = rawPurchaser
@@ -173,6 +188,8 @@ export async function runSource(
                 region,
                 publishDate,
                 content: text.slice(0, 10000),
+                attachments: attachments as unknown as Prisma.InputJsonValue,
+                attachmentText: attachmentText || "",
                 purchaser,
                 winner,
                 amount,
@@ -182,6 +199,8 @@ export async function runSource(
                 purchaser,
                 winner,
                 amount,
+                attachments: attachments as unknown as Prisma.InputJsonValue,
+                attachmentText: attachmentText || "",
                 keywords: JSON.stringify(keywords),
               },
             });

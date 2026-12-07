@@ -15,9 +15,11 @@ model Announcement {
   sourceId      String
   region        String?
   category      String?
-  publishDate   DateTime?
-  content       String?       @db.Text
-  purchaser     String?
+  publishDate    DateTime?
+  content        String?       @db.Text
+  attachments    Json?
+  attachmentText String?       @db.MediumText
+  purchaser      String?
   winner        String?
   amount        String?
   keywords      Json          @default("[]")

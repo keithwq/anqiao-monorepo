@@ -1,4 +1,8 @@
 import axios from "axios";
+import {
+  extractAttachmentLinksFromHtml,
+  type AttachmentMeta,
+} from "../attachments";
 
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
@@ -98,9 +102,9 @@ export async function fetchChongqingProcurement(
   return Array.from(merged.values());
 }
 
-export async function fetchChongqingDetailText(
+export async function fetchChongqingDetail(
   detailApiUrl: string,
-): Promise<string> {
+): Promise<{ text: string; attachments: AttachmentMeta[] }> {
   const res = await axios.get<{ notice?: { html?: string; content?: string } }>(
     detailApiUrl,
     {
@@ -109,11 +113,19 @@ export async function fetchChongqingDetailText(
     },
   );
   const html = String(res.data?.notice?.html ?? res.data?.notice?.content ?? "");
-  return html
+  const text = html
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  return { text, attachments: extractAttachmentLinksFromHtml(html, BASE) };
+}
+
+export async function fetchChongqingDetailText(
+  detailApiUrl: string,
+): Promise<string> {
+  const { text } = await fetchChongqingDetail(detailApiUrl);
+  return text;
 }
