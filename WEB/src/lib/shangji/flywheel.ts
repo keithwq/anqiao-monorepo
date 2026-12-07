@@ -896,7 +896,67 @@ export async function runSourceDiscoveryFlywheel(options?: {
     DiscoveredSite & { discoveredBySet: Set<string> }
   >();
 
-  // 串行礼貌反查每家中标单位在全国政府采购网/公共资源交易中心的中标记录（避免搜索引擎高频限流）
+  const recordCandidate = (
+    rawUrl: string,
+    title: string,
+    byUnit: string,
+  ) => {
+    const parts = safeUrlParts(rawUrl);
+    if (
+      !parts ||
+      IGNORED_SITE_HOSTS.has(parts.host) ||
+      isCommercialAggregatorUrl(rawUrl)
+    ) {
+      return;
+    }
+    const prev = siteAgg.get(parts.host);
+    if (prev) {
+      prev.count++;
+      if (byUnit) prev.discoveredBySet.add(byUnit);
+    } else {
+      siteAgg.set(parts.host, {
+        host: parts.host,
+        origin: parts.origin,
+        count: 1,
+        sourceKind: isGovOfficialUrl(rawUrl) ? "gov" : "other",
+        alreadyConfigured: configuredHosts.has(parts.host),
+        sampleTitle: title,
+        sampleUrl: rawUrl,
+        discoveredBySet: new Set(byUnit ? [byUnit] : []),
+      });
+    }
+  };
+
+  // 第 1 层（零延迟、不受搜索引擎限流）：从已入库公告与正文外链中深挖尚未收录的官方政务源头域名
+  const localGovRows = await db.announcement.findMany({
+    where: {
+      OR: [
+        { url: { contains: ".gov.cn" } },
+        { url: { contains: "zfcg" } },
+        { url: { contains: "ccgp" } },
+        { url: { contains: "ggzy" } },
+      ],
+    },
+    orderBy: [{ publishDate: "desc" }, { createdAt: "desc" }],
+    select: { title: true, url: true, winner: true, content: true },
+    take: 600,
+  });
+  for (const row of localGovRows) {
+    const byUnit = row.winner || "历史中标线索";
+    recordCandidate(row.url, row.title, byUnit);
+    // 也从公告正文中抽取被引用的其他政府采购/公共资源交易源头网址
+    if (row.content) {
+      const embedded =
+        row.content.match(
+          /https?:\/\/[a-zA-Z0-9.-]+(?:\.gov\.cn|ggzy[a-zA-Z0-9.-]*|zfcg[a-zA-Z0-9.-]*|ccgp[a-zA-Z0-9.-]*)(?:\/[^\s"'<>，。；）)]*)?/g,
+        ) ?? [];
+      for (const u of embedded.slice(0, 3)) {
+        recordCandidate(u, row.title, byUnit);
+      }
+    }
+  }
+
+  // 第 2 层：串行礼貌全网反查种子中标单位在全国政府采购网/公共资源交易中心的新源头网站
   for (const unit of seedList) {
     const norm = normalizeUnitName(unit);
     const queryName = norm.length >= 2 ? norm : unit;
@@ -906,30 +966,7 @@ export async function runSourceDiscoveryFlywheel(options?: {
         preferGov: false,
       });
       for (const item of items) {
-        const parts = safeUrlParts(item.url);
-        if (
-          !parts ||
-          IGNORED_SITE_HOSTS.has(parts.host) ||
-          isCommercialAggregatorUrl(item.url)
-        ) {
-          continue;
-        }
-        const prev = siteAgg.get(parts.host);
-        if (prev) {
-          prev.count++;
-          prev.discoveredBySet.add(unit);
-        } else {
-          siteAgg.set(parts.host, {
-            host: parts.host,
-            origin: parts.origin,
-            count: 1,
-            sourceKind: isGovOfficialUrl(item.url) ? "gov" : "other",
-            alreadyConfigured: configuredHosts.has(parts.host),
-            sampleTitle: item.title,
-            sampleUrl: item.url,
-            discoveredBySet: new Set([unit]),
-          });
-        }
+        recordCandidate(item.url, item.title, unit);
       }
     } catch {
       // ignore individual unit search failure

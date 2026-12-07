@@ -222,6 +222,14 @@ export async function collectWinnerContacts(
     results.push(...fromAnnAI, ...fromAnnRx);
   }
 
+  // 若本地中标公告正文/附件已提取到明确电话，优先直接返回，减少无谓的外部搜索引擎消耗
+  const hasLocalPhone = results.some(
+    (c) => c.type === "mobile" || c.type === "phone",
+  );
+  if (hasLocalPhone) {
+    return mergeContacts([], results);
+  }
+
   // 2. 全网公开检索企业电话/官网/地址（此处不限制仅政务网，允许企业官网与公开名录）
   try {
     const webItems = await fetchWebSearch(
