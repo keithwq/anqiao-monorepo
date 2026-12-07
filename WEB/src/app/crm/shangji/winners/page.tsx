@@ -1,13 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SHANGJI_BASE_PATH, shangjiApi } from "@/lib/shangji/auth-constants";
 import {
   CONTACT_TYPE_LABEL,
   PRESET_WINNER_TAGS,
 } from "@/lib/shangji/winner-constants";
+import {
+  KEYWORD_PRESET_GROUPS,
+  parseKeywordList,
+} from "@/lib/shangji/search-presets";
 
 interface WinnerContact {
   type: "mobile" | "phone" | "email" | "website" | "address" | "person";
@@ -15,6 +19,19 @@ interface WinnerContact {
   label?: string;
   source: string;
   updatedAt: string;
+}
+
+interface WinnerProjectItem {
+  id: string;
+  title: string;
+  purchaser: string | null;
+  amount: string | null;
+  publishDate: string | null;
+  region: string | null;
+  url: string;
+  sourceKind: "gov" | "commercial" | "other";
+  sourceLabel: string;
+  officialSearchUrl: string;
 }
 
 interface TrackedWinnerItem {
@@ -25,26 +42,75 @@ interface TrackedWinnerItem {
   autoScan: boolean;
   scanIntervalDays: number;
   contacts: WinnerContact[];
+  hasPhone: boolean;
   notes: string | null;
   regions: string[];
   winCount: number;
+  projects: WinnerProjectItem[];
   lastScannedAt: string | null;
   lastScanStatus: string | null;
 }
+
+interface AnnouncementAIBrief {
+  oneLineSummary: string;
+  projectType: string;
+  budgetOrAmount: string | null;
+  keyDates: string | null;
+  purchaserInfo: {
+    name: string | null;
+    contactPerson: string | null;
+    phone: string | null;
+  };
+  winnerInfo: {
+    name: string | null;
+    contactPerson: string | null;
+    phone: string | null;
+    address: string | null;
+  };
+  coreRequirements: string[];
+  anqiaoFit: "高" | "中" | "低";
+  actionAdvice: string;
+}
+
+const BUILD_COMBOS = [
+  { label: "长护险中标库", tag: "长护险", keywords: ["长期护理险", "长护险", "长期护理保险"] },
+  { label: "毫米波雷达/跌倒监测", tag: "毫米波雷达", keywords: ["毫米波雷达", "跌倒监测", "跌倒报警", "睡眠监测"] },
+  { label: "适老化改造集成商", tag: "适老化改造", keywords: ["适老化改造", "居家养老", "适老化"] },
+  { label: "智慧养老平台/院方", tag: "智慧养老", keywords: ["智慧养老", "养老院", "护理院", "养老平台"] },
+];
 
 export default function WinnersPage() {
   const router = useRouter();
   const [items, setItems] = useState<TrackedWinnerItem[]>([]);
   const [tagCounts, setTagCounts] = useState<Record<string, number>>({});
+  const [allTotal, setAllTotal] = useState(0);
+  const [withPhoneCount, setWithPhoneCount] = useState(0);
   const [autoScanCount, setAutoScanCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [query, setQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState("");
   const [autoScanOnly, setAutoScanOnly] = useState(false);
+  const [hasPhoneOnly, setHasPhoneOnly] = useState(false);
+
+  // 按关键词一键建库面板状态
+  const [buildKeywords, setBuildKeywords] = useState<string[]>([
+    "长期护理险",
+    "长护险",
+    "长期护理保险",
+  ]);
+  const [buildInput, setBuildInput] = useState("");
+  const [buildTagName, setBuildTagName] = useState("长护险");
+  const [builderExpanded, setBuilderExpanded] = useState(true);
 
   const [busyId, setBusyId] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
+
+  // AI 公告简报弹窗
+  const [briefTitle, setBriefTitle] = useState<string>("");
+  const [briefLoading, setBriefLoading] = useState(false);
+  const [briefData, setBriefData] = useState<AnnouncementAIBrief | null>(null);
 
   // 新增中标单位表单
   const [showAdd, setShowAdd] = useState(false);
@@ -52,23 +118,26 @@ export default function WinnersPage() {
   const [newTag, setNewTag] = useState<string>(PRESET_WINNER_TAGS[0]);
   const [newNotes, setNewNotes] = useState("");
 
-  // 每张卡片的自定义标签输入 / 手动联系方式表单 / 备注编辑
-  const [customTagInput, setCustomTagInput] = useState<Record<string, string>>(
-    {},
-  );
+  // 每张卡片的自定义标签 / 手动联系方式 / 备注编辑
+  const [customTagInput, setCustomTagInput] = useState<Record<string, string>>({});
   const [addingContactFor, setAddingContactFor] = useState<string | null>(null);
-  const [contactType, setContactType] =
-    useState<WinnerContact["type"]>("mobile");
+  const [contactType, setContactType] = useState<WinnerContact["type"]>("mobile");
   const [contactValue, setContactValue] = useState("");
   const [contactLabel, setContactLabel] = useState("");
   const [editingNoteFor, setEditingNoteFor] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
+
+  const mergedBuildKeywords = useMemo(() => {
+    const extra = parseKeywordList(buildInput);
+    return Array.from(new Set([...buildKeywords, ...extra])).slice(0, 12);
+  }, [buildKeywords, buildInput]);
 
   const fetchWinners = useCallback(async () => {
     const params = new URLSearchParams();
     if (query.trim()) params.set("q", query.trim());
     if (selectedTag) params.set("tag", selectedTag);
     if (autoScanOnly) params.set("autoScan", "true");
+    if (hasPhoneOnly) params.set("hasPhone", "true");
     const res = await fetch(shangjiApi(`/winners?${params}`));
     if (res.status === 401) {
       router.push(`${SHANGJI_BASE_PATH}/login`);
@@ -77,14 +146,18 @@ export default function WinnersPage() {
     const data = (await res.json()) as {
       items?: TrackedWinnerItem[];
       tagCounts?: Record<string, number>;
+      allTotal?: number;
+      withPhoneCount?: number;
       autoScanCount?: number;
     };
     return {
       items: data.items ?? [],
       tagCounts: data.tagCounts ?? {},
+      allTotal: data.allTotal ?? 0,
+      withPhoneCount: data.withPhoneCount ?? 0,
       autoScanCount: data.autoScanCount ?? 0,
     };
-  }, [autoScanOnly, query, router, selectedTag]);
+  }, [autoScanOnly, hasPhoneOnly, query, router, selectedTag]);
 
   useEffect(() => {
     let active = true;
@@ -92,6 +165,8 @@ export default function WinnersPage() {
       if (!active || !data) return;
       setItems(data.items);
       setTagCounts(data.tagCounts);
+      setAllTotal(data.allTotal);
+      setWithPhoneCount(data.withPhoneCount);
       setAutoScanCount(data.autoScanCount);
       setLoading(false);
     });
@@ -105,30 +180,138 @@ export default function WinnersPage() {
     if (!data) return;
     setItems(data.items);
     setTagCounts(data.tagCounts);
+    setAllTotal(data.allTotal);
+    setWithPhoneCount(data.withPhoneCount);
     setAutoScanCount(data.autoScanCount);
   }
 
-  async function syncFromAnnouncements() {
-    setBusyId("sync");
+  function toggleBuildKw(kw: string) {
+    setBuildKeywords((prev) =>
+      prev.includes(kw) ? prev.filter((x) => x !== kw) : [...prev, kw],
+    );
+  }
+
+  async function buildByKeywords() {
+    if (mergedBuildKeywords.length === 0) {
+      setMessage("请先点选或输入至少 1 个关键词（例如：长期护理险、长护险）");
+      return;
+    }
+    setBusyId("build_kw");
     setMessage(null);
     try {
+      const tagToUse = buildTagName.trim() || mergedBuildKeywords[0];
       const res = await fetch(shangjiApi("/winners"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "sync_from_announcements" }),
+        body: JSON.stringify({
+          action: "build_by_keywords",
+          keywords: mergedBuildKeywords,
+          tagName: tagToUse,
+          autoCollectContacts: true,
+        }),
       });
       const data = (await res.json()) as {
+        error?: string;
+        tag?: string;
+        matchedAnnouncements?: number;
+        rescuedWinners?: number;
+        winnersFound?: number;
         added?: number;
         updated?: number;
-        total?: number;
+        contactsUpdatedNow?: number;
+        backgroundContactsQueued?: number;
       };
+      if (!res.ok) {
+        setMessage(`建库失败：${data.error || "请稍后重试"}`);
+        return;
+      }
+      setSelectedTag(data.tag || tagToUse);
       setMessage(
-        `✓ 已从公告库同步中标单位：新增 ${data.added ?? 0} 家，更新 ${data.updated ?? 0} 家，当前库内共 ${data.total ?? 0} 家。给重点集成商打上标签即自动纳入定期扫描！`,
+        `✓ 已按「${mergedBuildKeywords.join(" / ")}」生成【${data.tag}】中标单位库：扫描命中 ${data.matchedAnnouncements ?? 0} 条中标公告（AI 补抽 ${data.rescuedWinners ?? 0} 条），汇总中标单位 ${data.winnersFound ?? 0} 家（新增 ${data.added ?? 0} / 更新 ${data.updated ?? 0}），已即时采集电话与 AI 画像 ${data.contactsUpdatedNow ?? 0} 家${data.backgroundContactsQueued ? `，另有 ${data.backgroundContactsQueued} 家正在后台持续补采电话` : ""}。`,
       );
       await reload();
     } finally {
       setBusyId(null);
     }
+  }
+
+  async function batchCollectPhones() {
+    setBusyId("batch_phones");
+    setMessage(null);
+    try {
+      const res = await fetch(shangjiApi("/winners"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "collect_contacts_batch",
+          tag: selectedTag || undefined,
+        }),
+      });
+      const data = (await res.json()) as { message?: string; error?: string };
+      setMessage(data.error ? `采集失败：${data.error}` : `✓ ${data.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function runAIProfile(w: TrackedWinnerItem) {
+    setBusyId(`ai:${w.id}`);
+    setMessage(null);
+    try {
+      const res = await fetch(shangjiApi("/winners"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "ai_profile", id: w.id }),
+      });
+      const data = (await res.json()) as {
+        error?: string;
+        profile?: { formattedNotes: string };
+      };
+      if (!res.ok) {
+        setMessage(`AI 提炼失败：${data.error || "请重试"}`);
+        return;
+      }
+      setMessage(`✓ AI 大模型已完成「${w.name}」的业务画像与切入建议提炼`);
+      await reload();
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function analyzeProjectWithAI(p: WinnerProjectItem) {
+    setBriefTitle(p.title);
+    setBriefData(null);
+    setBriefLoading(true);
+    try {
+      const res = await fetch(shangjiApi(`/announcements/${p.id}/analyze`), {
+        method: "POST",
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as {
+        brief?: AnnouncementAIBrief;
+        error?: string;
+      };
+      if (res.ok && data.brief) {
+        setBriefData(data.brief);
+      } else {
+        setMessage(`AI 提炼失败：${data.error || "请稍后重试"}`);
+        setBriefTitle("");
+      }
+    } finally {
+      setBriefLoading(false);
+    }
+  }
+
+  function exportCsv() {
+    const params = new URLSearchParams({ format: "csv" });
+    if (query.trim()) params.set("q", query.trim());
+    if (selectedTag) params.set("tag", selectedTag);
+    if (autoScanOnly) params.set("autoScan", "true");
+    if (hasPhoneOnly) params.set("hasPhone", "true");
+    window.open(shangjiApi(`/winners?${params}`), "_blank");
   }
 
   async function scanAllTracked() {
@@ -180,7 +363,6 @@ export default function WinnersPage() {
   async function toggleTag(w: TrackedWinnerItem, tag: string) {
     const has = w.tags.includes(tag);
     const nextTags = has ? w.tags.filter((t) => t !== tag) : [...w.tags, tag];
-    // 打上标签时自动开启定期扫描，便于系统定期追踪
     const nextAutoScan = !has ? true : w.autoScan;
     const res = await fetch(shangjiApi("/winners"), {
       method: "PATCH",
@@ -317,52 +499,162 @@ export default function WinnersPage() {
   }
 
   const allTags = Array.from(
-    new Set([...PRESET_WINNER_TAGS, ...Object.keys(tagCounts)]),
+    new Set([...Object.keys(tagCounts), ...PRESET_WINNER_TAGS]),
   );
 
   return (
     <main className="mx-auto max-w-6xl p-6">
-      <div className="flex flex-wrap items-center gap-2">
+      {/* 顶部标题与导出/批处理操作 */}
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold">
-            中标单位库（共 {items.length} 家 · 已开启定期扫描 {autoScanCount}{" "}
-            家）
+          <h1 className="text-xl font-bold text-slate-900">
+            中标单位成果库（共 {allTotal} 家 · 已有电话 {withPhoneCount} 家 · 定期跟踪{" "}
+            {autoScanCount} 家）
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            保存并管理养老行业中标集成商/代理商：给重点单位打上标签（如「养老智能化集成商」）即自动开启定期扫描（每日凌晨自动扫描到期单位最新中标并搜集公开联系方式）。
+            直接交付可直接打单的「中标单位 + 联系电话 + 中标项目明细 + AI 商机画像」，告别啃原始公告材料。
           </p>
         </div>
-        <div className="ml-auto flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={exportCsv}
+            className="rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
+          >
+            📥 导出 Excel / CSV
+          </button>
+          <button
+            type="button"
+            onClick={() => void batchCollectPhones()}
+            disabled={busyId !== null}
+            className="rounded-lg border border-blue-300 bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-100 disabled:opacity-50"
+          >
+            {busyId === "batch_phones" ? "启动中..." : "📞 批量补采缺电话单位"}
+          </button>
           <button
             type="button"
             onClick={() => setShowAdd((v) => !v)}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs hover:bg-slate-100"
           >
-            {showAdd ? "收起表单" : "+ 手动录入"}
+            {showAdd ? "收起录入" : "+ 手动录入"}
           </button>
           <button
             type="button"
-            onClick={syncFromAnnouncements}
-            disabled={busyId !== null}
-            className="rounded border border-slate-300 bg-white px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-50"
-          >
-            {busyId === "sync" ? "同步中..." : "从公告库同步中标单位"}
-          </button>
-          <button
-            type="button"
-            onClick={scanAllTracked}
+            onClick={() => void scanAllTracked()}
             disabled={busyId !== null || autoScanCount === 0}
-            className="rounded bg-slate-900 px-4 py-2 text-sm text-white hover:bg-slate-800 disabled:opacity-50"
+            className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-50"
           >
             {busyId === "scan_batch"
-              ? "启动中..."
-              : `立即扫描定期跟踪单位 (${autoScanCount})`}
+              ? "扫描中..."
+              : `定期跟踪扫描 (${autoScanCount})`}
           </button>
         </div>
       </div>
 
+      {/* 核心引擎：按指定关键词一键构建中标单位库 */}
+      <section className="mt-4 rounded-xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-emerald-50/40 p-4 shadow-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-bold text-slate-900">
+              🎯 按指定关键词一键生成中标单位库（AI 自动提炼中标方 + 深采电话 + 生成画像）
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              点选常用词或输入自定义关键词，系统自动穿透公告正文与 PDF/Word 附件汇总所有中标公司，直接交付电话与中标项目清单。
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBuilderExpanded((v) => !v)}
+            className="text-xs text-slate-500 hover:text-slate-900"
+          >
+            {builderExpanded ? "收起建库面板 ▲" : "展开建库面板 ▼"}
+          </button>
+        </div>
+
+        {builderExpanded && (
+          <div className="mt-3 space-y-3">
+            {/* 一键场景组合 */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs font-medium text-slate-500">
+                一键选词组合：
+              </span>
+              {BUILD_COMBOS.map((combo) => (
+                <button
+                  key={combo.label}
+                  type="button"
+                  onClick={() => {
+                    setBuildKeywords(combo.keywords);
+                    setBuildTagName(combo.tag);
+                    setBuildInput("");
+                  }}
+                  className="rounded-full border border-indigo-200 bg-white px-2.5 py-0.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                >
+                  ⚡ {combo.label}
+                </button>
+              ))}
+            </div>
+
+            {/* 常用关键词点选 */}
+            <div className="space-y-1.5">
+              {KEYWORD_PRESET_GROUPS.map((g) => (
+                <div key={g.label} className="flex flex-wrap items-center gap-1.5">
+                  <span className="w-28 shrink-0 text-[11px] font-medium text-slate-500">
+                    {g.label}
+                  </span>
+                  <div className="flex flex-1 flex-wrap gap-1">
+                    {g.keywords.map((kw) => {
+                      const active = buildKeywords.includes(kw);
+                      return (
+                        <button
+                          key={kw}
+                          type="button"
+                          onClick={() => toggleBuildKw(kw)}
+                          className={`rounded-full border px-2 py-0.5 text-[11px] transition ${
+                            active
+                              ? "border-indigo-700 bg-indigo-700 text-white"
+                              : "border-slate-200 bg-white text-slate-600 hover:border-indigo-400"
+                          }`}
+                        >
+                          {active ? `✓ ${kw}` : kw}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 自由关键词 + 归类标签 + 一键执行 */}
+            <div className="flex flex-wrap items-center gap-2 border-t border-indigo-100 pt-2.5">
+              <input
+                value={buildInput}
+                onChange={(e) => setBuildInput(e.target.value)}
+                placeholder="追加自定义关键词（空格或逗号分隔）"
+                className="min-w-[200px] flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-700 focus:outline-none"
+              />
+              <input
+                value={buildTagName}
+                onChange={(e) => setBuildTagName(e.target.value)}
+                placeholder="生成标签名（如：长护险）"
+                className="w-40 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-700 focus:outline-none"
+              />
+              <button
+                type="button"
+                disabled={busyId !== null || mergedBuildKeywords.length === 0}
+                onClick={() => void buildByKeywords()}
+                className="rounded-lg bg-indigo-700 px-4 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+              >
+                {busyId === "build_kw"
+                  ? "正在建库并采电话+AI画像..."
+                  : `🚀 一键生成「${buildTagName.trim() || mergedBuildKeywords[0] || "指定词"}」中标单位库`}
+              </button>
+            </div>
+          </div>
+        )}
+      </section>
+
       {message && (
-        <p className="mt-4 rounded bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
           {message}
         </p>
       )}
@@ -431,47 +723,56 @@ export default function WinnersPage() {
         </form>
       )}
 
-      {/* 搜索与标签筛选栏 */}
-      <div className="mt-4 space-y-2.5 rounded-lg border border-slate-200 bg-white p-3.5">
+      {/* 成果库筛选栏 */}
+      <div className="mt-4 space-y-2.5 rounded-xl border border-slate-200 bg-white p-3.5">
         <div className="flex flex-wrap items-center gap-3">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="按中标单位名称或备注搜索..."
-            className="min-w-[220px] flex-1 rounded border border-slate-300 px-3 py-1.5 text-sm focus:border-slate-900 focus:outline-none"
+            placeholder="搜索中标单位名称 / 联系电话 / 中标项目 / 甲方单位..."
+            className="min-w-[240px] flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-slate-900 focus:outline-none"
           />
-          <label className="flex cursor-pointer items-center gap-1.5 text-sm text-slate-700">
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs font-medium text-emerald-800">
+            <input
+              type="checkbox"
+              checked={hasPhoneOnly}
+              onChange={(e) => setHasPhoneOnly(e.target.checked)}
+              className="rounded border-slate-300"
+            />
+            📞 只看已有电话 ({withPhoneCount})
+          </label>
+          <label className="flex cursor-pointer items-center gap-1.5 text-xs text-slate-700">
             <input
               type="checkbox"
               checked={autoScanOnly}
               onChange={(e) => setAutoScanOnly(e.target.checked)}
               className="rounded border-slate-300"
             />
-            只看开启定期扫描的单位
+            只看定期跟踪 ({autoScanCount})
           </label>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="text-slate-400">按标签筛选：</span>
+          <span className="text-slate-400">按关键词/行业标签筛选：</span>
           <button
             type="button"
             onClick={() => setSelectedTag("")}
-            className={`rounded-full px-2.5 py-1 ${
+            className={`rounded-full px-2.5 py-0.5 ${
               selectedTag === ""
                 ? "bg-slate-900 text-white"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
-            全部
+            全部 ({allTotal})
           </button>
           {allTags.map((tag) => (
             <button
               key={tag}
               type="button"
               onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
-              className={`rounded-full px-2.5 py-1 ${
+              className={`rounded-full px-2.5 py-0.5 ${
                 selectedTag === tag
-                  ? "bg-emerald-700 text-white"
+                  ? "bg-indigo-700 text-white"
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
@@ -482,331 +783,535 @@ export default function WinnersPage() {
         </div>
       </div>
 
+      {/* 中标单位成果卡片列表 */}
       {loading ? (
         <p className="mt-6 text-sm text-slate-500">加载中...</p>
       ) : items.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-500">
-          暂无符合条件的中标单位。点击右上角「从公告库同步中标单位」可一键导入当前公告库中的全部中标公司。
-        </p>
+        <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
+          暂无符合条件的中标单位。点上方「🚀 一键生成中标单位库」即可自动按指定关键词汇总出中标公司、联系电话与中标项目。
+        </div>
       ) : (
-        <div className="mt-5 space-y-4">
-          {items.map((w) => (
-            <div
-              key={w.id}
-              className="rounded-lg border border-slate-200 bg-white p-4 shadow-2xs"
-            >
-              {/* 顶部信息与核心操作 */}
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-base font-bold text-slate-900">{w.name}</h3>
-                <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
-                  关联中标 {w.winCount} 条
-                </span>
-                {w.regions.slice(0, 3).map((r) => (
-                  <span
-                    key={r}
-                    className="rounded border border-slate-200 px-1.5 py-0.5 text-xs text-slate-500"
-                  >
-                    {r}
-                  </span>
-                ))}
+        <div className="mt-4 space-y-4">
+          {items.map((w) => {
+            const showAllProj = expandedProjects[w.id] ?? false;
+            const visibleProjects = showAllProj
+              ? w.projects
+              : w.projects.slice(0, 3);
+            const phoneList = w.contacts.filter(
+              (c) => c.type === "mobile" || c.type === "phone",
+            );
 
-                <div className="ml-auto flex flex-wrap items-center gap-2">
-                  <label className="flex cursor-pointer items-center gap-1 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-xs">
-                    <input
-                      type="checkbox"
-                      checked={w.autoScan}
-                      onChange={(e) =>
-                        void updateScanSettings(w, {
-                          autoScan: e.target.checked,
-                        })
-                      }
-                    />
-                    <span
-                      className={
-                        w.autoScan
-                          ? "font-medium text-emerald-700"
-                          : "text-slate-500"
-                      }
-                    >
-                      定期扫描
-                    </span>
-                  </label>
-                  {w.autoScan && (
-                    <select
-                      value={w.scanIntervalDays}
-                      onChange={(e) =>
-                        void updateScanSettings(w, {
-                          scanIntervalDays: Number(e.target.value),
-                        })
-                      }
-                      className="rounded border border-slate-200 px-1.5 py-1 text-xs text-slate-600"
-                    >
-                      <option value={1}>每 1 天</option>
-                      <option value={3}>每 3 天</option>
-                      <option value={7}>每 7 天</option>
-                    </select>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => void scanOne(w)}
-                    disabled={busyId !== null}
-                    className="rounded bg-slate-900 px-2.5 py-1 text-xs text-white hover:bg-slate-800 disabled:opacity-50"
-                  >
-                    {busyId === `scan:${w.id}`
-                      ? "扫描中..."
-                      : "立即扫描(中标+联系方式)"}
-                  </button>
-                  <Link
-                    href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(w.name)}`}
-                    className="rounded border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs text-blue-700 hover:bg-blue-100"
-                  >
-                    飞轮反查 →
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => void deleteWinner(w)}
-                    className="rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
-                  >
-                    删除
-                  </button>
-                </div>
-              </div>
-
-              {/* 标签打标区（一键勾选/取消 + 自定义标签） */}
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-slate-400">标签：</span>
-                {PRESET_WINNER_TAGS.map((tag) => {
-                  const active = w.tags.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => void toggleTag(w, tag)}
-                      className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                        active
-                          ? "bg-emerald-600 text-white"
-                          : "border border-slate-200 bg-white text-slate-500 hover:border-emerald-400 hover:text-emerald-700"
-                      }`}
-                    >
-                      {active ? `✓ ${tag}` : `+ ${tag}`}
-                    </button>
-                  );
-                })}
-                {w.tags
-                  .filter(
-                    (t) =>
-                      !(PRESET_WINNER_TAGS as readonly string[]).includes(t),
-                  )
-                  .map((tag) => (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => void toggleTag(w, tag)}
-                      className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-white hover:bg-indigo-700"
-                      title="点击移除该自定义标签"
-                    >
-                      ✓ {tag} ×
-                    </button>
-                  ))}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void addCustomTag(w);
-                  }}
-                  className="inline-flex items-center gap-1"
-                >
-                  <input
-                    value={customTagInput[w.id] ?? ""}
-                    onChange={(e) =>
-                      setCustomTagInput((prev) => ({
-                        ...prev,
-                        [w.id]: e.target.value,
-                      }))
-                    }
-                    placeholder="自定义标签回车"
-                    className="w-28 rounded border border-slate-200 px-2 py-0.5 text-xs focus:border-slate-500 focus:outline-none"
-                  />
-                </form>
-              </div>
-
-              {/* 联系方式区 */}
-              <div className="mt-3 rounded border border-slate-100 bg-slate-50 p-3">
+            return (
+              <article
+                key={w.id}
+                className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+              >
+                {/* 头部：单位名 + 电话速览 + 操作 */}
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-700">
-                    联系方式（{w.contacts.length} 条）
+                  <h3 className="text-base font-bold text-slate-900">
+                    {w.name}
+                  </h3>
+                  <span className="rounded bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-800">
+                    中标 {Math.max(w.winCount, w.projects.length)} 项
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => void collectContacts(w)}
-                    disabled={busyId !== null}
-                    className="rounded border border-emerald-300 bg-white px-2 py-0.5 text-xs text-emerald-700 hover:bg-emerald-50 disabled:opacity-50"
-                  >
-                    {busyId === `contact:${w.id}`
-                      ? "全网搜集中..."
-                      : "🔍 自动搜集联系方式"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setAddingContactFor(
-                        addingContactFor === w.id ? null : w.id,
-                      )
-                    }
-                    className="rounded border border-slate-300 bg-white px-2 py-0.5 text-xs text-slate-600 hover:bg-slate-100"
-                  >
-                    + 手动补充
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (editingNoteFor === w.id) {
-                        setEditingNoteFor(null);
-                      } else {
-                        setEditingNoteFor(w.id);
-                        setNoteDraft(w.notes ?? "");
-                      }
-                    }}
-                    className="ml-auto text-xs text-slate-500 hover:text-slate-800 hover:underline"
-                  >
-                    {w.notes ? "编辑备注" : "+ 添加备注"}
-                  </button>
-                </div>
-
-                {w.contacts.length === 0 ? (
-                  <p className="mt-2 text-xs text-slate-400">
-                    暂未采集到联系方式，点击「🔍
-                    自动搜集联系方式」可从公告原文与全网公开信息自动提取。
-                  </p>
-                ) : (
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {w.contacts.map((c, idx) => (
-                      <div
-                        key={`${c.type}-${c.value}-${idx}`}
-                        className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-xs"
-                      >
-                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-600">
-                          {c.label || CONTACT_TYPE_LABEL[c.type] || c.type}
-                        </span>
-                        {c.type === "website" ? (
-                          <a
-                            href={
-                              c.value.startsWith("http")
-                                ? c.value
-                                : `https://${c.value}`
-                            }
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-medium text-blue-700 hover:underline"
-                          >
-                            {c.value}
-                          </a>
-                        ) : c.type === "email" ? (
-                          <a
-                            href={`mailto:${c.value}`}
-                            className="font-medium text-blue-700 hover:underline"
-                          >
-                            {c.value}
-                          </a>
-                        ) : c.type === "mobile" || c.type === "phone" ? (
-                          <a
-                            href={`tel:${c.value}`}
-                            className="font-mono font-medium text-slate-900 hover:text-blue-700"
-                          >
-                            {c.value}
-                          </a>
-                        ) : (
-                          <span className="text-slate-800">{c.value}</span>
-                        )}
-                        <span className="text-[11px] text-slate-400">
-                          [{c.source}]
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => void removeContact(w, idx)}
-                          className="ml-0.5 text-slate-300 hover:text-red-500"
-                          title="删除该联系方式"
-                        >
-                          ×
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {addingContactFor === w.id && (
-                  <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-2.5 text-xs">
-                    <select
-                      value={contactType}
-                      onChange={(e) =>
-                        setContactType(e.target.value as WinnerContact["type"])
-                      }
-                      className="rounded border border-slate-300 bg-white px-2 py-1"
+                  {phoneList.length > 0 ? (
+                    <span className="rounded bg-emerald-100 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-800">
+                      📞 {phoneList[0].value}
+                      {phoneList.length > 1 ? ` +${phoneList.length - 1}` : ""}
+                    </span>
+                  ) : (
+                    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-400">
+                      待采电话
+                    </span>
+                  )}
+                  {w.regions.slice(0, 3).map((r) => (
+                    <span
+                      key={r}
+                      className="rounded border border-slate-200 px-1.5 py-0.5 text-[11px] text-slate-500"
                     >
-                      <option value="mobile">手机</option>
-                      <option value="phone">座机</option>
-                      <option value="person">联系人</option>
-                      <option value="email">邮箱</option>
-                      <option value="website">官网</option>
-                      <option value="address">地址</option>
-                    </select>
-                    <input
-                      value={contactValue}
-                      onChange={(e) => setContactValue(e.target.value)}
-                      placeholder="联系方式内容"
-                      className="min-w-[180px] flex-1 rounded border border-slate-300 bg-white px-2 py-1"
-                    />
-                    <input
-                      value={contactLabel}
-                      onChange={(e) => setContactLabel(e.target.value)}
-                      placeholder="说明（如：王经理）"
-                      className="w-32 rounded border border-slate-300 bg-white px-2 py-1"
-                    />
+                      {r}
+                    </span>
+                  ))}
+
+                  <div className="ml-auto flex flex-wrap items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => void saveManualContact(w)}
-                      className="rounded bg-slate-900 px-3 py-1 text-white"
+                      onClick={() => void runAIProfile(w)}
+                      disabled={busyId !== null}
+                      className="rounded border border-purple-300 bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-800 hover:bg-purple-100 disabled:opacity-50"
                     >
-                      保存
+                      {busyId === `ai:${w.id}` ? "AI分析中..." : "✨ AI 提炼画像"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void collectContacts(w)}
+                      disabled={busyId !== null}
+                      className="rounded border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100 disabled:opacity-50"
+                    >
+                      {busyId === `contact:${w.id}` ? "采集中..." : "📞 采电话"}
+                    </button>
+                    <Link
+                      href={`${SHANGJI_BASE_PATH}/flywheel?seed=${encodeURIComponent(w.name)}`}
+                      className="rounded border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs text-blue-700 hover:bg-blue-100"
+                    >
+                      🌐 飞轮扩源 →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void scanOne(w)}
+                      disabled={busyId !== null}
+                      className="rounded bg-slate-900 px-2.5 py-1 text-xs text-white hover:bg-slate-800 disabled:opacity-50"
+                    >
+                      {busyId === `scan:${w.id}` ? "扫描中..." : "全量刷新"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void deleteWinner(w)}
+                      className="rounded border border-red-200 px-2 py-1 text-xs text-red-600 hover:bg-red-50"
+                    >
+                      删
                     </button>
                   </div>
-                )}
+                </div>
 
+                {/* AI 提炼画像与合作切入建议 */}
                 {w.notes && editingNoteFor !== w.id && (
-                  <p className="mt-2 text-xs text-slate-600">
-                    <span className="font-medium text-slate-500">备注：</span>
-                    {w.notes}
-                  </p>
+                  <div className="mt-2.5 rounded-lg border border-purple-100 bg-purple-50/60 px-3 py-2 text-xs leading-relaxed text-slate-800">
+                    <div className="flex items-start justify-between gap-2">
+                      <span>{w.notes}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingNoteFor(w.id);
+                          setNoteDraft(w.notes ?? "");
+                        }}
+                        className="shrink-0 text-[11px] text-purple-700 hover:underline"
+                      >
+                        编辑
+                      </button>
+                    </div>
+                  </div>
                 )}
 
                 {editingNoteFor === w.id && (
-                  <div className="mt-2 flex gap-2 border-t border-slate-200 pt-2 text-xs">
+                  <div className="mt-2 flex gap-2 text-xs">
                     <input
                       value={noteDraft}
                       onChange={(e) => setNoteDraft(e.target.value)}
-                      placeholder="填写跟进备注或集成商画像..."
-                      className="flex-1 rounded border border-slate-300 bg-white px-2 py-1"
+                      placeholder="填写跟进备注或 AI 画像..."
+                      className="flex-1 rounded border border-slate-300 bg-white px-2.5 py-1"
                     />
                     <button
                       type="button"
                       onClick={() => void saveNotes(w)}
                       className="rounded bg-slate-900 px-3 py-1 text-white"
                     >
-                      保存备注
+                      保存
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingNoteFor(null)}
+                      className="rounded border border-slate-200 px-2 py-1 text-slate-500"
+                    >
+                      取消
                     </button>
                   </div>
                 )}
-              </div>
 
-              {/* 最近扫描状态 */}
-              <p className="mt-2 text-xs text-slate-400">
-                最近扫描：
-                {w.lastScannedAt
-                  ? new Date(w.lastScannedAt).toLocaleString("zh-CN")
-                  : "尚未扫描"}{" "}
-                · {w.lastScanStatus ?? "—"}
-              </p>
+                {/* 联系方式完整区 */}
+                <div className="mt-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="font-semibold text-slate-700">
+                      联系方式（{w.contacts.length} 条）
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAddingContactFor(
+                          addingContactFor === w.id ? null : w.id,
+                        )
+                      }
+                      className="rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] text-slate-600 hover:bg-slate-100"
+                    >
+                      + 手动补充
+                    </button>
+                    <label className="ml-auto flex cursor-pointer items-center gap-1 text-[11px] text-slate-500">
+                      <input
+                        type="checkbox"
+                        checked={w.autoScan}
+                        onChange={(e) =>
+                          void updateScanSettings(w, {
+                            autoScan: e.target.checked,
+                          })
+                        }
+                      />
+                      定期自动追踪
+                    </label>
+                    {w.autoScan && (
+                      <select
+                        value={w.scanIntervalDays}
+                        onChange={(e) =>
+                          void updateScanSettings(w, {
+                            scanIntervalDays: Number(e.target.value),
+                          })
+                        }
+                        className="rounded border border-slate-200 bg-white px-1.5 py-0.5 text-[11px] text-slate-600"
+                      >
+                        <option value={1}>每 1 天</option>
+                        <option value={3}>每 3 天</option>
+                        <option value={7}>每 7 天</option>
+                      </select>
+                    )}
+                  </div>
+
+                  {w.contacts.length === 0 ? (
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      暂未采集到公开电话，点击右上角「📞 采电话」将穿透中标公告正文、PDF 附件与全网官网自动提取。
+                    </p>
+                  ) : (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {w.contacts.map((c, idx) => (
+                        <div
+                          key={`${c.type}-${c.value}-${idx}`}
+                          className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-xs"
+                        >
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-600">
+                            {c.label || CONTACT_TYPE_LABEL[c.type] || c.type}
+                          </span>
+                          {c.type === "website" ? (
+                            <a
+                              href={
+                                c.value.startsWith("http")
+                                  ? c.value
+                                  : `https://${c.value}`
+                              }
+                              target="_blank"
+                              rel="noreferrer"
+                              className="font-medium text-blue-700 hover:underline"
+                            >
+                              {c.value}
+                            </a>
+                          ) : c.type === "email" ? (
+                            <a
+                              href={`mailto:${c.value}`}
+                              className="font-medium text-blue-700 hover:underline"
+                            >
+                              {c.value}
+                            </a>
+                          ) : c.type === "mobile" || c.type === "phone" ? (
+                            <a
+                              href={`tel:${c.value}`}
+                              className="font-mono font-semibold text-emerald-800 hover:underline"
+                            >
+                              {c.value}
+                            </a>
+                          ) : (
+                            <span className="text-slate-800">{c.value}</span>
+                          )}
+                          <span className="text-[11px] text-slate-400">
+                            [{c.source}]
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => void removeContact(w, idx)}
+                            className="ml-0.5 text-slate-300 hover:text-red-500"
+                            title="删除该联系方式"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {addingContactFor === w.id && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-2 text-xs">
+                      <select
+                        value={contactType}
+                        onChange={(e) =>
+                          setContactType(
+                            e.target.value as WinnerContact["type"],
+                          )
+                        }
+                        className="rounded border border-slate-300 bg-white px-2 py-1"
+                      >
+                        <option value="mobile">手机</option>
+                        <option value="phone">座机</option>
+                        <option value="person">联系人</option>
+                        <option value="email">邮箱</option>
+                        <option value="website">官网</option>
+                        <option value="address">地址</option>
+                      </select>
+                      <input
+                        value={contactValue}
+                        onChange={(e) => setContactValue(e.target.value)}
+                        placeholder="电话 / 姓名 / 网址"
+                        className="min-w-[160px] flex-1 rounded border border-slate-300 bg-white px-2 py-1"
+                      />
+                      <input
+                        value={contactLabel}
+                        onChange={(e) => setContactLabel(e.target.value)}
+                        placeholder="备注（如：项目负责人）"
+                        className="w-32 rounded border border-slate-300 bg-white px-2 py-1"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void saveManualContact(w)}
+                        className="rounded bg-slate-900 px-3 py-1 text-white"
+                      >
+                        保存
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* 中标项目明细清单（结构化直读 + 单项目 AI 提炼） */}
+                <div className="mt-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-700">
+                      🏆 已关联中标项目（{w.projects.length} 项）
+                    </span>
+                    {w.projects.length > 3 && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedProjects((prev) => ({
+                            ...prev,
+                            [w.id]: !showAllProj,
+                          }))
+                        }
+                        className="text-indigo-700 hover:underline"
+                      >
+                        {showAllProj
+                          ? "收起部分项目 ▲"
+                          : `展开全部 ${w.projects.length} 项 ▼`}
+                      </button>
+                    )}
+                  </div>
+                  {visibleProjects.length === 0 ? (
+                    <p className="mt-1 text-xs text-slate-400">
+                      暂未挂载中标项目明细，点击「全量刷新」可自动反查该单位历次中标记录。
+                    </p>
+                  ) : (
+                    <div className="mt-1.5 divide-y divide-slate-100 rounded-lg border border-slate-100 bg-white">
+                      {visibleProjects.map((p) => (
+                        <div
+                          key={p.id}
+                          className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-slate-50"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <a
+                                href={
+                                  p.sourceKind === "commercial"
+                                    ? p.officialSearchUrl
+                                    : p.url
+                                }
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-medium text-blue-700 hover:underline"
+                              >
+                                {p.title}
+                              </a>
+                              {p.amount && (
+                                <span className="rounded bg-amber-50 px-1.5 py-0.5 font-medium text-amber-800">
+                                  {p.amount}
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap gap-x-3 text-[11px] text-slate-500">
+                              <span>甲方：{p.purchaser ?? "未标注"}</span>
+                              <span>{p.region ?? "全国"}</span>
+                              <span>{p.publishDate ?? ""}</span>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => void analyzeProjectWithAI(p)}
+                            className="shrink-0 rounded border border-purple-200 bg-purple-50 px-2 py-0.5 text-[11px] font-medium text-purple-800 hover:bg-purple-100"
+                          >
+                            ✨ AI 提炼要点
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* 标签打标区 */}
+                <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2.5 text-xs">
+                  <span className="text-slate-400">标签：</span>
+                  {w.tags.map((tag) => (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => void toggleTag(w, tag)}
+                      className="rounded-full bg-indigo-600 px-2.5 py-0.5 text-white hover:bg-indigo-700"
+                      title="点击移除该标签"
+                    >
+                      ✓ {tag} ×
+                    </button>
+                  ))}
+                  {PRESET_WINNER_TAGS.filter((t) => !w.tags.includes(t))
+                    .slice(0, 4)
+                    .map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => void toggleTag(w, tag)}
+                        className="rounded-full border border-slate-200 bg-white px-2 py-0.5 text-slate-500 hover:border-indigo-400 hover:text-indigo-700"
+                      >
+                        + {tag}
+                      </button>
+                    ))}
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      void addCustomTag(w);
+                    }}
+                    className="inline-flex items-center"
+                  >
+                    <input
+                      value={customTagInput[w.id] ?? ""}
+                      onChange={(e) =>
+                        setCustomTagInput((prev) => ({
+                          ...prev,
+                          [w.id]: e.target.value,
+                        }))
+                      }
+                      placeholder="+自定义标签回车"
+                      className="w-28 rounded border border-slate-200 px-2 py-0.5 text-xs focus:border-slate-500 focus:outline-none"
+                    />
+                  </form>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {/* 单项目中标公告 AI 提炼简报弹窗 */}
+      {(briefLoading || briefData) && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          onClick={() => {
+            setBriefData(null);
+            setBriefLoading(false);
+          }}
+        >
+          <div
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span className="rounded bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800">
+                  ✨ AI 大模型情报提炼
+                </span>
+                <h3 className="mt-1.5 text-sm font-bold text-slate-900">
+                  {briefTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setBriefData(null);
+                  setBriefLoading(false);
+                }}
+                className="rounded border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-100"
+              >
+                关闭
+              </button>
             </div>
-          ))}
+
+            {briefLoading || !briefData ? (
+              <p className="py-10 text-center text-sm text-slate-500">
+                AI 大模型正在阅读公告正文与附件并提炼关键情报，请稍候约 3~6 秒...
+              </p>
+            ) : (
+              <div className="mt-4 space-y-3 text-sm">
+                <div className="rounded-lg bg-indigo-50 p-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded bg-indigo-700 px-2 py-0.5 text-white">
+                      {briefData.projectType}
+                    </span>
+                    <span
+                      className={`rounded px-2 py-0.5 font-semibold ${
+                        briefData.anqiaoFit === "高"
+                          ? "bg-emerald-600 text-white"
+                          : briefData.anqiaoFit === "中"
+                            ? "bg-amber-500 text-white"
+                            : "bg-slate-400 text-white"
+                      }`}
+                    >
+                      安樵产品匹配度：{briefData.anqiaoFit}
+                    </span>
+                    {briefData.budgetOrAmount && (
+                      <span className="font-semibold text-amber-800">
+                        金额：{briefData.budgetOrAmount}
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 font-medium text-slate-900">
+                    {briefData.oneLineSummary}
+                  </p>
+                  {briefData.keyDates && (
+                    <p className="mt-1 text-xs text-slate-600">
+                      关键时间：{briefData.keyDates}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                    <div className="font-semibold text-blue-800">甲方（采购单位）</div>
+                    <p className="mt-1 text-slate-800">
+                      {briefData.purchaserInfo.name ?? "未披露"}
+                    </p>
+                    <p className="mt-0.5 text-slate-500">
+                      联系人：{briefData.purchaserInfo.contactPerson ?? "—"} · 电话：
+                      {briefData.purchaserInfo.phone ?? "—"}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                    <div className="font-semibold text-emerald-800">乙方（中标供应商）</div>
+                    <p className="mt-1 text-slate-800">
+                      {briefData.winnerInfo.name ?? "未披露"}
+                    </p>
+                    <p className="mt-0.5 text-slate-500">
+                      联系人：{briefData.winnerInfo.contactPerson ?? "—"} · 电话：
+                      {briefData.winnerInfo.phone ?? "—"}
+                    </p>
+                    {briefData.winnerInfo.address && (
+                      <p className="mt-0.5 text-slate-500">
+                        地址：{briefData.winnerInfo.address}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {briefData.coreRequirements.length > 0 && (
+                  <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                    <div className="font-semibold text-slate-800">
+                      核心采购内容与关键参数要点
+                    </div>
+                    <ul className="mt-1.5 list-disc space-y-1 pl-4 text-slate-700">
+                      {briefData.coreRequirements.map((req, idx) => (
+                        <li key={idx}>{req}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                  <span className="font-semibold">💡 商机跟进建议：</span>
+                  {briefData.actionAdvice}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </main>

@@ -1,17 +1,25 @@
+import axios from "axios";
 import pLimit from "p-limit";
+import { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { normalizeUnitName } from "./normalize";
 import { extractAnnouncement } from "./ai";
 import { matchKeywords } from "./match";
 import { KEYWORDS } from "./crawler/keywords";
-import { fetchHtml } from "./crawler/fetcher";
+import { fetchHtml, throttleHost } from "./crawler/fetcher";
 import { fetchBingSearch } from "./crawler/bing";
 import { fetchZcyProcurement, fetchZcyDetailText } from "./crawler/zcygov";
 import {
   fetchChongqingProcurement,
   fetchChongqingDetailText,
 } from "./crawler/chongqing";
+import { runSource } from "./crawler/runner";
 import type { ParsedItem } from "./crawler/parser";
+import {
+  classifySourceUrl,
+  isCommercialAggregatorUrl,
+  isGovOfficialUrl,
+} from "./source-policy";
 
 export interface DiscoveredUnit {
   name: string;
@@ -27,9 +35,12 @@ export interface DiscoveredSite {
   host: string;
   origin: string;
   count: number;
+  sourceKind: "gov" | "other";
   alreadyConfigured: boolean;
   sampleTitle: string;
   sampleUrl: string;
+  discoveredBy?: string[];
+  adoptedProtocol?: "zcygov" | "gov_search";
 }
 
 export interface FlywheelAnnouncement {
@@ -323,15 +334,22 @@ export async function getSeedSuggestions(): Promise<{
   winners: SeedSuggestion[];
   purchasers: SeedSuggestion[];
   totalAnnouncements: number;
+  configuredSourceCount: number;
+  configuredGovHostCount: number;
 }> {
-  const [totalAnnouncements, rows] = await Promise.all([
+  const [totalAnnouncements, rows, sources] = await Promise.all([
     db.announcement.count(),
     db.announcement.findMany({
       select: { purchaser: true, winner: true },
       orderBy: { createdAt: "desc" },
-      take: 600,
+      take: 800,
+    }),
+    db.crawlerSource.findMany({
+      select: { listUrl: true },
     }),
   ]);
+
+  const configuredHosts = collectConfiguredHosts(sources);
 
   const winnerMap = new Map<string, number>();
   const purchaserMap = new Map<string, number>();
@@ -355,7 +373,35 @@ export async function getSeedSuggestions(): Promise<{
     winners: sortTop(winnerMap),
     purchasers: sortTop(purchaserMap),
     totalAnnouncements,
+    configuredSourceCount: sources.length,
+    configuredGovHostCount: configuredHosts.size,
   };
+}
+
+function collectConfiguredHosts(
+  configuredSources: Array<{ listUrl: string }>,
+): Set<string> {
+  const configuredHosts = new Set<string>();
+  for (const s of configuredSources) {
+    if (s.listUrl.startsWith("suzhou:")) {
+      configuredHosts.add("ggzy.suzhou.gov.cn");
+    } else if (s.listUrl.startsWith("chongqing:")) {
+      configuredHosts.add("www.ccgp-chongqing.gov.cn");
+    } else if (s.listUrl.startsWith("zcygov:")) {
+      const hostStr = s.listUrl.slice("zcygov:".length).split("|")[0];
+      const p = safeUrlParts(hostStr);
+      if (p) configuredHosts.add(p.host);
+    } else if (s.listUrl.startsWith("bing:")) {
+      const matches = s.listUrl.match(/site:([a-zA-Z0-9.-]+)/g) ?? [];
+      for (const m of matches) {
+        configuredHosts.add(m.slice("site:".length).toLowerCase());
+      }
+    } else {
+      const p = safeUrlParts(s.listUrl);
+      if (p) configuredHosts.add(p.host);
+    }
+  }
+  return configuredHosts;
 }
 
 /**
@@ -399,21 +445,7 @@ export async function runFlywheel(
     }),
   ]);
 
-  const configuredHosts = new Set<string>();
-  for (const s of configuredSources) {
-    if (s.listUrl.startsWith("suzhou:")) {
-      configuredHosts.add("ggzy.suzhou.gov.cn");
-    } else if (s.listUrl.startsWith("chongqing:")) {
-      configuredHosts.add("www.ccgp-chongqing.gov.cn");
-    } else if (s.listUrl.startsWith("zcygov:")) {
-      const hostStr = s.listUrl.slice("zcygov:".length).split("|")[0];
-      const p = safeUrlParts(hostStr);
-      if (p) configuredHosts.add(p.host);
-    } else {
-      const p = safeUrlParts(s.listUrl);
-      if (p) configuredHosts.add(p.host);
-    }
-  }
+  const configuredHosts = collectConfiguredHosts(configuredSources);
 
   const purchaserAgg = new Map<string, DiscoveredUnit>();
   const winnerAgg = new Map<string, DiscoveredUnit>();
@@ -432,16 +464,22 @@ export async function runFlywheel(
     const parts = safeUrlParts(a.url);
     const siteHost = parts?.host ?? "";
 
-    // 聚合发现的招标网站
-    if (parts && !IGNORED_SITE_HOSTS.has(parts.host)) {
+    // 聚合发现的招标源头网站（自动排除商业风控聚合站，只收录干净源头站点）
+    if (
+      parts &&
+      !IGNORED_SITE_HOSTS.has(parts.host) &&
+      !isCommercialAggregatorUrl(a.url)
+    ) {
       const prev = siteAgg.get(parts.host);
       if (prev) {
         prev.count++;
       } else {
+        const cls = classifySourceUrl(a.url);
         siteAgg.set(parts.host, {
           host: parts.host,
           origin: parts.origin,
           count: 1,
+          sourceKind: cls.kind === "gov" ? "gov" : "other",
           alreadyConfigured: configuredHosts.has(parts.host),
           sampleTitle: a.title,
           sampleUrl: a.url,
@@ -589,11 +627,381 @@ export async function runFlywheel(
     ),
     discoveredSites: Array.from(siteAgg.values()).sort((a, b) => {
       if (a.alreadyConfigured !== b.alreadyConfigured) {
-        return a.alreadyConfigured ? 1 : -1; // 新发现的招标网站排前面
+        return a.alreadyConfigured ? 1 : -1;
+      }
+      if (a.sourceKind !== b.sourceKind) {
+        return a.sourceKind === "gov" ? -1 : 1;
       }
       return b.count - a.count;
     }),
     announcements,
     opportunitiesCreated,
+  };
+}
+
+function inferRegionFromText(host: string, sampleTitle?: string): string {
+  const text = `${sampleTitle ?? ""} ${host}`;
+  const regions = [
+    "北京", "上海", "天津", "重庆", "江苏", "浙江", "广东", "山东", "四川",
+    "福建", "安徽", "湖北", "湖南", "河南", "河北", "江西", "广西", "云南",
+    "贵州", "陕西", "山西", "辽宁", "吉林", "黑龙江", "海南", "甘肃", "青海",
+    "宁夏", "新疆", "内蒙古", "西藏", "苏州", "南京", "无锡", "杭州", "宁波",
+    "深圳", "广州", "成都", "武汉", "西安", "厦门", "青岛", "合肥", "长沙",
+  ];
+  for (const r of regions) {
+    if (text.includes(r)) return r;
+  }
+  if (host.includes(".gd.")) return "广东";
+  if (host.includes(".js.")) return "江苏";
+  if (host.includes(".zj.")) return "浙江";
+  if (host.includes(".sh.")) return "上海";
+  if (host.includes(".sd.")) return "山东";
+  if (host.includes(".sc.")) return "四川";
+  if (host.includes(".fj.")) return "福建";
+  if (host.includes(".hb.")) return "湖北";
+  if (host.includes(".hn.")) return "湖南";
+  if (host.includes(".ah.")) return "安徽";
+  if (host.includes(".gx.")) return "广西";
+  if (host.includes(".bj.")) return "北京";
+  return "全国/飞轮发现";
+}
+
+async function probeZcyGovProtocol(
+  origin: string,
+): Promise<string[]> {
+  const workingCodes: string[] = [];
+  for (const code of ["ZcyAnnouncement3001", "ZcyAnnouncement3004"]) {
+    try {
+      await throttleHost(origin, 200, 150);
+      const res = await axios.post(
+        `${origin.replace(/\/+$/, "")}/portal/category`,
+        { pageNo: 1, pageSize: 3, categoryCode: code, keyword: "养老", _t: Date.now() },
+        {
+          timeout: 5000,
+          headers: {
+            "Content-Type": "application/json",
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0.0.0",
+          },
+        },
+      );
+      const list = res.data?.result?.data?.data;
+      if (Array.isArray(list) && list.length > 0 && list[0]?.articleId) {
+        workingCodes.push(code);
+      }
+    } catch {
+      // 非政采云接口
+    }
+  }
+  return workingCodes;
+}
+
+/**
+ * 自动探测新发现的招投标源头网站协议（优先识别政采云原生 JSON API，否则建立政务站点定向监控），
+ * 幂等写入 crm_crawler_sources，并可选立即触发后台首抓反哺公告库。
+ */
+export async function probeAndAdoptSourceSite(input: {
+  host: string;
+  origin?: string;
+  sampleTitle?: string;
+  crawlNow?: boolean;
+}): Promise<{
+  ok: boolean;
+  host: string;
+  protocol: "zcygov" | "gov_search";
+  createdCount: number;
+  sourceNames: string[];
+  crawlTriggered: boolean;
+}> {
+  const cleanHost = input.host.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
+  const origin = (input.origin || `https://${cleanHost}`).replace(/\/+$/, "");
+
+  if (!cleanHost || isCommercialAggregatorUrl(origin)) {
+    throw new Error("跳过商业聚合站或无效域名，仅收录干净的招投标源头网站");
+  }
+
+  const region = inferRegionFromText(cleanHost, input.sampleTitle);
+  const zcyCodes = await probeZcyGovProtocol(origin);
+  const zcyTerms = "养老,长护险,照护,跌倒,适老化,护理院,敬老院,居家养老";
+
+  const drafts: Array<{
+    name: string;
+    region: string;
+    type: string;
+    listUrl: string;
+  }> = [];
+
+  if (zcyCodes.length > 0) {
+    for (const code of zcyCodes) {
+      const label = code === "ZcyAnnouncement3004" ? "中标成交" : "采购公告";
+      drafts.push({
+        name: `飞轮自动发现(政采云原生) - ${region} ${cleanHost} - ${label}`,
+        region,
+        type: "json_api",
+        listUrl: `zcygov:${origin}|${code}|${zcyTerms}`,
+      });
+    }
+  } else {
+    drafts.push({
+      name: `飞轮发现源头站 - ${region} (${cleanHost})`,
+      region,
+      type: "json_api",
+      listUrl: `bing:site:${cleanHost} 养老 招标 中标,site:${cleanHost} 长护险 适老化 采购,site:${cleanHost} 护理院 跌倒 招标`,
+    });
+  }
+
+  const existing = await db.crawlerSource.findMany({
+    select: { listUrl: true },
+  });
+  const existSet = new Set(existing.map((e) => e.listUrl));
+
+  const createdSources: Array<{
+    id: string;
+    name: string;
+    region: string;
+    type: string;
+    listUrl: string;
+  }> = [];
+
+  for (const d of drafts) {
+    if (existSet.has(d.listUrl)) continue;
+    const row = await db.crawlerSource.create({
+      data: {
+        name: d.name.slice(0, 180),
+        region: d.region.slice(0, 80),
+        type: d.type,
+        listUrl: d.listUrl,
+        enabled: true,
+        fields: { title: "a", url: "a", keywords: KEYWORDS } as Prisma.InputJsonValue,
+      },
+    });
+    createdSources.push(row);
+    existSet.add(d.listUrl);
+  }
+
+  let crawlTriggered = false;
+  if (input.crawlNow && createdSources.length > 0) {
+    crawlTriggered = true;
+    void Promise.all(
+      createdSources.map((s) =>
+        runSource({
+          id: s.id,
+          name: s.name,
+          region: s.region,
+          listUrl: s.listUrl,
+          enabled: true,
+          type: s.type,
+          fields: { title: "a", url: "a" },
+          keywords: KEYWORDS,
+        }).catch(() => {}),
+      ),
+    );
+  }
+
+  return {
+    ok: true,
+    host: cleanHost,
+    protocol: zcyCodes.length > 0 ? "zcygov" : "gov_search",
+    createdCount: createdSources.length,
+    sourceNames: createdSources.map((s) => s.name),
+    crawlTriggered,
+  };
+}
+
+export interface SourceDiscoveryFlywheelResult {
+  seedsUsed: string[];
+  totalSitesFound: number;
+  newGovSitesCount: number;
+  adoptedCount: number;
+  adoptedSites: Array<{
+    host: string;
+    protocol: "zcygov" | "gov_search";
+    sourceNames: string[];
+  }>;
+  discoveredSites: DiscoveredSite[];
+  configuredSourceCount: number;
+  configuredGovHostCount: number;
+}
+
+/**
+ * 源头网站扩充飞轮（批量以“中标单位”反挖全国未收录的招投标官方源头网站，并可自动探测接入站点配置反哺采集）
+ */
+export async function runSourceDiscoveryFlywheel(options?: {
+  seedNames?: string[];
+  keywords?: string[];
+  maxSeeds?: number;
+  autoAdoptGov?: boolean;
+}): Promise<SourceDiscoveryFlywheelResult> {
+  const maxSeeds = Math.min(10, Math.max(1, options?.maxSeeds ?? 6));
+  const autoAdoptGov = options?.autoAdoptGov ?? true;
+  const seedList: string[] = [];
+  const seenSeed = new Set<string>();
+
+  const pushSeed = (name: string) => {
+    const clean = name.trim();
+    const norm = normalizeUnitName(clean);
+    if (norm.length < 3 || seenSeed.has(norm) || seedList.length >= maxSeeds) {
+      return;
+    }
+    seenSeed.add(norm);
+    seedList.push(clean);
+  };
+
+  // 1) 优先使用用户指定种子单位
+  for (const s of options?.seedNames ?? []) pushSeed(s);
+
+  // 2) 若指定了关键词（如 长护险/毫米波雷达），优先取该关键词下的中标单位
+  if (seedList.length < maxSeeds && options?.keywords?.length) {
+    const kwOr: Prisma.AnnouncementWhereInput[] = options.keywords.flatMap((kw) => [
+      { title: { contains: kw } },
+      { content: { contains: kw } },
+      { attachmentText: { contains: kw } },
+    ]);
+    const rows = await db.announcement.findMany({
+      where: {
+        AND: [{ OR: kwOr }, { winner: { not: null } }, { winner: { not: "" } }],
+      },
+      orderBy: [{ publishDate: "desc" }],
+      select: { winner: true },
+      take: 80,
+    });
+    for (const r of rows) {
+      for (const u of splitUnits(r.winner)) pushSeed(u);
+    }
+  }
+
+  // 3) 其次取中标单位库（重点跟踪单位）
+  if (seedList.length < maxSeeds) {
+    const tracked = await db.trackedWinner.findMany({
+      orderBy: [{ autoScan: "desc" }, { winCount: "desc" }, { updatedAt: "desc" }],
+      select: { name: true },
+      take: 20,
+    });
+    for (const t of tracked) pushSeed(t.name);
+  }
+
+  // 4) 兜底取公告库高频中标单位
+  if (seedList.length < maxSeeds) {
+    const sugg = await getSeedSuggestions();
+    for (const w of sugg.winners) pushSeed(w.name);
+  }
+
+  const configuredSources = await db.crawlerSource.findMany({
+    select: { listUrl: true },
+  });
+  const configuredHosts = collectConfiguredHosts(configuredSources);
+
+  const siteAgg = new Map<
+    string,
+    DiscoveredSite & { discoveredBySet: Set<string> }
+  >();
+
+  // 并发反查每家中标单位在全国政府采购网/公共资源交易中心的其他中标记录，专门收割源头网站域名
+  const limit = pLimit(3);
+  await Promise.all(
+    seedList.map((unit) =>
+      limit(async () => {
+        const norm = normalizeUnitName(unit);
+        const queryName = norm.length >= 2 ? norm : unit;
+        try {
+          const items = await fetchBingSearch(
+            `${queryName} 中标公告 site:gov.cn,${queryName} 成交公告 site:gov.cn`,
+            { excludeCommercial: true, preferGov: false },
+          );
+          for (const item of items) {
+            const parts = safeUrlParts(item.url);
+            if (
+              !parts ||
+              IGNORED_SITE_HOSTS.has(parts.host) ||
+              isCommercialAggregatorUrl(item.url)
+            ) {
+              continue;
+            }
+            const prev = siteAgg.get(parts.host);
+            if (prev) {
+              prev.count++;
+              prev.discoveredBySet.add(unit);
+            } else {
+              siteAgg.set(parts.host, {
+                host: parts.host,
+                origin: parts.origin,
+                count: 1,
+                sourceKind: isGovOfficialUrl(item.url) ? "gov" : "other",
+                alreadyConfigured: configuredHosts.has(parts.host),
+                sampleTitle: item.title,
+                sampleUrl: item.url,
+                discoveredBySet: new Set([unit]),
+              });
+            }
+          }
+        } catch {
+          // ignore individual unit search failure
+        }
+      }),
+    ),
+  );
+
+  const discoveredSites: DiscoveredSite[] = Array.from(siteAgg.values())
+    .map(({ discoveredBySet, ...rest }) => ({
+      ...rest,
+      discoveredBy: Array.from(discoveredBySet).slice(0, 5),
+    }))
+    .sort((a, b) => {
+      if (a.alreadyConfigured !== b.alreadyConfigured) {
+        return a.alreadyConfigured ? 1 : -1;
+      }
+      if (a.sourceKind !== b.sourceKind) {
+        return a.sourceKind === "gov" ? -1 : 1;
+      }
+      return b.count - a.count;
+    });
+
+  const newGovSites = discoveredSites.filter(
+    (s) => !s.alreadyConfigured && s.sourceKind === "gov",
+  );
+
+  const adoptedSites: SourceDiscoveryFlywheelResult["adoptedSites"] = [];
+  if (autoAdoptGov && newGovSites.length > 0) {
+    const adoptLimit = pLimit(2);
+    await Promise.all(
+      newGovSites.slice(0, 8).map((site) =>
+        adoptLimit(async () => {
+          try {
+            const res = await probeAndAdoptSourceSite({
+              host: site.host,
+              origin: site.origin,
+              sampleTitle: site.sampleTitle,
+              crawlNow: true,
+            });
+            if (res.createdCount > 0) {
+              site.alreadyConfigured = true;
+              site.adoptedProtocol = res.protocol;
+              adoptedSites.push({
+                host: site.host,
+                protocol: res.protocol,
+                sourceNames: res.sourceNames,
+              });
+            }
+          } catch {
+            // ignore
+          }
+        }),
+      ),
+    );
+  }
+
+  const latestSources = await db.crawlerSource.findMany({
+    select: { listUrl: true },
+  });
+
+  return {
+    seedsUsed: seedList,
+    totalSitesFound: discoveredSites.length,
+    newGovSitesCount: newGovSites.length,
+    adoptedCount: adoptedSites.length,
+    adoptedSites,
+    discoveredSites,
+    configuredSourceCount: latestSources.length,
+    configuredGovHostCount: collectConfiguredHosts(latestSources).size,
   };
 }

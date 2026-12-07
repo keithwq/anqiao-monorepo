@@ -143,33 +143,41 @@ function extractNearbyRegexContacts(
     "",
   );
   const key = short.length >= 3 ? short : companyName;
-  const idx = text.indexOf(key);
-  if (idx < 0) return [];
-
-  const windowText = text.slice(Math.max(0, idx - 80), idx + 320);
   const today = nowDateStr();
   const out: WinnerContact[] = [];
 
-  const mobiles = windowText.match(/(?<!\d)1[3-9]\d{9}(?!\d)/g) ?? [];
-  for (const m of mobiles) {
-    out.push({ type: "mobile", value: m, label: "手机号", source: sourceLabel, updatedAt: today });
-  }
-  const phones = windowText.match(/(?<!\d)0\d{2,3}[-－]\d{7,8}(?!\d)/g) ?? [];
-  for (const p of phones) {
-    out.push({ type: "phone", value: p, label: "座机", source: sourceLabel, updatedAt: today });
-  }
-  const emails =
-    windowText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
-  for (const e of emails) {
-    out.push({ type: "email", value: e, label: "邮箱", source: sourceLabel, updatedAt: today });
+  let from = 0;
+  let hits = 0;
+  while (hits < 4) {
+    const idx = text.indexOf(key, from);
+    if (idx < 0) break;
+    hits++;
+    from = idx + key.length;
+
+    const windowText = text.slice(Math.max(0, idx - 80), idx + 380);
+    const mobiles = windowText.match(/(?<!\d)1[3-9]\d{9}(?!\d)/g) ?? [];
+    for (const m of mobiles) {
+      out.push({ type: "mobile", value: m, label: "手机号", source: sourceLabel, updatedAt: today });
+    }
+    const phones =
+      windowText.match(/(?<!\d)(?:0\d{2,3}[-－]\d{7,8}|400[-－]?\d{3}[-－]?\d{4})(?!\d)/g) ??
+      [];
+    for (const p of phones) {
+      out.push({ type: "phone", value: p, label: "座机/热线", source: sourceLabel, updatedAt: today });
+    }
+    const emails =
+      windowText.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) ?? [];
+    for (const e of emails) {
+      out.push({ type: "email", value: e, label: "邮箱", source: sourceLabel, updatedAt: today });
+    }
   }
   return out;
 }
 
 /**
  * 为指定中标单位自动搜集公开联系方式：
- * 1) 本地已入库关联公告原文（往往包含中标供应商地址、联系人、电话）
- * 2) 全网 360 公开检索（企业官网、企查查/爱企查摘要、企业黄页公开联系方式）
+ * 1) 本地已入库关联公告正文 + 已解析 PDF/Word/Excel 附件（合同/结果公告常直接载明供应商电话、联系人、地址）
+ * 2) 全网 360 公开检索（企业官网、企业公开黄页/工商摘要联系方式）
  */
 export async function collectWinnerContacts(
   companyName: string,
@@ -178,29 +186,45 @@ export async function collectWinnerContacts(
   const norm = normalizeUnitName(clean);
   const results: WinnerContact[] = [];
 
-  // 1. 从本地库该单位关联的公告中提取
+  // 1. 从本地库该单位关联的公告正文 + 附件全文中提取
   const related = await db.announcement.findMany({
     where: {
-      OR: [{ winner: { contains: norm } }, { content: { contains: norm } }],
+      OR: [
+        { winner: { contains: norm } },
+        { content: { contains: norm } },
+        { attachmentText: { contains: norm } },
+      ],
     },
-    select: { title: true, content: true, url: true },
+    select: { title: true, content: true, attachmentText: true, url: true },
     orderBy: { publishDate: "desc" },
-    take: 6,
+    take: 8,
   });
 
   if (related.length > 0) {
     const annCorpus = related
-      .map((a) => `【公告】${a.title}\n${(a.content ?? "").slice(0, 1200)}`)
+      .map((a) => {
+        const bodyPart = (a.content ?? "").slice(0, 1000);
+        let attPart = "";
+        if (a.attachmentText) {
+          const idx = a.attachmentText.indexOf(norm.slice(0, 6));
+          attPart =
+            idx >= 0
+              ? a.attachmentText.slice(Math.max(0, idx - 150), idx + 850)
+              : a.attachmentText.slice(0, 600);
+        }
+        return `【公告】${a.title}\n${bodyPart}${attPart ? `\n【附件片段】${attPart}` : ""}`;
+      })
       .join("\n\n");
-    const fromAnnAI = await extractContactsByAI(clean, annCorpus, "公告原文");
-    const fromAnnRx = extractNearbyRegexContacts(clean, annCorpus, "公告原文");
+    const fromAnnAI = await extractContactsByAI(clean, annCorpus, "中标公告/附件");
+    const fromAnnRx = extractNearbyRegexContacts(clean, annCorpus, "中标公告/附件");
     results.push(...fromAnnAI, ...fromAnnRx);
   }
 
-  // 2. 全网公开检索企业电话/官网/地址
+  // 2. 全网公开检索企业电话/官网/地址（此处不限制仅政务网，允许企业官网与公开名录）
   try {
     const webItems = await fetchWebSearch(
       `${clean} 联系电话 地址,${clean} 官网 联系我们`,
+      { excludeCommercial: false, preferGov: false },
     );
 
     if (webItems.length > 0) {

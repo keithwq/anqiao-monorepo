@@ -65,6 +65,27 @@ interface AnnouncementDetail {
   officialSearchUrl: string;
 }
 
+interface AnnouncementAIBrief {
+  oneLineSummary: string;
+  projectType: string;
+  budgetOrAmount: string | null;
+  keyDates: string | null;
+  purchaserInfo: {
+    name: string | null;
+    contactPerson: string | null;
+    phone: string | null;
+  };
+  winnerInfo: {
+    name: string | null;
+    contactPerson: string | null;
+    phone: string | null;
+    address: string | null;
+  };
+  coreRequirements: string[];
+  anqiaoFit: "高" | "中" | "低";
+  actionAdvice: string;
+}
+
 const PAGE_SIZE = 30;
 const CUSTOM_KW_STORAGE_KEY = "anqiao_shangji_custom_keywords_v1";
 
@@ -179,7 +200,11 @@ export default function AnnouncementsPage() {
 
   const [previewLoading, setPreviewLoading] = useState(false);
   const [previewData, setPreviewData] = useState<AnnouncementDetail | null>(null);
-  const [previewTab, setPreviewTab] = useState<"content" | "attachment">("content");
+  const [previewTab, setPreviewTab] = useState<"ai" | "content" | "attachment">("content");
+  const [aiBriefLoading, setAiBriefLoading] = useState(false);
+  const [aiBrief, setAiBrief] = useState<AnnouncementAIBrief | null>(null);
+  const [aiBriefError, setAiBriefError] = useState<string | null>(null);
+  const [buildingWinnerDb, setBuildingWinnerDb] = useState(false);
 
   const customKwRaw = useSyncExternalStore(
     subscribeCustomKw,
@@ -312,12 +337,40 @@ export default function AnnouncementsPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [previewData, previewLoading]);
 
+  async function runAiBriefFor(id: string) {
+    setAiBriefLoading(true);
+    setAiBriefError(null);
+    setAiBrief(null);
+    try {
+      const res = await fetch(shangjiApi(`/announcements/${id}/analyze`), {
+        method: "POST",
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as {
+        brief?: AnnouncementAIBrief;
+        error?: string;
+      };
+      if (res.ok && data.brief) {
+        setAiBrief(data.brief);
+      } else {
+        setAiBriefError(data.error || "AI 提炼失败，请稍后重试");
+      }
+    } finally {
+      setAiBriefLoading(false);
+    }
+  }
+
   async function openPreview(
     id: string,
-    defaultTab: "content" | "attachment" = "content",
+    defaultTab: "ai" | "content" | "attachment" = "content",
   ) {
     setPreviewLoading(true);
     setPreviewTab(defaultTab);
+    setAiBrief(null);
+    setAiBriefError(null);
     try {
       const res = await fetch(shangjiApi(`/announcements/${id}`));
       if (res.status === 401) {
@@ -327,7 +380,9 @@ export default function AnnouncementsPage() {
       if (res.ok) {
         const data = (await res.json()) as AnnouncementDetail;
         setPreviewData(data);
-        if (
+        if (defaultTab === "ai") {
+          void runAiBriefFor(id);
+        } else if (
           defaultTab === "content" &&
           (!data.content || data.content.length < 20) &&
           data.attachmentText
@@ -337,6 +392,43 @@ export default function AnnouncementsPage() {
       }
     } finally {
       setPreviewLoading(false);
+    }
+  }
+
+  async function buildWinnerDbFromCurrentKeywords() {
+    if (activeKeywords.length === 0) return;
+    setBuildingWinnerDb(true);
+    setNotice(null);
+    try {
+      const res = await fetch(shangjiApi("/winners"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "build_by_keywords",
+          keywords: activeKeywords,
+          tagName: activeKeywords[0],
+          autoCollectContacts: true,
+        }),
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as {
+        tag?: string;
+        winnersFound?: number;
+        contactsUpdatedNow?: number;
+        error?: string;
+      };
+      if (res.ok) {
+        setNotice(
+          `✓ 已按「${activeKeywords.join(" / ")}」生成【${data.tag}】中标单位库（共汇总 ${data.winnersFound ?? 0} 家，即时采电话+AI画像 ${data.contactsUpdatedNow ?? 0} 家），点击导航栏「中标单位库」即可直接查看与导出！`,
+        );
+      } else {
+        setNotice(`建库失败：${data.error || "请重试"}`);
+      }
+    } finally {
+      setBuildingWinnerDb(false);
     }
   }
 
@@ -755,6 +847,16 @@ export default function AnnouncementsPage() {
                 )}
               </span>
             ))}
+            <button
+              type="button"
+              disabled={buildingWinnerDb}
+              onClick={() => void buildWinnerDbFromCurrentKeywords()}
+              className="ml-auto rounded-lg bg-indigo-700 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+            >
+              {buildingWinnerDb
+                ? "正在建库+采电话+AI画像..."
+                : `🎯 一键沉淀为「${activeKeywords[0]}」中标单位库（含电话与项目）`}
+            </button>
           </div>
         )}
       </section>
@@ -842,8 +944,15 @@ export default function AnnouncementsPage() {
                     )}
                   </div>
 
-                  {/* 站内阅读 + 搜官方原文 + 单条解析附件按钮 */}
+                  {/* AI 提炼 + 站内阅读 + 搜官方原文 + 单条解析附件按钮 */}
                   <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => void openPreview(a.id, "ai")}
+                      className="rounded border border-purple-300 bg-purple-50 px-2 py-0.5 text-[11px] font-semibold text-purple-800 hover:bg-purple-100"
+                    >
+                      ✨ AI 提炼要点
+                    </button>
                     <button
                       type="button"
                       onClick={() =>
@@ -1125,9 +1234,25 @@ export default function AnnouncementsPage() {
                   </button>
                 </div>
 
-                {/* 正文 / 附件文本切换 Tab */}
+                {/* AI 提炼 / 正文 / 附件文本切换 Tab */}
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-2 text-xs">
                   <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPreviewTab("ai");
+                        if (!aiBrief && !aiBriefLoading) {
+                          void runAiBriefFor(previewData.id);
+                        }
+                      }}
+                      className={`rounded-md px-3 py-1 font-semibold ${
+                        previewTab === "ai"
+                          ? "bg-indigo-700 text-white"
+                          : "bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
+                      }`}
+                    >
+                      ✨ AI 关键信息简报
+                    </button>
                     <button
                       type="button"
                       onClick={() => setPreviewTab("content")}
@@ -1173,14 +1298,107 @@ export default function AnnouncementsPage() {
                   </div>
                 </div>
 
-                {/* 正文或附件内容滚动区 */}
-                <div className="flex-1 overflow-y-auto p-5 text-sm leading-relaxed whitespace-pre-wrap text-slate-800">
-                  {previewTab === "content" ? (
+                {/* AI 简报 / 正文 / 附件内容滚动区 */}
+                <div className="flex-1 overflow-y-auto p-5 text-sm leading-relaxed text-slate-800">
+                  {previewTab === "ai" ? (
+                    aiBriefLoading ? (
+                      <p className="py-10 text-center text-sm text-slate-500">
+                        AI 大模型正在精读正文与 PDF/Word 附件并提炼关键情报，请稍候约 3~6 秒...
+                      </p>
+                    ) : aiBriefError ? (
+                      <p className="rounded bg-red-50 p-3 text-xs text-red-600">
+                        {aiBriefError}
+                      </p>
+                    ) : aiBrief ? (
+                      <div className="space-y-3">
+                        <div className="rounded-lg bg-indigo-50 p-3">
+                          <div className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="rounded bg-indigo-700 px-2 py-0.5 text-white">
+                              {aiBrief.projectType}
+                            </span>
+                            <span
+                              className={`rounded px-2 py-0.5 font-semibold ${
+                                aiBrief.anqiaoFit === "高"
+                                  ? "bg-emerald-600 text-white"
+                                  : aiBrief.anqiaoFit === "中"
+                                    ? "bg-amber-500 text-white"
+                                    : "bg-slate-400 text-white"
+                              }`}
+                            >
+                              安樵产品匹配度：{aiBrief.anqiaoFit}
+                            </span>
+                            {aiBrief.budgetOrAmount && (
+                              <span className="font-semibold text-amber-800">
+                                金额：{aiBrief.budgetOrAmount}
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-2 font-semibold text-slate-900">
+                            {aiBrief.oneLineSummary}
+                          </p>
+                          {aiBrief.keyDates && (
+                            <p className="mt-1 text-xs text-slate-600">
+                              关键时间：{aiBrief.keyDates}
+                            </p>
+                          )}
+                        </div>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                          <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                            <div className="font-semibold text-blue-800">
+                              甲方（采购单位）
+                            </div>
+                            <p className="mt-1 text-slate-800">
+                              {aiBrief.purchaserInfo.name ?? "未披露"}
+                            </p>
+                            <p className="mt-0.5 text-slate-500">
+                              联系人：{aiBrief.purchaserInfo.contactPerson ?? "—"} ·
+                              电话：{aiBrief.purchaserInfo.phone ?? "—"}
+                            </p>
+                          </div>
+                          <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                            <div className="font-semibold text-emerald-800">
+                              乙方（中标供应商）
+                            </div>
+                            <p className="mt-1 text-slate-800">
+                              {aiBrief.winnerInfo.name ?? "未披露"}
+                            </p>
+                            <p className="mt-0.5 text-slate-500">
+                              联系人：{aiBrief.winnerInfo.contactPerson ?? "—"} ·
+                              电话：{aiBrief.winnerInfo.phone ?? "—"}
+                            </p>
+                            {aiBrief.winnerInfo.address && (
+                              <p className="mt-0.5 text-slate-500">
+                                地址：{aiBrief.winnerInfo.address}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        {aiBrief.coreRequirements.length > 0 && (
+                          <div className="rounded-lg border border-slate-200 p-3 text-xs">
+                            <div className="font-semibold text-slate-800">
+                              核心采购内容与关键参数要点
+                            </div>
+                            <ul className="mt-1.5 list-disc space-y-1 pl-4 text-slate-700">
+                              {aiBrief.coreRequirements.map((req, idx) => (
+                                <li key={idx}>{req}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900">
+                          <span className="font-semibold">💡 商机跟进建议：</span>
+                          {aiBrief.actionAdvice}
+                        </div>
+                      </div>
+                    ) : null
+                  ) : previewTab === "content" ? (
                     previewData.content && previewData.content.trim() ? (
-                      <HighlightText
-                        text={previewData.content}
-                        keywords={activeKeywords}
-                      />
+                      <div className="whitespace-pre-wrap">
+                        <HighlightText
+                          text={previewData.content}
+                          keywords={activeKeywords}
+                        />
+                      </div>
                     ) : (
                       <p className="text-slate-400">
                         该公告暂无入库正文，可切换查看「附件解析全文」或点击「搜政府官网原文」。
@@ -1188,10 +1406,12 @@ export default function AnnouncementsPage() {
                     )
                   ) : previewData.attachmentText &&
                     previewData.attachmentText.trim() ? (
-                    <HighlightText
-                      text={previewData.attachmentText}
-                      keywords={activeKeywords}
-                    />
+                    <div className="whitespace-pre-wrap">
+                      <HighlightText
+                        text={previewData.attachmentText}
+                        keywords={activeKeywords}
+                      />
+                    </div>
                   ) : (
                     <p className="text-slate-400">
                       {previewData.sourceKind === "commercial"
