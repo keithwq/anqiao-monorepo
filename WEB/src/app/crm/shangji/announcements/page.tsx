@@ -205,6 +205,7 @@ export default function AnnouncementsPage() {
   const [aiBrief, setAiBrief] = useState<AnnouncementAIBrief | null>(null);
   const [aiBriefError, setAiBriefError] = useState<string | null>(null);
   const [buildingWinnerDb, setBuildingWinnerDb] = useState(false);
+  const [liveCrawling, setLiveCrawling] = useState(false);
 
   const customKwRaw = useSyncExternalStore(
     subscribeCustomKw,
@@ -392,6 +393,28 @@ export default function AnnouncementsPage() {
       }
     } finally {
       setPreviewLoading(false);
+    }
+  }
+
+  async function liveCrawlByKeywords() {
+    if (activeKeywords.length === 0) return;
+    setLiveCrawling(true);
+    setNotice(null);
+    try {
+      const res = await fetch(shangjiApi("/announcements/live-search"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keywords: activeKeywords }),
+      });
+      if (res.status === 401) {
+        router.push(`${SHANGJI_BASE_PATH}/login`);
+        return;
+      }
+      const data = (await res.json()) as { message?: string; error?: string };
+      setNotice(data.message || data.error || "已完成官方源实时穿透抓取");
+      setReloadTick((t) => t + 1);
+    } finally {
+      setLiveCrawling(false);
     }
   }
 
@@ -847,16 +870,29 @@ export default function AnnouncementsPage() {
                 )}
               </span>
             ))}
-            <button
-              type="button"
-              disabled={buildingWinnerDb}
-              onClick={() => void buildWinnerDbFromCurrentKeywords()}
-              className="ml-auto rounded-lg bg-indigo-700 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
-            >
-              {buildingWinnerDb
-                ? "正在建库+采电话+AI画像..."
-                : `🎯 一键沉淀为「${activeKeywords[0]}」中标单位库（含电话与项目）`}
-            </button>
+            <div className="ml-auto flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                disabled={liveCrawling}
+                onClick={() => void liveCrawlByKeywords()}
+                title="直接用当前关键词实时查询浙江/上海/安徽/广西/重庆/苏州官方采购网并下载解析 PDF/Word/Excel/ZIP 附件入库"
+                className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-900 hover:bg-teal-100 disabled:opacity-50"
+              >
+                {liveCrawling
+                  ? "正在穿透官方源抓取附件..."
+                  : "🌐 按当前词实时抓最新官方公告与附件"}
+              </button>
+              <button
+                type="button"
+                disabled={buildingWinnerDb}
+                onClick={() => void buildWinnerDbFromCurrentKeywords()}
+                className="rounded-lg bg-indigo-700 px-3 py-1 text-xs font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
+              >
+                {buildingWinnerDb
+                  ? "正在建库+采电话+AI画像..."
+                  : `🎯 一键沉淀为「${activeKeywords[0]}」中标单位库（含电话与项目）`}
+              </button>
+            </div>
           </div>
         )}
       </section>

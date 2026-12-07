@@ -13,9 +13,10 @@ import {
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
 
-const MAX_BYTES = 8 * 1024 * 1024; // 8 MB 单附件上限
-const MAX_PARSE_FILES = 3;
-const MAX_TOTAL_CHARS = 60000;
+const MAX_BYTES = 12 * 1024 * 1024; // 12 MB 单附件上限
+const MAX_PARSE_FILES = 4;
+const MAX_PER_FILE_CHARS = 40000;
+const MAX_TOTAL_CHARS = 100000;
 
 export interface AttachmentMeta {
   name: string;
@@ -158,21 +159,76 @@ function parseXlsxBuffer(buf: Buffer): string {
   for (const entry of zip.getEntries()) {
     if (/^xl\/worksheets\/sheet\d+\.xml$/i.test(entry.entryName)) {
       const sheetText = cleanXmlText(entry.getData().toString("utf8"));
-      if (sheetText) parts.push(sheetText.slice(0, 12000));
+      if (sheetText) parts.push(sheetText.slice(0, 15000));
     }
   }
   return parts.join("\n").trim();
 }
 
+/**
+ * 旧版二进制 Word (.doc / OLE2) 中文与 ASCII 文本兜底抽取
+ * 中文政府招标文件大量使用 .doc，其正文以 UTF-16LE 存储在 WordDocument 流中。
+ */
+function parseLegacyDocBuffer(buf: Buffer): string {
+  const utf16 = buf.toString("utf16le");
+  const segments = utf16.match(
+    /[\u4e00-\u9fff][\u4e00-\u9fff0-9A-Za-z，。、；：（）()【】《》“”"'\-—./%\s]{4,}/g,
+  );
+  if (!segments || segments.length === 0) return "";
+  const cleaned = segments
+    .map((s) => s.replace(/\s+/g, " ").trim())
+    .filter((s) => s.length >= 6 && /[\u4e00-\u9fff]{2,}/.test(s));
+  return Array.from(new Set(cleaned)).join("\n").slice(0, MAX_PER_FILE_CHARS);
+}
+
+/**
+ * 解压 .zip 附件包并解析内部 PDF / DOCX / DOC / XLSX / TXT 文档
+ */
+async function parseZipBuffer(buf: Buffer): Promise<string> {
+  const zip = new AdmZip(buf);
+  const blocks: string[] = [];
+  let count = 0;
+
+  for (const entry of zip.getEntries()) {
+    if (entry.isDirectory || count >= 3) continue;
+    const lower = entry.entryName.toLowerCase();
+    if (lower.startsWith("__macosx/")) continue;
+    const data = entry.getData();
+    if (!data || data.length === 0 || data.length > MAX_BYTES) continue;
+
+    try {
+      let text = "";
+      if (lower.endsWith(".pdf")) {
+        text = await parsePdfBuffer(data);
+      } else if (lower.endsWith(".docx")) {
+        text = parseDocxBuffer(data);
+      } else if (lower.endsWith(".xlsx")) {
+        text = parseXlsxBuffer(data);
+      } else if (lower.endsWith(".doc")) {
+        text = parseLegacyDocBuffer(data);
+      } else if (lower.endsWith(".txt") || lower.endsWith(".csv")) {
+        text = data.toString("utf8").replace(/\s+/g, " ").trim();
+      }
+      if (text && text.length >= 15) {
+        blocks.push(`【压缩包内文件：${entry.name}】\n${text.slice(0, 20000)}`);
+        count++;
+      }
+    } catch {
+      // 跳过压缩包内损坏子文件
+    }
+  }
+  return blocks.join("\n\n").trim();
+}
+
 async function downloadAndParseOne(att: AttachmentMeta): Promise<string> {
-  const parseable = new Set(["pdf", "docx", "xlsx", "txt", "csv"]);
+  const parseable = new Set(["pdf", "docx", "doc", "xlsx", "txt", "csv", "zip"]);
   if (att.ext && !parseable.has(att.ext) && att.ext !== "file") {
     return "";
   }
 
   const res = await axios.get<ArrayBuffer>(att.url, {
     responseType: "arraybuffer",
-    timeout: 15000,
+    timeout: 18000,
     maxContentLength: MAX_BYTES,
     maxBodyLength: MAX_BYTES,
     headers: { "User-Agent": UA },
@@ -187,6 +243,12 @@ async function downloadAndParseOne(att: AttachmentMeta): Promise<string> {
     contentType.includes("application/pdf") ||
     buf.subarray(0, 5).toString("ascii") === "%PDF-";
   const isZip = buf.length >= 4 && buf[0] === 0x50 && buf[1] === 0x4b;
+  const isOle2 =
+    buf.length >= 4 &&
+    buf[0] === 0xd0 &&
+    buf[1] === 0xcf &&
+    buf[2] === 0x11 &&
+    buf[3] === 0xe0;
 
   if (isPdf) {
     return parsePdfBuffer(buf);
@@ -196,6 +258,12 @@ async function downloadAndParseOne(att: AttachmentMeta): Promise<string> {
   }
   if (att.ext === "xlsx" || (isZip && att.name.toLowerCase().endsWith(".xlsx"))) {
     return parseXlsxBuffer(buf);
+  }
+  if (att.ext === "zip" || (isZip && (contentType.includes("zip") || att.name.toLowerCase().endsWith(".zip")))) {
+    return parseZipBuffer(buf);
+  }
+  if (att.ext === "doc" || isOle2) {
+    return parseLegacyDocBuffer(buf);
   }
   if (
     att.ext === "txt" ||
@@ -226,7 +294,7 @@ export async function extractAttachmentsContent(
       const txt = await downloadAndParseOne(att);
       if (txt && txt.length >= 10) {
         att.extracted = true;
-        textBlocks.push(`【附件：${att.name}】\n${txt.slice(0, 22000)}`);
+        textBlocks.push(`【附件：${att.name}】\n${txt.slice(0, MAX_PER_FILE_CHARS)}`);
         parsedCount++;
       }
     } catch (e) {
