@@ -3,7 +3,6 @@ import { Prisma } from "@prisma/client";
 import { db } from "./db";
 import { normalizeUnitName } from "./normalize";
 import {
-  extractAnnouncement,
   summarizeWinnerProfile,
   type WinnerAIProfile,
 } from "./ai";
@@ -161,65 +160,12 @@ export async function buildWinnerDbByKeywords(
     take: 500,
   });
 
-  // 2) 对命中关键词、标题含中标/成交/合同但 winner 仍为空的公告，快速抢救抽取最多 3 条（避免阻塞响应）
-  const missingWinner = await db.announcement.findMany({
-    where: {
-      AND: [
-        { OR: kwOr },
-        { OR: [{ winner: null }, { winner: "" }] },
-        {
-          OR: [
-            { title: { contains: "中标" } },
-            { title: { contains: "成交" } },
-            { title: { contains: "合同" } },
-            { title: { contains: "入围" } },
-          ],
-        },
-      ],
-    },
-    orderBy: [{ publishDate: "desc" }, { createdAt: "desc" }],
-    select: { id: true, title: true, content: true, attachmentText: true, region: true },
-    take: 3,
-  });
-
-  let rescuedWinners = 0;
-  const rescuedRows: Array<{ winner: string; region: string | null }> = [];
-  const aiLimit = pLimit(3);
-  await Promise.all(
-    missingWinner.map((row) =>
-      aiLimit(async () => {
-        const corpus = `${row.title}\n${row.content ?? ""}\n${(row.attachmentText ?? "").slice(0, 3000)}`;
-        if (corpus.trim().length < 25) return;
-        try {
-          const ex = await extractAnnouncement(corpus);
-          if (ex.winner) {
-            const cleanWinner = normalizeUnitName(ex.winner).slice(0, 185);
-            if (cleanWinner.length >= 2) {
-              await db.announcement.update({
-                where: { id: row.id },
-                data: {
-                  winner: cleanWinner,
-                  ...(ex.purchaser
-                    ? { purchaser: normalizeUnitName(ex.purchaser).slice(0, 185) }
-                    : {}),
-                  ...(ex.amount ? { amount: String(ex.amount).slice(0, 120) } : {}),
-                },
-              });
-              rescuedRows.push({ winner: cleanWinner, region: row.region });
-              rescuedWinners++;
-            }
-          }
-        } catch {
-          // 跳过单条抽取异常
-        }
-      }),
-    ),
-  );
-
-  const allWinRows = [
-    ...withWinner.map((r) => ({ winner: r.winner ?? "", region: r.region })),
-    ...rescuedRows,
-  ];
+  // 2) 仅同步汇总已有中标方（毫秒级响应，永不阻塞/超时）；缺中标方的历史公告放到后台 AI 补抽
+  const allWinRows = withWinner.map((r) => ({
+    winner: r.winner ?? "",
+    region: r.region,
+  }));
+  const rescuedWinners = 0;
 
   // 3) 聚合中标单位并写入 crm_tracked_winners
   const agg = new Map<
@@ -304,29 +250,13 @@ export async function buildWinnerDbByKeywords(
     }
   }
 
-  // 4) 自动深采联系方式与 AI 画像：立即返回建库结果不卡顿，后台并发补齐电话与 AI 画像
-  let contactsUpdatedNow = 0;
+  // 4) 立即响应前端（毫秒级不卡顿），所有缺电话/缺 AI 画像的中标单位在后台并发自动补齐
+  const contactsUpdatedNow = 0;
   let backgroundContactsQueued = 0;
   if (autoCollectContacts && needContactsIds.length > 0) {
-    const syncIds = needContactsIds.slice(0, 2);
-    const asyncIds = needContactsIds.slice(2, 50);
-    await Promise.all(
-      syncIds.map(async (wid) => {
-        try {
-          const [res] = await Promise.all([
-            refreshWinnerContacts(wid),
-            generateWinnerAIProfile(wid).catch(() => null),
-          ]);
-          if (res.contacts.length > 0) contactsUpdatedNow++;
-        } catch {
-          // ignore
-        }
-      }),
-    );
-    if (asyncIds.length > 0) {
-      backgroundContactsQueued = asyncIds.length;
-      void collectContactsBatchByIds(asyncIds);
-    }
+    const asyncIds = needContactsIds.slice(0, 50);
+    backgroundContactsQueued = asyncIds.length;
+    void collectContactsBatchByIds(asyncIds);
   }
 
   return {

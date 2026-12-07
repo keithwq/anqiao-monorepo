@@ -64,12 +64,17 @@ async function searchSogouOnce(
   }
 
   const html = String(res.data);
-  if (html.includes("antispider") || html.includes("验证码")) {
+  const $ = cheerio.load(html);
+  const pageTitle = $("title").text();
+  if (
+    pageTitle.includes("验证") ||
+    pageTitle.includes("访问受限") ||
+    pageTitle.includes("antispider")
+  ) {
     return [];
   }
-
-  const $ = cheerio.load(html);
   const items: WebSearchItem[] = [];
+  const seen = new Set<string>();
 
   $(".vrwrap, .rb").each((_, el) => {
     const box = $(el);
@@ -77,8 +82,16 @@ async function searchSogouOnce(
     if (!a.length) return;
     const title = a.text().replace(/\s+/g, " ").trim();
     const realUrl = (a.attr("href") || "").trim();
-    if (!title || !realUrl.startsWith("http") || isNoiseHost(realUrl)) return;
+    if (
+      !title ||
+      !realUrl.startsWith("http") ||
+      seen.has(realUrl) ||
+      isNoiseHost(realUrl)
+    ) {
+      return;
+    }
     if (excludeCommercial && isCommercialAggregatorUrl(realUrl)) return;
+    seen.add(realUrl);
 
     const clone = box.clone();
     clone.find("style, script, h3").remove();

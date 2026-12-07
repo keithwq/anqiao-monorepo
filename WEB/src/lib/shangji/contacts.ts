@@ -20,6 +20,8 @@ function getAI(): OpenAI | null {
     aiClient = new OpenAI({
       baseURL: process.env.AI_BASE_URL,
       apiKey: process.env.AI_API_KEY,
+      timeout: 25000,
+      maxRetries: 1,
     });
   }
   return aiClient;
