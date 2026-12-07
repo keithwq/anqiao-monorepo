@@ -19,6 +19,8 @@ const NOISE_HOSTS = [
   "so.com",
   "360.cn",
   "360kan.com",
+  "sogou.com",
+  "baidu.com",
   "baike.baidu.com",
   "zhihu.com",
   "bilibili.com",
@@ -38,11 +40,60 @@ function isNoiseHost(rawUrl: string): boolean {
   }
 }
 
+let sogouCookie = "";
+
+async function searchSogouOnce(
+  query: string,
+  excludeCommercial: boolean,
+): Promise<WebSearchItem[]> {
+  await throttleHost("www.sogou.com", 1600, 600);
+  const url = `https://www.sogou.com/web?query=${encodeURIComponent(query)}`;
+  const res = await axios.get<string>(url, {
+    timeout: 15000,
+    headers: {
+      "User-Agent": UA,
+      Accept: "text/html,application/xhtml+xml",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      ...(sogouCookie ? { Cookie: sogouCookie } : {}),
+    },
+  });
+
+  const setCookies = res.headers["set-cookie"];
+  if (Array.isArray(setCookies) && setCookies.length > 0) {
+    sogouCookie = setCookies.map((c) => c.split(";")[0]).join("; ");
+  }
+
+  const html = String(res.data);
+  if (html.includes("antispider") || html.includes("验证码")) {
+    return [];
+  }
+
+  const $ = cheerio.load(html);
+  const items: WebSearchItem[] = [];
+
+  $(".vrwrap, .rb").each((_, el) => {
+    const box = $(el);
+    const a = box.find("h3 a").first();
+    if (!a.length) return;
+    const title = a.text().replace(/\s+/g, " ").trim();
+    const realUrl = (a.attr("href") || "").trim();
+    if (!title || !realUrl.startsWith("http") || isNoiseHost(realUrl)) return;
+    if (excludeCommercial && isCommercialAggregatorUrl(realUrl)) return;
+
+    const clone = box.clone();
+    clone.find("style, script, h3").remove();
+    const snippet = clone.text().replace(/\s+/g, " ").trim().slice(0, 600);
+    items.push({ title, url: realUrl, snippet });
+  });
+
+  return items;
+}
+
 async function search360Once(
   query: string,
   excludeCommercial: boolean,
 ): Promise<WebSearchItem[]> {
-  await throttleHost("www.so.com", 550, 400);
+  await throttleHost("www.so.com", 1200, 500);
   const url = `https://www.so.com/s?q=${encodeURIComponent(query)}`;
   const res = await axios.get<string>(url, {
     timeout: 15000,
@@ -53,7 +104,10 @@ async function search360Once(
     },
   });
 
-  const $ = cheerio.load(String(res.data));
+  const html = String(res.data);
+  if (html.includes("访问异常页面")) return [];
+
+  const $ = cheerio.load(html);
   const items: WebSearchItem[] = [];
 
   $("li.res-list").each((_, el) => {
@@ -61,16 +115,13 @@ async function search360Once(
     const a = li.find("h3 a").first();
     if (!a.length) return;
     const title = a.text().replace(/\s+/g, " ").trim();
-    // 360 搜索将真实目标 URL 放在 data-mdurl 属性中
     const realUrl = (a.attr("data-mdurl") || a.attr("href") || "").trim();
     if (!title || !realUrl.startsWith("http") || isNoiseHost(realUrl)) return;
     if (excludeCommercial && isCommercialAggregatorUrl(realUrl)) return;
 
-    // 清理样式标签再取摘要文本
     const clone = li.clone();
     clone.find("style, script, h3").remove();
     const snippet = clone.text().replace(/\s+/g, " ").trim().slice(0, 600);
-
     items.push({ title, url: realUrl, snippet });
   });
 
@@ -78,8 +129,9 @@ async function search360Once(
 }
 
 /**
- * 全网招投标搜索（基于 360 搜索，提取 data-mdurl 真实目标域名与摘要）
- * 默认过滤千里马/采招网等商业付费与高频人机校验站，并优先检索和排序 *.gov.cn 官方源。
+ * 全网招投标双引擎搜索（搜狗直出真实目标域名 + 360 搜索自动兜底）：
+ * - 默认过滤千里马/采招网等商业风控站，并优先排序 *.gov.cn 官方源；
+ * - 单引擎偶发限流时自动切换另一引擎，避免返回空结果。
  */
 export async function fetchWebSearch(
   searchText: string,
@@ -95,18 +147,17 @@ export async function fetchWebSearch(
   const queries = terms.length > 0 ? terms : ["智慧养老 招标公告"];
 
   const merged = new Map<string, WebSearchItem>();
-  for (const q of queries) {
+  for (const rawQ of queries) {
+    const q = preferGov && !rawQ.includes("政府") && !rawQ.includes("site:")
+      ? `${rawQ} 政府采购`
+      : rawQ;
     try {
-      // 1) 优先定向检索政府采购/政务官网（零验证码、正文完整、带原附件）
-      if (preferGov && !q.includes("site:")) {
-        const govList = await search360Once(`${q} site:gov.cn`, excludeCommercial);
-        for (const item of govList) {
-          if (!merged.has(item.url)) merged.set(item.url, item);
-        }
+      // 先查搜狗（直出真实 .gov.cn 链接），若为空自动兜底 360 搜索
+      let list = await searchSogouOnce(q, excludeCommercial);
+      if (list.length === 0) {
+        list = await search360Once(rawQ, excludeCommercial);
       }
-      // 2) 补充非商业聚合站的公开招投标页面
-      const generalList = await search360Once(q, excludeCommercial);
-      for (const item of generalList) {
+      for (const item of list) {
         if (!merged.has(item.url)) merged.set(item.url, item);
       }
     } catch (e) {
@@ -114,7 +165,6 @@ export async function fetchWebSearch(
     }
   }
 
-  // 政府官方源优先排序
   return Array.from(merged.values()).sort((a, b) => {
     const ag = isGovOfficialUrl(a.url) ? 0 : 1;
     const bg = isGovOfficialUrl(b.url) ? 0 : 1;

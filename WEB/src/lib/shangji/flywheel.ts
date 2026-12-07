@@ -896,50 +896,45 @@ export async function runSourceDiscoveryFlywheel(options?: {
     DiscoveredSite & { discoveredBySet: Set<string> }
   >();
 
-  // 并发反查每家中标单位在全国政府采购网/公共资源交易中心的其他中标记录，专门收割源头网站域名
-  const limit = pLimit(3);
-  await Promise.all(
-    seedList.map((unit) =>
-      limit(async () => {
-        const norm = normalizeUnitName(unit);
-        const queryName = norm.length >= 2 ? norm : unit;
-        try {
-          const items = await fetchBingSearch(
-            `${queryName} 中标公告 site:gov.cn,${queryName} 成交公告 site:gov.cn`,
-            { excludeCommercial: true, preferGov: false },
-          );
-          for (const item of items) {
-            const parts = safeUrlParts(item.url);
-            if (
-              !parts ||
-              IGNORED_SITE_HOSTS.has(parts.host) ||
-              isCommercialAggregatorUrl(item.url)
-            ) {
-              continue;
-            }
-            const prev = siteAgg.get(parts.host);
-            if (prev) {
-              prev.count++;
-              prev.discoveredBySet.add(unit);
-            } else {
-              siteAgg.set(parts.host, {
-                host: parts.host,
-                origin: parts.origin,
-                count: 1,
-                sourceKind: isGovOfficialUrl(item.url) ? "gov" : "other",
-                alreadyConfigured: configuredHosts.has(parts.host),
-                sampleTitle: item.title,
-                sampleUrl: item.url,
-                discoveredBySet: new Set([unit]),
-              });
-            }
-          }
-        } catch {
-          // ignore individual unit search failure
+  // 串行礼貌反查每家中标单位在全国政府采购网/公共资源交易中心的中标记录（避免搜索引擎高频限流）
+  for (const unit of seedList) {
+    const norm = normalizeUnitName(unit);
+    const queryName = norm.length >= 2 ? norm : unit;
+    try {
+      const items = await fetchBingSearch(`${queryName} 中标公示 政府`, {
+        excludeCommercial: true,
+        preferGov: false,
+      });
+      for (const item of items) {
+        const parts = safeUrlParts(item.url);
+        if (
+          !parts ||
+          IGNORED_SITE_HOSTS.has(parts.host) ||
+          isCommercialAggregatorUrl(item.url)
+        ) {
+          continue;
         }
-      }),
-    ),
-  );
+        const prev = siteAgg.get(parts.host);
+        if (prev) {
+          prev.count++;
+          prev.discoveredBySet.add(unit);
+        } else {
+          siteAgg.set(parts.host, {
+            host: parts.host,
+            origin: parts.origin,
+            count: 1,
+            sourceKind: isGovOfficialUrl(item.url) ? "gov" : "other",
+            alreadyConfigured: configuredHosts.has(parts.host),
+            sampleTitle: item.title,
+            sampleUrl: item.url,
+            discoveredBySet: new Set([unit]),
+          });
+        }
+      }
+    } catch {
+      // ignore individual unit search failure
+    }
+  }
 
   const discoveredSites: DiscoveredSite[] = Array.from(siteAgg.values())
     .map(({ discoveredBySet, ...rest }) => ({

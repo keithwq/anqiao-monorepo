@@ -161,7 +161,7 @@ export async function buildWinnerDbByKeywords(
     take: 500,
   });
 
-  // 2) 对命中关键词、标题含中标/成交/合同但 winner 仍为空的公告，最多抢救抽取 8 条
+  // 2) 对命中关键词、标题含中标/成交/合同但 winner 仍为空的公告，快速抢救抽取最多 3 条（避免阻塞响应）
   const missingWinner = await db.announcement.findMany({
     where: {
       AND: [
@@ -179,7 +179,7 @@ export async function buildWinnerDbByKeywords(
     },
     orderBy: [{ publishDate: "desc" }, { createdAt: "desc" }],
     select: { id: true, title: true, content: true, attachmentText: true, region: true },
-    take: 8,
+    take: 3,
   });
 
   let rescuedWinners = 0;
@@ -304,25 +304,24 @@ export async function buildWinnerDbByKeywords(
     }
   }
 
-  // 4) 自动深采联系方式：前 5 家立即同步采集并返回，剩余后台继续补齐
+  // 4) 自动深采联系方式与 AI 画像：立即返回建库结果不卡顿，后台并发补齐电话与 AI 画像
   let contactsUpdatedNow = 0;
   let backgroundContactsQueued = 0;
   if (autoCollectContacts && needContactsIds.length > 0) {
-    const syncIds = needContactsIds.slice(0, 5);
-    const asyncIds = needContactsIds.slice(5, 45);
-    const contactLimit = pLimit(2);
+    const syncIds = needContactsIds.slice(0, 2);
+    const asyncIds = needContactsIds.slice(2, 50);
     await Promise.all(
-      syncIds.map((wid) =>
-        contactLimit(async () => {
-          try {
-            const res = await refreshWinnerContacts(wid);
-            if (res.contacts.length > 0) contactsUpdatedNow++;
-            await generateWinnerAIProfile(wid).catch(() => {});
-          } catch {
-            // ignore
-          }
-        }),
-      ),
+      syncIds.map(async (wid) => {
+        try {
+          const [res] = await Promise.all([
+            refreshWinnerContacts(wid),
+            generateWinnerAIProfile(wid).catch(() => null),
+          ]);
+          if (res.contacts.length > 0) contactsUpdatedNow++;
+        } catch {
+          // ignore
+        }
+      }),
     );
     if (asyncIds.length > 0) {
       backgroundContactsQueued = asyncIds.length;
@@ -371,7 +370,7 @@ export async function generateWinnerAIProfile(
 }
 
 /**
- * 后台批量为缺电话的中标单位补采联系方式
+ * 后台批量为缺电话的中标单位补采联系方式与 AI 画像
  */
 export async function collectContactsBatchByIds(
   ids: string[],
@@ -384,6 +383,7 @@ export async function collectContactsBatchByIds(
       limit(async () => {
         try {
           const r = await refreshWinnerContacts(id);
+          await generateWinnerAIProfile(id).catch(() => {});
           processed++;
           if (r.added > 0) enriched++;
         } catch {

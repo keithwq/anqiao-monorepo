@@ -203,14 +203,14 @@ export async function collectWinnerContacts(
   if (related.length > 0) {
     const annCorpus = related
       .map((a) => {
-        const bodyPart = (a.content ?? "").slice(0, 1000);
+        const bodyPart = (a.content ?? "").slice(0, 2800);
         let attPart = "";
         if (a.attachmentText) {
           const idx = a.attachmentText.indexOf(norm.slice(0, 6));
           attPart =
             idx >= 0
-              ? a.attachmentText.slice(Math.max(0, idx - 150), idx + 850)
-              : a.attachmentText.slice(0, 600);
+              ? a.attachmentText.slice(Math.max(0, idx - 200), idx + 1200)
+              : a.attachmentText.slice(0, 800);
         }
         return `【公告】${a.title}\n${bodyPart}${attPart ? `\n【附件片段】${attPart}` : ""}`;
       })
