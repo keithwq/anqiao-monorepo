@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --aq-primary: #0b7a75;
+  --aq-primary-dark: #065a56;
+  --aq-primary-soft: #e9f5f4;
+  --aq-accent: #c8956c;
+  --aq-accent-soft: #fdf6f0;
+  --aq-bg: #f5f7f6;
+  --aq-surface: #ffffff;
+  --aq-border: #e3e8e6;
+  --aq-text: #182523;
+  --aq-muted: #5a6d68;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--aq-bg);
+  color: var(--aq-text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 原生 <dialog> 右侧抽屉平滑进场 */
+dialog.aq-drawer {
+  margin: 0 0 0 auto;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(760px, 95vw);
+  max-width: 95vw;
+  border: none;
+  padding: 0;
+  background: var(--aq-surface);
+  color: var(--aq-text);
+  box-shadow: -12px 0 40px rgba(15, 29, 26, 0.16);
+}
+
+dialog.aq-drawer::backdrop {
+  background: rgba(15, 29, 26, 0.42);
+  backdrop-filter: blur(2px);
+}

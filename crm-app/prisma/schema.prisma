@@ -1,0 +1,279 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── 1. 账号与权限（Phase 1 基础登录；Phase 2/3 平滑启用角色与私海归属） ───
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  displayName  String
+  passwordHash String
+  role         String        @default("SALES") // ADMIN | MANAGER | SALES
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  customers     Customer[]
+  followups     FollowupLog[]
+  opportunities Opportunity[]
+
+  @@map("aq_users")
+}
+
+// ─── 2. 统一客户模型（终端采购方/甲方 & 中标集成商/潜在渠道乙方） ───
+model Customer {
+  id               String    @id @default(cuid())
+  name             String
+  normalizedName   String    @unique
+  role             String    @default("INTEGRATOR") // BUYER | INTEGRATOR | BOTH
+  stage            String    @default("POTENTIAL")  // DISCOVERED | POTENTIAL | EXISTING | IGNORED
+  source           String    @default("MANUAL")     // MANUAL | TENDER_AUTO | LEGACY_MIGRATION
+  region           String?
+  regions          Json      @default("[]")
+  tags             Json      @default("[]")
+  notes            String?   @db.Text
+
+  // 三段式反查与定期巡检状态
+  watchEnabled     Boolean   @default(true)
+  scanIntervalDays Int       @default(3)
+  scanStatus       String    @default("IDLE") // IDLE | QUEUED | SCANNING | DONE | FAILED
+  lastScannedAt    DateTime?
+  lastScanMessage  String?   @db.Text
+  hasUnreadAlert   Boolean   @default(false)
+
+  // AI 客户画像简报（潜在客户→合作切入点；现有客户→二次挖掘潜力）
+  aiBrief          Json?
+  aiBriefUpdatedAt DateTime?
+
+  // Phase 2/3 私海归属预留（Phase 1 默认为 null 即全团队共享）
+  ownerId          String?
+  owner            User?     @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  aliases          CustomerAlias[]
+  tenderLinks      CustomerTenderLink[]
+  contacts         Contact[]
+  followups        FollowupLog[]
+  opportunities    Opportunity[]
+
+  @@index([role, stage])
+  @@index([watchEnabled, lastScannedAt])
+  @@index([hasUnreadAlert])
+  @@map("aq_customers")
+}
+
+model CustomerAlias {
+  id             String   @id @default(cuid())
+  customerId     String
+  rawName        String
+  normalizedName String   @unique
+  createdAt      DateTime @default(now())
+
+  customer       Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([customerId])
+  @@map("aq_customer_aliases")
+}
+
+// ─── 3. 标讯公告与 AI 标讯简报卡 ───
+model TenderNotice {
+  id              String    @id @default(cuid())
+  urlHash         String    @unique
+  url             String    @db.Text
+  title           String    @db.VarChar(500)
+  noticeType      String    @default("OTHER") // BIDDING | AWARD | CONTRACT | INTENT | OTHER
+  sourceId        String?
+  sourceName      String?
+  region          String?
+  publishDate     DateTime?
+
+  // 清洗正文与附件内容（点击抽屉展开阅读）
+  content         String?   @db.MediumText
+  attachments     Json      @default("[]")
+  attachmentText  String?   @db.MediumText
+  attachStatus    String    @default("NONE") // NONE | PENDING | DONE | FAILED
+
+  // 结构化关键信息
+  purchaser       String?   @db.VarChar(255)
+  winner          String?   @db.VarChar(255)
+  amount          String?   @db.VarChar(120)
+  amountWan       Float?
+
+  // 关键词匹配与噪音过滤
+  matchedKeywords Json      @default("[]")
+  matchScore      Int       @default(0)
+  matchStars      Int       @default(1) // 1..5
+  isNoise         Boolean   @default(false)
+  hasContact      Boolean   @default(false)
+
+  // AI 标讯简报卡（一句话结论、匹配产品、甲乙方切入建议、优先级）
+  aiBrief         Json?
+  aiBriefStatus   String    @default("PENDING") // PENDING | DONE | FAILED
+
+  // Phase 1 极简销售标记
+  salesStatus     String    @default("NEW") // NEW | STARRED | FOLLOWING | IGNORED
+  salesNotes      String?   @db.Text
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  customerLinks   CustomerTenderLink[]
+  contacts        Contact[]
+  followups       FollowupLog[]
+  opportunities   Opportunity[]
+
+  @@index([publishDate])
+  @@index([isNoise, matchStars, publishDate])
+  @@index([noticeType, publishDate])
+  @@index([aiBriefStatus])
+  @@index([salesStatus])
+  @@map("aq_tender_notices")
+}
+
+model CustomerTenderLink {
+  id           String       @id @default(cuid())
+  customerId   String
+  tenderId     String
+  relationRole String       // PURCHASER | WINNER | AGENT | MENTIONED
+  createdAt    DateTime     @default(now())
+
+  customer     Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tender       TenderNotice @relation(fields: [tenderId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, tenderId, relationRole])
+  @@index([tenderId])
+  @@map("aq_customer_tender_links")
+}
+
+// ─── 4. 每日商机早报快照 ───
+model DailyBriefing {
+  id             String   @id @default(cuid())
+  briefDate      String   @unique // YYYY-MM-DD
+  headline       String   @db.VarChar(300)
+  summaryText    String   @db.Text
+  stats          Json     @default("{}")
+  topTenderIds   Json     @default("[]")
+  customerAlerts Json     @default("[]")
+  generatedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("aq_daily_briefings")
+}
+
+// ─── 5. 联系人、跟进记录、商机漏斗（Phase 1 轻量使用，Phase 2/3 平滑扩展） ───
+model Contact {
+  id         String        @id @default(cuid())
+  customerId String?
+  tenderId   String?
+  type       String        // MOBILE | PHONE | EMAIL | WEBSITE | ADDRESS | PERSON
+  value      String        @db.VarChar(255)
+  name       String?       @db.VarChar(120)
+  roleLabel  String?       @db.VarChar(120)
+  source     String        @default("AUTO") // AUTO | MANUAL
+  createdAt  DateTime      @default(now())
+
+  customer   Customer?     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tender     TenderNotice? @relation(fields: [tenderId], references: [id], onDelete: SetNull)
+
+  @@index([customerId])
+  @@index([tenderId])
+  @@map("aq_contacts")
+}
+
+model FollowupLog {
+  id             String        @id @default(cuid())
+  customerId     String?
+  tenderId       String?
+  authorId       String?
+  channel        String        @default("NOTE") // NOTE | CALL | VISIT | WECHAT
+  content        String        @db.Text
+  nextFollowupAt DateTime?
+  createdAt      DateTime      @default(now())
+
+  customer       Customer?     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tender         TenderNotice? @relation(fields: [tenderId], references: [id], onDelete: Cascade)
+  author         User?         @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([customerId, createdAt])
+  @@index([tenderId, createdAt])
+  @@map("aq_followup_logs")
+}
+
+model Opportunity {
+  id                 String        @id @default(cuid())
+  customerId         String
+  tenderId           String?
+  ownerId            String?
+  title              String        @db.VarChar(300)
+  stage              String        @default("LEAD") // LEAD | QUALIFIED | PROPOSAL | QUOTE | WON | LOST
+  estimatedAmountWan Float?
+  notes              String?       @db.Text
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  customer           Customer      @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tender             TenderNotice? @relation(fields: [tenderId], references: [id], onDelete: SetNull)
+  owner              User?         @relation(fields: [ownerId], references: [id], onDelete: SetNull)
+
+  @@index([stage])
+  @@index([customerId])
+  @@map("aq_opportunities")
+}
+
+// ─── 6. 插件化信源、异步任务队列与系统配置 ───
+model DataSource {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  name        String
+  adapterType String    // ZCYGOV | SUZHOU | CHONGQING | WEBSEARCH | COMMERCIAL
+  region      String
+  tier        Int       @default(1) // 1=长三角优先 2=重点省市 3=全国/补充
+  enabled     Boolean   @default(true)
+  config      Json      @default("{}")
+  lastRunAt   DateTime?
+  lastStatus  String?
+  lastCount   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([enabled, tier])
+  @@map("aq_data_sources")
+}
+
+model CrawlJob {
+  id           String    @id @default(cuid())
+  type         String    // BROAD_CRAWL | CUSTOMER_SCAN | ATTACH_PARSE | BRIEF_GEN | DAILY_BRIEFING
+  status       String    @default("QUEUED") // QUEUED | RUNNING | DONE | FAILED
+  priority     Int       @default(50) // 数值越小优先级越高（客户手动反查=10，普通采集=50）
+  dedupeKey    String?   @db.VarChar(180)
+  payload      Json      @default("{}")
+  result       Json?
+  errorText    String?   @db.Text
+  attempts     Int       @default(0)
+  maxAttempts  Int       @default(3)
+  scheduledFor DateTime  @default(now())
+  startedAt    DateTime?
+  finishedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status, priority, scheduledFor])
+  @@index([dedupeKey, status])
+  @@map("aq_crawl_jobs")
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("aq_system_settings")
+}
